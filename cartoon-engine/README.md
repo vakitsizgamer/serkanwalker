@@ -46,3 +46,13 @@ New in the engine for this episode:
 - Character rig: `RIG.breath` (idle breathing), `RIG.aura` (Grim's red glow, boosted by `rage`), `snowCap` / `snowCover` states, and new expressions `laugh`, `tongue`, `bored`, `strain`.
 - Motion blur: `renderBlurred()` blends 3 sub-frames per frame and skips frames whose shutter crosses a cut listed in `CUTS`.
 - Audio: 18 new synthesized SFX (snow splat, crunch, catapult, boom, muffled voice, …) and `w_*` music styles that add sleigh bells.
+
+## 60 fps
+`FPS` in `engine/core.js` is now 60, and the renderer reads it from the page (stills, video chunks and the ffmpeg frame rate). All motion is a function of time, so episodes need no changes; motion blur keeps a 180° shutter (`0.5 / FPS`). New renders take about twice as long as at 30 fps.
+
+## Channel art ("Pip & Grim")
+`node branding/render.js` draws the channel art with the same character rig as the episodes:
+- `branding/Pip_ve_Grim_profile_800.png`: 800x800 profile photo (YouTube shows it as a circle).
+- `branding/Pip_ve_Grim_banner_2560x1440.png`: 2560x1440 banner; the title and both characters sit inside the 1546x423 area that every device shows.
+- `branding/out/*_guides.png`: the same images with the crop areas marked, for checking only.
+Fonts: Luckiest Guy (Apache 2.0) and Fredoka (OFL 1.1), licences in `branding/fonts/`.
