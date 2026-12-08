@@ -34,6 +34,10 @@ const EXPR = {
   determined: { eo: 1, ps: 0.9, bA: 0.4, bY: 0.05, lt: 0.3, la: 0.3, lb: 0.15, m: 'smirk', mo: 0.9 },
   bite: { eo: 1.05, ps: 1, bA: -0.1, bY: -0.05, lt: 0, la: 0, lb: 0, m: 'open', mo: 1.3 },
   chew: { eo: 0, ps: 1, bA: -0.2, bY: -0.04, lt: 0, la: 0, lb: 0, m: 'chew', mo: 1, closed: 'happy' },
+  laugh: { eo: 0, ps: 1, bA: -0.25, bY: -0.06, lt: 0, la: 0, lb: 0, m: 'grin', mo: 1.35, closed: 'happy' },
+  tongue: { eo: 0.95, ps: 1, bA: 0.25, bY: 0, lt: 0.28, la: 0.15, lb: 0, m: 'tongue', mo: 1 },
+  bored: { eo: 0.9, ps: 0.9, bA: 0, bY: 0.06, lt: 0.52, la: 0, lb: 0, m: 'flat', mo: 1 },
+  strain: { eo: 0, ps: 1, bA: 0.5, bY: 0.07, lt: 0, la: 0, lb: 0, m: 'teeth', mo: 1.1, closed: 'squint' },
   touched: { eo: 1.1, ps: 1.35, bA: -0.4, bY: -0.08, lt: 0, la: 0, lb: 0.1, m: 'smile', mo: 0.8, sparkle: 1 },
 };
 const EXPR_NUM = ['eo', 'ps', 'bA', 'bY', 'lt', 'la', 'lb', 'mo', 'sweat', 'sparkle', 'asym'];
@@ -53,6 +57,7 @@ function exprAt(tl, t) {
 // base(t) must return {x,y (contact point), air?, sx?, sy?, rot?, faceX?, faceY?, look?:[wx,wy] | lx,ly,
 //   hands?:[[x,y],[x,y]] in R units from centre, feet?, closedEyes?, wink?, mouth?, extras...}
 const CHARS = {};
+const RIG = { aura: false, breath: false, blur: 0 };
 function defineChar(id, base, exprTL, impacts, opts = {}) { CHARS[id] = { id, base, exprTL, impacts, opts }; }
 
 function evalChar(id, t) {
@@ -63,6 +68,7 @@ function evalChar(id, t) {
   const pvx = (p1.x - p0.x) / (2 * d), pvy = (p1.y - p0.y) / (2 * d);
   b.vx = vx; b.vy = vy;
   b.R = R * (b.scale || 1);
+  if (RIG.breath && !b.air && !b.noBreath) { const br = 1 + 0.022 * Math.sin(t * 2.7 + (id === 'pip' ? 0 : 1.9)); b.sy = (b.sy || 1) * br; b.sx = (b.sx || 1) / Math.sqrt(br); }
   // impact squash (damped spring)
   let q = 0;
   for (const [ti, amt] of C.impacts) { const a = t - ti; if (a >= 0 && a < 0.6) q += amt * Math.exp(-a * 9) * Math.cos(a * 24); }
@@ -133,7 +139,9 @@ function drawChar(id, t, s, layer = 'all') {
   }
 
   // ---- body sphere
+  if (RIG.aura && id === 'grim') { const g = 1 + (s.rage || 0) * (0.8 + 0.4 * Math.sin(t * 18)); X.save(); X.shadowColor = 'rgba(255,30,45,.95)'; X.shadowBlur = R * 0.45 * g; ell(0, 0, R + 4, R + 4, '#ff2a3a', 0); X.restore(); }
   ell(0, 0, R, R, rgrad(0, 0, R * 1.05, sp.body, -0.32, -0.38), 7);
+  if (RIG.aura && id === 'grim') { X.beginPath(); X.arc(0, 0, R + 1, 0, TAU); X.strokeStyle = `rgba(255,${60 - (s.rage || 0) * 40},70,.95)`; X.lineWidth = R * 0.05; X.stroke(); }
   X.save(); X.beginPath(); X.ellipse(0, 0, R - 3, R - 3, 0, 0, TAU); X.clip();
   // ambient occlusion bottom
   ell(0, R * 0.95, R * 1.1, R * 0.45, 'rgba(40,0,20,.18)', 0);
@@ -161,6 +169,8 @@ function drawChar(id, t, s, layer = 'all') {
     ell(hx - R * 0.06, hy - R * 0.07, R * 0.06, R * 0.035, 'rgba(255,255,255,.55)', 0, -0.5);
   }
   if (s.front) s.front(R, hp);
+  if (s.snowCap) withAlpha(s.snowCap, () => { X.beginPath(); X.moveTo(-R * 0.62, -R * 0.72); for (let i = 0; i <= 8; i++) { const a = Math.PI + i / 8 * Math.PI; X.lineTo(Math.cos(a) * R * 0.6, -R * 0.8 + Math.sin(a) * R * (0.32 + 0.06 * Math.sin(i * 2.7))); } X.quadraticCurveTo(0, -R * 0.62, -R * 0.62, -R * 0.72); sty(lgrad(0, -R * 1.2, 0, -R * 0.65, ['#ffffff', '#d4e6f6']), 6); X.fill(); X.stroke(); });
+  if (s.snowCover) withAlpha(Math.min(1, s.snowCover * 1.5), () => { X.beginPath(); for (let i = 0; i < 18; i++) { const a = i / 18 * TAU, r2 = R * (1.08 + 0.1 * Math.sin(i * 3.3)); X.lineTo(Math.cos(a) * r2, Math.sin(a) * r2); } X.closePath(); sty(rgrad(0, 0, R * 1.2, ['#ffffff', '#eaf3fb', '#c4d9ee']), 7); X.fill(); X.stroke(); for (const ex of [-0.3, 0.3]) { const o = s.blink > 0.5 ? 0.15 : 1; ell(ex * R, -R * 0.1, R * 0.11, R * 0.14 * o, '#fff', 5); ell(ex * R, -R * 0.08, R * 0.06, R * 0.07 * o, '#1a0a10', 0); } });
 
   // ---- extras
   if (s.steam) for (let i = 0; i < 3; i++) { const k = (t * 1.4 + i / 3) % 1; withAlpha(s.steam * (1 - k), () => puff((i - 1) * R * 0.55 + Math.sin(k * 6 + i) * 10, -R * 1.15 - k * R * 1.1, R * (0.22 + k * 0.22), 1, '#ffffff')); }
@@ -189,6 +199,7 @@ function drawFace(id, sp, s, ex, R, fx, fy, t) {
     if (open < 0.12 || ex.closed && !s.openOverride) {
       X.beginPath();
       if (closedStyle === 'happy') X.arc(exx, eyy + R * 0.06, rx * 0.85, Math.PI * 1.15, Math.PI * 1.85);
+      else if (closedStyle === 'squint') { X.moveTo(exx - rx * 0.8 * side, eyy - R * 0.1); X.lineTo(exx + rx * 0.6 * side, eyy); X.lineTo(exx - rx * 0.8 * side, eyy + R * 0.1); }
       else { X.moveTo(exx - rx, eyy); X.quadraticCurveTo(exx, eyy + R * 0.08, exx + rx, eyy); }
       sty(null, R * 0.07); X.stroke();
     } else {
@@ -255,6 +266,7 @@ function drawMouth(id, sp, s, ex, R, t) {
       sty(inside, lw * 0.9); X.fill(); X.save(); X.clip(); for (let i = -3; i <= 3; i++) poly([i * w * 0.26 - w * 0.11, -R * 0.1, i * w * 0.26 + w * 0.11, -R * 0.1, i * w * 0.26, R * 0.07], '#fff', 0); X.restore(); X.stroke(); break;
     }
     case 'chew': { const k = Math.abs(Math.sin(t * 11)); X.beginPath(); X.ellipse(0, R * 0.03, R * 0.13, R * (0.025 + 0.07 * k), 0, 0, TAU); sty(inside, lw * 0.9); X.fill(); X.stroke(); break; }
+    case 'tongue': { X.beginPath(); X.moveTo(-R * 0.16, -R * 0.02); X.quadraticCurveTo(0, R * 0.08, R * 0.16, -R * 0.02); sty(null, lw); X.stroke(); const wob = Math.sin(t * 20) * R * 0.02; X.beginPath(); X.moveTo(-R * 0.07, R * 0.03); X.quadraticCurveTo(-R * 0.08 + wob, R * 0.22, 0, R * 0.22); X.quadraticCurveTo(R * 0.08 + wob, R * 0.22, R * 0.07, R * 0.03); sty('#ff5a7a', lw * 0.7); X.fill(); X.stroke(); line(0, R * 0.06, 0, R * 0.15, 'rgba(120,0,30,.5)', 3); break; }
     case 'flat': line(-R * 0.12, 0, R * 0.12, 0, OL, lw); break;
   }
   X.restore();

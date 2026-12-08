@@ -226,6 +226,79 @@ def sfx(name):
         s *= env(len(t), 0.004, curve=4) * 0.18
         k = kick(); s[:len(k)] += k * 0.9; s += fft_filter(noise(d), 5000, 15000) * np.exp(-t * 3) * 0.25
         return s
+
+    # ---------------- winter / episode 2 ----------------
+    if name == 'snow_splat':  # soft wet crunch + low thump
+        d = 0.45; t = T(d)
+        body = fft_filter(noise(d), 200, 3500) * env(len(t), 0.001, curve=12)
+        grit = fft_filter(noise(d), 2500, 9000) * (RNG.uniform(0, 1, len(t)) > 0.97) * np.exp(-t * 9) * 3
+        ph, _ = sweep(140, 50, d); thump = np.sin(ph) * env(len(t), 0.001, curve=14)
+        return body * 1.2 + grit * 0.6 + thump * 0.9
+    if name == 'crunch':  # snow footstep: granular bursts
+        d = 0.16; t = T(d); g = (RNG.uniform(0, 1, len(t)) > 0.9) * RNG.uniform(-1, 1, len(t))
+        return fft_filter(g, 900, 7000) * np.sin(np.pi * t / d) ** 0.7 * 2.5
+    if name == 'squish':
+        d = 0.25; t = T(d); f = 500 - 300 * t / d + 60 * np.sin(2 * np.pi * 30 * t)
+        return np.sin(np.cumsum(f) / SR * 2 * np.pi) * env(len(t), 0.004, curve=6) * 0.7 + fft_filter(noise(d), 300, 2500) * env(len(t), 0.002, curve=10) * 0.5
+    if name == 'block':  # snow brick pops into place
+        d = 0.3; t = T(d); ph, _ = sweep(260, 120, d)
+        return np.sin(ph) * env(len(t), 0.001, curve=10) + fft_filter(noise(d), 500, 5000) * env(len(t), 0.0005, curve=25) * 0.8
+    if name == 'sad_trombone':
+        out = []
+        for i, (n, dd) in enumerate([('D4', 0.28), ('C#4', 0.28), ('C4', 0.28), ('B3', 0.9)]):
+            t = T(dd); f = hz(n) * (1 + (0.02 * np.sin(2 * np.pi * 6 * t) if i == 3 else 0))
+            ph = np.cumsum(f * np.ones_like(t)) / SR * 2 * np.pi
+            out.append(sum(np.sin(k * ph) / k ** 0.8 for k in range(1, 7)) * env(len(t), 0.02, curve=2.5 if i == 3 else 1.5) * 0.3)
+        return np.concatenate(out)
+    if name == 'raspberry':
+        d = 0.7; t = T(d); f = 90 + 15 * np.sin(2 * np.pi * 7 * t)
+        buzz = np.sign(np.sin(np.cumsum(f) / SR * 2 * np.pi)) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t))
+        return fft_filter(buzz + 0.3 * noise(d), 80, 2500) * np.sin(np.pi * t / d) ** 0.5 * 0.6
+    if name == 'rumble':  # wooden wheels rolling in
+        d = 0.7; t = T(d); x = fft_filter(noise(d), 40, 400) * (0.6 + 0.4 * np.sin(2 * np.pi * 16 * t) ** 2)
+        return x * np.sin(np.pi * t / d) * 2
+    if name == 'click':
+        d = 0.05; t = T(d); return (fft_filter(noise(d), 2000, 9000) + np.sin(2 * np.pi * 1800 * t)) * env(len(t), 0.0002, curve=40)
+    if name == 'catapult':  # wooden twang + whip
+        d = 0.6; t = T(d); tw = sum(np.sin(2 * np.pi * 110 * k * t) * np.exp(-t * (6 + k)) / k for k in range(1, 6))
+        wh = tv_filter(noise(d), lambda u: 600 + 3000 * np.exp(-u * 8), lambda u: 2500 + 6000 * np.exp(-u * 8)) * np.exp(-t * 10)
+        k = sfx('thud')[:len(t)]; out = tw * 0.8 + wh * 0.7; out[:len(k)] += k * 0.6
+        return out
+    if name == 'laugh_hits':  # cartoon "heh-heh-heh" of short vowel blips
+        out = np.zeros(int(0.9 * SR))
+        for i in range(5):
+            dd = 0.11; t = T(dd); f = 260 - i * 12 + 40 * np.sin(np.pi * t / dd)
+            ph = np.cumsum(f) / SR * 2 * np.pi; v = sum(np.sin(k * ph) * (1 / k) * (1.6 if k in (3, 4) else 1) for k in range(1, 9))
+            v = fft_filter(v + 0.2 * noise(dd), 150, 3000) * np.sin(np.pi * t / dd) ** 2 * 0.6
+            s0 = int(i * 0.15 * SR); out[s0:s0 + len(v)] += v
+        return out
+    if name == 'shake':  # rattling shake-off
+        d = 0.5; t = T(d); return fft_filter(noise(d), 1500, 8000) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 18 * t))) * np.sin(np.pi * t / d)
+    if name == 'cheer_chime':
+        out = np.zeros(int(1.1 * SR))
+        for i, n in enumerate(['C5', 'E5', 'G5', 'C6']):
+            b = bell(hz(n), 0.7) * 0.6; s0 = int(i * 0.09 * SR); out[s0:s0 + len(b)] += b[:len(out) - s0]
+        return out
+    if name == 'sizzle':
+        d = 1.2; t = T(d); return fft_filter(noise(d), 3000, 12000) * (0.5 + 0.5 * RNG.uniform(0, 1, len(t))) * np.sin(np.pi * t / d) ** 0.5 * 0.7
+    if name == 'magic_rise':
+        d = 1.2; t = T(d); ph, _ = sweep(200, 1600, d)
+        return (np.sin(ph) * 0.4 + tv_filter(noise(d), lambda u: 300 + 3000 * u / d, lambda u: 1200 + 6000 * u / d) * 0.7) * np.sin(np.pi * t / d * 0.98) ** 0.8
+    if name == 'scramble':  # tiny feet spinning on ice
+        d = 0.6; out = np.zeros(int(d * SR))
+        for i in range(12):
+            s = sfx('step')[: int(0.06 * SR)] * 0.6; s0 = int(i * 0.045 * SR); out[s0:s0 + len(s)] += s[:len(out) - s0]
+        return out
+    if name == 'boom':
+        d = 1.4; t = T(d); ph, _ = sweep(90, 28, d)
+        return np.sin(ph) * env(len(t), 0.002, curve=4) * 1.2 + fft_filter(noise(d), 40, 1500) * env(len(t), 0.001, curve=5) + fft_filter(noise(d), 1500, 8000) * env(len(t), 0.0005, curve=14) * 0.5
+    if name == 'mmph':  # muffled voice inside snow
+        d = 0.35; t = T(d); f = 180 + 60 * np.sin(np.pi * t / d)
+        ph = np.cumsum(f) / SR * 2 * np.pi; v = sum(np.sin(k * ph) / k for k in range(1, 6))
+        return fft_filter(v, 80, 600) * np.sin(np.pi * t / d) ** 1.5
+    if name == 'droop':
+        d = 0.6; t = T(d); ph, _ = sweep(700, 180, d)
+        return (np.sin(ph) + 0.3 * np.sin(2 * ph)) * env(len(t), 0.01, curve=3) * 0.7
     raise KeyError(name)
 
 # --------------------------------- music ---------------------------------------
@@ -240,7 +313,17 @@ def place(buf, x, t, g=1.0):
     if i >= len(buf): return
     n = min(len(x), len(buf) - i); buf[i:i + n] += x[:n] * g
 
+def jingle(d=0.12):  # one sleigh-bell shake: clustered metallic partials + bright noise
+    t = T(d); x = sum(np.sin(2 * np.pi * f * t + i) for i, f in enumerate((4200, 5350, 6100, 7300, 8900)))
+    return (x * 0.15 + fft_filter(noise(d), 6000, 14000)) * env(len(t), 0.001, curve=9)
+
 def music_section(style, d):
+    if style.startswith('w_'):  # winter flavour: the base style plus sleigh bells on the off-beats
+        base = style[2:]; out = music_section(base, d)
+        b = 60 / {'chase': 152, 'frantic': 172, 'happy': 108, 'sneaky': 112}.get(base, 120)
+        for i in range(int(d / (b / 2)) + 1): place(out, jingle() * (0.32 if i % 2 else 0.18), i * b / 2)
+        L = int(d * SR); out[L:] = 0
+        return out
     out = np.zeros(int((d + 2) * SR))
     if style == 'sweet':
         for i, n in enumerate(['C6', 'E6', 'G6', 'C7', 'G6', 'E6']):

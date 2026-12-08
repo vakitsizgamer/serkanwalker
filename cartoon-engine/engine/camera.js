@@ -42,3 +42,19 @@ function grade(t, slowmo = 0) {
 }
 // world → screen point for a camera (for screen-space effects anchored to world)
 function toScreen(c, wx, wy) { return [(wx - c.x) * c.z + W / 2, (wy - c.y) * c.z + H / 2]; }
+
+// Motion blur: average n sub-frames inside the shutter window, never across a hard cut.
+let _acc = null;
+function renderBlurred(drawAt, t, cuts, n = 3, shutter = 0.5 / FPS) {
+  const half = shutter / 2;
+  const crosses = cuts.some(c => c > t - half - 1e-6 && c <= t + half + 1e-6);
+  if (n <= 1 || crosses) { drawAt(t); return; }
+  if (!_acc) { _acc = document.createElement('canvas'); _acc.width = W; _acc.height = H; }
+  const ac = _acc.getContext('2d');
+  for (let i = 0; i < n; i++) {
+    const ts = t - half + shutter * (i + 0.5) / n;
+    drawAt(ts);
+    ac.globalAlpha = 1 / (i + 1); ac.drawImage(X.canvas, 0, 0);
+  }
+  ac.globalAlpha = 1; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.drawImage(_acc, 0, 0);
+}

@@ -35,3 +35,14 @@ Grim's hook pops the duck ring and Pip rockets into the bin. ·
 
 Sound cues are declared in the story next to the motion that triggers them (`cue(t, name)`), so the
 audio is generated from the same timeline as the picture.
+
+## Episode 2: "Grim Started a Snowball War" (45 s)
+`./render/render_all.sh episodes/snowball-war out/snowball.mp4` → `videolar/Pip_ve_Grim_Snowball_War.mp4`
+
+One snowy backyard set, tit-for-tat escalation: Grim snipes the snowman's head, Pip's throw flops, Grim builds a fort, a catapult barrage buries Pip, Pip's seesaw launch blows up the fort, Grim's mega-shot falls straight back onto himself, and Pip rolls him up as the snowman's new head.
+
+New in the engine for this episode:
+- `engine/winter.js`: snow set (sky, hills, house with icicles, fence, pines, layered snowfall) and props (snowman, snow balls and blocks, fort wall, flag, catapult, seesaw, remote, puddle, snow bursts).
+- Character rig: `RIG.breath` (idle breathing), `RIG.aura` (Grim's red glow, boosted by `rage`), `snowCap` / `snowCover` states, and new expressions `laugh`, `tongue`, `bored`, `strain`.
+- Motion blur: `renderBlurred()` blends 3 sub-frames per frame and skips frames whose shutter crosses a cut listed in `CUTS`.
+- Audio: 18 new synthesized SFX (snow splat, crunch, catapult, boom, muffled voice, …) and `w_*` music styles that add sleigh bells.
