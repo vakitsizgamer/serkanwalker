@@ -7,6 +7,7 @@
 | 2 | snowball-war | Grim Started a SNOWBALL WAR | 45 s | 30 | videolar/Pip_ve_Grim_Snowball_War.mp4 |
 | 3 | gift-box | Grim SWAPPED Pip's Christmas Present | 45 s | 60 | videolar/Pip_ve_Grim_Gift_Box.mp4 |
 | 4 | noisy-neighbor | Grim Threw a LOUD Party Next Door | 45 s | 60 | videolar/Pip_ve_Grim_Noisy_Neighbor.mp4 |
+| 5 | wet-paint | Grim RUINED Pip's Fresh Paint | 44 s | 60 | videolar/Pip_ve_Grim_Wet_Paint.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 
@@ -15,7 +16,7 @@ Each follows the series pattern: Grim strikes, Pip's first answer fails, both es
 
 1. ~~**The Gift Box** (December)~~ (used: episode 3): Grim swaps Pip's present for a spring-loaded joke box. Pip re-wraps it; boxes get bigger and bigger; the giant box springs Grim onto the top of the Christmas tree as the star.
 2. **Kite Day**: Grim snips Pip's kite string with scissors on a stick. Pip builds a bigger kite; Grim brings a fan; the wind lifts Grim away dangling from Pip's kite tail.
-3. **Wet Paint**: Pip paints a fence; Grim flicks paint at him. Paint rollers, buckets, a paint cannon; Grim ends up painted as a ladybug and the fence stays perfect.
+3. ~~**Wet Paint**~~ (used: episode 5): Pip paints a fence; Grim flicks paint at him. Paint rollers, buckets, a paint cannon; Grim ends up painted as a ladybug.
 4. **Lemonade Stand**: Grim opens a rival stand next to Pip's and sabotages the sugar. Sign war, giant lemon squeezer; Grim's squeezer squirts him and Pip sells "Grim-ade".
 5. **Sandcastle**: Grim stomps Pip's sandcastle. Bigger castles, a moat, a bucket catapult; the tide comes in and Grim is left as the castle's top tower.
 6. **Leaf Pile** (autumn): Pip rakes, Grim leaf-blows it all back. Rakes vs blowers; the blower runs in reverse and Grim becomes a leaf scarecrow.

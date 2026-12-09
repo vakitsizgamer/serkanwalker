@@ -67,6 +67,11 @@ New in the engine for this episode:
 - `engine/apartment.js`: the two-room cross-section set (sky, roof, shared wall with a vent duct, Pip's bedroom, Grim's party room) and props (bed, picture, bookshelf on legs, lamp, music box, earmuffs, nightcap, party hat, amp with knob and button, speakers, dust sheet, disco ball, phone). Effects: disco light spots, party beams, sound waves, notes, Z's, snore bubble.
 - Audio: 13 new SFX (bass hit, knock, knob, snore, yawn, …) and phase-locked music: `party` / `lullaby` styles are generated once and sliced per section, so the beat never restarts at a cut; `_muf` = heard through the wall, `_big` = cranked up.
 
+## Episode 5: "Grim Ruined Pip's Fresh Paint" (44 s, 60 fps)
+`./render/render_all.sh episodes/wet-paint out/wet-paint.mp4` → `videolar/Pip_ve_Grim_Wet_Paint.mp4`
+The first episode written with action tracks (`engine/actions.js`) and props (`engine/objects.js`);
+set pieces in `engine/paint.js`. `node render/qa.js episodes/wet-paint` reports 0 critical / 0 major.
+
 ## 60 fps
 `FPS` in `engine/core.js` is now 60, and the renderer reads it from the page (stills, video chunks and the ffmpeg frame rate). All motion is a function of time, so episodes need no changes; motion blur keeps a 180° shutter (`0.5 / FPS`). New renders take about twice as long as at 30 fps.
 

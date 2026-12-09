@@ -35,7 +35,7 @@ class Track {
     this.segs = [];                                  // {t0,t1,f(t)→{x,y,air,sx,sy,rot}}
     this.sets = [[-1e9, Object.assign({ faceX: 0 }, opts.set || {})]];
     this.exprs = [[0, opts.expr || 'neutral']];
-    this.imps = []; this.handKeys = []; this.events = []; this.cues = []; this.marks = {};
+    this.imps = []; this.handKeys = []; this.events = []; this.cues = []; this.marks = {}; this.held = {};
     this.sfx = opts.sfx !== false; this.dir = ((opts.set && opts.set.faceX) || opts.faceX || 0) < 0 ? -1 : 1;
   }
   // ---- cursor ------------------------------------------------------------
@@ -59,6 +59,9 @@ class Track {
   // front hand (the one on the facing side) to [x, y] in R units, other hand at rest
   frontHand(px, py) { const s = this.dir, h = REST_HANDS.map(a => a.slice()); h[s > 0 ? 1 : 0] = [s * Math.abs(px), py]; return h; }
   frontIndex() { return this.dir > 0 ? 1 : 0; }
+  // hand i to [x, y] (x mirrored to the facing side), the other hand at rest
+  handPose(i, px, py) { const h = REST_HANDS.map(a => a.slice()); h[i] = [this.dir * Math.abs(px), py]; return h; }
+  _hand(propId, o) { return o.hand != null ? o.hand : this.held[propId] != null ? this.held[propId] : this.frontIndex(); }
   // ---- moves -------------------------------------------------------------
   _seg(t0, t1, f, x1, y1) { this.segs.push({ t0, t1, f }); this.t = t1; this.x = x1; this.y = y1; }
   _facing(dx, o) { if (o.face !== false && Math.abs(dx) > 1) this.face(Math.sign(dx)); }
@@ -134,36 +137,43 @@ class Track {
   }
   // ---- prop interaction (events only; objects.js animates the prop) ------
   grab(propId, o = {}) {
-    const i = o.hand != null ? o.hand : this.frontIndex(), s = this.dir;
-    const reach = this.frontHand(...(o.reach || [1.4, 0.55])); this.hands(reach, 0.16);
+    const i = o.hand != null ? o.hand : this.frontIndex();
+    this.hands(this.handPose(i, ...(o.reach || [1.4, 0.55])), 0.16);
     this.t += 0.18; this.events.push({ type: 'grab', prop: propId, t: this.t, hand: i }); this._cue(this.t, o.sfx || 'pop', 0.5);
-    this.imps.push([this.t, 0.08]);
-    this.hands(this.frontHand(...(o.carry || [1.15, 0.0])), 0.18); this.t += 0.16;
+    this.imps.push([this.t, 0.08]); this.held[propId] = i;
+    this.hands(this.handPose(i, ...(o.carry || [1.15, 0.0])), 0.18); this.t += 0.16;
     return this;
   }
   // throw a held prop. to = [x, y] world point or { char, hand? } to be caught.
   throw(propId, to, o = {}) {
-    const i = o.hand != null ? o.hand : this.frontIndex(), s = this.dir, wind = o.wind || 0.26;
-    this.hands(this.frontHand(0.75, -0.95), wind * 0.8); this.set({ rot: -s * 0.14 });
+    const i = this._hand(propId, o), s = this.dir, wind = o.wind || 0.26; delete this.held[propId];
+    this.hands(this.handPose(i, 0.75, -0.95), wind * 0.8); this.set({ rot: -s * 0.14 });
     this.imps.push([this.t, -0.06]);
     this.t += wind;
-    this.hands(this.frontHand(1.35, -0.25), 0.07); this.set({ rot: s * 0.1 });
+    this.hands(this.handPose(i, 1.35, -0.25), 0.07); this.set({ rot: s * 0.1 });
     this.events.push({ type: 'throw', prop: propId, t: this.t, hand: i, to, d: o.d, h: o.h, spin: o.spin, bounces: o.bounces });
     this._cue(this.t, 'whoosh', 0.7); this.imps.push([this.t, 0.12]);
-    this.t += 0.2; this.set({ rot: undefined }); this.hands(null, 0.22);
+    this.t += 0.2; this.set({ rot: undefined }); this.hands(o.after !== undefined ? o.after : null, 0.22);
     return this;
   }
   // hand ready shortly before, prop arrives exactly now (the thrower's throw names this char)
   catch(propId, o = {}) {
     const i = o.hand != null ? o.hand : this.frontIndex();
-    this.hands(this.frontHand(...(o.pose || [1.2, -0.15])), 0.16, -0.22);
+    this.hands(this.handPose(i, ...(o.pose || [1.2, -0.15])), 0.16, -0.22);
     this.events.push({ type: 'catch', prop: propId, t: this.t, hand: i }); this.imps.push([this.t, 0.14]); this._cue(this.t, o.sfx || 'pop', 0.6);
-    this.t += 0.1; return this;
+    this.held[propId] = i; this.t += 0.1; return this;
+  }
+  // already holding a prop from now on (no reach, no sound) — e.g. at the start of a scene
+  holding(propId, o = {}) {
+    const i = o.hand != null ? o.hand : this.frontIndex();
+    this.events.push({ type: 'catch', prop: propId, t: this.t, hand: i }); this.held[propId] = i;
+    if (o.pose) this.hands(this.handPose(i, ...o.pose), o.ramp || 0.15);
+    return this;
   }
   // let go: the prop falls from the hand to the ground (or y) with small bounces
-  drop(propId, o = {}) { this.events.push({ type: 'throw', prop: propId, t: this.t, to: [this.x + this.dir * (o.dx || 60), o.y != null ? o.y : this.lane], d: o.d || 0.35, h: o.h || 10, spin: o.spin || 0.3, bounces: o.bounces != null ? o.bounces : 2 }); this.hands(null, 0.2); this.t += 0.1; return this; }
+  drop(propId, o = {}) { delete this.held[propId]; this.events.push({ type: 'throw', prop: propId, t: this.t, to: [this.x + this.dir * (o.dx || 60), o.y != null ? o.y : this.lane], d: o.d || 0.35, h: o.h || 10, spin: o.spin || 0.3, bounces: o.bounces != null ? o.bounces : 2 }); this.hands(null, 0.2); this.t += 0.1; return this; }
   // set a held prop down at (x, y) gently
-  place(propId, x, y, o = {}) { this.hands(this.frontHand(1.35, 0.6), 0.18); this.t += 0.2; this.events.push({ type: 'place', prop: propId, t: this.t, x, y, d: 0.12 }); this.hands(null, 0.2); this.t += 0.15; return this; }
+  place(propId, x, y, o = {}) { const i = this._hand(propId, o); delete this.held[propId]; this.hands(this.handPose(i, 1.35, 0.6), 0.18); this.t += 0.2; this.events.push({ type: 'place', prop: propId, t: this.t, x, y, d: 0.12 }); this.hands(null, 0.2); this.t += 0.15; return this; }
 
   // ---- compile -------------------------------------------------------------
   posAt(t) { // raw position (no look/sets) — safe to call from other characters
