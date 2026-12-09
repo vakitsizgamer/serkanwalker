@@ -11,6 +11,7 @@
 | 6 | robot-vacuum | Grim Hacked the Robot Vacuum | 40.6 s | 60 | videolar/Pip_ve_Grim_Robot_Vacuum.mp4 |
 | 7 | robot-vacuum-2 | The Robot Vacuum Came Back (Part 2) | 38.5 s | 60 | videolar/Pip_ve_Grim_Robot_Vacuum_2.mp4 |
 | 8 (long) | garden-30-days | 30 Days Locked Out in the Garden (16:9) | 9 min 13 s | 60 | videolar/Pip_ve_Grim_30_Days_Garden.mp4 |
+| 9 | sprinkler-showdown | Grim Aimed the Sprinkler at Pip | 39.2 s | 60 | videolar/Pip_ve_Grim_Sprinkler_Showdown.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 
