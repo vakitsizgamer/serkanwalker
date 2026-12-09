@@ -84,6 +84,18 @@ First episode with voices, auto-framed shots and scripted prop paths:
   `Track.path(d, fn)` does the same for characters (riding, hanging on); `Track.placeAt` places at a jump's apex.
 - Set pieces: robot vacuum, toy blocks (`engine/vacuum.js`). New sounds: beep, vac_run, vac_turbo, suck, burp, glitch, powerdown.
 
+## Episode 7: "The Robot Vacuum Came Back" (38.5 s, 60 fps)
+`./render/render_all.sh episodes/robot-vacuum-2 out/robot-vacuum-2.mp4` → `videolar/Pip_ve_Grim_Robot_Vacuum_2.mp4`
+Part 2: one long chase through the garden at dusk with a travelling camera (shots glide into each other
+with `ease` instead of cutting; only five hard cuts). New: `engine/dusk.js` (sunset sky, dusk grade,
+doormat, draining pool, fireflies), robot moods `happy` and `puff` (swelling).
+
+## Voices
+`audio/synth.py` has four voice styles (`VOICE_STYLES`); the default is `squeak2`: a high, near-pure
+creature voice (Pip about 1250 Hz, Grim about 420 Hz) with vibrato and pitch scoops, chosen by
+`audio/voice_compare.py`, which measures pitch, harmonics, brightness and wobble against a reference
+recording and ranks the styles. Episode 6 was re-voiced with it.
+
 ## 60 fps
 `FPS` in `engine/core.js` is now 60, and the renderer reads it from the page (stills, video chunks and the ffmpeg frame rate). All motion is a function of time, so episodes need no changes; motion blur keeps a 180° shutter (`0.5 / FPS`). New renders take about twice as long as at 30 fps.
 

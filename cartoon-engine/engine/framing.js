@@ -16,7 +16,8 @@
 // at: [fx, fy] screen position of the subjects' centre (default [0.5, 0.56]).
 // follow: seconds of lag to track moving subjects (false = frame them as they are at the shot start).
 // push: slow zoom-in over the shot (0.08 = 8 %). dx / dy: world offsets. zmin / zmax clamp.
-// Every shot start is a hard cut; following only samples times inside the current shot, so cuts stay crisp.
+// ease: seconds to glide from the previous framing instead of cutting (no CUTS entry, the camera travels).
+// Every other shot start is a hard cut; following only samples times inside the current shot, so cuts stay crisp.
 // ---------------------------------------------------------------------------
 const SHOT_SIZE = { close: 0.3, medium: 0.21, wide: 0.14, extreme: 0.42 };
 
@@ -53,6 +54,13 @@ function shots(list, o = {}) {
     const x = cx - (fx - 0.5) * W / z + (sh.dx || 0), y = cy - (fy - 0.5) * H / z + (sh.dy || 0);
     return { x, y, z, r: sh.r || 0 };
   }
+  function blended(i, t) {
+    const sh = list[i];
+    if (!sh.ease || i === 0) return frame(i, t);
+    const k = E.io(seg(t, sh.t, sh.t + sh.ease)); if (k >= 1) return frame(i, t);
+    const a = blended(i - 1, t), b = frame(i, t);
+    return { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), z: a.z * Math.pow(b.z / a.z, k), r: lerp(a.r || 0, b.r || 0, k) };
+  }
   function idx(t) { let i = 0; for (let j = 0; j < list.length; j++) if (t >= list[j].t) i = j; return i; }
-  return { list, cuts: list.slice(1).map(s => s.t), cam: t => frame(idx(t), t), index: idx };
+  return { list, cuts: list.slice(1).filter(s => !s.ease).map(s => s.t), cam: t => blended(idx(t), t), index: idx };
 }

@@ -36,6 +36,8 @@ Commit and push only to the session's development branch; no pull request unless
    `cam = SHOT.cam`, `CUTS = SHOT.cuts` (engine/framing.js; see episodes/robot-vacuum). Scripted motion:
    `propPath(id, t0, t1, (k, t) => ({ x, y, rot, scale }))` before `linkProps()`, `track.path(d, t => ({ x, y }))`.
    A track that starts on a raised surface needs `lane: LANE` so knockbacks land on the floor.
+   Style (the user's preference): energetic, a travelling camera that follows the action (shots with `follow`
+   and `ease` glide into each other; few hard cuts), squeaky creature voices (`VOICE_STYLE = 'squeak2'`).
 3. Automated QA, then stills, before any full render:
    `node render/qa.js episodes/<slug>` samples the state functions and lists teleports (critical), floating or
    sunk characters, camera jumps missing from `CUTS`, grabs out of reach, props in mid-air (major), and

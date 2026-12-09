@@ -2,7 +2,7 @@
 // ---------------------------------------------------------------------------
 // vacuum.js — robot vacuum ("Zoomba") and toy blocks for the kitchen set.
 // vcDraw(x, ground, o) draws the robot standing on the floor, side view, intake on the `dir` side.
-//   o: { dir: -1 | 1 (front side), t, eyes: 0..1 (power), mood: 'calm' | 'angry' | 'swirl' | 'off',
+//   o: { dir: -1 | 1 (front side), t, eyes: 0..1 (power), mood: 'calm' | 'angry' | 'swirl' | 'happy' | 'off', puff (swell),
 //        look: -1..1 (eyes slide across the dome), suck: 0..1, turbo: 0..1, shake: 0..1, tilt (rad), sq (squash) }
 // vcIntake(x, ground, dir) → world point of the intake mouth (where things get sucked to).
 // tbBlock(i, w, h) draws toy block i (colour + symbol) centred on 0, 0.
@@ -14,7 +14,7 @@ function vcIntake(x, ground, dir) { return [x + dir * VC.w * 0.5, ground - VC.h 
 
 function vcDraw(x, ground, o = {}) {
   const dir = o.dir || -1, t = o.t || 0, w = VC.w, h = VC.h, sh = (o.shake || 0) * Math.sin(t * 70) * 4;
-  X.save(); X.translate(x + sh, ground); X.rotate(o.tilt || 0); X.scale(1 + (o.sq || 0) * 0.6, 1 - (o.sq || 0));
+  X.save(); X.translate(x + sh, ground); X.rotate(o.tilt || 0); X.scale(1 + (o.sq || 0) * 0.6, 1 - (o.sq || 0)); if (o.puff) X.scale(1 + o.puff, 1 + o.puff * 1.4);
   // shadow + wheels
   ell(0, 4, w * 0.52, 12, 'rgba(60,30,10,.25)', 0);
   for (const wx of [-w * 0.3, w * 0.3]) { circ(wx, -12, 14, '#3a3a46', 5); line(wx, -12, wx + Math.cos(t * 30) * 9, -12 + Math.sin(t * 30) * 9, '#8a8a9a', 3); }
@@ -38,13 +38,14 @@ function vcDraw(x, ground, o = {}) {
   X.save(); X.beginPath(); X.moveTo(-dr + 9, dy - 2); X.arc(0, dy - 2, dr - 9, Math.PI, 0); X.closePath(); X.fillStyle = '#1a1e2a'; X.fill(); X.clip();
   const pw = clamp(o.eyes || 0), mood = pw > 0.05 ? (o.mood || 'calm') : 'off';
   if (mood !== 'off') {
-    const col = mood === 'angry' ? '#ff3a3a' : mood === 'swirl' ? '#ffd23a' : '#5af0ff', look = (o.look || 0) * 14 + dir * 6, ey = dy - dr * 0.42;
+    const col = mood === 'angry' ? '#ff3a3a' : mood === 'swirl' ? '#ffd23a' : mood === 'happy' ? '#7aff9a' : '#5af0ff', look = (o.look || 0) * 14 + dir * 6, ey = dy - dr * 0.42;
     withAlpha(pw, () => {
       X.save(); X.shadowColor = col; X.shadowBlur = 18;
       for (const sx of [-1, 1]) {
         const ex = look + sx * 15;
         if (mood === 'swirl') { X.beginPath(); for (let a = 0; a < 9; a += 0.4) X.lineTo(ex + Math.cos(a + t * 14) * a * 1.2, ey + Math.sin(a + t * 14) * a * 1.2); X.strokeStyle = col; X.lineWidth = 3; X.stroke(); }
         else if (mood === 'angry') { poly([ex - 9, ey - 8 + sx * 0, ex + 9, ey - 8, ex + 9, ey + 6, ex - 9, ey + 6], col, 0); poly([ex - 12, ey - 14 - sx * 5, ex + 12, ey - 14 + sx * 5, ex + 12, ey - 6, ex - 12, ey - 6], '#1a1e2a', 0); }
+        else if (mood === 'happy') { X.beginPath(); X.arc(ex, ey + 4, 8, Math.PI * 1.1, Math.PI * 1.9); X.strokeStyle = col; X.lineWidth = 5; X.stroke(); }
         else { const blink = (t % 3.1) < 0.12 ? 0.15 : 1; rr(ex - 6, ey - 10 * blink, 12, 20 * blink, 6, col, 0); }
       }
       X.restore();

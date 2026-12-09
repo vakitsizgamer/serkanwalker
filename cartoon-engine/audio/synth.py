@@ -550,26 +550,46 @@ VOX = {'a': [(800, 1, 110), (1250, 0.6, 130), (2600, 0.22, 180)], 'o': [(500, 1,
        'u': [(330, 1, 80), (760, 0.3, 100), (2300, 0.08, 170)], 'e': [(480, 1, 90), (1900, 0.55, 140), (2600, 0.28, 180)],
        'i': [(300, 1, 80), (2300, 0.5, 150), (3100, 0.32, 200)], 'm': [(260, 1, 70), (1000, 0.06, 200), (2500, 0.02, 200)],
        'h': [(700, 1, 220), (1500, 0.7, 280), (2600, 0.4, 320)]}
-SPEAKER = {'pip': dict(f0=330, fs=1.3, growl=0.0, breath=0.05), 'grim': dict(f0=118, fs=0.86, growl=0.3, breath=0.08)}
-def voice(v):
-    w = SPEAKER.get(v.get('who'), SPEAKER['pip']); syls = v['syl']
+# Speaker presets. tilt = harmonic roll-off exponent, form = how much the vowel formants shape the tone
+# (1 = speech-like, 0 = pure whistle), vib = vibrato depth/rate, scoop = pitch rise into each syllable.
+VOICE_STYLES = {
+    # A: speech-like formant voice (episode 6, first render)
+    'formant': {'pip': dict(f0=330, fs=1.3, tilt=0.0, form=1.0, vib=0.012, vibf=5.5, scoop=0.0, growl=0.0, breath=0.05),
+                'grim': dict(f0=118, fs=0.86, tilt=0.0, form=1.0, vib=0.012, vibf=5.5, scoop=0.0, growl=0.3, breath=0.08)},
+    # B: sped-up speech ("chipmunk"): high pitch, formants raised
+    'chip': {'pip': dict(f0=1150, fs=1.9, tilt=0.6, form=1.0, vib=0.03, vibf=6.5, scoop=0.08, growl=0.0, breath=0.03),
+             'grim': dict(f0=520, fs=1.5, tilt=0.6, form=1.0, vib=0.03, vibf=6.0, scoop=0.08, growl=0.15, breath=0.04)},
+    # C: squeaky creature voice: high, near-pure tone with a few harmonics, wide vibrato and scoops
+    'squeak': {'pip': dict(f0=1200, fs=1.9, tilt=1.7, form=0.35, vib=0.045, vibf=7.0, scoop=0.12, growl=0.0, breath=0.02),
+               'grim': dict(f0=560, fs=1.5, tilt=1.4, form=0.35, vib=0.04, vibf=6.0, scoop=0.1, growl=0.12, breath=0.03)},
+    # D: C tuned against the reference measurements (pitch range ×1.7, brighter Pip, lower Grim)
+    'squeak2': {'pip': dict(f0=1250, fs=1.9, tilt=0.95, form=0.3, vib=0.045, vibf=7.0, scoop=0.12, growl=0.0, breath=0.02, range=1.7),
+                'grim': dict(f0=420, fs=1.4, tilt=1.15, form=0.35, vib=0.04, vibf=6.0, scoop=0.1, growl=0.12, breath=0.03, range=1.6)},
+}
+VOICE_STYLE = 'squeak2'
+def voice(v, style=None):
+    w = VOICE_STYLES[style or v.get('style') or VOICE_STYLE].get(v.get('who'), None) or VOICE_STYLES['formant']['pip']; syls = v['syl']
     out = np.zeros(int((max(s[0] + s[1] for s in syls) + 0.2) * SR))
     for s in syls:
         dt, d, vow, fa, fb = s[:5]; amp = s[5] if len(s) > 5 else 1; fx = s[6] if len(s) > 6 else ''
         n = int(d * SR); tt = np.arange(n) / SR; k = tt / d
-        f0 = w['f0'] * (fa + (fb - fa) * k) * (1 + 0.012 * np.sin(2 * np.pi * 5.5 * tt))
+        rg = w.get('range', 1); fa, fb = 1 + (fa - 1) * rg, 1 + (fb - 1) * rg
+        f0 = w['f0'] * (fa + (fb - fa) * k) * (1 + w['vib'] * np.sin(2 * np.pi * w['vibf'] * tt) * np.minimum(1, tt / 0.08))
+        if w['scoop']: f0 = f0 * (1 - w['scoop'] * np.exp(-tt / 0.035))
         if fx == 'shake': f0 = f0 * (1 + 0.05 * np.sin(2 * np.pi * 13 * tt))
         if fx == 'wave': f0 = f0 * (1 + 0.09 * np.sin(2 * np.pi * 6.5 * tt))
         ph = 2 * np.pi * np.cumsum(f0) / SR; sig = np.zeros(n)
         forms = [(F * w['fs'], g, bw * w['fs']) for F, g, bw in VOX.get(vow, VOX['a'])]
-        for h in range(1, int(5500 / f0.min()) + 1):
-            fh = h * f0; a = sum(g * np.exp(-((fh - F) / bw) ** 2 * 0.5) for F, g, bw in forms) / (1 + h * 0.04)
+        for h in range(1, int(9000 / f0.min()) + 1):
+            fh = h * f0; fm = sum(g * np.exp(-((fh - F) / bw) ** 2 * 0.5) for F, g, bw in forms)
+            a = (w['form'] * fm + (1 - w['form'])) / (1 + h * 0.04) / h ** w['tilt']
             if vow == 'm': a = a + 0.25 / h ** 1.5
             sig += a * np.sin(h * ph)
         br = fft_filter(RNG.uniform(-1, 1, n), 1500, 7000) * w['breath'] * 3
         if vow == 'h': sig = sig * 0.12 + fft_filter(RNG.uniform(-1, 1, n), 600, 4000) * 2.0
+        if vow == 'm' and w['form'] < 1: sig = fft_filter(sig, 0, w['f0'] * 2.2)          # hum: closed mouth, darker
         if w['growl']: sig = sig * (1 + w['growl'] * np.sin(2 * np.pi * 31 * tt)) + np.tanh(sig * 3) * w['growl'] * 0.3
-        e = np.minimum(1, tt / 0.025) * np.minimum(1, (d - tt) / 0.06)
+        e = np.minimum(1, tt / 0.02) * np.minimum(1, (d - tt) / 0.05)
         a0 = int(dt * SR); seg_ = (sig / (np.max(np.abs(sig)) + 1e-9) + br) * e * amp
         out[a0:a0 + n] += seg_[:len(out) - a0]
     return out
