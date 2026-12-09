@@ -35,6 +35,8 @@ Commit and push only to the session's development branch; no pull request unless
 6. Copy to `videolar/Pip_ve_Grim_<Name>.mp4`, fill in `episodes/<slug>/youtube.md` (3 title options with
    `#shorts`, description ending with "Team Pip or Team Grim?" + subscribe line + hashtags, tags under 500
    characters), add the episode to `SERIES.md`, commit, push, and send the video to the user.
+   In the same reply, also paste the episode's title options, description and tags into the chat as
+   separate code blocks, so the user can copy them (the user asked for this).
 
 ## Useful facts
 - Everything is a function of time, so `FPS` (engine/core.js) only sets sampling density.
