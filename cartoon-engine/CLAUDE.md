@@ -29,7 +29,7 @@ Commit and push only to the session's development branch; no pull request unless
    readable and on screen, no teleports between frames, props attached to hands, nothing hidden behind
    something else, wide shots not mostly empty.
 4. New sounds go in `audio/synth.py` (`sfx(name)`); check every cue name synthesises before rendering.
-5. `./render/render_all.sh episodes/<slug> out/<slug>.mp4` (about 3 min at 60 fps), then verify: ffprobe
+5. `./render/render_all.sh episodes/<slug> out/<slug>.mp4` (3–25 min at 60 fps; heavy blur effects such as the gift-box set take the longest), then verify: ffprobe
    (1080x1920, 60/1), `ffmpeg -v error -i out/<slug>.mp4 -f null -` decodes cleanly, loudness with ebur128,
    no frozen runs, and look at frames pulled from the final file.
 6. Copy to `videolar/Pip_ve_Grim_<Name>.mp4`, fill in `episodes/<slug>/youtube.md` (3 title options with

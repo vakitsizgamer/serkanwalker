@@ -299,6 +299,57 @@ def sfx(name):
     if name == 'droop':
         d = 0.6; t = T(d); ph, _ = sweep(700, 180, d)
         return (np.sin(ph) + 0.3 * np.sin(2 * ph)) * env(len(t), 0.01, curve=3) * 0.7
+    # ---------------- christmas / episode 3 ----------------
+    if name == 'spring_pop':  # jack-in-the-box: metallic coil twang + pop
+        d = 0.7; t = T(d); f = 320 * (1 + 0.5 * np.exp(-t * 6) * np.sin(2 * np.pi * 14 * t))
+        tw = sum(np.sin(np.cumsum(f * k) / SR * 2 * np.pi) / k for k in range(1, 6)) * env(len(t), 0.002, curve=5) * 0.5
+        p = sfx('pop'); tw[:len(p)] += p[:len(tw)] * 0.8
+        return tw
+    if name == 'paper_rustle':  # crinkly wrapping paper: sparse filtered crackles
+        d = 0.45; t = T(d); g = (RNG.uniform(0, 1, len(t)) > 0.94) * RNG.uniform(-1, 1, len(t))
+        return fft_filter(g + 0.15 * noise(d), 1500, 11000) * np.sin(np.pi * t / d) ** 0.6 * 2.2
+    if name == 'paper_rip':
+        d = 0.5; t = T(d); g = noise(d) * (0.4 + 0.6 * (RNG.uniform(0, 1, len(t)) > 0.6))
+        return tv_filter(g, lambda u: 800 + 2500 * u, lambda u: 5000 + 6000 * u) * np.minimum(1, t / 0.02) * np.exp(-t * 3) * 1.6
+    if name == 'glitter':  # shower of tiny high bells
+        d = 1.2; out = np.zeros(int(d * SR)); r = np.random.default_rng(11)
+        for i in range(22):
+            b = bell(2000 + r.uniform(0, 3500), 0.35) * 0.18; s0 = int(r.uniform(0, 0.8) * SR); out[s0:s0 + len(b)] += b[:len(out) - s0]
+        return out + fft_filter(noise(d), 7000, 15000) * np.exp(-T(d) * 3) * 0.15
+    if name == 'sneeze':  # "ah-ah-CHOO": rising vowel then noise burst
+        a = T(0.45); f = 220 + 160 * a / 0.45; ph = np.cumsum(f) / SR * 2 * np.pi
+        ah = fft_filter(sum(np.sin(k * ph) / k for k in range(1, 8)), 150, 2500) * np.sin(np.pi * a / 0.45) ** 2 * 0.4
+        c = T(0.4); choo = fft_filter(noise(0.4), 1200, 8000) * env(len(c), 0.003, curve=6) * 1.2
+        return np.concatenate([ah, np.zeros(int(0.08 * SR)), choo])
+    if name == 'musicbox':  # original little tune on a music box comb
+        mel = ['E6', 'G6', 'C7', 'B6', 'G6', 'A6', 'G6', 'E6']; out = np.zeros(int(2.4 * SR))
+        for i, n in enumerate(mel):
+            b = bell(hz(n), 0.9) * 0.3; s0 = int(i * 0.22 * SR); out[s0:s0 + len(b)] += b[:len(out) - s0]
+        return out
+    if name == 'hum':  # happy closed-mouth hum, three notes
+        out = []
+        for n in ('E4', 'G4', 'C5'):
+            t = T(0.28); ph = 2 * np.pi * hz(n) * t + 0.03 * np.sin(2 * np.pi * 5.5 * t)
+            out.append(fft_filter(sum(np.sin(k * ph) / k ** 1.5 for k in range(1, 6)), 100, 1200) * np.sin(np.pi * t / 0.28) ** 1.5 * 0.5)
+        return np.concatenate(out)
+    if name == 'tiptoe':  # four soft pizzicato steps
+        out = np.zeros(int(0.9 * SR))
+        for i, n in enumerate(('C5', 'E5', 'C5', 'G5')):
+            p = pluck(hz(n), 0.25) * 0.35; s0 = int(i * 0.2 * SR); out[s0:s0 + len(p)] += p[:len(out) - s0]
+        return out
+    if name == 'jingle':
+        out = np.zeros(int(0.6 * SR))
+        for i in range(4):
+            j = jingle(0.14); s0 = int(i * 0.11 * SR); out[s0:s0 + len(j)] += j * (1 - i * 0.15)
+        return out
+    if name == 'plug':  # plug into socket: click + small electric zap
+        d = 0.35; t = T(d); c = sfx('click'); z = np.sign(np.sin(2 * np.pi * 120 * t)) * fft_filter(noise(d), 2000, 8000) * np.exp(-t * 14) * 0.4
+        z[:len(c)] += c * 1.2; return z
+    if name == 'lights_on':  # warm power-up swell + sparkle
+        d = 1.4; t = T(d); ph, _ = sweep(110, 440, 0.5); up = np.zeros_like(t)
+        up[:len(ph)] = np.sin(ph) * np.linspace(0, 1, len(ph)) * 0.4
+        ch = pad([hz('C5'), hz('E5'), hz('G5'), hz('C6')], d) * 0.35 * np.minimum(1, t / 0.4)
+        return up + ch + bell(hz('C7'), d) * 0.15
     raise KeyError(name)
 
 # --------------------------------- music ---------------------------------------

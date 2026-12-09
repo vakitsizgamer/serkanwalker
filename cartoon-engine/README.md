@@ -49,6 +49,15 @@ New in the engine for this episode:
 - Motion blur: `renderBlurred()` blends 3 sub-frames per frame and skips frames whose shutter crosses a cut listed in `CUTS`.
 - Audio: 18 new synthesized SFX (snow splat, crunch, catapult, boom, muffled voice, …) and `w_*` music styles that add sleigh bells.
 
+## Episode 3: "Grim Swapped Pip's Present" (45 s, 60 fps)
+`./render/render_all.sh episodes/gift-box out/gift-box.mp4` → `videolar/Pip_ve_Grim_Gift_Box.mp4`
+
+A Christmas living room. Pip's present is a boxing glove on a spring, because Grim swapped it. Pip re-wraps the joke box with glitter and Grim gets glittered. Grim rolls in a giant crank joke box with the real present on top as bait. Pip hides in Grim's sack and gives the crank its last turn, which launches Grim onto the tree top. Pip gets his present (a cupcake) and plugs in the lights, so Grim glows as the star.
+
+New in the engine for this episode:
+- `engine/xmas.js`: living-room set (window, fireplace with stockings, wreath, rug, tree with switchable lights, poinsettia) and props (gift boxes with detachable lids, spring glove, crank, sack, glitter jar, plug and cord). Effects: glitter coat and burst, paper swirl, light rays, and a blurred foreground layer (`frontDOF`) for depth.
+- Audio: 11 new synthesized SFX (spring pop, paper rustle and rip, glitter, sneeze, an original music-box tune, hum, tiptoe, jingle, plug, lights on).
+
 ## 60 fps
 `FPS` in `engine/core.js` is now 60, and the renderer reads it from the page (stills, video chunks and the ffmpeg frame rate). All motion is a function of time, so episodes need no changes; motion blur keeps a 180° shutter (`0.5 / FPS`). New renders take about twice as long as at 30 fps.
 
