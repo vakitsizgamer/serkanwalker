@@ -10,31 +10,30 @@ const SQ=[12.6,13.6],EGG=13.6,HOPOFF=[13.6,14.0];
 const ALERT=14.45,CHASE=[14.9,18.9];
 const WAKE=19.7,BUBC=20.3,DING=21.1;
 const STARE=23.6,BUBS=24.0,HIDE=[24.7,25.7];
-const CATW=[26.0,27.2],SLEEP=27.6,ENDC=27.5,OUTRO=29.4,CARD2=22.9;
+const CATW=[25.8,27.4],SLEEP=27.6,ENDC=27.5,OUTRO=29.4,CARD2=22.9;
 /* ---------- mekân ---------- */
-const TV={X:80,Y:1250,W:760,H:440},LAMP={X:-1080,Z:1900},EGGP={X:200,Z:1640},CUSH={X:820,Z:1500},SOFA={X:-470,Z:2110};
+const TV={X:80,Y:1250,W:760,H:440},LAMP={X:-950,Z:1480},EGGP={X:-1150,Z:1420},CUSH={X:300,Z:2150,Y:1490},SOFA={X:-470,Z:2110};
 const RUG={X:60,Z:1560};
 /* ---------- Pıtır yolu ---------- */
-const TPATH=[[0,80,1500],[13.6,80,1500],[14.0,240,1460],[CHASE[0],240,1460],[16.0,-200,1150],[17.4,640,1150],[18.9,150,1420],[HIDE[0],150,1420],[HIDE[1],-240,2150]];
+const TPATH=[[0,80,1500],[13.6,80,1500],[14.0,240,1460],[CHASE[0],240,1460],[16.0,-200,1250],[17.4,560,1250],[18.9,80,1420],[HIDE[0],80,1420],[HIDE[1],-950,1545]];
 function tXZ(t){const r=seg(t,TPATH.map(k=>[k[0],k[1],k[2],0]));return [r[0],r[1]]}
 function track(k,t){let X,Z,Y=0,walk=0;
- if(k==='P'){X=-560;Z=1750}
+ if(k==='P'){X=-650;Z=1750}
  if(k==='T'){[X,Z]=tXZ(t);
   if(inR(t,A1[0],A1[1]))Y=Math.abs(Math.sin((t-A1[0])*Math.PI*1.33))*70;
-  if(inR(t,A3[0],A3[1])){Y=Math.abs(Math.sin((t-A3[0])*Math.PI*2))*30;X+=Math.sin((t-A3[0])*2.4)*90}
+  if(inR(t,A3[0],A3[1])){Y=Math.abs(Math.sin((t-A3[0])*Math.PI*2.67))*55;X+=Math.sin((t-A3[0])*2.4)*90}
   
-  walk=inR(t,CHASE[0],CHASE[1])||inR(t,HIDE[0],HIDE[1])?2:0;
-  if(t>=HIDE[1]-.15){const u=ramp(t,HIDE[1]-.15,HIDE[1]+.4);Y=u*95+(t>HIDE[1]+.4?Math.max(0,Math.sin((t-HIDE[1])*2.2))*25:0)}}
- if(k==='B'){X=620;Z=1900}
- if(k==='N'){X=lerp(-130,40,easeIO(ramp(t,21.7,22.7)));Z=1990;if(inR(t,21.7,22.7))walk=1;if(inR(t,BUB1+.4,X1)||inR(t,DING,DING+1.2))Y=Math.abs(Math.sin(t*12))*40}
- if(k==='D'){X=420;Z=1700;
-  if(inR(t,CHASE[0],18.6)){const tt=t-.55;if(tt<CHASE[0]){const u=ramp(t,CHASE[0],CHASE[0]+.55);const q=tXZ(CHASE[0]);X=lerp(420,q[0],u);Z=lerp(1700,q[1]+40,u)}else{const q=tXZ(tt);X=q[0];Z=q[1]+40}walk=2}
-  else if(inR(t,18.6,19.3)){const q=tXZ(18.6-.55);const u=easeOut(ramp(t,18.6,19.3));X=lerp(q[0],-40,u);Z=lerp(q[1]+40,1560,u);walk=2}
-  else if(inR(t,19.3,23.0)){X=-40;Z=1560}
-  else if(inR(t,23.0,24.2)){const u=easeIO(ramp(t,23.0,24.2));X=lerp(-40,420,u);Z=lerp(1560,1700,u);walk=1}
+  walk=inR(t,HIDE[0],HIDE[1])?2:(inR(t,CHASE[0],CHASE[1])?1:0);if(inR(t,CHASE[0],CHASE[1]))Y=Math.abs(Math.sin((t-CHASE[0])*Math.PI*2))*28;
+}
+ if(k==='B'){X=860;Z=1980}
+ if(k==='N'){X=-420;Z=1950;if(t>=19.3){const u=easeIO(ramp(t,19.3,20.9));X=lerp(-420,500,u);if(u<1)walk=1}if(inR(t,BUB1+.4,X1)||inR(t,DING,DING+1.2))Y=Math.abs(Math.sin(t*12))*40}
+ if(k==='D'){X=560;Z=1500;
+  if(inR(t,CHASE[0],18.6)){const tt=t-.7;if(tt<CHASE[0]){const u=ramp(t,CHASE[0],CHASE[0]+.7);const q=tXZ(CHASE[0]);X=lerp(560,q[0],u);Z=lerp(1500,q[1]+60,u)}else{const q=tXZ(tt);X=q[0];Z=q[1]+60}walk=1}
+  else if(inR(t,18.6,19.8)){const q=tXZ(18.6-.7);const u=easeIO(ramp(t,18.6,19.8));X=lerp(q[0],560,u);Z=lerp(q[1]+60,1500,u);walk=1}
   if(inR(t,ALERT,CHASE[0]))Y=hop(t,ALERT,ALERT+.3,40)}
- if(k==='C'){X=CUSH.X;Z=CUSH.Z;Y=22;
-  if(t>=CATW[0]){const u=easeIO(ramp(t,CATW[0],CATW[1]));X=lerp(CUSH.X,EGGP.X,u);Z=lerp(CUSH.Z,EGGP.Z,u);Y=u<1?Math.abs(Math.sin(t*9))*14:0;walk=u<1?1:0}}
+ if(k==='C'){X=CUSH.X;Z=CUSH.Z;Y=CUSH.Y+14;const J=CATW[0]+.55;
+  if(inR(t,CATW[0],J)){const u=ramp(t,CATW[0],J);X=lerp(CUSH.X,150,u);Z=lerp(CUSH.Z,1900,u);Y=lerp(CUSH.Y+14,0,u*u)+Math.sin(u*Math.PI)*220}
+  if(t>=J){const u=easeIO(ramp(t,J,CATW[1]));X=lerp(150,EGGP.X,u);Z=lerp(1900,EGGP.Z,u);Y=u<1?Math.abs(Math.sin(t*9))*14:0;walk=u<1?1:0}}
  return {X,Y,Z,walk}}
 const HGT={P:430,T:310,B:460,D:220,N:250,C:240};
 const BASE={P:.92,T:.74,B:.82,D:.56,N:.8,C:.5};
@@ -44,17 +43,17 @@ const CAMS=[
  [0,fr(80,1500,760),60],
  [2.2,fr(120,1760,2050),80],
  [3.4,fr(-240,1620,1250),50],
- [6.1,fr(350,1700,1200),50],
+ [6.1,fr(420,1700,1300),50],
  [9.5,fr(250,1600,1200),50],
  [12.5,fr(80,1500,800),90],
  [13.95,fr(100,1750,1650),40],
- [14.8,fr(-30,1480,1700),30,{k:'T',w:.45}],
- [19.3,fr(820,1500,820),70],
+ [14.8,fr(60,1420,1250),30,{k:'T',w:.75}],
+ [19.3,fr(260,2150,900,3030),70],
  [21.6,fr(130,1720,2100),60],
- [23.5,fr(430,1500,1300),50],
- [24.55,fr(-150,1760,1500),40,{k:'T',w:.3}],
- [25.9,fr(330,1560,1400),40,{k:'C',w:.5}],
- [27.3,fr(-60,1760,1500),70]];
+ [23.5,fr(190,1700,1300,1660),50],
+ [24.55,fr(-300,1650,1500),40,{k:'T',w:.35}],
+ [25.9,fr(-420,1520,1400),40,{k:'C',w:.45}],
+ [27.3,fr(-760,1520,1350),70]];
 function camAt3(t){let i=0;for(let j=0;j<CAMS.length;j++)if(t>=CAMS[j][0])i=j;const a=CAMS[i],t1=CAMS[i+1]?CAMS[i+1][0]:END;const u=easeIO(clamp((t-a[0])/(t1-a[0])));
  let x=a[1].x;if(a[3]){const f=a[3];x+=(track(f.k,t).X-track(f.k,a[0]).X)*f.w}
  const c={x,y:a[1].y,z:a[1].z+a[2]*u,h:a[1].h};
@@ -95,7 +94,7 @@ function PS(t,o){const f=o.P;const c={S:PS_*f.s*BASE.P/.9,px:f.x,py:f.y+28*PS_*f
  if(inR(t,BUB1-.5,X1)){H={m:'chin'};lid=.25;brow=-4}
  if(inR(t,X1,X1+.8)){H={m:'shrug'};closed='flat'}
  if(inR(t,EGG,EGG+1.2)){wide=true;H={m:'head'};closed='flat';lid=0;brow=-10}
- if(inR(t,CHASE[0],CHASE[1])){wide=true;closed='flat';H={m:'cup'}}
+ if(inR(t,CHASE[0],CHASE[1])){H={m:'chin'};lid=.3;closed='smile';brow=-3}
  if(inR(t,DING,DING+2.2)){H={m:'up'};closed='smile'}
  if(inR(t,HIDE[0],END)){H={m:'shrug'};lid=.3;closed='flat'}
  if(tg)c.yaw=clamp((tg[0]-f.x)/700,-1,1)*.3;
@@ -109,18 +108,18 @@ function TS(t,o){const f=o.T;const c={S:TS_*f.s,px:f.x,py:f.y+28*TS_*f.s,rot:Mat
  if(inR(t,2.2,A1[0])){H={m:'hide'};lid=.3}
  if(inR(t,A1[0],A1[1])){H={m:'hips'};brow=-8;lid=.2;closed='flat'}
  if(inR(t,A2[0],A2[1])){const ph=(t-A2[0])*5.2;H={m:'point',tg:[f.x+Math.sin(ph)*260*f.s,f.y-40*f.s+Math.cos(ph*2)*30*f.s],len:300};c.rot=Math.sin(ph)*8;lid=.15}
- if(inR(t,A3[0],A3[1])){H={m:'wave2'};c.rot=Math.sin((t-A3[0])*2.4)*10;brow=-4}
+ if(inR(t,A3[0],A3[1])){H={m:'wave2'};c.rot=Math.sin((t-A3[0])*5)*10;brow=-4;closed='open'}
  if(inR(t,SQ[0],SQ[1])){const k=easeOut(ramp(t,SQ[0],SQ[1]));c.sx=1+.2*k;c.sy=1+.1*k;H={m:'hips'};brow=-6;closed='flat';lid=.1}
  if(inR(t,EGG,EGG+.9)){wide=true;closed='open';H={m:'up'};const q=Math.sin((t-EGG)*60)*(1-(t-EGG)/.9);c.rot=q*4;c.sy=1.12;c.sx=.92}
  if(inR(t,EGG+.9,ALERT)){H={m:'hips'};closed='smile';lid=.25}
- if(inR(t,ALERT,CHASE[0])){wide=true;closed='flat';H={m:'cup'}}
- if(inR(t,CHASE[0],CHASE[1])){wide=true;closed='flat';H={m:'run'};c.rot=-Math.sign(vx('T',t))*8}
- if(inR(t,CHASE[1],WAKE)){H={m:'hips'};closed='flat';lid=.35;c.sy=1+.04*Math.sin(t*14)}
+ if(inR(t,ALERT,CHASE[0])){closed='smile';H={m:'up'}}
+ if(inR(t,CHASE[0],CHASE[1])){closed='smile';H={m:'wave2'};c.rot=Math.sin(t*8)*6;lid=.2}
+ if(inR(t,CHASE[1],WAKE)){H={m:'hips'};closed='smile';lid=.25}
  if(inR(t,DING,DING+1.4)){H={m:'up'};closed='smile'}
  if(inR(t,CARD2,STARE+.7)){H={m:'holdUp'};closed='smile';lid=.2}
  if(inR(t,STARE+.7,HIDE[0])){wide=true;closed='flat';H={m:'cup'};brow=-8}
  if(inR(t,HIDE[0],HIDE[1])){wide=true;closed='flat';H={m:'run'}}
- if(t>=HIDE[1]){wide=true;closed='flat';H={m:'cup'}}
+ if(t>=HIDE[1]){wide=true;closed='flat';H={m:'cup'};c.rot=Math.sin(t*30)*1.5}
  for(const x of [X1,X2,X3]){if(inR(t,x,x+.8)){closed='flat';brow=-10}}
  if(tg)c.yaw=clamp((tg[0]-f.x)/700,-1,1)*.28;
  if(inR(t,CHASE[0],CHASE[1])||inR(t,HIDE[0],HIDE[1]))c.yaw=clamp(vx('T',t)/40,-1,1)*.45;
@@ -130,13 +129,13 @@ function TS(t,o){const f=o.T;const c={S:TS_*f.s,px:f.x,py:f.y+28*TS_*f.s,rot:Mat
  Object.assign(c,{eyes,wide,lid,brow,closed,H,alpha:1});return c}
 /* ---------- köpek, kedi, Bıdık, Dino ---------- */
 function DS(t,o){const f=o.D;const S_=.56*f.s;const tg=faceOf(o,lookFor('D',t));let dx=tg[0]-f.x;
- const run=f.walk===2;if(run)dx=vx('D',t)*20;const sad=inR(t,X3,X3+1.2);const sniff=false;const tired=inR(t,19.3,23.0);
+ const run=f.walk>=1;if(run)dx=vx('D',t)*20;const sad=inR(t,X3,X3+1.2);const sniff=false;const tired=inR(t,19.3,23.0);
  let mouth='pant';if(run||inR(t,ALERT,CHASE[0]))mouth='open';if(sad)mouth='sad';if(tired)mouth='pant';if(sniff)mouth='w';
  return {S:S_,px:f.x,py:f.y-130*S_,rot:sniff?8+Math.sin(t*10)*3:(run?Math.sin(t*16)*5:0),sy:1,yaw:clamp(dx/700,-1,1)*.35,tail:Math.sin(t*(sad?3:14))*24,earL:sad?-25:(run?-15:0),earR:sad?25:0,eyes:'open',pup:[clamp(dx/40,-11,11),sniff?8:-6],ps:1,mouth}}
-function CS(t,o){const f=o.C;const sleep=t<WAKE||t>=SLEEP;const tg=faceOf(o,'T');const lk=[clamp((tg[0]-f.x)/30,-10,10),4];
- let pose=sleep?'loaf':'sit';if(inR(t,CATW[0],CATW[1]))pose='sit';if(t>=CATW[1])pose='loaf';
- let lid=.4,mouth='w';if(inR(t,WAKE,DING))lid=.55;if(inR(t,STARE,HIDE[1]))lid=.15;if(inR(t,DING-.3,DING+.5))mouth='meow';
- return {x:f.x,y:f.y,sc:.8*f.s,pose,yaw:0,tilt:0,eyes:sleep?'closed':'open',look:lk,mouth,tail:Math.sin(t*(inR(t,STARE,HIDE[1])?6:2))*14,crown:false,lid,sy:1}}
+function CS(t,o){const f=o.C;const sleep=t<WAKE;const tg=faceOf(o,'T');const lk=[clamp((tg[0]-f.x)/30,-10,10),4];
+ let pose=sleep?'loaf':'sit';if(inR(t,CATW[0],CATW[1]))pose='sit';if(t>=CATW[1])pose='sit';
+ let lid=.4,mouth='w';if(inR(t,WAKE,DING))lid=.55;if(t>=STARE)lid=.15;if(inR(t,DING-.3,DING+.5))mouth='meow';
+ return {x:f.x,y:f.y,sc:.8*f.s,pose,yaw:0,tilt:0,eyes:sleep?'closed':'open',look:lk,mouth,tail:Math.sin(t*(t>=STARE?6:2))*14,crown:false,lid,sy:1}}
 function BS(t,o){const f=o.B;const s=f.s*BASE.B;const tg=faceOf(o,lookFor('B',t));const ex=[f.x,f.y-262*s];const dx=tg[0]-ex[0],dy=tg[1]-ex[1],L_=Math.hypot(dx,dy)||1,m=Math.min(1,L_/150);
  let eyes='open';{const ph=(t+.4)%3.9;if(ph<.11)eyes='blink'}const sh=inR(t,EGG,EGG+1.2)||inR(t,CHASE[0],CHASE[1]);const blast=inR(t,EGG,EGG+1.0);
  let hands=[[-170,-120,-150],[170,-120,150]],mouth=sh?'wavy':'smile';
@@ -167,8 +166,9 @@ function bubble(x,y,from,icon,k,stampK){if(k<=0||k>=1)return '';const t=k;const 
  for(let i=0;i<3;i++){const u=(i+1)/4;const px=lerp(from[0],cx,u),py=lerp(from[1],cy+90,u);h+=`<circle cx="${px}" cy="${py}" r="${8+i*7}" fill="#FFF" stroke="${INK}" stroke-width="5"/>`}
  const C=[[0,0,95],[-90,10,62],[90,10,62],[-55,-55,58],[55,-55,58],[-50,55,55],[50,55,55]];
  h+=`<g transform="translate(${cx} ${cy}) scale(${sc})">`+C.map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r+6}" fill="${INK}"/>`).join('')+C.map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#FFF"/>`).join('')+`<g transform="scale(1.05)">${IC[icon]()}</g>`;
- if(stampK>0){const s2=stampK<.15?back(stampK/.15)*1:1;h+=`<g transform="scale(${s2}) rotate(-8)"><path d="M-90 -90 L90 90 M90 -90 L-90 90" stroke="${INK}" stroke-width="44" stroke-linecap="round"/><path d="M-90 -90 L90 90 M90 -90 L-90 90" stroke="#E8413C" stroke-width="28" stroke-linecap="round"/></g>`}
+ if(stampK>0){const s2=stampK<.15?back(stampK/.15)*1:1;h+=`<g transform="translate(78 70) scale(${s2*.42}) rotate(-8)"><circle r="118" fill="#FFF" stroke="${INK}" stroke-width="14"/><path d="M-60 -60 L60 60 M60 -60 L-60 60" stroke="${INK}" stroke-width="50" stroke-linecap="round"/><path d="M-60 -60 L60 60 M60 -60 L-60 60" stroke="#E8413C" stroke-width="32" stroke-linecap="round"/></g>`}
  return h+'</g></g>'}
+function cardBack(){return `<g stroke="${INK}" stroke-width="7"><rect x="-110" y="-140" width="220" height="280" rx="22" fill="#8E7CF0"/><rect x="-92" y="-122" width="184" height="244" rx="14" fill="#A898FF" stroke-width="4"/>${[-60,0,60].map(y=>[-50,0,50].map(x=>`<circle cx="${x}" cy="${y}" r="8" fill="#C9BEFF" stroke="none"/>`).join('')).join('')}<text y="48" font-size="150" text-anchor="middle" fill="#FFD23F" stroke-width="8" paint-order="stroke">?</text></g>`}
 function cardSVG(icon='ele',word='FİL',col='#E8413C'){return `<g stroke="${INK}" stroke-width="7"><rect x="-110" y="-140" width="220" height="280" rx="22" fill="#FFF6E0"/><rect x="-92" y="-122" width="184" height="186" rx="14" fill="#FFE1B0" stroke-width="4"/><g transform="translate(-4 -34) scale(.9)">${IC[icon]()}</g><text y="118" font-size="52" text-anchor="middle" fill="${col}" stroke="none">${word}</text></g>`}
 /* ---------- SET (nane çizgili duvar, teal lambri, ahşap zemin, mor halı) ---------- */
 function rectW(x0,y0,x1,y1,z,fill,extra=''){return poly([[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]],fill,extra)}
@@ -209,12 +209,24 @@ function items(t,o){const r=[];const z=(Z)=>FOC/Math.max(30,Z-CAM.z);
  r.push([z(SOFA.Z+60),cub(SOFA.X,SOFA.Z+55,820,90,420,'#F7A27A','#F28C5A','#D9764A')]);
  r.push([z(SOFA.Z),cub(SOFA.X,SOFA.Z-20,820,170,190,'#FFB892','#F28C5A','#D9764A')+cub(SOFA.X-450,SOFA.Z-20,90,200,290,'#FFB892','#E87F4E','#D06E40')+cub(SOFA.X+450,SOFA.Z-20,90,200,290,'#FFB892','#E87F4E','#D06E40')]);
  /* minder (kedi) */
- r.push([z(CUSH.Z+80),bill(CUSH.X,6,CUSH.Z,`<g transform="scale(1 .45)"><ellipse rx="150" ry="110" fill="#E85D9A" stroke="${INK}" stroke-width="10"/><ellipse rx="100" ry="66" fill="#FF8FC0"/></g>`)]);
+ r.push([z(CUSH.Z+10),bill(CUSH.X,CUSH.Y,CUSH.Z+5,`<g transform="scale(1 .45)"><ellipse rx="150" ry="110" fill="#E85D9A" stroke="${INK}" stroke-width="10"/><ellipse rx="100" ry="66" fill="#FF8FC0"/></g>`)]);
  return r}
+/* hortum + kulak aksesuarları */
+const TRUNK=[A2[0]-.15,WAKE];
+function propsSVG(t,o,q){const T=o.T;if(!T.vis)return '';let h='';const s=T.s*BASE.T/.74;const fx=T.x+(q.yaw||0)*60*s,fy=T.y-HGT.T*.17*T.s;
+ if(inR(t,TRUNK[0],TRUNK[1])){const pk=back(clamp((t-TRUNK[0])/.3));let ang=Math.sin(t*5.2)*28;
+  if(inR(t,SQ[0],EGG))ang=-40*easeOut(ramp(t,SQ[0],SQ[1]));if(inR(t,EGG,EGG+1))ang=-118+Math.sin(t*40)*6;if(inR(t,EGG+1,TRUNK[1]))ang=-95+Math.sin(t*6)*25;
+  if(!inR(t,A2[0]-.15,EGG+1)&&!inR(t,CHASE[0],TRUNK[1]))ang=Math.sin(t*2)*10;
+  const L=125,k=ang*Math.PI/180;const ex=Math.sin(k)*L,ey=Math.cos(k)*L;const cx=ex*.35+Math.sin(t*5)*18,cy=ey*.65;
+  h+=`<g transform="translate(${fx} ${fy}) scale(${s*pk})"><path d="M0 0 Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="${INK}" stroke-width="58" stroke-linecap="round"/><path d="M0 0 Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#AEB8CC" stroke-width="44" stroke-linecap="round"/>${[.35,.55,.75].map(u=>{const x=2*(1-u)*u*cx+u*u*ex,y=2*(1-u)*u*cy+u*u*ey;return `<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#8D97AC" stroke-width="5"/>`}).join('')}<ellipse cx="${ex}" cy="${ey}" rx="26" ry="20" fill="#9AA6BE" stroke="${INK}" stroke-width="6" transform="rotate(${-ang} ${ex} ${ey})"/></g>`}
+ if(inR(t,A3[0]-.1,A3[1]+.15)){const pk=back(clamp((t-A3[0]+.1)/.25))*(1-ramp(t,A3[1],A3[1]+.15));for(const id of ['ThandL','ThandR']){const e=$(id);const x=+e.getAttribute('cx'),y=+e.getAttribute('cy');const sd=id==='ThandL'?-1:1;
+  h+=`<g transform="translate(${x} ${y}) scale(${s*pk*sd} ${s*pk}) rotate(${Math.sin(t*14)*15})"><path d="M0 -20 C80 -140 200 -80 190 30 C180 140 60 150 0 60Z" fill="#AEB8CC" stroke="${INK}" stroke-width="8"/><path d="M30 -10 C90 -80 160 -40 150 30 C140 100 70 100 30 50Z" fill="#F4B8C8"/></g>`}}
+ return h}
 /* elde tutulan kart */
 function heldSVG(t,o,p,q){let h='';const T=o.T;
  const tr=[+$('ThandR').getAttribute('cx'),+$('ThandR').getAttribute('cy')];
- if(t<2.2){const fl=t<.4?back(t/.4):1;h+=`<g transform="translate(${tr[0]} ${tr[1]-80*T.s}) scale(${T.s*.95*fl} ${T.s*.95}) rotate(${-6+Math.sin(t*3)*3})">${cardSVG()}</g>`}
+ if(t<2.2){const fl=t<.4?back(t/.4):1;h+=`<g transform="translate(${tr[0]} ${tr[1]-80*T.s}) scale(${T.s*.95*fl} ${T.s*.95}) rotate(${-6+Math.sin(t*3)*3})">${cardBack()}</g>`}
+ h+=propsSVG(t,o,q);
  if(inR(t,CARD2,STARE+.75)){const fl=back(clamp((t-CARD2)/.35));const out=ramp(t,STARE+.55,STARE+.75);h+=`<g opacity="${1-out}" transform="translate(${tr[0]} ${tr[1]-80*T.s-out*120}) scale(${T.s*.95*fl}) rotate(${6+Math.sin(t*3)*3+out*40})">${cardSVG('mouse','FARE','#8E7CF0')}</g>`}
  return h}
 /* ---------- ATMOSFER ---------- */
@@ -234,6 +246,7 @@ function confetti(t){if(!inR(t,DING,DING+2.4))return '';let h='';const k=t-DING;
 function sweatD(o,k,t){const f=o[k];if(!f.vis)return '';const ht=headTop(o,k);let h='';for(let i=0;i<2;i++){const ph=((t*2+i*.5)%1);h+=`<path transform="translate(${ht[0]+(i?1:-1)*120*f.s} ${ht[1]+60*f.s+ph*60}) scale(${f.s*1.4})" d="M0 -18 q12 22 0 32 q-12 -10 0 -32Z" fill="#8FD3FF" stroke="${INK}" stroke-width="4" opacity="${1-ph}"/>`}return h}
 function overlay(t,o){let h='';
  /* başlık */
+ if(inR(t,2.25,4.2)){const k=back(clamp((t-2.25)/.35));const o2=1-ramp(t,3.8,4.2);h+=`<g opacity="${o2}" transform="translate(540 330) scale(${k}) rotate(-3)"><rect x="-330" y="-62" width="660" height="110" rx="55" fill="#FFD23F" stroke="${INK}" stroke-width="8"/><text y="18" font-size="54" text-anchor="middle" fill="${INK}">SEN DE TAHMİN ET!</text></g>`}
  if(t<2.3){const ws=['SESSİZ','SİNEMA!'];ws.forEach((w,i)=>{const t0=.15+i*.12;const k=clamp((t-t0)/.8);const e=1-Math.pow(1-k,4);const ko=ramp(t,1.9,2.25);const ei=Math.pow(ko,4);const x=540+130*(1-e)-260*ei;h+=`<text x="${x}" y="${640+i*115}" font-size="96" text-anchor="middle" fill="#FFD23F" stroke="${INK}" stroke-width="16" paint-order="stroke" opacity="${k>0?1-ko:0}">${w}</text>`})}
  const onS=k=>o[k].vis&&o[k].x>40&&o[k].x<1040;const bub=(k,t0,icon,xs)=>{const f=o[k];if(!onS(k))return '';const ht=headTop(o,k);return bubble(ht[0]+(k==='B'?-60:60),ht[1]-170,[ht[0],ht[1]-10],icon,(t-t0)/1.75,(xs&&t>=xs)?(t-xs)+.001:0)};
  h+=bub('P',BUB1,'dino',X1);h+=bub('B',BUB2,'vac',X2);h+=bub('D',BUB3,'fly',X3);
@@ -244,7 +257,7 @@ function overlay(t,o){let h='';
  if(inR(t,ALERT,HIDE[1]+3)&&!inR(t,CHASE[1]+.6,STARE))h+=sweatD(o,'T',t);
  h+=word(540,520,'PÖÖÖT!',(t-EGG)/1.0,'#FFFFFF',-6,140);h+=word(540,520,'GÜM!',(t-(A1[0]+.75))/.5,'#FFD23F',-4,110);h+=word(540,520,'GÜM!',(t-(A1[0]+2.25))/.5,'#FFD23F',5,120);
  if(o.D.vis)h+=word(clamp(o.D.x,260,820),clamp(o.D.y-260*o.D.s,420,1400),'HAV HAV!',(t-ALERT)/0.9,'#FFD23F',6,90);
- h+=word(540,620,'DOĞRU!',(t-DING)/1.3,'#3DFF8A',-5,150);
+ h+=word(540,620,'DOĞRU!',(t-DING)/1.3,'#3DFF8A',-5,150);h+=word(540,780,'FİL!',(t-DING-.25)/1.1,'#FFFFFF',4,120);
  {const ht=headTop(o,'T');h+=word(clamp(ht[0],260,820),clamp(ht[1]-110,420,1200),'GLUK!',(t-(BUBS+.5))/0.8,'#8FD3FF',5,90)}
  h+=confetti(t);
  if(t>=ENDC){const k=back(ramp(t,ENDC,ENDC+.4));h+=`<g transform="translate(540 1700) scale(${k})"><rect x="-430" y="-58" width="860" height="112" rx="56" fill="#8E7CF0" stroke="${INK}" stroke-width="8"/><text y="19" font-size="48" text-anchor="middle" fill="#FFF">SEN BİLDİN Mİ? YAZ!</text></g>`}

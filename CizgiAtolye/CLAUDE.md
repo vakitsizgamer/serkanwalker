@@ -39,12 +39,23 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 - İlk saniyede aksiyon + merak (konuşmalı giriş yok); tuhaf durum → komik sonuç → final esprisi, loop sonu.
 - Abone/yorum çağrısı sadece son 2–3 sn'de ve sabit yorumda. Duyuru Shorts'u yok.
 - Kitle yaşını yükseltmek hedef; içerik "çocuklara özel" sınıfına düşmesin.
+- İzleyiciyi oyuna kat: cevabı/sonucu izleyiciden sakla (ör. sessiz sinemada kartın arkası izleyiciye dönük, cevap ancak DOĞRU anında görünür). "Sen bildin mi?" sorusu ancak izleyici gerçekten tahmin edebildiyse sorulur.
+- Her olayın bir sebebi olsun (karakter neden koşuyor/kovalıyor?). Denemeler/tekrarlar her seferinde büyür (üçleme: 1 basit, 2 daha iyi, 3 en çılgın).
+- Pandomim/eylem bir bakışta okunmalı: soyut el hareketi yerine eşya kullan (çoraptan hortum, kulak vb.).
+- Seri bölümlerde aynı iskeleti kopyalama: mekân yerleşimi, final esprisi ve sahne sırası değişsin.
+- Düşünce balonundaki "yanlış" damgası ikonu kapatmaz (köşede küçük çarpı).
+
+## Sahne yerleşimi (2.5D oda)
+- Seyirci karakterler oyuncunun (kameranın baktığı ana karakterin) ARKASINA dizilmez; kenarlara ve farklı yüksekliklere yay (ör. kedi TV'nin üstünde). Yerleşimi `qa3d.py` ile doğrula.
+- Telefonda okunurluk: Pofi/Pıtır ekranda en az ~230 px boyunda; geniş planda ekranın yarısı boş duvar kalmasın.
+- SVG içindeki küçük/ölçekli yazılarda Türkçe harfler (Ğ, İ, Ş) bozulabilir; TV/ekran içi yazı yerine ikon kullan ya da render'da kontrol et.
 
 ## Ses / ElevenLabs senaryosu
 - Her karakter için TEK kod bloğu (pofi.mp3, pıtır.mp3, bıdık.mp3), satır başında numara yok, BÜYÜK HARF yok, etiketler İngilizce ([excited] vb.), konuşma sırası ayrıca verilir.
 - İngilizce okunabilecek Türkçe kelimelerden kaçın veya fonetik yaz (son, plan, top, kart, can, level, boss, tren, spor, kral, prize).
 - Sesler: Pofi "Teddy Twinkle", Pıtır "Adik M - Playful Cartoon", Bıdık'ı Serkan kendisi seslendirir.
 - Müzik belirgin, konuşmada kısılır; ~-14 LUFS.
+- Müzik gerçek enstrümanlı: `motor/score.py` (GeneralUser GS soundfont). `cue(mood,t0,t1,bpm,key)` (sneaky, march, happy, tense, sleepy) ve `stinger()` (fanfare, sadtrombone, hit, rise, fall, elephant, drumroll); `add(mix, x, t, gain, music)` ile `sfx.Mix`e eklenir. Kurulum satırları dosyanın başında. Bölüm bölüm RMS ölç, iklim sesi geri kalandan en fazla ~5 dB yüksek olsun.
 
 ## Teslim paketi (her videoda)
 - MP4 + kısa açıklama + neyin kontrol edildiği ("sıfır hata" deme).
@@ -58,6 +69,6 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 
 ## Kalite kontrolü (teslimden önce)
 1. `smoke.py` ile JS hatası taraması.
-2. `ovl.py` ile 0.25 sn aralıkla karakter çakışması + kenar kesilmesi.
+2. `ovl.py` ile 0.25 sn aralıkla karakter çakışması + kenar kesilmesi. 3D oda sahnelerinde `python3 motor/qa3d.py <proje> 0.25 "T-D:14-19,..."`: gerçek boyanmış pikselleri karşılaştırır (üst üste, kenardan kesik, telefonda küçük); bilinçli geçişler/saklanmalar izinli aralık olarak verilir.
 3. Tüm videodan 20 sn'de bir kare → tek contact sheet, insan gözüyle bak; hataları düzelt, sonra render.
 4. Her proje bitince yedekle (zip), hiçbir dosya kaybolmasın.
