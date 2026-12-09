@@ -103,5 +103,6 @@ recording and ranks the styles. Episode 6 was re-voiced with it.
 `node branding/render.js` draws the channel art with the same character rig as the episodes:
 - `branding/Pip_ve_Grim_profile_800.png`: 800x800 profile photo (YouTube shows it as a circle).
 - `branding/Pip_ve_Grim_banner_2560x1440.png`: 2560x1440 banner; the title and both characters sit inside the 1546x423 area that every device shows.
+- `branding/Pip_ve_Grim_banner_v2_2560x1440.png`: banner v2 (dusk garden: the robot vacuum chasing Grim, Pip laughing); `node branding/render.js chase` redraws only it.
 - `branding/out/*_guides.png`: the same images with the crop areas marked, for checking only.
 Fonts: Luckiest Guy (Apache 2.0) and Fredoka (OFL 1.1), licences in `branding/fonts/`.
