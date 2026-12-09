@@ -39,6 +39,7 @@ const EXPR = {
   bored: { eo: 0.9, ps: 0.9, bA: 0, bY: 0.06, lt: 0.52, la: 0, lb: 0, m: 'flat', mo: 1 },
   strain: { eo: 0, ps: 1, bA: 0.5, bY: 0.07, lt: 0, la: 0, lb: 0, m: 'teeth', mo: 1.1, closed: 'squint' },
   touched: { eo: 1.1, ps: 1.35, bA: -0.4, bY: -0.08, lt: 0, la: 0, lb: 0.1, m: 'smile', mo: 0.8, sparkle: 1 },
+  sleep: { eo: 0, ps: 1, bA: -0.15, bY: 0.02, lt: 0, la: 0, lb: 0, m: 'smile', mo: 0.45, closed: 'line' },
 };
 const EXPR_NUM = ['eo', 'ps', 'bA', 'bY', 'lt', 'la', 'lb', 'mo', 'sweat', 'sparkle', 'asym'];
 

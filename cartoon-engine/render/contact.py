@@ -4,6 +4,9 @@ from PIL import Image, ImageDraw
 src, out = sys.argv[1], sys.argv[2]; cols = int(sys.argv[3]) if len(sys.argv) > 3 else 3
 files = sorted(glob.glob(os.path.join(src, '*.jpg')))
 tw, th = 360, 640
+if files:
+    w0, h0 = Image.open(files[0]).size
+    if w0 > h0: tw, th = 480, 270   # landscape episodes
 rows = (len(files) + cols - 1) // cols
 sheet = Image.new('RGB', (cols * tw, rows * th), 'black')
 for i, f in enumerate(files):

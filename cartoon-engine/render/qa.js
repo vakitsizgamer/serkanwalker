@@ -59,9 +59,9 @@ const SEV = { 'page-error': 'critical', teleport: 'critical', 'camera-jump': 'ma
         }
         if (!s.air && !s.on && lane != null && Math.abs(s.vy || 0) < 150 && !onSurface(s.x, s.y)) add(s.y < lane ? 'floating' : 'sunk', id, t, `y=${s.y.toFixed(0)} lane=${lane}`);
         if (c) {
-          const sx = (s.x - c.x) * c.z + 540, sy = (s.y - R - c.y) * c.z + 960, r = R * c.z * 1.2;
-          if (sx + r < 0 || sx - r > 1080 || sy + r < 0 || sy - r > 1920) add('offscreen', id, t, '');
-          else if (sx - r < 0 || sx + r > 1080 || sy - r * 1.3 < 0 || sy + r > 1920) add('cropped', id, t, '');
+          const sx = (s.x - c.x) * c.z + W / 2, sy = (s.y - R - c.y) * c.z + H / 2, r = R * c.z * 1.2;
+          if (sx + r < 0 || sx - r > W || sy + r < 0 || sy - r > H) add('offscreen', id, t, '');
+          else if (sx - r < 0 || sx + r > W || sy - r * 1.3 < 0 || sy + r > H) add('cropped', id, t, '');
         }
       }
       for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {

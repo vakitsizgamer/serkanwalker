@@ -63,5 +63,6 @@ Commit and push only to the session's development branch; no pull request unless
 - `evalChar` samples the base function at t ± 1/60 and t − 0.12 for drag; a base function must not call the
   other character's base function within the same time window (infinite recursion).
 - `kf` keys with equal times make a hard cut. `arc(t, t0, t1, x0, y0, x1, y1, h)` returns `{x, y, k}`.
+- Long 16:9 episodes: set `window.FRAME_W/FRAME_H` in index.html (see `episodes/garden-30-days`, split into s0–s9 files).
 - Sets: kitchen + garden/pool (`engine/backgrounds.js`, lane 1600), snowy yard (`engine/winter.js`, lane 1470).
 - Channel art: `node branding/render.js` (profile photo and banner, see README).

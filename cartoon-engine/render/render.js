@@ -13,6 +13,7 @@ const fs = require('fs'), path = require('path');
   await page.goto('file://' + path.resolve(epDir, 'index.html'));
   await page.waitForFunction('window.ready === true', null, { timeout: 60000 });
   const fps = await page.evaluate(() => FPS);
+  await page.setViewportSize(await page.evaluate(() => ({ width: W, height: H })));
   const grab = f => page.evaluate(f => { renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.95); }, f);
   const dec = d => Buffer.from(d.slice(d.indexOf(',') + 1), 'base64');
   if (mode === 'cues') {

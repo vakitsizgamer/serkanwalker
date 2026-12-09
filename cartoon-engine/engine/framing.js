@@ -45,7 +45,7 @@ function shots(list, o = {}) {
     const tt = sh.follow === false || sh.follow == null ? t0 : t, n = lag > 0 ? 8 : 1;
     let cx = 0, cy = 0, w = 0, h = 0, ch = 0, m = 0;
     for (let j = 0; j < n; j++) { const b = box(sh, Math.max(t0, tt - lag * j / n)); if (!b) continue; cx += b.cx; cy += b.cy; w += b.w; h += b.h; ch += b.ch; m++; }
-    if (!m) return { x: 540, y: 960, z: 1, r: 0 };
+    if (!m) return { x: W / 2, y: H / 2, z: 1, r: 0 };
     cx /= m; cy /= m; w /= m; h /= m; ch /= m;
     const frac = typeof sh.size === 'number' ? sh.size : SHOT_SIZE[sh.size || 'medium'];
     let z = Math.min(H * frac / ch, W * 0.86 / Math.max(1, w), H * 0.8 / Math.max(1, h));

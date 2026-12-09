@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>30 Days Locked Out in the Garden</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+<script>window.FRAME_W = 1920; window.FRAME_H = 1080;</script></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../engine/core.js"></script>
+<script src="../../engine/characters.js"></script>
+<script src="../../engine/props.js"></script>
+<script src="../../engine/backgrounds.js"></script>
+<script src="../../engine/fx.js"></script>
+<script src="../../engine/camera.js"></script>
+<script src="../../engine/winter.js"></script>
+<script src="../../engine/actions.js"></script>
+<script src="../../engine/objects.js"></script>
+<script src="../../engine/framing.js"></script>
+<script src="../../engine/vacuum.js"></script>
+<script src="../../engine/dusk.js"></script>
+<script src="../../engine/yard30.js"></script>
+<script>setCtx(document.getElementById('c').getContext('2d'));</script>
+<script src="s0_setup.js"></script>
+<script src="s1_lockout.js"></script>
+<script src="s2_attacks.js"></script>
+<script src="s3_storm.js"></script>
+<script src="s9_render.js"></script>
+<script>
+// live preview: open in a browser with ?play to watch in real time
+if (location.search.includes('play')) { const t0 = performance.now(); (function loop(){ const f = Math.floor((performance.now()-t0)/1000*FPS) % Math.round(T_TOTAL*FPS); renderFrame(f); requestAnimationFrame(loop); })(); }
+</script>
+</body></html>

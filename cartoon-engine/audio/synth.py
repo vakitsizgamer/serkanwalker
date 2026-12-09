@@ -416,6 +416,56 @@ def sfx(name):
         return out + fft_filter(noise(d), 3000, 9000) * 0.15
     if name == 'powerdown':
         d = 0.9; t = T(d); ph, _ = sweep(900, 60, d); return (np.sin(ph) + 0.3 * np.sign(np.sin(ph))) * (1 - t / d)
+    # ---- garden-30-days set ----
+    if name == 'door_slam':
+        d = 0.6; t = T(d); ph, _ = sweep(90, 40, d); body = np.sin(ph) * env(len(t), 0.001, curve=7)
+        return body + fft_filter(noise(d), 80, 2500) * env(len(t), 0.0005, curve=18) * 0.9 + 0.3 * np.pad(sfx('pop'), (0, len(t)))[:len(t)]
+    if name == 'lock':
+        out = np.zeros(int(0.35 * SR))
+        for a, f in ((0.0, 3200), (0.12, 2400)): c = fft_filter(noise(0.03), f * 0.6, f * 1.6) * env(int(0.03 * SR), 0.0003, curve=12); i = int(a * SR); out[i:i + len(c)] += c
+        return out
+    if name == 'scratch':
+        d = 0.32; t = T(d); return fft_filter(noise(d), 1500, 7000) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 9 * t))) * np.sin(np.pi * t / d)
+    if name == 'wind':
+        d = 2.6; return tv_filter(noise(d), lambda tt: 200 + 300 * np.sin(np.pi * tt / d), lambda tt: 600 + 900 * np.sin(np.pi * tt / d) ** 2) * np.sin(np.linspace(0, np.pi, int(d * SR))) * 1.4
+    if name == 'drip':
+        d = 0.22; ph, _ = sweep(700, 2200, 0.06); s = np.sin(ph) * env(len(ph), 0.001, curve=6); return np.pad(s, (0, int(d * SR) - len(s)))
+    if name == 'hammer':
+        d = 0.25; t = T(d); return (np.sin(2 * np.pi * 1800 * t) * 0.5 + np.sin(2 * np.pi * 2700 * t) * 0.3) * env(len(t), 0.0005, curve=14) + fft_filter(noise(d), 200, 3000) * env(len(t), 0.0003, curve=25)
+    if name == 'saw':
+        d = 0.3; t = T(d); return fft_filter(noise(d), 800, 5000) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 40 * t))) * np.sin(np.pi * t / d) ** 0.7
+    if name == 'spray':
+        d = 1.4; t = T(d); return fft_filter(noise(d), 1500, 9000) * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.3) * (0.85 + 0.15 * np.sin(2 * np.pi * 13 * t))
+    if name == 'blower':
+        d = 2.2; t = T(d); ph, _ = sweep(180, 260, d); return (np.sign(np.sin(ph)) * 0.15 + fft_filter(noise(d), 400, 4000) * 0.8) * np.minimum(1, t / 0.15) * np.minimum(1, (d - t) / 0.4)
+    if name == 'chirp':
+        out = np.zeros(int(0.45 * SR))
+        for k in range(3): ph, _ = sweep(2600, 4200 if k % 2 == 0 else 3000, 0.07); c = np.sin(ph) * np.sin(np.linspace(0, np.pi, len(ph))); i = int(k * 0.11 * SR); out[i:i + len(c)] += c
+        return out
+    if name == 'tap':
+        d = 0.08; t = T(d); return np.sin(2 * np.pi * 1300 * t) * env(len(t), 0.0003, curve=20) + fft_filter(noise(d), 1000, 5000) * env(len(t), 0.0002, curve=40) * 0.5
+    if name == 'twang':
+        d = 0.5; t = T(d); f = 180 * (1 + 0.3 * np.exp(-t * 20)); ph = np.cumsum(f) / SR * 2 * np.pi; return (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)) * env(len(t), 0.001, curve=6) * (1 + 0.3 * np.sin(2 * np.pi * 25 * t))
+    if name == 'crackle':
+        d = 2.0; out = np.zeros(int(d * SR)); rs = np.random.RandomState(3)
+        for k in range(26): c = fft_filter(noise(0.01), 1500, 8000) * rs.uniform(0.2, 1); i = int(rs.uniform(0, d - 0.02) * SR); out[i:i + len(c)] += c
+        return out + fft_filter(noise(d), 100, 600) * 0.15
+    if name == 'gush':
+        d = 2.4; t = T(d); return tv_filter(noise(d), lambda tt: 150 + 100 * tt, lambda tt: 1800 - 400 * tt) * np.minimum(1, t / 0.04) * np.exp(-t * 0.8) * 1.5
+    if name == 'thunder':
+        d = 3.0; t = T(d); rum = fft_filter(noise(d), 30, 220) * np.exp(-t * 1.1) * (1 + 0.6 * np.sin(2 * np.pi * 3 * t)); crack = fft_filter(noise(d), 500, 6000) * np.exp(-t * 14)
+        return rum * 2.2 + crack * 0.8
+    if name == 'rain':
+        d = 2.8; t = T(d); return fft_filter(noise(d), 1200, 9000) * 0.6 * np.minimum(1, t / 0.4) * np.minimum(1, (d - t) / 0.4)
+    if name == 'rewind':
+        d = 1.6; t = T(d); ph, _ = sweep(400, 2400, d); return (np.sign(np.sin(ph)) * 0.15 + np.sin(ph * 1.5) * 0.3) * (0.6 + 0.4 * np.sin(2 * np.pi * 30 * t)) + fft_filter(noise(d), 2000, 8000) * 0.25
+    if name == 'growl':  # hungry tummy rumble
+        d = 1.1; t = T(d); f = 70 + 25 * np.sin(2 * np.pi * 2.2 * t); ph = np.cumsum(f) / SR * 2 * np.pi
+        return (np.sin(ph) + 0.6 * np.sign(np.sin(ph)) * 0.4) * (0.6 + 0.4 * np.sin(2 * np.pi * 11 * t)) * np.sin(np.pi * t / d) + fft_filter(noise(d), 60, 400) * 0.3 * np.sin(np.pi * t / d)
+    if name == 'giggle_soft':
+        out = np.zeros(int(0.8 * SR))
+        for k in range(5): ph, _ = sweep(900 - k * 30, 760 - k * 30, 0.08); c = np.sin(ph) * np.sin(np.linspace(0, np.pi, len(ph))) * 0.6; i = int(k * 0.12 * SR); out[i:i + len(c)] += c
+        return out
     raise KeyError(name)
 
 # --------------------------------- music ---------------------------------------
@@ -525,6 +575,24 @@ def music_section(style, d):
     elif style == 'slowmo':
         place(out, pad([hz('D3'), hz('A3'), hz('F4')], d) * 0.25, 0)
         for i in range(int(d / 0.75) + 1): place(out, kick(0.35) * 0.5, i * 0.75); place(out, kick(0.3) * 0.3, i * 0.75 + 0.22)
+    elif style == 'night':
+        place(out, pad([hz('A3'), hz('C4'), hz('E4')], d) * 0.12, 0)
+        for i in range(int(d / 0.9) + 1): place(out, bell(hz(['E6', 'C6', 'A5', 'B5', 'G5', 'A5'][i % 6]), 1.2) * 0.12, i * 0.9)
+    elif style == 'sad':
+        place(out, pad([hz('D3'), hz('F3'), hz('A3')], d) * 0.16, 0)
+        for i in range(int(d / 0.8) + 1): place(out, pluck(hz(['A4', 'F4', 'E4', 'D4'][i % 4]), 0.9, 0.6) * 0.22, i * 0.8)
+    elif style == 'build':
+        bpm = 124; b = 60 / bpm
+        for i in range(int(d / b) + 1):
+            t = i * b; notes, root = PROG_HAPPY[(i // 4) % 4]
+            place(out, bass(hz(root), b * 0.5) * 0.45, t); place(out, kick() * 0.45, t) if i % 2 == 0 else place(out, snare() * 0.25, t)
+            for h in range(2): place(out, pluck(hz(notes[(i + h) % 3]) * 2, b * 0.4, 1.6) * 0.12, t + h * b / 2)
+            place(out, hat() * 0.18, t + b / 2)
+    elif style == 'storm':
+        t = T(d); s = fft_filter(noise(d), 40, 300) * 0.5
+        for f in (hz('D2'), hz('A2'), hz('F3')): s += np.sin(2 * np.pi * f * t) * 0.18 * (0.7 + 0.3 * np.sin(2 * np.pi * 0.3 * t))
+        s *= np.minimum(1, t / 0.4); out[:len(s)] += s * 0.6
+        for i in range(int(d / 1.6) + 1): place(out, kick(0.4) * 0.35, i * 1.6)
     elif style == 'happy':
         bpm = 108; b = 60 / bpm
         for i in range(int(d / b) + 1):

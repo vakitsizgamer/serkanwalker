@@ -163,6 +163,8 @@ class Track {
     this.handKeys.push([t - 0.16, this.handPose(i, ...(o.pose || [1.35, -0.6])), 0.14], [t + 0.12, null, 0.2]);
     this.events.push({ type: 'place', prop: propId, t, x, y, d: o.d || 0.12 }); return this;
   }
+  // instant move, only at a camera cut or while hidden (QA flags it otherwise)
+  teleport(x, y = this.y) { const t0 = this.t; this.segs.push({ t0, t1: t0 + 1e-4, f: () => ({ x, y }) }); this.t = t0 + 1e-4; this.x = x; this.y = y; return this; }
   // nonverbal voice: syllables drive the mouth (lip sync) and become one 'voice' cue for synth.py.
   // kind: a VOICES name or a syllable list [[dt, d, vowel, f0a, f0b, amp?, fx?]]. o.d stretches held sounds,
   // o.wait advances the cursor by the voice length.
@@ -248,6 +250,7 @@ class Track {
     function base(t) {
       const p = self.posAt(t), st = self.stateAt(t), b = Object.assign({}, st, p);
       if (st.rot != null && p.rot == null) b.rot = st.rot; else if (st.rot != null) b.rot = p.rot + st.rot;
+      if (typeof ACT_SET_SCALE !== 'undefined' && ACT_SET_SCALE) for (const k of ['sx', 'sy']) if (st[k] != null && p[k] == null) b[k] = st[k];   // opt-in: set({ sx, sy }) survives a finished move
       const h = self.handsAt(t); if (h) b.hands = h;
       const m = self._mouth(t); if (m && !st.mouth) Object.assign(b, m);
       const L = st.lookAt;

@@ -2,7 +2,8 @@
 // ---------------------------------------------------------------------------
 // core.js — math, easing, keyframes and drawing primitives shared by the engine
 // ---------------------------------------------------------------------------
-const W = 1080, H = 1920, FPS = 60; // all motion is a function of time, so FPS only sets sampling density
+const W = (typeof window !== 'undefined' && window.FRAME_W) || 1080, H = (typeof window !== 'undefined' && window.FRAME_H) || 1920, FPS = 60; // FRAME_W/H: set before core.js for 16:9 (1920x1080)
+// all motion is a function of time, so FPS only sets sampling density
 const OL = '#2a1420';            // universal outline colour
 let X = null;                     // active 2D context
 function setCtx(c) { X = c; }
