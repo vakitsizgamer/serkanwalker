@@ -1,0 +1,25 @@
+# Pip & Grim: episode log and idea bank
+
+## Episodes
+| # | Slug | Title | Length | FPS | Video |
+|---|------|-------|--------|-----|-------|
+| 1 | cupcake-heist | Grim STOLE Pip's Cupcake | 45.5 s | 30 | videolar/Pip_ve_Grim_Cupcake_Heist.mp4 |
+| 2 | snowball-war | Grim Started a SNOWBALL WAR | 45 s | 30 | videolar/Pip_ve_Grim_Snowball_War.mp4 |
+
+YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
+
+## Idea bank (original; pick one, then mark it used)
+Each follows the series pattern: Grim strikes, Pip's first answer fails, both escalate, Grim's biggest move backfires, Pip's last laugh.
+
+1. **The Gift Box** (December): Grim swaps Pip's present for a spring-loaded joke box. Pip re-wraps it; boxes get bigger and bigger; the giant box springs Grim onto the top of the Christmas tree as the star.
+2. **Kite Day**: Grim snips Pip's kite string with scissors on a stick. Pip builds a bigger kite; Grim brings a fan; the wind lifts Grim away dangling from Pip's kite tail.
+3. **Wet Paint**: Pip paints a fence; Grim flicks paint at him. Paint rollers, buckets, a paint cannon; Grim ends up painted as a ladybug and the fence stays perfect.
+4. **Lemonade Stand**: Grim opens a rival stand next to Pip's and sabotages the sugar. Sign war, giant lemon squeezer; Grim's squeezer squirts him and Pip sells "Grim-ade".
+5. **Sandcastle**: Grim stomps Pip's sandcastle. Bigger castles, a moat, a bucket catapult; the tide comes in and Grim is left as the castle's top tower.
+6. **Leaf Pile** (autumn): Pip rakes, Grim leaf-blows it all back. Rakes vs blowers; the blower runs in reverse and Grim becomes a leaf scarecrow.
+7. **Robot Vacuum**: Grim's remote-controlled vacuum eats Pip's toys. Pip builds ramps and traps; the vacuum swallows the remote and chases Grim.
+8. **Pumpkin Night** (October): Grim keeps scaring Pip with masks. Scarier and scarier; Pip's glowing pumpkin carving scares Grim into a bucket.
+9. **Bubble Gum**: Grim steals Pip's gum and blows a huge bubble. Pip pops it with a pin on a pole; the gum sticks Grim to the ceiling fan.
+10. **Snack Vending Machine**: Grim jams the machine so Pip's snack hangs on the edge. Shaking, tilting, a magnet; Grim ends up stuck inside behind the glass.
+
+Next suggested: **The Gift Box**, because it fits December.

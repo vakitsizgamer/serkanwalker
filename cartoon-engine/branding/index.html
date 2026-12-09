@@ -1,0 +1,103 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Pip &amp; Grim channel art</title>
+<style>
+@font-face{font-family:Lucky;src:url(fonts/LuckiestGuy.woff2)}
+@font-face{font-family:Fred;font-weight:700;src:url(fonts/Fredoka-Bold.woff2)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head>
+<body><canvas id="c"></canvas>
+<script src="../engine/core.js"></script>
+<script src="../engine/characters.js"></script>
+<script src="../engine/fx.js"></script>
+<script src="../engine/winter.js"></script>
+<script>
+// Channel art, drawn with the same rig as the episodes so the characters are identical.
+//   ?avatar  -> 800x800 profile photo (YouTube crops it to a circle)
+//   ?banner  -> 2560x1440 banner (safe area for all devices: 1546x423, centred)
+//   ?guides  -> also draw the crop guides (for checking only, never for upload)
+RIG.aura = true;
+const mode = location.search.includes('banner') ? 'banner' : 'avatar', guides = location.search.includes('guides');
+const cv = document.getElementById('c');
+[cv.width, cv.height] = mode === 'banner' ? [2560, 1440] : [800, 800];
+setCtx(cv.getContext('2d'));
+const T0 = 0.5; // a moment where neither character blinks
+
+function pose(id, p, expr) { defineChar(id, () => Object.assign({}, p), [[0, expr]], []); return evalChar(id, T0); }
+
+function title(text, x, y, size, fill, stroke = OL, lw = 0.16) {
+  X.font = `${size}px Lucky`; X.textAlign = 'center'; X.textBaseline = 'alphabetic'; X.lineJoin = 'round';
+  X.save(); X.translate(x, y);
+  X.fillStyle = 'rgba(42,20,32,.35)'; X.fillText(text, size * 0.04, size * 0.07);        // soft drop shadow
+  X.lineWidth = size * lw; X.strokeStyle = stroke; X.strokeText(text, 0, 0);
+  const g = X.createLinearGradient(0, -size * 0.8, 0, 0); fill.forEach((c, i) => g.addColorStop(i / (fill.length - 1), c));
+  X.fillStyle = g; X.fillText(text, 0, 0);
+  X.restore();
+}
+function rays(cx, cy, r, n, rot, col) { for (let i = 0; i < n; i++) { const a = rot + i / n * TAU; X.beginPath(); X.moveTo(cx, cy); X.arc(cx, cy, r, a, a + TAU / n / 2); X.closePath(); X.fillStyle = col; X.fill(); } }
+function confetti(w, h, n, seed, avoid) {
+  const R = rng(seed), cols = ['#ffd23f', '#ff5a6e', '#6fd3ff', '#ffffff', '#b28dff'];
+  for (let i = 0; i < n; i++) {
+    const x = R() * w, y = R() * h, c = cols[Math.floor(R() * cols.length)], s = 8 + R() * 14, r = R() * TAU;
+    if (avoid && avoid(x, y)) continue;
+    if (R() < 0.35) star(x, y, s * 1.2, c, 3, r, 4, 0.4); else { X.save(); X.translate(x, y); X.rotate(r); rr(-s, -s * 0.45, s * 2, s * 0.9, s * 0.3, c, 3); X.restore(); }
+  }
+}
+
+function drawAvatar() {
+  const w = 800;
+  // background: warm gold-to-crimson split so each character sits on "his" colour
+  const g = X.createLinearGradient(0, 0, w, w); g.addColorStop(0, '#ffe58a'); g.addColorStop(0.48, '#ffb347'); g.addColorStop(0.52, '#c8324a'); g.addColorStop(1, '#4a0f22');
+  X.fillStyle = g; X.fillRect(0, 0, w, w);
+  rays(400, 430, 700, 18, 0.1, 'rgba(255,255,255,.12)');
+  ell(400, 430, 330, 330, 'rgba(255,255,255,.18)', 0);
+  X.save(); X.translate(400, 470); X.scale(1.82, 1.82);
+  const grim = pose('grim', { x: 78, y: 92, look: [-30, -40], faceX: -0.35, hands: [[-1.0, 0.45], [0.95, 0.5]] }, 'evil');
+  grim.mouthAmt = 1.25;
+  drawChar('grim', T0, grim);
+  const pip = pose('pip', { x: -72, y: 98, look: [-60, 0], faceX: 0.12, hands: [[-1.0, 0.5], [0.95, 0.55]] }, 'happy');
+  pip.mouthAmt = 1.7;
+  drawChar('pip', T0, pip);
+  X.restore();
+  if (guides) { X.beginPath(); X.rect(0, 0, w, w); X.arc(400, 400, 400, 0, TAU, true); X.fillStyle = 'rgba(0,0,0,.55)'; X.fill('evenodd'); }
+}
+
+function hills(w, base, amp, col, seed, snow) {
+  X.beginPath(); X.moveTo(0, 1440);
+  for (let x = 0; x <= w; x += 20) X.lineTo(x, base - amp * (0.5 + 0.5 * Math.sin(x / 260 + seed) * Math.cos(x / 610 + seed * 2)));
+  X.lineTo(w, 1440); X.closePath(); X.fillStyle = col; X.fill(); X.lineWidth = 6; X.strokeStyle = OL; X.stroke();
+}
+function drawBanner() {
+  const w = 2560, h = 1440, sx = 507, sy = 508, sw = 1546, sh = 423; // safe area
+  X.fillStyle = lgrad(0, 0, 0, h, ['#7cc8f2', '#bfe6fb', '#fff3d6']); X.fillRect(0, 0, w, h);
+  rays(1280, 760, 1900, 28, 0.05, 'rgba(255,255,255,.16)');
+  for (const [cx, cy, s] of [[260, 300, 1.4], [2300, 260, 1.2], [480, 1180, 1], [2150, 1150, 1.1], [1280, 250, 0.9]]) for (let i = 0; i < 5; i++) ell(cx + (i - 2) * 70 * s, cy + Math.sin(i * 1.7) * 20 * s, 90 * s, 60 * s, '#ffffff', 0);
+  hills(w, 1080, 160, '#9fd88a', 1.2); hills(w, 1180, 120, '#79c26a', 3.4);
+  // the stage: a soft glowing pill behind the safe area
+  X.save(); X.shadowColor = 'rgba(255,255,255,.9)'; X.shadowBlur = 60; rr(sx - 40, sy - 20, sw + 80, sh + 40, 120, 'rgba(255,255,255,.55)', 0); X.restore();
+  confetti(w, h, 140, 7, (x, y) => x > sx - 60 && x < sx + sw + 60 && y > sy - 40 && y < sy + sh + 40);
+  // title, auto-fitted between the two characters
+  const cx = 1280, maxW = 760; let size = 210;
+  X.font = `${size}px Lucky`; const tw = X.measureText('PIP & GRIM').width; size = Math.min(size, size * maxW / tw);
+  X.font = `${size}px Lucky`; const wP = X.measureText('PIP ').width, wA = X.measureText('& ').width, wG = X.measureText('GRIM').width, x0 = cx - (wP + wA + wG) / 2, ty = sy + sh * 0.6;
+  title('PIP', x0 + X.measureText('PIP').width / 2, ty, size, ['#fff27a', '#ffc21a', '#f59a0c']);
+  title('&', x0 + wP + X.measureText('&').width / 2, ty, size * 0.8, ['#ffffff', '#dbe9f5']);
+  title('GRIM', x0 + wP + wA + wG / 2, ty, size, ['#ff7a7a', '#d0243a', '#6a0c1e']);
+  X.font = '700 52px Fred'; X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 12; X.strokeStyle = OL; X.strokeText('CARTOON SHORTS', cx, ty + 82); X.fillStyle = '#ffffff'; X.fillText('CARTOON SHORTS', cx, ty + 82);
+  // characters inside the safe area, facing the title
+  const S = 1.55, feet = sy + sh - 18;
+  X.save(); X.translate(sx + 190, feet); X.scale(S, S);
+  const pip = pose('pip', { x: 0, y: 0, look: [400, -60], faceX: 0.3, hands: [[-1.15, 0.3], [1.0, -1.05]] }, 'excited');
+  pip.mouthAmt = 1.3;
+  drawChar('pip', T0, pip); X.restore();
+  X.save(); X.translate(sx + sw - 190, feet); X.scale(S, S);
+  const grim = pose('grim', { x: 0, y: 0, look: [-400, -60], faceX: -0.3, hands: [[-1.12, 0.32], [1.18, -0.55]] }, 'evil');
+  grim.mouthAmt = 1.25; grim.hold = hp => snowBall(hp[1][0], hp[1][1] - 30, 30, 0.4);
+  drawChar('grim', T0, grim); X.restore();
+  if (guides) {
+    X.save(); X.lineWidth = 6; X.setLineDash([24, 16]);
+    X.strokeStyle = '#ff00aa'; X.strokeRect(sx, sy, sw, sh);              // all devices
+    X.strokeStyle = '#00a0ff'; X.strokeRect(0, sy, w, sh);                // desktop max
+    X.restore();
+  }
+}
+document.fonts.load('100px Lucky').then(() => document.fonts.load('700 50px Fred')).then(() => { mode === 'banner' ? drawBanner() : drawAvatar(); window.ready = true; });
+</script></body></html>

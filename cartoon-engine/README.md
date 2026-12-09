@@ -1,0 +1,60 @@
+# 2D Cartoon Shorts Engine
+
+Series rules and the step-by-step episode workflow: `CLAUDE.md`. Episode list and idea bank: `SERIES.md`. New episode: `./render/new_episode.sh <slug> "<Title>"`.
+
+Code-generated vertical cartoon Shorts (1080×1920, 60 fps, H.264/AAC; episodes 1–2 were rendered at 30 fps). Every frame is drawn with
+HTML5 Canvas from procedural character rigs, and every sound is synthesised from oscillators and noise,
+so there are no external assets, samples or copyright issues.
+
+```
+engine/core.js         math, easing, keyframes (kf / arc / hops), drawing primitives
+engine/characters.js   shared ball rig: Pip (golden) & Grim (dark red-black), 14 expressions,
+                       auto-blink, eye tracking, impact squash, velocity stretch, follow-through
+engine/props.js        cupcake (whole/halves/bites), fishing rod + hook, peel, trampoline, duck ring, bin, shades
+engine/backgrounds.js  kitchen + garden/pool sets, parallax sky/hills/clouds, water tint, shadows
+engine/fx.js           dust, droplets, splash column, ripples, sparkles, hearts, crumbs, speed/focus lines
+engine/camera.js       camera transform, shake, handheld drift, whip-pan smear, grading, iris
+episodes/<name>/       story.js (timeline, character states, camera, sound cues, music map) + index.html
+render/render.js       headless Chromium → JPEG frames → FFmpeg (stills | video chunk | cue export)
+render/render_all.sh   full pipeline: cues → audio → 4 parallel chunks → concat → mux + loudnorm
+audio/synth.py         procedural SFX library (~45 sounds) + adaptive score, music ducking, limiter
+```
+
+## Render
+```bash
+./render/render_all.sh episodes/cupcake-heist out/final.mp4        # ~1 min on 4 cores
+node render/render.js episodes/cupcake-heist stills out/stills 1.5 19.4   # QA stills
+python3 render/contact.py out/stills out/sheet.jpg 4                     # contact sheet
+```
+Open `episodes/cupcake-heist/index.html?play` in a browser for a live preview.
+
+## Episode: "The Cupcake Heist" (45.5 s)
+0–2 s: a fishing hook snatches Pip's cupcake. · 2–8 s: Grim gloats on the fridge and escapes. ·
+8–20 s: garden chase, banana slip, trampoline launch into the sky, cannonball. ·
+20–35 s: the splash geysers Grim skyward (slow-mo), he lands in a trash bin, Pip catches the cupcake,
+Grim's hook pops the duck ring and Pip rockets into the bin. ·
+35–45 s: the cupcake splits, a standoff, Pip shares the cherry. The hook strikes again, Grim winks, iris out.
+
+Sound cues are declared in the story next to the motion that triggers them (`cue(t, name)`), so the
+audio is generated from the same timeline as the picture.
+
+## Episode 2: "Grim Started a Snowball War" (45 s)
+`./render/render_all.sh episodes/snowball-war out/snowball.mp4` → `videolar/Pip_ve_Grim_Snowball_War.mp4`
+
+One snowy backyard set, tit-for-tat escalation: Grim snipes the snowman's head, Pip's throw flops, Grim builds a fort, a catapult barrage buries Pip, Pip's seesaw launch blows up the fort, Grim's mega-shot falls straight back onto himself, and Pip rolls him up as the snowman's new head.
+
+New in the engine for this episode:
+- `engine/winter.js`: snow set (sky, hills, house with icicles, fence, pines, layered snowfall) and props (snowman, snow balls and blocks, fort wall, flag, catapult, seesaw, remote, puddle, snow bursts).
+- Character rig: `RIG.breath` (idle breathing), `RIG.aura` (Grim's red glow, boosted by `rage`), `snowCap` / `snowCover` states, and new expressions `laugh`, `tongue`, `bored`, `strain`.
+- Motion blur: `renderBlurred()` blends 3 sub-frames per frame and skips frames whose shutter crosses a cut listed in `CUTS`.
+- Audio: 18 new synthesized SFX (snow splat, crunch, catapult, boom, muffled voice, …) and `w_*` music styles that add sleigh bells.
+
+## 60 fps
+`FPS` in `engine/core.js` is now 60, and the renderer reads it from the page (stills, video chunks and the ffmpeg frame rate). All motion is a function of time, so episodes need no changes; motion blur keeps a 180° shutter (`0.5 / FPS`). New renders take about twice as long as at 30 fps.
+
+## Channel art ("Pip & Grim")
+`node branding/render.js` draws the channel art with the same character rig as the episodes:
+- `branding/Pip_ve_Grim_profile_800.png`: 800x800 profile photo (YouTube shows it as a circle).
+- `branding/Pip_ve_Grim_banner_2560x1440.png`: 2560x1440 banner; the title and both characters sit inside the 1546x423 area that every device shows.
+- `branding/out/*_guides.png`: the same images with the crop areas marked, for checking only.
+Fonts: Luckiest Guy (Apache 2.0) and Fredoka (OFL 1.1), licences in `branding/fonts/`.
