@@ -1,0 +1,6 @@
+ <g id="trFront" stroke="#1B1B1F" stroke-width="10" stroke-linejoin="round">
+  <path d="M560 1580 A340 62 0 0 0 1240 1580" fill="none" stroke="#2F6BFF" stroke-width="34"/>
+  <path d="M560 1580 A340 62 0 0 0 1240 1580" fill="none" stroke="#1B1B1F" stroke-width="6" transform="translate(0 17)"/>
+  <path d="M700 1636 L680 1770 M1100 1636 L1120 1770 M900 1644 L900 1775" fill="none" stroke-width="14"/>
+ </g>
+ <g id="fgCloud" fill="#FFFFFF" stroke="#1B1B1F" stroke-width="8"><path d="M-900 -2080 Q-760 -2200 -600 -2140 Q-480 -2260 -300 -2170 Q-160 -2290 20 -2180 Q160 -2300 340 -2190 Q500 -2300 660 -2180 Q820 -2290 980 -2170 Q1140 -2280 1300 -2160 Q1460 -2270 1620 -2150 Q1800 -2250 1960 -2130 Q2200 -2200 2400 -2080 L2400 -1700 Q1600 -1600 800 -1720 Q0 -1620 -900 -1720 Z"/></g>
