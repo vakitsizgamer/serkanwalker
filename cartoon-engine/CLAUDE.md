@@ -64,5 +64,8 @@ Commit and push only to the session's development branch; no pull request unless
   other character's base function within the same time window (infinite recursion).
 - `kf` keys with equal times make a hard cut. `arc(t, t0, t1, x0, y0, x1, y1, h)` returns `{x, y, k}`.
 - Long 16:9 episodes: set `window.FRAME_W/FRAME_H` in index.html (see `episodes/garden-30-days`, split into s0–s9 files).
+  Keep them at 60 fps (the user's choice). The muxed file comes out near 600 MB: re-encode once with
+  `-preset veryfast -tune animation -crf 23 -c:a copy` (about 240 MB, ~9 min) and send that; the send limit is
+  500 MB and GitHub's is 100 MB, so long episodes are not committed to `videolar/`.
 - Sets: kitchen + garden/pool (`engine/backgrounds.js`, lane 1600), snowy yard (`engine/winter.js`, lane 1470).
 - Channel art: `node branding/render.js` (profile photo and banner, see README).
