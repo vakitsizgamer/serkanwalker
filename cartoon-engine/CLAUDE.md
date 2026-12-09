@@ -23,7 +23,20 @@ Commit and push only to the session's development branch; no pull request unless
    `cue(t, sfxName)` next to the motion that causes it, `MUSIC` sections, `renderBlurred` motion blur.
    New sets and props go in a new `engine/<set>.js` (load it in the episode's `index.html`).
    Check `for f in engine/*.js` for duplicate function names before adding one: scripts share one global scope.
-3. QA with stills before any full render:
+   New episodes write characters with **action tracks** (`engine/actions.js`, loaded by the template):
+   `track('pip', x, LANE).hopTo(x).jumpTo(x, y, { on: 'crate' }).grab('ball').throw('ball', { char: 'grim' }).knockback(-300)`
+   then `.build()` and `linkProps()`. Moves chain from where the last ended (no teleports) and add
+   anticipation, landing squash and default cues. Props (`engine/objects.js`): `defineProp`, then grab /
+   throw / catch / drop / place / push move them; draw with `drawProps(t, ids)` and `drawActor(id, t, s)`
+   (held props sit in the hand). `hopToReach(x)` stops where the hand reaches x; `predictRest` tells where a
+   thrown prop stops. Examples: `episodes/_tests/*` (garden catch, kitchen crate, snow knockback).
+   Older episodes use hand-written `pipBase/grimBase`; both styles work.
+3. Automated QA, then stills, before any full render:
+   `node render/qa.js episodes/<slug>` samples the state functions and lists teleports (critical), floating or
+   sunk characters, camera jumps missing from `CUTS`, grabs out of reach, props in mid-air (major), and
+   cropped/off-screen characters, overlaps, dead air over 1.5 s, impact sounds without an impact (minor),
+   each with a time range and a suggested fix. Declare raised surfaces in `window.QA.surfaces` and
+   deliberate cases in `window.QA.ignore`. Fix every critical and major issue. Then:
    `node render/render.js episodes/<slug> stills out/<slug> 0.5 1.5 3 ...` then
    `python3 render/contact.py out/<slug> out/<slug>_sheet.jpg 6`, and look at the sheet. Check: characters
    readable and on screen, no teleports between frames, props attached to hands, nothing hidden behind

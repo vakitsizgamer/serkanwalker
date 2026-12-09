@@ -13,24 +13,14 @@ const CUES = []; const cue = (t, n, g = 1, p = 1) => CUES.push({ t: +t.toFixed(3
 // hook 0–2 · conflict 2–8 · escalation 8–20 · twist 20–35 · payoff 35–45
 const B = { hook: 0, conflict: 2, escalation: 8, twist: 20, payoff: 35 };
 
-// ------------------------------- PIP ----------------------------------------
-function pipBase(t) {
-  const b = { x: 1250, y: LANE, look: [1650, LANE - 150], faceX: 0.3 };
-  if (t >= 0.3 && t < 0.8) { const a = arc(t, 0.3, 0.8, 1250, LANE, 1250, LANE, 160); b.y = a.y; b.air = true; }
-  return b;
-}
-const PIP_EXPR = [[0, 'happy'], [2.0, 'confused']];
-const PIP_IMP = [[0.8, 0.3]];                    // [landing time, squash amount]
-
-// ------------------------------- GRIM ---------------------------------------
-function grimBase(t) {
-  return { x: 1650, y: LANE, look: [1250, LANE - 150], faceX: -0.3 };
-}
-const GRIM_EXPR = [[0, 'evil']];
-const GRIM_IMP = [];
-
-defineChar('pip', pipBase, PIP_EXPR, PIP_IMP);
-defineChar('grim', grimBase, GRIM_EXPR, GRIM_IMP);
+// ------------------------------- characters ---------------------------------
+// Chained action tracks (engine/actions.js): every move starts where the last one ended,
+// with anticipation, landing squash and default sound cues. Props: engine/objects.js.
+const P = track('pip', 1250, LANE, { expr: 'happy', set: { faceX: 0.3 } }).look('grim');
+const G = track('grim', 1650, LANE, { expr: 'evil', set: { faceX: -0.3 } }).look('pip');
+P.wait(0.2).jumpTo(1250, LANE, { h: 160 }).at(B.conflict).expr('confused');
+P.build(); G.build(); linkProps();
+window.QA = { surfaces: [] };                    // run: node render/qa.js episodes/<slug>
 
 // ------------------------------- camera -------------------------------------
 const WIDE = [1450, 1380, 1.2];
@@ -43,8 +33,7 @@ function cam(t) {
 }
 
 // ------------------------------- shakes / sound / music ---------------------
-addShake(0.8, 6);
-cue(0.3, 'jump', 0.6); cue(0.8, 'land_small', 0.6); cue(2.0, 'whoosh', 0.5);
+cue(2.0, 'whoosh', 0.5);
 const MUSIC = [{ t0: 0, t1: 2.0, style: 'sweet' }, { t0: 2.0, t1: T_END - 0.5, style: 'happy' }];
 window.CUES = CUES; window.MUSIC = MUSIC;
 
@@ -57,9 +46,10 @@ function drawScene(t) {
   gardenBack(t, c);
   const p = evalChar('pip', t), g = evalChar('grim', t);
   for (const s of [p, g]) shadow(s.x, LANE + 4, LANE - s.y, 110, 0.25);
-  drawChar('grim', t, g);
-  drawChar('pip', t, p);
-  dust(1250, LANE, 0.8, t, 5, 50);
+  drawProps(t, Object.keys(PROPS), { shadow: LANE });
+  drawActor('grim', t, g);
+  drawActor('pip', t, p);
+  for (const e of P.events) if (e.type === 'land') dust(e.x, LANE, e.t, t, 5, 50);
   gardenFront(t, c);
   X.setTransform(1, 0, 0, 1, 0, 0);
   grade(t, 0);
