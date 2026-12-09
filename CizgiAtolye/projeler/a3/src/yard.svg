@@ -1,0 +1,32 @@
+ <rect x="-1200" y="-4200" width="4200" height="6000" fill="url(#skyG)"/>
+ <g fill="#FFFFFF" opacity=".9"><circle cx="-300" cy="-3300" r="5"/><circle cx="400" cy="-3600" r="4"/><circle cx="1300" cy="-3400" r="5"/><circle cx="2000" cy="-3700" r="4"/><circle cx="900" cy="-3900" r="3"/></g>
+ <circle cx="1650" cy="350" r="110" fill="#FFE14D" stroke="#FFC93C" stroke-width="12"/>
+ <g id="skyClouds" fill="#FFFFFF">
+  <g id="sc1"><circle cx="0" cy="0" r="60"/><circle cx="70" cy="-20" r="80"/><circle cx="160" cy="6" r="58"/><rect x="0" y="0" width="160" height="58" rx="29"/></g>
+ </g>
+ <g id="bgCloud" fill="#FFFFFF" stroke="#1B1B1F" stroke-width="8"><path d="M-900 -2150 Q-800 -2330 -620 -2280 Q-520 -2420 -340 -2330 Q-220 -2460 -40 -2350 Q80 -2470 260 -2360 Q400 -2480 560 -2350 Q700 -2460 860 -2340 Q1000 -2470 1180 -2350 Q1320 -2450 1480 -2330 Q1640 -2440 1800 -2320 Q1980 -2420 2100 -2280 Q2300 -2330 2400 -2150 L2400 -2000 L-900 -2000 Z"/></g>
+ <!-- hills & fence -->
+ <path d="M-1200 1300 Q-400 1150 400 1280 Q1200 1150 2000 1260 Q2600 1180 3000 1300 L3000 1700 L-1200 1700 Z" fill="#8EDB7A" stroke="#1B1B1F" stroke-width="8"/>
+ <g stroke="#1B1B1F" stroke-width="6"><rect x="-1200" y="1420" width="4200" height="14" fill="#FFFFFF"/><rect x="-1200" y="1480" width="4200" height="14" fill="#FFFFFF"/></g>
+ <g id="fence" fill="#FFFFFF" stroke="#1B1B1F" stroke-width="6"></g>
+ <!-- tree -->
+ <g stroke="#1B1B1F" stroke-width="8" stroke-linejoin="round"><rect x="1760" y="1000" width="70" height="650" fill="#8B5A3C"/><circle cx="1795" cy="900" r="190" fill="#3E9B4F"/><circle cx="1680" cy="1000" r="120" fill="#4CB35E"/><circle cx="1910" cy="990" r="130" fill="#4CB35E"/><circle cx="1720" cy="880" r="14" fill="#E63946" stroke-width="4"/><circle cx="1880" cy="940" r="14" fill="#E63946" stroke-width="4"/></g>
+ <!-- house -->
+ <g id="house" stroke="#1B1B1F" stroke-width="10" stroke-linejoin="round">
+  <rect x="-560" y="980" width="760" height="700" fill="#FFE6C8"/>
+  <path d="M-620 1000 L-180 640 L260 1000 Z" fill="#E35D5D"/>
+  <rect x="80" y="700" width="70" height="170" fill="#B07D55"/>
+  <rect x="-420" y="1120" width="200" height="180" fill="#9FD8F0"/><path d="M-320 1120 L-320 1300 M-420 1210 L-220 1210" stroke-width="7"/>
+  <rect x="-60" y="1300" width="170" height="380" rx="10" fill="#B07D55"/><circle cx="80" cy="1500" r="12" fill="#FFE14D" stroke-width="5"/>
+  <rect x="-110" y="1680" width="270" height="40" fill="#C9A27A"/>
+ </g>
+ <rect x="-1200" y="1690" width="4200" height="1200" fill="url(#grassG)"/>
+ <g stroke="#3E9B4F" stroke-width="6" stroke-linecap="round"><path d="M-300 1820 l-10 -26 M-290 1820 l6 -24 M600 1900 l-10 -26 M610 1900 l6 -24 M1500 1860 l-10 -26 M1510 1860 l6 -24 M1200 2000 l-10 -26 M1210 2000 l6 -24 M100 2050 l-10 -26 M110 2050 l6 -24"/></g>
+ <g stroke="#1B1B1F" stroke-width="5"><circle cx="1620" cy="1930" r="10" fill="#FFE14D"/><circle cx="-200" cy="1900" r="10" fill="#FF6FA5"/><circle cx="700" cy="2000" r="10" fill="#FFFFFF"/><circle cx="1650" cy="1980" r="10" fill="#FF6FA5"/></g>
+ <!-- trampoline back -->
+ <g id="trBack" stroke="#1B1B1F" stroke-width="10" stroke-linejoin="round">
+  <path d="M600 1590 L620 1765 M1200 1590 L1180 1765" fill="none" stroke-width="14"/>
+  <ellipse cx="900" cy="1580" rx="340" ry="62" fill="#2F6BFF"/>
+  <ellipse id="mat" cx="900" cy="1582" rx="300" ry="48" fill="#2A2A33" stroke-width="6"/>
+  <ellipse id="matDip" cx="900" cy="1586" rx="0" ry="0" fill="#16161C" stroke="none"/>
+ </g>

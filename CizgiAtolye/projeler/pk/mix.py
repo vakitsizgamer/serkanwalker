@@ -1,0 +1,30 @@
+from sfx import *
+import numpy as np,json
+SR=44100;D=json.load(open('data.json'))['D'];E=json.load(open('events.json'))
+_t=lambda d:np.arange(int(SR*d))/SR
+def sizzle(v,d):return noise(d,2000,8000)*v*(.7+.3*np.sin(_t(d)*13))
+def windn(v,d):t=_t(d);return noise(d,100,1800)*v*np.minimum(1,t*2)*np.minimum(1,(d-t)*4)
+def birds(m,t0):
+    for i in range(3):
+        t=_t(.12);m.fx(np.sin(2*np.pi*np.cumsum(2600+900*np.sin(t*60))/SR)*np.exp(-t*20)*.08,t0+i*.18)
+m=Mix(D)
+m.music(0,8.8,'happy',118,.28,True);m.fx(noise(D,200,3000)*.006,0)
+m.fx(sizzle(.05,KO:=29.9),0)
+for t0 in (1.0,6.0,14.0,19.5,38.0,44.0):birds(m,t0)
+m.fx(whoosh(.2,.5),6.9);m.fx(boing(.2,300,700,.3),6.85);m.fx(thud(.5,.18),7.3);m.fx(pop(.4),7.32)
+m.music(8.9,12.1,'sneaky',120,.24,False)
+for i in range(30):m.fx(tick(.04),9.0+i*.1)
+m.fx(noise(1.6,3000,9000)*np.linspace(.06,0,int(1.6*SR)),14.9)
+m.music(12.2,18.0,'sneaky',104,.24,True);m.fx(slide_down(.2,.6),17.0)
+m.fx(step_patter(.1,8,.1),19.0);m.fx(noise(1.3,80,600)*.06,19.0);m.fx(sparkle(.3),20.4)
+m.silence(22.2,22.6);m.fx(tick(.3),FAN:=22.6)
+m.fx(windn(.22,9.6),22.65);m.music(22.7,32.1,'party',150,.26,True)
+m.fx(tick(.3),26.95);m.fx(tick(.3),27.2);m.fx(tick(.3),27.45);m.fx(windn(.15,5.0),27.0)
+m.fx(whoosh(.35,.8),29.3);m.fx(step_patter(.12,16,.1),30.6);m.fx(bark(.25),31.0)
+m.fx(thud(.45,.2),32.5);[m.fx(whoosh(.15,.4),27.4+i*.22) for i in range(4)];m.silence(32.2,33.3)
+m.fx(gasp(.35),33.4);m.music(33.4,39.3,'suspense',96,.22,False)
+m.fx(step_patter(.08,6,.12),38.6);m.fx(meow(.25,.5),40.2);m.fx(purr(.2,2.0),40.7)
+m.music(41.8,D,'happy',112,.24,True)
+for i in range(30):m.fx(tick(.035),41.9+i*.13)
+for x in E['imp']:m.fx(tick(min(.35,.1+x['e']/600)),x['t'])
+m.voice('voice.wav',1.12);m.save('mix.wav');print('ok',D)

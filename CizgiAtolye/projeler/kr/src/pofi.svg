@@ -1,0 +1,22 @@
+ <g id="Ppofi">
+  <path id="ParmLo" fill="none" stroke="#1B1B1F" stroke-width="40" stroke-linecap="round"/><path id="ParmRo" fill="none" stroke="#1B1B1F" stroke-width="40" stroke-linecap="round"/>
+  <path id="ParmLi" fill="none" stroke="#3EC7B6" stroke-width="22" stroke-linecap="round"/><path id="ParmRi" fill="none" stroke="#3EC7B6" stroke-width="22" stroke-linecap="round"/>
+  <g clip-path="url(#Pbclip)"><rect x="150" y="150" width="500" height="520" fill="#2DA594"/><ellipse cx="380" cy="395" rx="235" ry="215" fill="#3EC7B6"/></g>
+  <ellipse cx="300" cy="285" rx="44" ry="20" fill="#FFFFFF" opacity=".55" transform="rotate(-35 300 285)"/>
+  <path d="M400 200 C 540 195, 620 300, 615 430 C 610 570, 520 640, 400 640 C 270 640, 185 565, 188 430 C 190 300, 270 205, 400 200 Z" fill="none" stroke="#1B1B1F" stroke-width="14"/>
+  <path id="Phair" d="M395 205 C 380 150, 440 140, 430 175 C 425 195, 400 190, 410 170" fill="none" stroke="#1B1B1F" stroke-width="14" stroke-linecap="round"/>
+  <g id="PeyesOpen">
+   <g id="PeyeL"><ellipse cx="340" cy="360" rx="48" ry="60" fill="#FFFFFF" stroke="#1B1B1F" stroke-width="12"/><g id="PpupL"><circle cx="340" cy="362" r="21" fill="#1B1B1F"/><circle cx="347" cy="354" r="6" fill="#FFFFFF"/></g><g clip-path="url(#PceL)"><rect id="PlidL" x="288" y="294" width="104" height="0" fill="#3EC7B6"/><line id="PlidLl" x1="288" x2="392" y1="294" y2="294" stroke="#1B1B1F" stroke-width="11"/></g></g>
+   <g id="PeyeR"><ellipse cx="460" cy="352" rx="52" ry="66" fill="#FFFFFF" stroke="#1B1B1F" stroke-width="12"/><g id="PpupR"><circle cx="460" cy="354" r="23" fill="#1B1B1F"/><circle cx="468" cy="345" r="7" fill="#FFFFFF"/></g><g clip-path="url(#PceR)"><rect id="PlidR" x="404" y="280" width="112" height="0" fill="#3EC7B6"/><line id="PlidRl" x1="404" x2="516" y1="280" y2="280" stroke="#1B1B1F" stroke-width="11"/></g></g>
+  </g>
+  <g id="PeyesClosed" fill="none" stroke="#1B1B1F" stroke-width="12" stroke-linecap="round"><path d="M295 368 Q340 392 385 368"/><path d="M410 360 Q460 386 510 360"/></g>
+  <g id="PeyesHappy" fill="none" stroke="#1B1B1F" stroke-width="12" stroke-linecap="round"><path d="M295 375 Q340 330 385 375"/><path d="M410 367 Q460 320 510 367"/></g>
+  <path id="PbrowL" d="M290 280 q40 -32 85 -6" fill="none" stroke="#1B1B1F" stroke-width="13" stroke-linecap="round"/>
+  <path id="PbrowR" d="M420 254 q45 -30 92 4" fill="none" stroke="#1B1B1F" stroke-width="13" stroke-linecap="round"/>
+  <g id="PmOpen"><ellipse id="PmoE" cx="405" cy="505" rx="40" ry="20" fill="#6B1A2A" stroke="#1B1B1F" stroke-width="11"/><ellipse id="PmoT" cx="408" cy="520" rx="20" ry="8" fill="#FF6F91"/></g>
+  <path id="PmSmile" d="M330 480 Q405 545 480 472" fill="none" stroke="#1B1B1F" stroke-width="14" stroke-linecap="round"/>
+  <path id="PmFlat" d="M345 505 Q405 516 468 500" fill="none" stroke="#1B1B1F" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="268" cy="470" r="26" fill="#FF8FA3" opacity=".8"/><circle cx="548" cy="455" r="26" fill="#FF8FA3" opacity=".8"/>
+  <path id="Pdrool" d="M466 500 q16 30 6 54 q-12 12 -18 -4 q-2 -26 12 -50z" fill="#9EDCFF" stroke="#1B1B1F" stroke-width="6"/>
+  <path id="Psweat" d="M598 236 q32 46 0 64 q-32 -18 0 -64z" fill="#8FDBFF" stroke="#1B1B1F" stroke-width="8"/>
+ </g>

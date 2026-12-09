@@ -1,0 +1,85 @@
+D 389.47
+T1 0.3 3.3 Pofi! Ekran beni yiyor! Bir şey yap!
+P1 3.6 8.2 Yapıyorum! Ayağından çekiyorum!
+B1 10.7 15.5 Dostlarım, bugün tarih yazıyoruz.
+P2 15.9 21.1 Bıdık, geçen sefer tarih yazıyoruz
+B2 21.4 29.5 O köpük bilimsel bir köpüktü.|Hem bu sefer çok far
+T2 29.8 32.9 İçine mi dedin? Ben, ben,
+P3 33.2 37.0 Pıtır, dur! Talimatları
+T3 37.9 43.4 Vay be! Her şey rengârenk! Ellerim
+B3 44.3 46.2 Teknik olarak... hayır.
+P4 48.2 52.0 Tamam, ben de geliyorum! Bir arkadaşı
+P5 53.9 59.0 Ayy... Bıdık, neden her şey kare
+B4 59.4 65.8 Dinleyin! Sizi çıkarmanın|tek yolu oyunu bitirmek.
+T4 66.2 70.2 Ve bir şey daha ne? Bıdık?
+B5 70.5 75.4 Oyunda üç hakkınız var. Üçü de giderse...
+P6 76.0 79.2 Üç hak mı? Pıtır, sakın
+T5 79.5 83.4 Merak etme! Ben doğuştan
+T6 86.2 89.3 Bak! Havada altınlar dönüyor! Hepsi benim!
+P7 89.6 94.6 Pıtır, ben zıplamayı hiç sevmem. Gövdem
+T7 95.0 100.3 O zaman sen de altın gibi
+P8 100.7 103.7 Bu blok neden kafama düşüyor?
+B6 104.6 106.9 Ben koydum. Daha heyecanlı olsun diye.
+P9 107.2 110.1 Bıdık! Heyecan değil bu, kafa travması!
+T8 110.5 113.4 Pofi! Kafana vurunca bloktan altın çıktı!
+P10 114.1 119.0 Bir dakika... demek kafayı vurdukça zengin
+B7 119.3 124.2 Size çift zıplama gönderiyorum.
+T9 125.0 129.5 Bıdık! Baş aşağı zıplıyoruz!
+B8 130.5 132.8 Teknik olarak... yanlış tuş.
+P11 133.1 137.1 Bir hakkımızı kaybettik. İki
+T10 138.2 143.5 Bak, bayrak orada! Birinci dünyayı
+P12 146.3 151.0 Burası bir labirent. Ben labirentlerde
+T11 151.3 155.2 Şşşt... bir ses var. Hav hav
+P13 155.6 160.6 Bu hayalet değil! Bu Fıstık! Ama neden
+B9 161.4 165.0 Oyun daha eğlenceli olsun diye
+P14 165.4 169.0 Sürprizlerin beni bitirecek
+T12 169.3 174.0 Sağa! Hayır sola! Hayır, yukarı!
+B10 174.4 177.5 Sarı noktaları yiyin!
+T13 177.8 182.9 Yedim! Biraz limon tadında! Hey
+P15 183.9 188.5 Fıstık kuyruğunu kıstırıp kaçıyor!
+T14 188.9 193.3 Çıkış kapısı açıldı! Ama dur...
+T15 196.1 200.2 Arabalar! Yarış! Kırmızı araba
+P16 200.6 205.6 Ben hiç araba sürmedim. Fren hangisi? Gaz
+B11 206.0 210.7 Merak etmeyin, arabaları ben buradan
+T16 211.0 215.0 Gaz! Gaz! Gaz! Rüzgâr
+P17 215.9 220.2 Bıdık... benim arabam neden geri
+B12 221.0 224.8 Garip... kumanda çok ağırlaştı.
+P18 225.2 229.2 Bıdık, o bir şey değil, o Mırmır!
+B13 229.5 234.4 Mırmır, kalk! Lütfen! Sana mama
+T17 234.8 238.0 Pofi, viraj! Duramıyorum! Pistten çıkıyoruz!
+P19 238.9 242.0 Tut elimi Pıtır! İkimiz
+T18 242.3 244.5 Birinci olduk! İkimiz birden!
+P20 245.6 249.4 Geri geri giderek birinci
+T19 249.8 254.2 Bir dakika... neden ağzımdan duman
+P21 257.0 260.9 Brrr... burası buz gibi!
+T20 261.2 265.3 Kayalım! Wiii! Pofi, aynı buz pateni!
+P22 266.1 269.8 Duramıyorum! Pıtır, ben yuvarlanan
+T21 270.6 273.3 Bir havuç bulsak tam olacaksın!
+B14 273.7 277.1 Buzda dengede durmanın sırrı,
+P23 277.5 279.7 Bıdık, adım atacak ayağım yok ki!
+B15 280.0 284.1 Peki. O zaman size bir kızak
+T22 284.4 286.8 Kızak! Atla Pofi! Tutun bana!
+P24 287.5 290.1 Çok hızlı gidiyoruz! Önümüzde uçurum var!
+T23 290.9 293.0 Zıpla! Şimdi! Hooop!
+P25 294.2 298.9 Uçtuk! Gerçekten uçtuk! Ama bir
+T24 300.1 305.8 Pofi... şu kapıya bak. Üstünde taç resmi
+P26 308.5 312.9 Bu o! Taçlı mor canavar! Oyunda
+T25 313.2 316.9 Oyunda bu kadar büyük değildi
+B16 317.2 322.4 Dinleyin! Canavarın zayıf noktası tacı.
+P27 322.8 326.2 Tamam. Pıtır, sen onu oyala.
+T26 326.6 330.7 Hey koca mor! Taç sana hiç
+P28 331.7 333.2 Bir! Tacına dokundum!
+T27 334.4 336.5 İki! Ben de dokundum!
+B17 337.6 339.4 Dikkat! Tek hakkınız kaldı!
+P29 339.8 342.6 Bıdık, ne yaparsan yap... sakın fişi çekme!
+B18 343.0 346.4 Teknik olarak... şu an tam
+T28 346.8 349.0 Pofi! Birlikte! Üç!
+P30 349.8 350.4 Üç!
+T29 351.5 356.8 Kazandık! Canavar tacını bıraktı ve
+B19 357.9 361.6 Oyun bitti! Sizi çıkarıyorum!
+P31 363.8 368.3 Evimiz! Kanepemiz! Gerçek dünya!
+T30 368.6 370.9 Bir dakika... Sanal Gözlük nerede?
+B20 371.2 374.7 Masadaydı... masanın
+P32 375.1 377.2 Mırmır! Sakın o gözlüğü takma!
+T31 379.1 383.7 Çok geç... Mırmır oyunun içinde.
+P33 384.1 388.2 Bir sonraki videoda Mırmır'ı kurtarmaya

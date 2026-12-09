@@ -1,0 +1,47 @@
+ <rect x="-900" y="-900" width="4200" height="1860" fill="url(#skyG)"/>
+ <circle cx="1750" cy="420" r="120" fill="#FFE14D" stroke="#FFC93C" stroke-width="14"/>
+ <g id="clouds" fill="#FFFFFF">
+  <g id="cl1"><circle cx="200" cy="300" r="50"/><circle cx="260" cy="280" r="66"/><circle cx="330" cy="305" r="48"/><rect x="200" y="300" width="130" height="48" rx="24"/></g>
+  <g id="cl2"><circle cx="1100" cy="200" r="44"/><circle cx="1150" cy="182" r="58"/><circle cx="1210" cy="204" r="42"/><rect x="1100" y="200" width="110" height="44" rx="22"/></g>
+  <g id="cl3"><circle cx="2300" cy="330" r="50"/><circle cx="2360" cy="310" r="64"/><circle cx="2430" cy="334" r="46"/><rect x="2300" y="330" width="130" height="46" rx="23"/></g>
+ </g>
+ <g id="gulls" fill="none" stroke="#1B1B1F" stroke-width="6" stroke-linecap="round"><path id="gull1" d="M-22 0 Q-11 -12 0 0 Q11 -12 22 0"/><path id="gull2" d="M-16 0 Q-8 -9 0 0 Q8 -9 16 0"/></g>
+ <rect x="-900" y="940" width="4200" height="420" fill="url(#seaG)"/>
+ <line x1="-900" y1="942" x2="3300" y2="942" stroke="#2E7FB8" stroke-width="5"/>
+ <g stroke="#1B1B1F" stroke-width="7" stroke-linejoin="round"><path d="M2050 945 Q2150 860 2260 880 Q2340 860 2400 945 Z" fill="#7CCF6B"/><path d="M2190 900 L2190 820" stroke-width="8"/><path d="M2190 820 Q2160 790 2130 805 M2190 820 Q2220 785 2250 800 M2190 820 Q2190 790 2200 775" fill="none" stroke="#3E9B4F" stroke-width="10" stroke-linecap="round"/></g>
+ <g id="boat" stroke="#1B1B1F" stroke-width="6" stroke-linejoin="round"><path d="M-60 0 L60 0 L40 26 L-40 26 Z" fill="#E63946"/><path d="M0 0 L0 -90" /><path d="M4 -86 L50 -10 L4 -10 Z" fill="#FFFFFF"/></g>
+ <g id="seaLines" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".6"></g>
+ <path id="foam" fill="#FFFFFF" stroke="#1B1B1F" stroke-width="6"/>
+ <rect x="-900" y="1340" width="4200" height="1500" fill="url(#sandG)"/>
+ <path id="wetSand" fill="#E2BE7C" opacity=".6"/>
+ <g fill="#E8C27A"><circle cx="100" cy="1900" r="8"/><circle cx="700" cy="2000" r="7"/><circle cx="1300" cy="1880" r="9"/><circle cx="1800" cy="2050" r="8"/><circle cx="400" cy="1560" r="6"/><circle cx="1600" cy="1600" r="6"/><circle cx="2100" cy="1520" r="7"/><circle cx="-200" cy="1700" r="7"/></g>
+ <g stroke="#1B1B1F" stroke-width="5"><path d="M1550 1980 l18 -30 l18 30 z" fill="#FF9EC4"/><path d="M-150 2050 q16 -26 32 0 z" fill="#FFD3A6"/><g transform="translate(1900 1760)"><polygon points="0,-22 6,-7 22,-7 9,3 14,20 0,10 -14,20 -9,3 -22,-7 -6,-7" fill="#FF8A5B"/></g></g>
+ <!-- towels -->
+ <g stroke="#1B1B1F" stroke-width="7" stroke-linejoin="round">
+  <g transform="translate(-350 0)"><path d="M60 1680 L400 1680 L430 1740 L30 1740 Z" fill="#7B6CD9"/><path d="M110 1680 L95 1740 M200 1680 L195 1740 M290 1680 L295 1740" stroke="#FFFFFF" stroke-width="10"/></g>
+  <g transform="translate(-50 0)"><path d="M360 1690 L650 1690 L690 1750 L330 1750 Z" fill="#FF6FA5"/><path d="M430 1690 L420 1750 M520 1690 L520 1750 M600 1690 L610 1750" stroke="#FFFFFF" stroke-width="10"/></g>
+ </g>
+ <!-- umbrella -->
+ <g id="umb" transform="translate(-350 0)" stroke="#1B1B1F" stroke-width="8" stroke-linejoin="round">
+  <line x1="250" y1="1720" x2="250" y2="1150" stroke-width="12"/>
+  <path d="M10 1215 Q250 1010 490 1215 Q430 1190 370 1215 Q310 1190 250 1215 Q190 1190 130 1215 Q70 1190 10 1215 Z" fill="#E63946"/>
+  <path d="M250 1080 Q200 1150 190 1205 M250 1080 Q300 1150 310 1205" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+  <circle cx="250" cy="1075" r="12" fill="#FFE14D"/>
+ </g>
+ <!-- bucket + shovel -->
+ <g id="bucket" transform="translate(-60 0)" stroke="#1B1B1F" stroke-width="6" stroke-linejoin="round"><path d="M1440 1660 L1520 1660 L1508 1730 L1452 1730 Z" fill="#2F6BFF"/><path d="M1440 1660 Q1480 1620 1520 1660" fill="none"/><path d="M1540 1735 L1580 1630" stroke-width="8"/><path d="M1570 1625 L1600 1620 L1595 1650 L1575 1648 Z" fill="#FFC93C"/></g>
+ <!-- castle -->
+ <g id="castle" transform="translate(950 1705)">
+  <g id="castleUp" stroke="#1B1B1F" stroke-width="7" stroke-linejoin="round">
+   <rect x="-150" y="-110" width="300" height="110" fill="#F2CF8A"/>
+   <rect x="-150" y="-190" width="80" height="190" fill="#EEC57A"/><path d="M-150 -190 l0 -20 l20 0 l0 12 l20 0 l0 -12 l20 0 l0 12 l20 0 l0 -12 l0 20" fill="#EEC57A"/>
+   <rect x="70" y="-190" width="80" height="190" fill="#EEC57A"/><path d="M70 -190 l0 -20 l20 0 l0 12 l20 0 l0 -12 l20 0 l0 12 l20 0 l0 -12 l0 20" fill="#EEC57A"/>
+   <rect x="-50" y="-250" width="100" height="250" fill="#F5D597"/><path d="M-50 -250 l0 -22 l25 0 l0 14 l25 0 l0 -14 l25 0 l0 14 l25 0 l0 -14 l0 22" fill="#F5D597"/>
+   <path d="M-22 0 L-22 -50 Q0 -78 22 -50 L22 0 Z" fill="#B88A4A"/>
+   <rect x="-125" y="-150" width="30" height="30" rx="4" fill="#B88A4A"/><rect x="95" y="-150" width="30" height="30" rx="4" fill="#B88A4A"/>
+   <g id="flag"><line x1="0" y1="-272" x2="0" y2="-360" stroke-width="6"/><path d="M2 -360 L66 -342 L2 -324 Z" fill="#FF3B5C"/></g>
+  </g>
+  <g id="castleDown" stroke="#1B1B1F" stroke-width="7" stroke-linejoin="round"><path d="M-190 0 Q-150 -70 -60 -60 Q0 -110 70 -62 Q160 -72 190 0 Z" fill="#EEC57A"/><path d="M-40 -84 L-10 -150 L20 -84" fill="none" stroke-width="5"/><path d="M-8 -150 L40 -138 L-8 -126 Z" fill="#FF3B5C" stroke-width="5"/></g>
+ </g>
+ <!-- wave -->
+ <g id="wave"><path id="waveBody" fill="url(#waveG)" stroke="#1B1B1F" stroke-width="10" stroke-linejoin="round"/><path id="waveLines" fill="none" stroke="#7FD3FF" stroke-width="14" stroke-linecap="round" opacity=".6"/><path id="waveFoam" fill="#FFFFFF" stroke="#1B1B1F" stroke-width="8" stroke-linejoin="round"/></g>

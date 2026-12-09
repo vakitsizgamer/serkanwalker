@@ -1,0 +1,58 @@
+const CXS=960;
+/* ---------- 3B ---------- */
+const FOC=1000;let CAM={x:0,y:600,z:-500,h:1000};
+const dep=(Z)=>Z-CAM.z;
+function P3(X,Y,Z){const d=Math.max(30,Z-CAM.z),s=FOC/d;return [CXS+(X-CAM.x)*s,CAM.h+(CAM.y-Y)*s,s]}
+const pt=(p)=>{const q=P3(p[0],p[1],p[2]);return q[0].toFixed(1)+','+q[1].toFixed(1)};
+const poly=(a,fill,extra='')=>`<polygon points="${a.map(pt).join(' ')}" fill="${fill}" ${extra}/>`;
+const line3=(a,b,col,w,extra='')=>{const p=P3(...a),q=P3(...b);return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${col}" stroke-width="${(w*(p[2]+q[2])/2).toFixed(2)}" ${extra}/>`};
+const bill=(X,Y,Z,svg,sc=1)=>{const p=P3(X,Y,Z);if(Z-CAM.z<60)return '';return `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${(p[2]*sc).toFixed(4)})">${svg}</g>`};
+function cub(X,Z,w,d,h,top,front,side,Y0=0){const x0=X-w/2,x1=X+w/2,z0=Z-d/2,z1=Z+d/2,y1=Y0+h;let s='';
+ const sideX=CAM.x<x0?x0:(CAM.x>x1?x1:null);
+ if(sideX!==null)s+=poly([[sideX,Y0,z0],[sideX,Y0,z1],[sideX,y1,z1],[sideX,y1,z0]],side);
+ if(CAM.y>y1)s+=poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],top);
+ s+=poly([[x0,Y0,z0],[x1,Y0,z0],[x1,y1,z0],[x0,y1,z0]],front);return s}
+function seg(t,K){/* K=[[t,X,Z,Y],...] */if(t<=K[0][0])return K[0].slice(1);for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(t<b[0]){const k=easeIO((t-a[0])/(b[0]-a[0]));return [lerp(a[1],b[1],k),lerp(a[2],b[2],k),lerp(a[3]||0,b[3]||0,k)]}}return K[K.length-1].slice(1)}
+const hop=(t,a,b,h)=>t>a&&t<b?Math.sin((t-a)/(b-a)*Math.PI)*h:0;
+function bidikSVG(st){const K=INK,bc='#B68CF2',bl='#D9C3FF';const o=st;
+ const eyeY=-262,ex=58,er=50;const lk=o.look;
+ const eye=(x)=>o.eyes==='blink'||o.eyes==='closed'?`<path d="M${x-30} ${eyeY+4} Q${x} ${eyeY+18} ${x+30} ${eyeY+4}" fill="none" stroke="${K}" stroke-width="8"/>`:
+  `<circle cx="${x+lk[0]}" cy="${eyeY+lk[1]}" r="${o.wide?12:17}" fill="#3A3A48"/><circle cx="${x+lk[0]+6}" cy="${eyeY+lk[1]-6}" r="5" fill="#FFF"/>`;
+ const by=o.brow;const brow=(x,s)=>`<path d="M${x-34} ${eyeY-64+by+(o.worry?s*10:0)} Q${x} ${eyeY-78+by} ${x+34} ${eyeY-64+by-(o.worry?s*10:0)}" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/>`;
+ const a=o.amp;const mouth=a>.1?`<ellipse cx="0" cy="${-180+a*6}" rx="${18+a*10}" ry="${8+a*26}" fill="#C0384A" stroke="${K}" stroke-width="7"/><ellipse cx="0" cy="${-180+a*20}" rx="${10+a*5}" ry="${3+a*7}" fill="#FF8FA3"/>`:
+  (o.mouth==='smile'?`<path d="M-24 -184 Q0 -164 24 -184" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/>`:(o.mouth==='wavy'?`<path d="M-28 -178 q7 -9 14 0 t14 0 t14 0 t14 0" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`:`<path d="M-20 -178 H20" stroke="${K}" stroke-width="8" stroke-linecap="round"/>`));
+ const pr=o.prop;const bladeW=Math.abs(Math.cos(pr))*58+6;
+ const hands=o.hands.map(h=>`<path d="M${h[2]} -200 Q${(h[2]+h[0])/2} ${(-200+h[1])/2+30} ${h[0]} ${h[1]}" fill="none" stroke="${K}" stroke-width="16" stroke-linecap="round"/><path d="M${h[2]} -200 Q${(h[2]+h[0])/2} ${(-200+h[1])/2+30} ${h[0]} ${h[1]}" fill="none" stroke="${bc}" stroke-width="7" stroke-linecap="round"/><circle cx="${h[0]}" cy="${h[1]}" r="22" fill="${bc}" stroke="${K}" stroke-width="7"/>`).join('');
+ const handsF=hands+o.hands.map(h=>`<circle cx="${h[0]}" cy="${h[1]}" r="22" fill="${bc}" stroke="${K}" stroke-width="8"/>`).join('');
+ return `<g stroke-linejoin="round">${o.front?'':handsF}
+ <path d="M0 -470 C120 -470 175 -300 175 -190 C175 -60 100 0 0 0 C-100 0 -175 -60 -175 -190 C-175 -300 -120 -470 0 -470Z" fill="${bc}" stroke="${K}" stroke-width="10"/>
+ <ellipse cx="-80" cy="-360" rx="34" ry="52" fill="#FFF" opacity=".28" transform="rotate(20 -80 -360)"/>
+ <ellipse cx="0" cy="-120" rx="118" ry="98" fill="${bl}"/>
+ <ellipse cx="-118" cy="-200" rx="24" ry="15" fill="#FF9BB5" opacity=".8"/><ellipse cx="118" cy="-200" rx="24" ry="15" fill="#FF9BB5" opacity=".8"/>
+ <circle cx="${-ex}" cy="${eyeY}" r="${er}" fill="#FFF" stroke="${K}" stroke-width="9"/><circle cx="${ex}" cy="${eyeY}" r="${er}" fill="#FFF" stroke="${K}" stroke-width="9"/>
+ <path d="M${-ex+er-4} ${eyeY-6} Q0 ${eyeY-20} ${ex-er+4} ${eyeY-6}" fill="none" stroke="${K}" stroke-width="7"/>
+ ${eye(-ex)}${eye(ex)}${brow(-ex,1)}${brow(ex,-1)}${mouth}
+ <path d="M-4 -98 L-44 -120 L-44 -76Z M4 -98 L44 -120 L44 -76Z" fill="#FFD23F" stroke="${K}" stroke-width="6"/><circle cx="0" cy="-98" r="10" fill="#E0A31E" stroke="${K}" stroke-width="5"/>
+ <path d="M-128 -400 Q-118 -505 0 -510 Q120 -505 132 -398 Z" fill="#3B7FE0" stroke="${K}" stroke-width="9"/>
+ <path d="M60 -408 Q160 -420 205 -392 Q150 -380 70 -386Z" fill="#2F66C0" stroke="${K}" stroke-width="8"/>
+ <line x1="0" y1="-510" x2="0" y2="-548" stroke="${K}" stroke-width="8"/>
+ <ellipse cx="0" cy="-552" rx="${bladeW}" ry="11" fill="#FFD23F" stroke="${K}" stroke-width="6"/><circle cx="0" cy="-552" r="8" fill="#E0566A" stroke="${K}" stroke-width="4"/>
+ ${o.sweat?`<path d="M150 -330 q12 22 0 32 q-12 -10 0 -32Z" fill="#8FD3FF" stroke="${K}" stroke-width="4"/>`:''}${o.front?handsF:''}</g>`}
+function dinoSVG(st){const K=INK,g='#8ED67A',gl='#CFEFB8',gs='#C6EFA6';
+ const eye=(x)=>st.eyes==='happy'?`<path d="M${x-18} -226 Q${x} -246 ${x+18} -226" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`:`<circle cx="${x}" cy="-228" r="26" fill="#FFF" stroke="${K}" stroke-width="6"/><circle cx="${x+st.look[0]}" cy="${-226+st.look[1]}" r="15" fill="${K}"/><circle cx="${x+st.look[0]+5}" cy="${-232+st.look[1]}" r="6" fill="#FFF"/>`;
+ const mouth=st.mouth==='open'?`<path d="M-22 -172 Q0 -140 22 -172 Z" fill="#C0384A" stroke="${K}" stroke-width="6"/>`:`<path d="M-18 -170 Q0 -156 18 -170" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`;
+ const fl=st.flash?`<g transform="translate(46 -120) rotate(-70)"><rect x="-14" y="-10" width="70" height="28" rx="6" fill="#5A6070" stroke="${K}" stroke-width="6"/><rect x="50" y="-16" width="16" height="40" rx="4" fill="#FFE97A" stroke="${K}" stroke-width="6"/></g>`:'';
+ return `<g stroke-linejoin="round" transform="rotate(${st.rot} 0 -100)">
+ <path d="M-50 -70 Q-120 -60 -170 -${110+st.tail} Q-130 -50 -40 -30Z" fill="${g}" stroke="${K}" stroke-width="7"/>
+ <ellipse cx="-38" cy="-12" rx="32" ry="15" fill="${g}" stroke="${K}" stroke-width="7"/><ellipse cx="38" cy="-12" rx="32" ry="15" fill="${g}" stroke="${K}" stroke-width="7"/>
+ <ellipse cx="0" cy="-95" rx="74" ry="84" fill="${g}" stroke="${K}" stroke-width="8"/>
+ <ellipse cx="0" cy="-88" rx="46" ry="60" fill="${gl}"/><path d="M-34 -110 H34 M-40 -86 H40 M-34 -62 H34" stroke="#A9D98F" stroke-width="5"/>
+ <ellipse cx="-70" cy="-112" rx="14" ry="26" fill="${g}" stroke="${K}" stroke-width="6" transform="rotate(${st.arm} -70 -112)"/><ellipse cx="70" cy="-112" rx="14" ry="26" fill="${g}" stroke="${K}" stroke-width="6" transform="rotate(${-st.arm} 70 -112)"/>
+ <path d="M-36 -282 L-28 -312 L-14 -290Z M-10 -292 L0 -324 L12 -292Z M16 -290 L30 -312 L38 -282Z" fill="${gs}" stroke="${K}" stroke-width="6"/>
+ <ellipse cx="0" cy="-215" rx="92" ry="80" fill="${g}" stroke="${K}" stroke-width="8"/>
+ <ellipse cx="0" cy="-174" rx="54" ry="32" fill="#A5E08F"/><circle cx="-12" cy="-184" r="4" fill="${K}"/><circle cx="12" cy="-184" r="4" fill="${K}"/>
+ <ellipse cx="-62" cy="-190" rx="15" ry="10" fill="#FF9BB5" opacity=".8"/><ellipse cx="62" cy="-190" rx="15" ry="10" fill="#FF9BB5" opacity=".8"/>
+ ${eye(-36)}${eye(36)}${mouth}${fl}</g>`}
+function mixC(a,b,k){if(k<=0)return a;if(k>=1)return b;const A=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),Bc=[1,3,5].map(i=>parseInt(b.substr(i,2),16));return '#'+A.map((v,i)=>Math.round(lerp(v,Bc[i],k)).toString(16).padStart(2,'0')).join('')}
+function word(x,y,txt,k,col,rot,fs){if(k<0||k>1)return '';const sc=k<.15?back(k/.15):1;const op=k>.8?(1-k)/.2:1;return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})" opacity="${op}"><text font-size="${fs}" text-anchor="middle" fill="${col}" stroke="${INK}" stroke-width="${fs*.18}" paint-order="stroke" stroke-linejoin="round">${txt}</text></g>`}
+function drawBidik(st){const g=$('slotB');if(!st){g.innerHTML='';return}g.innerHTML=`<g transform="translate(${st.x} ${st.y}) rotate(${st.rot}) scale(${st.s} ${st.s*st.sy})">${st.svg}</g>`}
