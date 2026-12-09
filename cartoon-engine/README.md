@@ -58,6 +58,15 @@ New in the engine for this episode:
 - `engine/xmas.js`: living-room set (window, fireplace with stockings, wreath, rug, tree with switchable lights, poinsettia) and props (gift boxes with detachable lids, spring glove, crank, sack, glitter jar, plug and cord). Effects: glitter coat and burst, paper swirl, light rays, and a blurred foreground layer (`frontDOF`) for depth.
 - Audio: 11 new synthesized SFX (spring pop, paper rustle and rip, glitter, sneeze, an original music-box tune, hum, tiptoe, jingle, plug, lights on).
 
+## Episode 4: "Grim Threw a Party Next Door" (45 s, 60 fps)
+`./render/render_all.sh episodes/noisy-neighbor out/noisy-neighbor.mp4` → `videolar/Pip_ve_Grim_Noisy_Neighbor.mp4`
+
+Two flats in a "dollhouse" cross-section that share one wall. Pip tries to sleep while Grim parties next door. Every complaint gets the music turned up: the bass throws Pip around, blasts off his earmuffs and buries him under his own books. Pip squeezes through the air vent and swaps Grim's phone for his music box, so the party becomes a lullaby. Sleepy Grim turns the knob the wrong way and falls asleep; the bass-loosened disco ball lands on his head.
+
+New in the engine for this episode:
+- `engine/apartment.js`: the two-room cross-section set (sky, roof, shared wall with a vent duct, Pip's bedroom, Grim's party room) and props (bed, picture, bookshelf on legs, lamp, music box, earmuffs, nightcap, party hat, amp with knob and button, speakers, dust sheet, disco ball, phone). Effects: disco light spots, party beams, sound waves, notes, Z's, snore bubble.
+- Audio: 13 new SFX (bass hit, knock, knob, snore, yawn, …) and phase-locked music: `party` / `lullaby` styles are generated once and sliced per section, so the beat never restarts at a cut; `_muf` = heard through the wall, `_big` = cranked up.
+
 ## 60 fps
 `FPS` in `engine/core.js` is now 60, and the renderer reads it from the page (stills, video chunks and the ffmpeg frame rate). All motion is a function of time, so episodes need no changes; motion blur keeps a 180° shutter (`0.5 / FPS`). New renders take about twice as long as at 30 fps.
 

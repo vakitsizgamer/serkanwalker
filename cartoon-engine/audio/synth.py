@@ -350,6 +350,45 @@ def sfx(name):
         up[:len(ph)] = np.sin(ph) * np.linspace(0, 1, len(ph)) * 0.4
         ch = pad([hz('C5'), hz('E5'), hz('G5'), hz('C6')], d) * 0.35 * np.minimum(1, t / 0.4)
         return up + ch + bell(hz('C7'), d) * 0.15
+    # ---------------- noisy neighbour / episode 4 ----------------
+    if name == 'bass_hit':  # deep sub drop that rattles the walls
+        d = 1.3; t = T(d); ph, _ = sweep(75, 32, d)
+        sub = np.sin(ph) * env(len(t), 0.003, curve=3.5) * 1.3
+        return sub + np.tanh(sub * 3) * 0.25 + fft_filter(noise(d), 60, 600) * env(len(t), 0.001, curve=8) * 0.5
+    if name == 'rattle':  # frames and books rattling on the shelf
+        d = 0.6; t = T(d); g = (RNG.uniform(0, 1, len(t)) > 0.985) * RNG.uniform(-1, 1, len(t))
+        return fft_filter(g, 1500, 9000) * np.exp(-t * 4) * 4 + sum(np.sin(2 * np.pi * f * t) for f in (2200, 3100)) * (np.sin(2 * np.pi * 28 * t) > 0.6) * np.exp(-t * 5) * 0.15
+    if name == 'knock':  # knuckles on a wall
+        d = 0.18; t = T(d); ph, _ = sweep(320, 140, d)
+        return np.sin(ph) * env(len(t), 0.0005, curve=18) + fft_filter(noise(d), 400, 3000) * env(len(t), 0.0003, curve=40) * 0.8
+    if name == 'knob':  # ratchety volume knob click
+        d = 0.12; t = T(d); return (fft_filter(noise(d), 2500, 9000) * 0.7 + np.sin(2 * np.pi * 900 * t) * 0.4) * env(len(t), 0.0003, curve=30)
+    if name == 'cloth':  # sheet yanked off
+        d = 0.6; t = T(d); return tv_filter(noise(d), lambda u: 500 + 3000 * u, lambda u: 3000 + 7000 * u) * np.sin(np.pi * t / d) ** 0.6 * 1.4
+    if name == 'clap':  # dusting hands
+        d = 0.1; t = T(d); return fft_filter(noise(d), 800, 6000) * env(len(t), 0.0005, curve=25)
+    if name == 'scrape':  # heavy shelf pushed across the floor
+        d = 0.9; t = T(d); f = 90 + 25 * np.sin(2 * np.pi * 7 * t)
+        groan = np.sign(np.sin(np.cumsum(f) / SR * 2 * np.pi)) * 0.3 + fft_filter(noise(d), 150, 1800) * 0.8
+        return fft_filter(groan, 70, 2500) * np.sin(np.pi * t / d) ** 0.5 * (0.7 + 0.3 * np.sin(2 * np.pi * 11 * t))
+    if name == 'book_flutter':  # pages flapping as books fly
+        d = 0.6; t = T(d); return fft_filter(noise(d), 1200, 7000) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 22 * t))) * np.sin(np.pi * t / d) * 0.9
+    if name == 'vent':  # metal vent grate clank
+        d = 0.5; t = T(d); s = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, k in ((540, 9), (1310, 12), (2270, 16), (3480, 20)))
+        return s * np.minimum(1, t / 0.001) * 0.4 + fft_filter(noise(d), 2000, 8000) * env(len(t), 0.0005, curve=30) * 0.4
+    if name == 'yawn':  # big sleepy yawn: rising then falling vowel
+        d = 1.2; t = T(d); f = 180 + 140 * np.sin(np.pi * t / d) ** 1.5 - 60 * t / d
+        ph = np.cumsum(f) / SR * 2 * np.pi; v = sum(np.sin(k * ph) / k ** 0.9 for k in range(1, 9))
+        return fft_filter(v + 0.25 * noise(d), 120, 2600) * np.sin(np.pi * t / d) ** 1.2 * 0.6
+    if name == 'snore':  # one snore cycle: rumbling inhale, whistling exhale
+        a = T(1.0); inh = fft_filter(noise(1.0), 60, 500) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 32 * a))) * np.sin(np.pi * a) ** 1.5 * 1.2
+        b = T(0.9); ph, _ = sweep(900, 1500, 0.9); exh = (np.sin(ph) * 0.25 + fft_filter(noise(0.9), 800, 3000) * 0.3) * np.sin(np.pi * b / 0.9) ** 2
+        return np.concatenate([inh, np.zeros(int(0.15 * SR)), exh])
+    if name == 'snap':  # string snaps
+        d = 0.25; t = T(d); return (fft_filter(noise(d), 3000, 12000) + np.sin(2 * np.pi * 2600 * t) * 0.4) * env(len(t), 0.0002, curve=35)
+    if name == 'bonk':  # hollow mirror-ball bonk on a head
+        d = 0.6; t = T(d); s = sum(np.sin(2 * np.pi * 420 * r * t) * np.exp(-t * (8 + 4 * i)) / (i + 1) for i, r in enumerate((1, 2.4, 3.9)))
+        k = kick(0.3) * 0.6; s[:len(k)] += k; return s
     raise KeyError(name)
 
 # --------------------------------- music ---------------------------------------
@@ -367,6 +406,46 @@ def place(buf, x, t, g=1.0):
 def jingle(d=0.12):  # one sleigh-bell shake: clustered metallic partials + bright noise
     t = T(d); x = sum(np.sin(2 * np.pi * f * t + i) for i, f in enumerate((4200, 5350, 6100, 7300, 8900)))
     return (x * 0.15 + fft_filter(noise(d), 6000, 14000)) * env(len(t), 0.001, curve=9)
+
+# ---- phase-locked tracks: one long take per family, sliced per section so cuts never restart the beat
+MEL_LULL = ['G5', 'E5', 'G5', 'C6', 'B5', 'A5', 'G5', 'E5', 'C5', 'D5', 'E5', 'D5',
+            'E5', 'F5', 'A5', 'G5', 'E5', 'C5', 'D5', 'B4', 'G4', 'C5', 'C5', 'C5']
+PROG_LULL = [['C4', 'E4', 'G4'], ['A3', 'C4', 'E4'], ['F3', 'A3', 'C4'], ['G3', 'B3', 'D4']]
+def party_track(d):
+    out = np.zeros(int((d + 2) * SR)); b = 0.5
+    roots = ['A1', 'A1', 'F1', 'G1']; riff = ['A4', 'C5', 'E5', 'A5', 'G5', 'E5', 'C5', 'E5']
+    for i in range(int(d / b) + 1):
+        t = i * b; bar = (i // 4) % 4
+        place(out, kick(0.32) * 0.9, t)
+        place(out, bass(hz(roots[bar]), b * 0.45) * 0.7, t + b / 2)
+        place(out, hat() * 0.3, t + b / 2)
+        if i % 2 == 1: place(out, snare(0.15) * 0.45, t)
+        for h in range(2):
+            n = riff[(i * 2 + h) % 8]
+            place(out, sqlead(hz(n) * (2 ** (-2 / 12) if bar == 2 else 1), b / 2 * 0.6, vib=0) * 0.12, t + h * b / 2)
+    return out
+def lullaby_track(d):
+    out = np.zeros(int((d + 3) * SR)); beat = 60 / 84
+    for i in range(int(d / beat) + 1):
+        t = i * beat; bar = (i // 3) % 4
+        place(out, bell(hz(MEL_LULL[i % len(MEL_LULL)]), 1.4) * 0.42, t)
+        if i % 3 == 0:
+            place(out, pad([hz(n) for n in PROG_LULL[bar]], beat * 3 + 0.4) * 0.2, t)
+            place(out, bell(hz(PROG_LULL[bar][0]) / 2, 2.0) * 0.25, t)
+        else: place(out, bell(hz(PROG_LULL[bar][(i % 3)]) * 2, 0.8) * 0.12, t + beat * 0.5)
+    return out
+_TRACKS = {}
+def phased(style, t0, d, anchor):
+    fam = 'party' if style.startswith('party') else 'lullaby'
+    if fam not in _TRACKS: _TRACKS[fam] = (party_track if fam == 'party' else lullaby_track)(48)
+    x = _TRACKS[fam]; i0 = int((t0 - anchor) * SR); seg_ = x[i0:i0 + int(d * SR)].copy()
+    if fam == 'party': seg_ = np.tanh(seg_ / (np.max(np.abs(x)) + 1e-9) * 3.0)  # pumped, club-loud
+    if style.endswith('_muf'): seg_ = fft_filter(seg_, 0, 380) * 1.1          # heard through the wall
+    if style.endswith('_big'):                                                 # cranked: louder with a room echo
+        e = np.zeros_like(seg_); k = int(0.18 * SR); e[k:] = seg_[:-k] * 0.45; seg_ = np.tanh((seg_ + e) * 1.6) * 0.9
+    seg_ *= {'party': 1.8, 'party_muf': 0.85, 'lullaby': 0.75, 'lullaby_big': 0.95, 'lullaby_muf': 0.7}.get(style, 1)
+    n = int(0.02 * SR); seg_[:n] *= np.linspace(0, 1, n); seg_[-n:] *= np.linspace(1, 0, n)
+    return seg_
 
 def music_section(style, d):
     if style.startswith('w_'):  # winter flavour: the base style plus sleigh bells on the off-beats
@@ -445,9 +524,15 @@ def main(cues_path, out_path):
         x = pitch(cache[c['n']], c['p']) * c['g']
         pan = 0.5 + 0.18 * np.sin(c['t'] * 7.3)
         place(L, x * np.sqrt(1 - pan) * 1.2, c['t']); place(R, x * np.sqrt(pan) * 1.2, c['t'])
+    anchors = {}
+    for m in d['music']:
+        fam = 'party' if m['style'].startswith('party') else 'lullaby' if m['style'].startswith('lullaby') else None
+        if fam and fam not in anchors: anchors[fam] = m['t0']
     for m in d['music']:
         if m['style'] == 'none': continue
-        place(M, music_section(m['style'], m['t1'] - m['t0']), m['t0'])
+        fam = 'party' if m['style'].startswith('party') else 'lullaby' if m['style'].startswith('lullaby') else None
+        x = phased(m['style'], m['t0'], m['t1'] - m['t0'], anchors[fam]) if fam else music_section(m['style'], m['t1'] - m['t0'])
+        place(M, x, m['t0'])
     M = M / (np.max(np.abs(M)) + 1e-9) * 0.42
     # side-chain style ducking of music under loud SFX
     sfx_env = np.abs(L) + np.abs(R); win = int(0.08 * SR)

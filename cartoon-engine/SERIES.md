@@ -6,6 +6,7 @@
 | 1 | cupcake-heist | Grim STOLE Pip's Cupcake | 45.5 s | 30 | videolar/Pip_ve_Grim_Cupcake_Heist.mp4 |
 | 2 | snowball-war | Grim Started a SNOWBALL WAR | 45 s | 30 | videolar/Pip_ve_Grim_Snowball_War.mp4 |
 | 3 | gift-box | Grim SWAPPED Pip's Christmas Present | 45 s | 60 | videolar/Pip_ve_Grim_Gift_Box.mp4 |
+| 4 | noisy-neighbor | Grim Threw a LOUD Party Next Door | 45 s | 60 | videolar/Pip_ve_Grim_Noisy_Neighbor.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 
