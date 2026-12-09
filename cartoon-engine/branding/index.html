@@ -69,12 +69,12 @@ function hills(w, base, amp, col, seed, snow) {
 }
 function drawBanner() {
   const w = 2560, h = 1440, sx = 507, sy = 508, sw = 1546, sh = 423; // safe area
-  X.fillStyle = lgrad(0, 0, 0, h, ['#7cc8f2', '#bfe6fb', '#fff3d6']); X.fillRect(0, 0, w, h);
-  rays(1280, 760, 1900, 28, 0.05, 'rgba(255,255,255,.16)');
+  X.fillStyle = lgrad(0, 0, 0, h, ['#1f8fe0', '#43aef0', '#7ccaf5', '#b6e3fa']); X.fillRect(0, 0, w, h);
+  const sg = X.createRadialGradient(1280, 720, 40, 1280, 720, 900); sg.addColorStop(0, 'rgba(220,245,255,.5)'); sg.addColorStop(1, 'rgba(220,245,255,0)'); X.fillStyle = sg; X.fillRect(0, 0, w, h);
+  rays(1280, 720, 1900, 28, 0.05, 'rgba(255,255,255,.14)');
   for (const [cx, cy, s] of [[260, 300, 1.4], [2300, 260, 1.2], [480, 1180, 1], [2150, 1150, 1.1], [1280, 250, 0.9]]) for (let i = 0; i < 5; i++) ell(cx + (i - 2) * 70 * s, cy + Math.sin(i * 1.7) * 20 * s, 90 * s, 60 * s, '#ffffff', 0);
-  hills(w, 1080, 160, '#9fd88a', 1.2); hills(w, 1180, 120, '#79c26a', 3.4);
+  hills(w, 905, 70, '#8fd27a', 1.2); hills(w, 1000, 90, '#5fb256', 3.4);
   // the stage: a soft glowing pill behind the safe area
-  X.save(); X.shadowColor = 'rgba(255,255,255,.9)'; X.shadowBlur = 60; rr(sx - 40, sy - 20, sw + 80, sh + 40, 120, 'rgba(255,255,255,.55)', 0); X.restore();
   confetti(w, h, 140, 7, (x, y) => x > sx - 60 && x < sx + sw + 60 && y > sy - 40 && y < sy + sh + 40);
   // title, auto-fitted between the two characters
   const cx = 1280, maxW = 760; let size = 210;
@@ -116,7 +116,6 @@ function drawChase() {
   X.fillStyle = lgrad(0, 860, 0, h, ['#6fae5a', '#4f8f44', '#3c733a']); X.fillRect(0, 860, w, h - 860); line(0, 860, w, 860, OL, 6);
   for (let i = 0; i < 40; i++) { const x = (i * 211) % w, y = 960 + (i * 97) % 460; if (y > sy - 40 && y < sy + sh + 40 && x > sx - 60 && x < sx + sw + 60) continue; ell(x, y, 60, 16, 'rgba(40,80,40,.35)', 0); }
   // the stage glow behind the safe area
-  X.save(); X.shadowColor = 'rgba(255,230,200,.9)'; X.shadowBlur = 80; rr(sx - 40, sy - 20, sw + 80, sh + 40, 120, 'rgba(255,244,230,.30)', 0); X.restore();
   // fireflies everywhere but the stage
   const F = rng(5); for (let i = 0; i < 60; i++) { const x = F() * w, y = 300 + F() * 1100; if (x > sx - 60 && x < sx + sw + 60 && y > sy - 40 && y < sy + sh + 40) continue; X.save(); X.shadowColor = '#fff27a'; X.shadowBlur = 22; circ(x, y, 5 + F() * 5, '#fff6a0', 0); X.restore(); }
   const feet = sy + sh - 14;
