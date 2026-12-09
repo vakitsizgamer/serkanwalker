@@ -389,6 +389,33 @@ def sfx(name):
     if name == 'bonk':  # hollow mirror-ball bonk on a head
         d = 0.6; t = T(d); s = sum(np.sin(2 * np.pi * 420 * r * t) * np.exp(-t * (8 + 4 * i)) / (i + 1) for i, r in enumerate((1, 2.4, 3.9)))
         k = kick(0.3) * 0.6; s[:len(k)] += k; return s
+    if name == 'beep':  # robot two-tone chirp
+        out = np.zeros(int(0.34 * SR))
+        for i, f in enumerate((1320, 1760)):
+            t = T(0.12); b = np.sign(np.sin(2 * np.pi * f * t)) * 0.4 + np.sin(2 * np.pi * f * t) * 0.6
+            b *= np.minimum(1, t / 0.004) * np.minimum(1, (0.12 - t) / 0.01); a = int(i * 0.17 * SR); out[a:a + len(b)] += b
+        return out
+    if name == 'vac_run':  # robot vacuum motor whir (1 s, chain them)
+        d = 1.0; t = T(d); hum = sum(np.sin(2 * np.pi * f * t) / k for k, f in enumerate((180, 360, 540, 1080), 1))
+        air = fft_filter(noise(d), 900, 5000)
+        return (hum * 0.35 + air * 0.5) * (1 + 0.15 * np.sin(2 * np.pi * 9 * t)) * np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.03)
+    if name == 'vac_turbo':  # rising jet whine
+        d = 1.6; t = T(d); ph, f = sweep(300, 2400, d); whine = np.sin(ph) + 0.4 * np.sin(2 * ph)
+        air = tv_filter(noise(d), lambda tt: 600 + 1250 * tt, lambda tt: 3000 + 3750 * tt)
+        return (whine * 0.4 + air * 0.7) * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.08)
+    if name == 'suck':  # gulp into the intake
+        d = 0.32; t = T(d); ph, _ = sweep(900, 140, d); return (np.sin(ph) * 0.7 + fft_filter(noise(d), 300, 3000) * 0.4) * np.sin(np.pi * t / d)
+    if name == 'burp':  # mechanical hiccup/burp out of the intake
+        d = 0.5; t = T(d); ph, _ = sweep(120, 70, d); s = np.sign(np.sin(ph)) * 0.4 + np.sin(ph) * 0.6
+        return s * (1 + 0.5 * np.sin(2 * np.pi * 34 * t)) * env(len(t), 0.01, curve=3)
+    if name == 'glitch':  # stuttering robot chirps
+        d = 0.9; t = T(d); out = np.zeros(len(t)); rs = np.random.RandomState(7)
+        for i in range(12):
+            a = int(i * 0.07 * SR); n = int(0.05 * SR); f = rs.choice([600, 900, 1400, 2200, 3100])
+            tt = np.arange(n) / SR; out[a:a + n] += np.sign(np.sin(2 * np.pi * f * tt)) * 0.5 * rs.uniform(0.4, 1)
+        return out + fft_filter(noise(d), 3000, 9000) * 0.15
+    if name == 'powerdown':
+        d = 0.9; t = T(d); ph, _ = sweep(900, 60, d); return (np.sin(ph) + 0.3 * np.sign(np.sin(ph))) * (1 - t / d)
     raise KeyError(name)
 
 # --------------------------------- music ---------------------------------------
@@ -515,13 +542,47 @@ def pitch(x, p):
     if abs(p - 1) < 1e-3: return x
     idx = np.arange(0, len(x) - 1, p); return np.interp(idx, np.arange(len(x)), x)
 
+# --------------------------------- voices --------------------------------------
+# Nonverbal cartoon voices from syllables sent by actions.js Track.vo():
+#   v = {who, syl: [[dt, d, vowel, f0a, f0b, amp?, fx?], ...]}   (pitch multipliers of the speaker's f0)
+# Additive synthesis: harmonics of a gliding f0 weighted by gaussian formants.
+VOX = {'a': [(800, 1, 110), (1250, 0.6, 130), (2600, 0.22, 180)], 'o': [(500, 1, 90), (880, 0.55, 100), (2500, 0.12, 170)],
+       'u': [(330, 1, 80), (760, 0.3, 100), (2300, 0.08, 170)], 'e': [(480, 1, 90), (1900, 0.55, 140), (2600, 0.28, 180)],
+       'i': [(300, 1, 80), (2300, 0.5, 150), (3100, 0.32, 200)], 'm': [(260, 1, 70), (1000, 0.06, 200), (2500, 0.02, 200)],
+       'h': [(700, 1, 220), (1500, 0.7, 280), (2600, 0.4, 320)]}
+SPEAKER = {'pip': dict(f0=330, fs=1.3, growl=0.0, breath=0.05), 'grim': dict(f0=118, fs=0.86, growl=0.3, breath=0.08)}
+def voice(v):
+    w = SPEAKER.get(v.get('who'), SPEAKER['pip']); syls = v['syl']
+    out = np.zeros(int((max(s[0] + s[1] for s in syls) + 0.2) * SR))
+    for s in syls:
+        dt, d, vow, fa, fb = s[:5]; amp = s[5] if len(s) > 5 else 1; fx = s[6] if len(s) > 6 else ''
+        n = int(d * SR); tt = np.arange(n) / SR; k = tt / d
+        f0 = w['f0'] * (fa + (fb - fa) * k) * (1 + 0.012 * np.sin(2 * np.pi * 5.5 * tt))
+        if fx == 'shake': f0 = f0 * (1 + 0.05 * np.sin(2 * np.pi * 13 * tt))
+        if fx == 'wave': f0 = f0 * (1 + 0.09 * np.sin(2 * np.pi * 6.5 * tt))
+        ph = 2 * np.pi * np.cumsum(f0) / SR; sig = np.zeros(n)
+        forms = [(F * w['fs'], g, bw * w['fs']) for F, g, bw in VOX.get(vow, VOX['a'])]
+        for h in range(1, int(5500 / f0.min()) + 1):
+            fh = h * f0; a = sum(g * np.exp(-((fh - F) / bw) ** 2 * 0.5) for F, g, bw in forms) / (1 + h * 0.04)
+            if vow == 'm': a = a + 0.25 / h ** 1.5
+            sig += a * np.sin(h * ph)
+        br = fft_filter(RNG.uniform(-1, 1, n), 1500, 7000) * w['breath'] * 3
+        if vow == 'h': sig = sig * 0.12 + fft_filter(RNG.uniform(-1, 1, n), 600, 4000) * 2.0
+        if w['growl']: sig = sig * (1 + w['growl'] * np.sin(2 * np.pi * 31 * tt)) + np.tanh(sig * 3) * w['growl'] * 0.3
+        e = np.minimum(1, tt / 0.025) * np.minimum(1, (d - tt) / 0.06)
+        a0 = int(dt * SR); seg_ = (sig / (np.max(np.abs(sig)) + 1e-9) + br) * e * amp
+        out[a0:a0 + n] += seg_[:len(out) - a0]
+    return out
+
 def main(cues_path, out_path):
     d = json.load(open(cues_path)); dur = d['duration']
     N = int((dur + 0.5) * SR); L = np.zeros(N); R = np.zeros(N); M = np.zeros(N)
     cache = {}
     for c in d['cues']:
-        if c['n'] not in cache: cache[c['n']] = norm(np.asarray(sfx(c['n']), dtype=float), 0.9)
-        x = pitch(cache[c['n']], c['p']) * c['g']
+        if c['n'] == 'voice': x = norm(voice(c['v']), 0.9) * c['g']
+        else:
+            if c['n'] not in cache: cache[c['n']] = norm(np.asarray(sfx(c['n']), dtype=float), 0.9)
+            x = pitch(cache[c['n']], c['p']) * c['g']
         pan = 0.5 + 0.18 * np.sin(c['t'] * 7.3)
         place(L, x * np.sqrt(1 - pan) * 1.2, c['t']); place(R, x * np.sqrt(pan) * 1.2, c['t'])
     anchors = {}

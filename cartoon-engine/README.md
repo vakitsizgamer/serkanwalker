@@ -72,6 +72,18 @@ New in the engine for this episode:
 The first episode written with action tracks (`engine/actions.js`) and props (`engine/objects.js`);
 set pieces in `engine/paint.js`. `node render/qa.js episodes/wet-paint` reports 0 critical / 0 major.
 
+## Episode 6: "Grim Hacked the Robot Vacuum" (40.6 s, 60 fps)
+`./render/render_all.sh episodes/robot-vacuum out/robot-vacuum.mp4` → `videolar/Pip_ve_Grim_Robot_Vacuum.mp4`
+First episode with voices, auto-framed shots and scripted prop paths:
+- `Track.vo(kind)` (engine/actions.js): nonverbal voices (hum, yay, huh, gasp, laugh, giggle, strain,
+  scream, uhoh, achoo…) that move the mouth in sync and become one `voice` cue, synthesised per speaker in
+  `audio/synth.py` (`voice()`: harmonics of a gliding pitch shaped by vowel formants; Grim lower, with growl).
+- `shots([...])` (engine/framing.js): each shot names its subjects (`on`, `props`, `pts`) and a size
+  (close / medium / wide); the zoom is computed so characters fill the frame. Returns `cam` and `cuts`.
+- `propPath(id, t0, t1, fn)` (engine/objects.js): scripted prop motion (suction, burps, toppling stacks);
+  `Track.path(d, fn)` does the same for characters (riding, hanging on); `Track.placeAt` places at a jump's apex.
+- Set pieces: robot vacuum, toy blocks (`engine/vacuum.js`). New sounds: beep, vac_run, vac_turbo, suck, burp, glitch, powerdown.
+
 ## 60 fps
 `FPS` in `engine/core.js` is now 60, and the renderer reads it from the page (stills, video chunks and the ffmpeg frame rate). All motion is a function of time, so episodes need no changes; motion blur keeps a 180° shutter (`0.5 / FPS`). New renders take about twice as long as at 30 fps.
 

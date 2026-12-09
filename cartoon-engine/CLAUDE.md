@@ -31,6 +31,11 @@ Commit and push only to the session's development branch; no pull request unless
    (held props sit in the hand). `hopToReach(x)` stops where the hand reaches x; `predictRest` tells where a
    thrown prop stops. Examples: `episodes/_tests/*` (garden catch, kitchen crate, snow knockback).
    Older episodes use hand-written `pipBase/grimBase`; both styles work.
+   Voices: `.vo('laugh')`, `.vo('strain', { d: 1 })`, `.vo('uhoh', { pitch: 1.1, dt })` (nonverbal only; lip sync is
+   automatic). Camera: `const SHOT = shots([{ t, on: ['pip'], size: 'close' }, ...], { end: T_END })`, then
+   `cam = SHOT.cam`, `CUTS = SHOT.cuts` (engine/framing.js; see episodes/robot-vacuum). Scripted motion:
+   `propPath(id, t0, t1, (k, t) => ({ x, y, rot, scale }))` before `linkProps()`, `track.path(d, t => ({ x, y }))`.
+   A track that starts on a raised surface needs `lane: LANE` so knockbacks land on the floor.
 3. Automated QA, then stills, before any full render:
    `node render/qa.js episodes/<slug>` samples the state functions and lists teleports (critical), floating or
    sunk characters, camera jumps missing from `CUTS`, grabs out of reach, props in mid-air (major), and

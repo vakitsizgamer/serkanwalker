@@ -24,6 +24,25 @@ const PROFILES = {
 };
 const TRACKS = {};
 const REST_HANDS = [[-1.12, 0.32], [1.12, 0.32]];
+// Nonverbal voices for Track.vo(): [dt, d, vowel, f0 start, f0 end (× speaker pitch), amp?, fx?]
+const VOWEL_MOUTH = { a: 'open', o: 'o', u: 'o', h: 'o', e: 'grin', i: 'grin', m: 'smile' };
+const VOICES = {
+  hum: [[0, 0.26, 'm', 1, 1.12], [0.3, 0.26, 'm', 1.25, 1.25], [0.6, 0.42, 'm', 1.12, 1.0]],
+  yay: [[0, 0.16, 'e', 1.05, 1.2], [0.14, 0.4, 'a', 1.3, 1.55]],
+  huh: [[0, 0.28, 'a', 0.92, 1.4, 0.8]],
+  uhoh: [[0, 0.2, 'a', 1.2, 1.25], [0.28, 0.36, 'o', 0.98, 0.82]],
+  gasp: [[0, 0.24, 'h', 1.4, 1.6, 1]],
+  hmph: [[0, 0.2, 'm', 1.1, 0.82, 1]],
+  laugh: o => Array.from({ length: o.n || 5 }, (_, i) => [i * 0.16, 0.12, 'a', 1.3 - i * 0.05, 1.2 - i * 0.05]),
+  giggle: o => Array.from({ length: o.n || 6 }, (_, i) => [i * 0.11, 0.08, 'i', 1.5 - i * 0.03, 1.45 - i * 0.03, 0.8]),
+  strain: o => [[0, o.d || 1.0, 'e', 1.0, 1.15, 0.9, 'shake']],
+  scream: o => [[0, o.d || 1.0, 'a', 1.7, 1.9, 1, 'wave']],
+  grr: o => [[0, o.d || 0.6, 'u', 0.85, 0.78, 1, 'shake']],
+  whoa: [[0, 0.5, 'o', 1.0, 1.5, 1]],
+  oof: [[0, 0.16, 'u', 1.2, 0.8, 1]],
+  achoo: [[0, 0.28, 'a', 1.0, 1.3, 0.7], [0.45, 0.32, 'a', 1.15, 1.5, 0.85], [0.95, 0.2, 'u', 1.7, 1.0, 1]],
+  aww: [[0, 0.6, 'a', 1.2, 0.85, 0.8]],
+};
 
 function track(id, x, y, opts = {}) { return new Track(id, x, y, opts); }
 
@@ -35,7 +54,7 @@ class Track {
     this.segs = [];                                  // {t0,t1,f(t)→{x,y,air,sx,sy,rot}}
     this.sets = [[-1e9, Object.assign({ faceX: 0 }, opts.set || {})]];
     this.exprs = [[0, opts.expr || 'neutral']];
-    this.imps = []; this.handKeys = []; this.events = []; this.cues = []; this.marks = {}; this.held = {};
+    this.imps = []; this.handKeys = []; this.events = []; this.cues = []; this.marks = {}; this.held = {}; this.syls = [];
     this.sfx = opts.sfx !== false; this.dir = ((opts.set && opts.set.faceX) || opts.faceX || 0) < 0 ? -1 : 1;
   }
   // ---- cursor ------------------------------------------------------------
@@ -135,6 +154,36 @@ class Track {
     for (let tt = t0 + 0.15; tt < t1 - 0.1; tt += 0.42) this._cue(tt, o.sfx || 'scrape', 0.4);
     return this;
   }
+  // custom motion for d seconds: fn(t) → {x, y, air?, rot?, sx?, sy?} in absolute time (e.g. riding a vehicle,
+  // hanging on to something, being sucked along a curve). The track continues from fn(t0 + d).
+  path(d, fn, o = {}) { const t0 = this.t, t1 = t0 + d, e = fn(t1); this._seg(t0, t1, fn, e.x, e.y); if (o.land) this._land(o, o.land); return this; }
+  // put a held prop at (x, y) at time t without moving the cursor (e.g. at the top of a jump just built)
+  placeAt(propId, t, x, y, o = {}) {
+    const i = this._hand(propId, o); delete this.held[propId];
+    this.handKeys.push([t - 0.16, this.handPose(i, ...(o.pose || [1.35, -0.6])), 0.14], [t + 0.12, null, 0.2]);
+    this.events.push({ type: 'place', prop: propId, t, x, y, d: o.d || 0.12 }); return this;
+  }
+  // nonverbal voice: syllables drive the mouth (lip sync) and become one 'voice' cue for synth.py.
+  // kind: a VOICES name or a syllable list [[dt, d, vowel, f0a, f0b, amp?, fx?]]. o.d stretches held sounds,
+  // o.wait advances the cursor by the voice length.
+  vo(kind, o = {}) {
+    let syl = typeof kind === 'string' ? VOICES[kind] : kind; if (!syl) throw new Error(`vo: unknown voice ${kind}`);
+    if (typeof syl === 'function') syl = syl(o);
+    const t0 = this.t + (o.dt || 0), p = o.pitch || 1;
+    syl = syl.map(s => { const r = s.slice(); r[3] *= p; r[4] *= p; return r; });
+    for (const s of syl) this.syls.push({ t0: t0 + s[0], t1: t0 + s[0] + s[1], v: s[2], a: s[5] != null ? s[5] : 1, fx: s[6] });
+    this.cues.push([t0, 'voice', o.g || 0.8, 1, { who: this.id, syl }]);
+    if (o.wait) this.t = Math.max(this.t, t0 + Math.max(...syl.map(s => s[0] + s[1])));
+    return this;
+  }
+  _mouth(t) {
+    for (const s of this.syls) if (t >= s.t0 && t < s.t1) {
+      const k = (t - s.t0) / (s.t1 - s.t0); let e = Math.pow(Math.sin(Math.PI * Math.min(1, k * 1.4)), 0.6) * s.a;
+      if (s.fx === 'shake') e *= 0.8 + 0.2 * Math.sin(t * 80);
+      return { mouth: VOWEL_MOUTH[s.v] || 'open', mouthAmt: s.v === 'm' ? 1 : 0.45 + 0.85 * e };
+    }
+    return null;
+  }
   // ---- prop interaction (events only; objects.js animates the prop) ------
   grab(propId, o = {}) {
     const i = o.hand != null ? o.hand : this.frontIndex();
@@ -200,6 +249,7 @@ class Track {
       const p = self.posAt(t), st = self.stateAt(t), b = Object.assign({}, st, p);
       if (st.rot != null && p.rot == null) b.rot = st.rot; else if (st.rot != null) b.rot = p.rot + st.rot;
       const h = self.handsAt(t); if (h) b.hands = h;
+      const m = self._mouth(t); if (m && !st.mouth) Object.assign(b, m);
       const L = st.lookAt;
       if (typeof L === 'string' && TRACKS[L]) { const q = TRACKS[L].posAt(t); b.look = [q.x, q.y - TRACKS[L].R]; }
       else if (Array.isArray(L)) b.look = L;
@@ -209,7 +259,7 @@ class Track {
     }
     defineChar(this.id, base, this.exprs, this.imps);
     TRACKS[this.id] = this;
-    try { if (typeof CUES !== 'undefined') for (const [t, n, g, p] of this.cues) CUES.push({ t: +t.toFixed(3), n, g, p }); } catch (e) { /* CUES declared later: call trackCues() */ }
+    try { if (typeof CUES !== 'undefined') for (const [t, n, g, p, v] of this.cues) CUES.push(v ? { t: +t.toFixed(3), n, g, p, v } : { t: +t.toFixed(3), n, g, p }); } catch (e) { /* CUES declared later: call trackCues() */ }
     return this;
   }
 }

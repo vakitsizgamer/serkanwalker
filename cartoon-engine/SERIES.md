@@ -8,6 +8,7 @@
 | 3 | gift-box | Grim SWAPPED Pip's Christmas Present | 45 s | 60 | videolar/Pip_ve_Grim_Gift_Box.mp4 |
 | 4 | noisy-neighbor | Grim Threw a LOUD Party Next Door | 45 s | 60 | videolar/Pip_ve_Grim_Noisy_Neighbor.mp4 |
 | 5 | wet-paint | Grim RUINED Pip's Fresh Paint | 44 s | 60 | videolar/Pip_ve_Grim_Wet_Paint.mp4 |
+| 6 | robot-vacuum | Grim Hacked the Robot Vacuum | 40.6 s | 60 | videolar/Pip_ve_Grim_Robot_Vacuum.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 
@@ -19,6 +20,7 @@ Each follows the series pattern: Grim strikes, Pip's first answer fails, both es
 3. ~~**Wet Paint**~~ (used: episode 5): Pip paints a fence; Grim flicks paint at him. Paint rollers, buckets, a paint cannon; Grim ends up painted as a ladybug.
 4. **Lemonade Stand**: Grim opens a rival stand next to Pip's and sabotages the sugar. Sign war, giant lemon squeezer; Grim's squeezer squirts him and Pip sells "Grim-ade".
 5. **Sandcastle**: Grim stomps Pip's sandcastle. Bigger castles, a moat, a bucket catapult; the tide comes in and Grim is left as the castle's top tower.
+7. **Robot Vacuum, Part 2**: the robot wakes up red-eyed and goes after both of them (set up at the end of episode 6).
 6. **Leaf Pile** (autumn): Pip rakes, Grim leaf-blows it all back. Rakes vs blowers; the blower runs in reverse and Grim becomes a leaf scarecrow.
 7. **Robot Vacuum**: Grim's remote-controlled vacuum eats Pip's toys. Pip builds ramps and traps; the vacuum swallows the remote and chases Grim.
 8. **Pumpkin Night** (October): Grim keeps scaring Pip with masks. Scarier and scarier; Pip's glowing pumpkin carving scares Grim into a bucket.

@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Grim Hacked the Robot Vacuum</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:1080px;height:1920px}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/core.js"></script>
+<script src="../../engine/characters.js"></script>
+<script src="../../engine/props.js"></script>
+<script src="../../engine/backgrounds.js"></script>
+<script src="../../engine/fx.js"></script>
+<script src="../../engine/camera.js"></script>
+<script src="../../engine/winter.js"></script>
+<script src="../../engine/actions.js"></script>
+<script src="../../engine/objects.js"></script>
+<script src="../../engine/framing.js"></script>
+<script src="../../engine/vacuum.js"></script>
+<script>setCtx(document.getElementById('c').getContext('2d'));</script>
+<script src="story.js"></script>
+<script>
+// live preview: open in a browser with ?play to watch in real time
+if (location.search.includes('play')) { const t0 = performance.now(); (function loop(){ const f = Math.floor((performance.now()-t0)/1000*FPS) % Math.round(T_TOTAL*FPS); renderFrame(f); requestAnimationFrame(loop); })(); }
+</script>
+</body></html>

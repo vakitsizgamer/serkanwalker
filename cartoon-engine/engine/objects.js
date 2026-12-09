@@ -119,7 +119,18 @@ function propState(id, t) {
     const tt = Math.min(t, m.t1), x = p0.x + TRACKS[m.by].posAt(tt).x - c0;
     return { x, y: p0.y, rot: (t < m.t1 ? 0.01 * Math.sin(t * 30) : 0), mode: t < m.t1 ? 'pushed' : 'world', by: m.by, hidden };
   }
+  if (m.mode === 'path') {
+    const k = clamp((t - m.t) / Math.max(1e-6, m.t1 - m.t)), p = m.fn(k, t), done = t >= m.t1;
+    return { x: p.x, y: p.y, rot: p.rot || 0, scale: p.scale, mode: done ? (m.rest === false ? 'gone' : 'world') : 'path', air: !done, hidden: hidden || (done && m.rest === false), q: landQ(P, t) };
+  }
   return { x: 0, y: 0, rot: 0, mode: '?' };
+}
+// scripted prop motion (suction, being spat out, toppling): fn(k, t) → {x, y (centre), rot?, scale?} for k 0..1
+// over [t0, t1]; afterwards the prop rests at fn(1). o.land adds a landing event (sound, squash, QA).
+function propPath(id, t0, t1, fn, o = {}) {
+  const P = PROPS[id]; P.modes.push({ t: t0, mode: 'path', t1, fn, rest: o.rest }); P.modes.sort((a, b) => a.t - b.t);
+  if (o.land) PROP_EVENTS.push({ t: t1, prop: id, type: 'land', x: fn(1, t1).x, y: fn(1, t1).y + P.h / 2, sfx: o.land === true ? P.landSfx : o.land, g: o.g || 0.5 });
+  return P;
 }
 function landQ(P, t) { let q = 0; for (const e of PROP_EVENTS) if (e.prop === P.id && e.type === 'land') { const a = t - e.t; if (a >= 0 && a < 0.5) q += 0.25 * Math.exp(-a * 10) * Math.cos(a * 26); } return q; }
 
@@ -129,7 +140,7 @@ function drawProps(t, ids = Object.keys(PROPS), o = {}) {
   for (const id of ids) {
     const P = PROPS[id], s = propState(id, t); if (s.hidden || s.mode === 'held') continue;
     if (o.shadow != null && typeof shadow === 'function') shadow(s.x, o.shadow + 4, o.shadow - (s.y + P.h / 2), P.w * 0.9, 0.22);
-    X.save(); X.translate(s.x, s.y); X.rotate(s.rot || 0); if (s.q) X.scale(1 + s.q * 0.8, 1 - s.q); P.draw(0, 0, 0, t, s); X.restore();
+    X.save(); X.translate(s.x, s.y); X.rotate(s.rot || 0); if (s.scale != null) X.scale(s.scale, s.scale); if (s.q) X.scale(1 + s.q * 0.8, 1 - s.q); P.draw(0, 0, 0, t, s); X.restore();
   }
 }
 // draw a character with every prop it holds placed in its hand (before the hand, so fingers overlap).
