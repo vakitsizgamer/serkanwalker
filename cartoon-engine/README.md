@@ -1,6 +1,8 @@
 # 2D Cartoon Shorts Engine
 
-Code-generated vertical cartoon Shorts (1080×1920, 30 fps, H.264/AAC). Every frame is drawn with
+Series rules and the step-by-step episode workflow: `CLAUDE.md`. Episode list and idea bank: `SERIES.md`. New episode: `./render/new_episode.sh <slug> "<Title>"`.
+
+Code-generated vertical cartoon Shorts (1080×1920, 60 fps, H.264/AAC; episodes 1–2 were rendered at 30 fps). Every frame is drawn with
 HTML5 Canvas from procedural character rigs, and every sound is synthesised from oscillators and noise,
 so there are no external assets, samples or copyright issues.
 

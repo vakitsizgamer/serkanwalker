@@ -130,7 +130,7 @@ function winterBack(t, cam) {
   // fence with snow caps
   for (let x = -100; x < 740; x += 62) { rr(x, 1140, 40, 170, 6, lgrad(x, 0, x + 40, 0, ['#c08a56', '#a8743e']), 6); ell(x + 20, 1140, 26, 12, '#fff', 5); }
   rr(-120, 1185, 860, 22, 6, '#b07a46', 6); rr(-120, 1255, 860, 22, 6, '#b07a46', 6); X.fillStyle = '#fff'; X.fillRect(-118, 1180, 856, 8);
-  house(t);
+  winterHouse(t);
   // snow ground
   X.fillStyle = lgrad(0, 1295, 0, 2400, ['#e8f1fa', '#ffffff', '#f2f7fc', '#dde9f5']); X.fillRect(-1200, 1295, 3600, 1300);
   line(-1200, 1297, 2400, 1297, 'rgba(120,150,190,.5)', 5);
@@ -139,7 +139,7 @@ function winterBack(t, cam) {
   for (let i = 0; i < 26; i++) { const x = (i * 211) % 1400 - 150, y = 1330 + (i * 97) % 560, k = 0.5 + 0.5 * Math.sin(t * 3 + i * 1.7); if (k > 0.8) withAlpha((k - 0.8) * 5, () => star(x, y, 9, '#ffffff', 0, 0, 4, 0.3)); }
 }
 function roofY(x) { const h = WIN.house; return h.eave[1] - h.slope * (x - h.eave[0]); }
-function house(t) {
+function winterHouse(t) {
   const h = WIN.house;
   X.fillStyle = lgrad(h.x0, 0, 1500, 0, ['#e2a77a', '#d48f62']); X.fillRect(h.x0, 880, 900, 430); line(h.x0, 900, h.x0, 1310, OL, 7);
   for (let y = 930; y < 1310; y += 46) line(h.x0, y, 1600, y, 'rgba(120,60,30,.18)', 4);
