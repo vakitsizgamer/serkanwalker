@@ -1,0 +1,53 @@
+{
+  "about": "One entry per produced video, newest last. Read before planning the next episode; append after the render report.",
+  "episodes": [
+    {
+      "n": 11, "slug": "domino-trap", "date": "2026-12", "length_s": 34.0, "fps": 60,
+      "dimensional_style": { "choice": "2D", "why": "garden set, side-on chain reaction reads best flat; parallax sky/hills already in the set" },
+      "qa": { "critical": 0, "major": 0, "minor": 20 },
+      "report": { "lufs": -13.5, "true_peak_dbfs": -3.4, "size_mb": 43.5, "frozen_runs": 0, "black_runs": 0,
+                  "weakest_scenes_s": [[19, 21, 0.31], [25, 27, 0.29], [30, 32, 0.45]], "hook_energy": 0.51, "ending_energy": 0.45 },
+      "problems": [
+        "hands snapped on hop landings (user complaint)",
+        "flick hidden behind Pip; fallen dominoes covered Pip",
+        "ball arcs too high, camera zoomed out too far",
+        "impact starburst too big; red back row too loud",
+        "track at() went backwards in loops"
+      ],
+      "solutions": [
+        "acting layer hand smoothing (filtered drag, ordered hand keys)",
+        "restaged Pip, lowered arcs, smaller starburst, quieter back row",
+        "global cue() for loops"
+      ],
+      "failed_attempts": ["raw-acceleration drag with a lower clamp still snapped"],
+      "user_feedback": ["El hareketleri çok saçma duruyor -> fixed and re-rendered"]
+    },
+    {
+      "n": 12, "slug": "heat-wave", "date": "2026-12", "length_s": 38.0, "fps": 60,
+      "reference": "user-supplied short about a stolen fan on a hot day; only the topic was taken (no giant fan, no window gag, no deck chair)",
+      "dimensional_style": {
+        "choice": "2D characters + 2.5D set + one selective-3D prop",
+        "why": "camera travels the length of a room (parallax window city, perspective floor, foreground plants give depth); the fan head must turn and swing over Grim's head, which a flat drawing cannot do convincingly, so only the fan head is projected 3D",
+        "rejected": "full 3D room: no visible gain, slower, and would break the 2D series look"
+      },
+      "qa": { "critical": 0, "major": 0, "minor": 17 },
+      "problems": [
+        "track at() went backwards three times (expressions inside loops)",
+        "camera glides too fast at 2.8 s, 22.6 s, 24.5 s",
+        "foreground floor lamp crossed the middle of the frame",
+        "window city drifted out of the window (parallax without a reference position)",
+        "freezer lid opened downward (rotation sign)",
+        "wide shot at 5 s left both characters tiny"
+      ],
+      "solutions": [
+        "expr(name, dt) / set(o, t) inside loops",
+        "eases lengthened to 1.0–1.5 s",
+        "foreground plants only, below the lane",
+        "hwPar with a reference camera position",
+        "rotate(+a) for the lid",
+        "medium follow shot on the moving character"
+      ],
+      "report": "pending"
+    }
+  ]
+}

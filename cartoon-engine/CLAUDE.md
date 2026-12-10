@@ -90,6 +90,16 @@ The template loads all of them; older episodes keep working without them.
   (format, decode, loudness, frozen/black runs, pacing graph, weakest scenes, QA) and give the user a short
   QA report with the weakest scenes.
 
+## Learning loop and style choice (every episode)
+- Before planning an episode, read `learning/animation_lessons.md`, `learning/style_selection_rules.md` and the last
+  entries of `learning/production_history.json`, and apply them.
+- Choose 2D / 2.5D / selective 3D per scene with `learning/style_selection_rules.md` (2D is the default; the
+  characters are always the 2D rig).
+- After the render report: append the episode to `production_history.json` (style choice and why, QA counts,
+  report numbers, problems, fixes, failed attempts, user feedback), add new lessons to `animation_lessons.md`
+  and engine changes to `learning/engine_improvements.md`. Never claim an improvement that was not checked in a
+  still, the QA output or the report.
+
 ## Useful facts
 - Everything is a function of time, so `FPS` (engine/core.js) only sets sampling density.
 - `evalChar` samples the base function at t ± 1/60 and t − 0.12 for drag; a base function must not call the
@@ -99,5 +109,6 @@ The template loads all of them; older episodes keep working without them.
   Keep them at 60 fps (the user's choice). The muxed file comes out near 600 MB: re-encode once with
   `-preset veryfast -tune animation -crf 23 -c:a copy` (about 240 MB, ~9 min) and send that; the send limit is
   500 MB and GitHub's is 100 MB, so long episodes are not committed to `videolar/`.
-- Sets: kitchen + garden/pool (`engine/backgrounds.js`, lane 1600), snowy yard (`engine/winter.js`, lane 1470).
+- Sets: kitchen + garden/pool (`engine/backgrounds.js`, lane 1600), snowy yard (`engine/winter.js`, lane 1470),
+  sunny living room with 2.5D planes, 3D fan, ice, chest freezer (`engine/heatwave.js`, lane 1600).
 - Channel art: `node branding/render.js` (profile photo and banner, see README).

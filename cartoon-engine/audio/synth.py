@@ -358,6 +358,29 @@ def sfx(name):
     if name == 'rattle':  # frames and books rattling on the shelf
         d = 0.6; t = T(d); g = (RNG.uniform(0, 1, len(t)) > 0.985) * RNG.uniform(-1, 1, len(t))
         return fft_filter(g, 1500, 9000) * np.exp(-t * 4) * 4 + sum(np.sin(2 * np.pi * f * t) for f in (2200, 3100)) * (np.sin(2 * np.pi * 28 * t) > 0.6) * np.exp(-t * 5) * 0.15
+    if name == 'fan_whir':  # electric fan: motor hum + blade swish (1 s, chain them; pitch = speed)
+        d = 1.0; t = T(d); ph = 2 * np.pi * 120 * t
+        hum = (np.sin(ph) + 0.4 * np.sin(2 * ph) + 0.2 * np.sin(3 * ph)) * 0.25
+        swish = fft_filter(noise(d), 500, 3500) * (0.6 + 0.4 * np.sin(2 * np.pi * 18 * t) ** 2)
+        return (hum + swish) * np.minimum(1, t / 0.08) * np.minimum(1, (d - t) / 0.08)
+    if name == 'freeze':  # ice crystals racing over a surface, ending in a glassy ting
+        d = 1.0; t = T(d); out = np.zeros(int(d * SR)); rs = np.random.RandomState(5)
+        for k in range(40):
+            a = rs.uniform(0, 0.75) ** 0.7; b = bell(2500 + 3500 * a + rs.uniform(0, 600), 0.25) * 0.25; i = int(a * SR); out[i:i + len(b)] += b[:len(out) - i]
+        out += fft_filter(noise(d), 3000, 12000) * np.minimum(1, t / 0.6) * np.exp(-np.maximum(0, t - 0.75) * 12) * 0.3
+        tg = bell(3100, 0.6) * 0.8; i = int(0.72 * SR); out[i:i + len(tg)] += tg[:len(out) - i]
+        return out
+    if name == 'shatter':  # ice block bursting into shards
+        d = 1.1; t = T(d); out = fft_filter(noise(d), 1800, 11000) * np.exp(-t * 7) * 1.1; rs = np.random.RandomState(9)
+        for k in range(18):
+            b = bell(1800 + rs.uniform(0, 4200), 0.3) * 0.3; i = int(rs.uniform(0, 0.7) * SR); out[i:i + len(b)] += b[:len(out) - i]
+        th = sfx('thud'); out[:len(th)] += th * 0.6
+        return out
+    if name == 'chatter':  # teeth chattering from the cold (0.8 s)
+        d = 0.8; out = np.zeros(int(d * SR))
+        for k in range(14):
+            c = fft_filter(noise(0.012), 2000, 7000) * env(int(0.012 * SR), 0.0003, curve=10); i = int((k * 0.055 + 0.01 * np.sin(k)) * SR); out[i:i + len(c)] += c
+        return out
     if name == 'domino':  # hard wooden tile clacking onto the next
         d = 0.09; t = T(d); return (np.sin(2 * np.pi * 1350 * t) * 0.6 + np.sin(2 * np.pi * 2900 * t) * 0.3 + fft_filter(noise(d), 1500, 7000) * 0.9) * env(len(t), 0.0002, curve=45)
     if name == 'knock':  # knuckles on a wall

@@ -1,0 +1,43 @@
+# Animation lessons (read before every episode; add to it after every episode)
+
+Each lesson: what went wrong (or right), the root cause, the fix, and how to check it next time.
+
+## Hands and acting
+- **Hands snapping on hop landings** (domino-trap, user: "El hareketleri çok saçma duruyor"). Cause: the base rig's
+  drag is raw acceleration, clamped; it jumped a hand-width in one frame. Fix: `RIG.acting = true` (filtered drag,
+  ordered hand keys that blend from the current pose). Check: per-frame hand movement relative to the body < ~35 px.
+- Hand poses must not reach further than ~1.4 R; a poke at 1.6 R looked like a broken arm.
+- A raised hand left without a later `hands(null)` stays up for the rest of the scene. Close every pose.
+- Symmetric "no/stop" hands read better than one hand up.
+- `tumble` must end on whole turns or the body snaps back.
+- Track cursor: `at(t)` cannot go back. Expressions or voices inside loops: use `expr(name, dt)`, `vo(..., { dt })`
+  or `set(o, t)` with an explicit time instead of `at()` (heat-wave hit this three times).
+
+## Staging and camera
+- Characters hidden behind props (the flick behind Pip, fallen dominoes over Pip): check stills for overlaps at
+  every key beat, not only at the start of shots.
+- Arcs that fly too high force the camera to zoom out until the characters are tiny. Keep arcs < ~500 px or cut.
+- Fast camera glides (> ~120 screen px per frame) are flagged as camera jumps: lengthen `ease` to 0.8–1.5 s or cut.
+- Wide shots of two characters far apart leave them tiny: follow the one who moves (`medium`, `follow`, `lead`)
+  and keep the other at the frame edge.
+- Foreground objects on a parallax plane must stay in the bottom strip (below the lane); a floor lamp pole
+  crossed the middle of the frame (heat-wave first stills).
+- Parallax planes need a reference camera position (`hwPar(cam, p, refX, refY, fn)`), otherwise far content drifts
+  out of its window at large camera x.
+
+## Effects and props
+- Impact starbursts larger than a character steal the moment; keep r ≤ ~150.
+- A secondary prop line (red back row) that is louder than the main action confuses the eye: lower its contrast.
+- Carried props: position them from `handWorld` every frame and blend in/out over 0.2–0.25 s at pick-up and
+  set-down (fan and ice block in heat-wave) — no pops.
+- Rotating parts (lids, levers): check the sign of `X.rotate` in a still; a freezer lid opened downward at first.
+
+## Sound
+- Every cue name must synthesise before rendering (`python3 -c "import synth; synth.sfx(name)"`).
+- Long machine hums: chain 1 s chunks with gain/pitch following the machine's speed.
+
+## Process
+- QA (`render/qa.js`) first, then stills, then a full render, then `render/report.py`. Fix every critical and
+  major issue before rendering.
+- Weakest scenes in reports are usually dialogue-free "waiting" beats (domino-trap 19–21 s, 25–27 s): give the
+  waiting character a small action or cut shorter.

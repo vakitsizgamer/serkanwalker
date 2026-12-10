@@ -14,6 +14,7 @@
 | 9 | sprinkler-showdown | Grim Aimed the Sprinkler at Pip | 39.2 s | 60 | videolar/Pip_ve_Grim_Sprinkler_Showdown.mp4 |
 | 10 | bubble-trouble | Grim Popped Pip's Bubble (doubling counter) | 36 s | 60 | videolar/Pip_ve_Grim_Bubble_Trouble.mp4 |
 | 11 | domino-trap | Grim's DOMINO TRAP Backfired (first episode on the upgraded engine) | 34 s | 60 | videolar/Pip_ve_Grim_Domino_Trap.mp4 |
+| 12 | heat-wave | Grim STOLE Pip's Fan in a Heat Wave (2.5D set, 3D fan) | 38 s | 60 | videolar/Pip_ve_Grim_Heat_Wave.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 
