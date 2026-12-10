@@ -32,6 +32,14 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
   set-down (fan and ice block in heat-wave) — no pops.
 - Rotating parts (lids, levers): check the sign of `X.rotate` in a still; a freezer lid opened downward at first.
 
+## Colour and set dressing
+- **Pale, empty sets read as dull** (heat-wave v1, user: "Yılbaşı bölümündeki renkler falan çevre daha canlıydı").
+  Cause: light peach wall, few props, and full-screen orange/blue overlays washing out every colour.
+  Fix (match the Christmas room): a saturated, darker patterned wall; a wood wainscot; dense themed props at
+  several heights (shelf, curtains, bunting, pictures, plants, leaning objects); a blurred foreground object at
+  the frame edges for depth; grades only as light soft-light tints (≤ 0.1 alpha). Check: compare a still next to
+  `gift-box` at the same shot size before rendering.
+
 ## Sound
 - Every cue name must synthesise before rendering (`python3 -c "import synth; synth.sfx(name)"`).
 - Long machine hums: chain 1 s chunks with gain/pitch following the machine's speed.

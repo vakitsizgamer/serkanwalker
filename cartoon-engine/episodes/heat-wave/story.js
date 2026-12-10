@@ -217,7 +217,7 @@ function drawScene(t) {
   hwThermo(t, lvl, t >= 0.78 ? seg(t, 0.78, 1.5) : 0);
   hwFloor(c);
   hwBeams(t, heat);
-  hwRug(PIPX, 300, '#7ad8d0', null, c); hwRug(SEAT, 340, '#ffd23a', '#ff6a5a', c);
+  hwRug(PIPX, 300, '#ff6a8a', '#ffffff', c); hwRug(SEAT, 340, '#ffd23a', '#ff6a5a', c);
   hwFreezer(FRZX, LANE, lidK(t), t, 'back', frzShake(t));
   const p = evalChar('pip', t), g = evalChar('grim', t);
   softShadow(p.x, LANE + 4, 110, 1, LANE - p.y);

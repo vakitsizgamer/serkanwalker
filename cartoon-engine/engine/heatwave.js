@@ -14,35 +14,66 @@ const HW = { lane: 1600, wallBase: 1450, win: { x0: 1020, x1: 1520, y0: 820, y1:
 
 // ------------------------------- back plane ----------------------------------
 function hwBack(t, cam, heat = 1) {
-  const w = HW.win;
-  // wall: warm peach, cools a little when heat drops
-  X.fillStyle = lgrad(0, -800, 0, HW.wallBase, [lerp3('#f6b08a', '#c8d8ee', 1 - heat), lerp3('#f9c49c', '#dfe8f4', 1 - heat)]);
-  X.fillRect(HW.left - 1500, -1600, HW.right - HW.left + 3000, HW.wallBase + 1600);
-  for (let x = HW.left - 1400; x < HW.right + 1400; x += 120) { X.fillStyle = 'rgba(255,255,255,.07)'; X.fillRect(x, -1600, 44, HW.wallBase + 1600); }
-  // window: far city + sun on their own plane (parallax 0.35), clipped to the glass
+  const w = HW.win, L = HW.left - 1500, WD = HW.right - HW.left + 3000, WT = 1300;
+  // wall: deep summer teal with a faint sun pattern (a rich, saturated set like the Christmas room)
+  X.fillStyle = lgrad(0, -800, 0, WT, ['#0f6f7c', '#168e9a', '#127e8a']); X.fillRect(L, -1600, WD, WT + 1600);
+  for (let x = L + 100; x < HW.right + 1400; x += 110) { X.fillStyle = 'rgba(255,255,255,.05)'; X.fillRect(x, -1600, 48, WT + 1600); }
+  for (let r = 0; r < 14; r++) for (let x = L + 100 + (r % 2) * 55; x < HW.right + 1400; x += 110) star(x + 24, 40 + r * 100, 9, 'rgba(255,224,130,.2)', 0, 0, 8, 0.55);
+  rr(L, 170, WD, 34, 0, '#ffe8c0', 6);
+  // bunting across the wall
+  const BC = ['#ff4a5a', '#ffd23a', '#4ad8ff', '#7dff7a', '#ff8af0', '#ff9a3a'];
+  for (let x0 = -600; x0 < 3600; x0 += 640) {
+    const x1 = x0 + 640, yA = 640, sag = 90; X.beginPath(); X.moveTo(x0, yA); X.quadraticCurveTo((x0 + x1) / 2, yA + sag * 2, x1, yA); X.strokeStyle = OL; X.lineWidth = 5; X.stroke();
+    for (let i = 1; i < 8; i++) { const u = i / 8, px = lerp(x0, x1, u), py = yA + sag * 2 * 2 * u * (1 - u) * 1, sw = Math.sin(t * 2 + i + x0) * 0.06; X.save(); X.translate(px, py); X.rotate(sw); poly([-28, 0, 28, 0, 0, 62], BC[(i + x0 / 640 | 0) % 6 < 0 ? 0 : (i + Math.abs(x0 / 640 | 0)) % 6], 5); X.restore(); }
+  }
+  // window: bright sky, palms and a colourful city on their own plane (parallax 0.35), clipped to the glass
   X.save(); X.beginPath(); X.rect(w.x0, w.y0, w.x1 - w.x0, w.y1 - w.y0); X.clip();
-  X.fillStyle = lgrad(0, w.y0, 0, w.y1, [lerp3('#ffd27a', '#8fd0ff', 1 - heat), lerp3('#ffefc0', '#d8f0ff', 1 - heat)]); X.fillRect(w.x0, w.y0, w.x1 - w.x0, w.y1 - w.y0);
+  X.fillStyle = lgrad(0, w.y0, 0, w.y1, ['#2aa8ff', '#6cc8ff', '#c4ecff']); X.fillRect(w.x0, w.y0, w.x1 - w.x0, w.y1 - w.y0);
   hwPar(cam, 0.35, (w.x0 + w.x1) / 2, 1100, () => {
     const cx = (w.x0 + w.x1) / 2 + 120, sy = w.y0 + 110;
-    const g = X.createRadialGradient(cx, sy, 10, cx, sy, 260); g.addColorStop(0, 'rgba(255,250,200,.95)'); g.addColorStop(1, 'rgba(255,240,180,0)'); X.fillStyle = g; X.fillRect(cx - 300, sy - 300, 600, 600);
-    circ(cx, sy, 62, '#fff4a8', 0);
-    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + t * 0.4, r0 = 78 + 6 * Math.sin(t * 5 + i); line(cx + Math.cos(a) * r0, sy + Math.sin(a) * r0, cx + Math.cos(a) * (r0 + 26), sy + Math.sin(a) * (r0 + 26), 'rgba(255,230,120,.9)', 8); }
-    const R = rng(21);
-    for (let i = 0; i < 16; i++) { const bx = w.x0 - 420 + i * 95 + R() * 40, bh = 120 + R() * 190, bw = 90 + R() * 50; rr(bx, w.y1 - bh, bw, bh + 40, 4, i % 2 ? '#e8a27a' : '#d98c6a', 0); for (let j = 0; j < 4; j++) for (let k = 0; k < Math.floor(bh / 46); k++) X.fillStyle = 'rgba(255,240,200,.45)', X.fillRect(bx + 12 + j * 20, w.y1 - bh + 16 + k * 46, 10, 18); }
+    const g = X.createRadialGradient(cx, sy, 10, cx, sy, 280); g.addColorStop(0, 'rgba(255,250,200,.95)'); g.addColorStop(1, 'rgba(255,240,180,0)'); X.fillStyle = g; X.fillRect(cx - 300, sy - 300, 600, 600);
+    circ(cx, sy, 64, lgrad(0, sy - 64, 0, sy + 64, ['#fff7a0', '#ffd23a']), 5);
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + t * 0.4, r0 = 82 + 6 * Math.sin(t * 5 + i); line(cx + Math.cos(a) * r0, sy + Math.sin(a) * r0, cx + Math.cos(a) * (r0 + 28), sy + Math.sin(a) * (r0 + 28), '#ffd23a', 9); }
+    const R = rng(21), BCOL = ['#ff8a5a', '#ffcf4a', '#ff6a8a', '#9a7aff', '#4ad8b0', '#ff5a4a'];
+    for (let i = 0; i < 16; i++) { const bx = w.x0 - 420 + i * 95 + R() * 40, bh = 120 + R() * 190, bw = 90 + R() * 50; rr(bx, w.y1 - bh, bw, bh + 40, 4, BCOL[i % 6], 4); for (let j = 0; j < 3; j++) for (let k = 0; k < Math.floor(bh / 46); k++) X.fillStyle = 'rgba(255,255,240,.7)', X.fillRect(bx + 14 + j * 24, w.y1 - bh + 16 + k * 46, 12, 18); }
+    for (const [px, s] of [[w.x0 + 60, 1], [w.x1 - 40, 0.85]]) { X.save(); X.translate(px, w.y1 + 10); X.scale(s, s); line(0, 0, 20, -260, OL, 18); line(0, 0, 20, -260, '#b8783a', 10); for (let i = 0; i < 6; i++) { X.save(); X.translate(20, -260); X.rotate(-2.6 + i * 0.5 + 0.05 * Math.sin(t * 2 + i)); ell(70, 0, 80, 20, '#2aa84a', 5); X.restore(); } X.restore(); }
   });
-  // heat shimmer over the glass
-  if (heat > 0.3) for (let i = 0; i < 6; i++) withAlpha(0.18 * heat, () => { X.beginPath(); const x0 = w.x0 + 40 + i * 80; for (let y = w.y1; y > w.y0; y -= 20) X.lineTo(x0 + Math.sin(y * 0.03 + t * 4 + i) * 10, y); X.strokeStyle = '#ffffff'; X.lineWidth = 4; X.stroke(); });
+  if (heat > 0.3) for (let i = 0; i < 6; i++) withAlpha(0.22 * heat, () => { X.beginPath(); const x0 = w.x0 + 40 + i * 80; for (let y = w.y1; y > w.y0; y -= 20) X.lineTo(x0 + Math.sin(y * 0.03 + t * 4 + i) * 10, y); X.strokeStyle = '#ffffff'; X.lineWidth = 4; X.stroke(); });
   X.restore();
-  rr(w.x0 - 18, w.y0 - 18, w.x1 - w.x0 + 36, w.y1 - w.y0 + 36, 10, null, 0);
   X.lineWidth = 22; X.strokeStyle = '#fff8ee'; X.strokeRect(w.x0 - 6, w.y0 - 6, w.x1 - w.x0 + 12, w.y1 - w.y0 + 12);
   X.lineWidth = 6; X.strokeStyle = OL; X.strokeRect(w.x0 - 17, w.y0 - 17, w.x1 - w.x0 + 34, w.y1 - w.y0 + 34); X.strokeRect(w.x0 + 4, w.y0 + 4, w.x1 - w.x0 - 8, w.y1 - w.y0 - 8);
   line((w.x0 + w.x1) / 2, w.y0, (w.x0 + w.x1) / 2, w.y1, '#fff8ee', 16); line((w.x0 + w.x1) / 2, w.y0, (w.x0 + w.x1) / 2, w.y1, OL, 4);
   rr(w.x0 - 40, w.y1 + 14, w.x1 - w.x0 + 80, 26, 8, '#fff8ee', 6);
+  // curtains (orange/yellow stripes) + rod
+  rr(w.x0 - 200, w.y0 - 70, w.x1 - w.x0 + 400, 18, 9, '#c8783a', 5); circ(w.x0 - 204, w.y0 - 61, 16, '#ffd23a', 5); circ(w.x1 + 204, w.y0 - 61, 16, '#ffd23a', 5);
+  for (const side of [-1, 1]) {
+    const xa = side < 0 ? w.x0 - 170 : w.x1 + 40, xb = xa + 130, sway = Math.sin(t * 1.3 + side) * 6;
+    X.beginPath(); X.moveTo(xa, w.y0 - 60); X.lineTo(xb, w.y0 - 60); X.quadraticCurveTo(xb - side * 40 + sway, (w.y0 + w.y1) / 2, xb + sway, w.y1 + 80); X.lineTo(xa + sway, w.y1 + 80); X.quadraticCurveTo(xa - side * 10, (w.y0 + w.y1) / 2, xa, w.y0 - 60); X.closePath();
+    sty('#ff9a3a', 6); X.fill(); X.save(); X.clip(); for (let x = xa - 20; x < xb + 20; x += 44) { X.fillStyle = '#ffd23a'; X.fillRect(x, w.y0 - 70, 20, w.y1 - w.y0 + 170); } X.restore(); X.stroke();
+    rr(xa - 6 + sway * 0.5, (w.y0 + w.y1) / 2 + 40, 142, 22, 10, '#ff4a5a', 5);
+  }
+  // shelf with summer things (above the fan corner)
+  rr(600, 1100, 330, 22, 6, '#c8783a', 6);
+  X.save(); X.translate(660, 1100); for (let i = 0; i < 6; i++) { X.beginPath(); X.moveTo(0, -44); X.arc(0, -44, 44, i * Math.PI / 3, (i + 1) * Math.PI / 3); X.closePath(); sty(['#ff4a5a', '#ffffff', '#4ad8ff', '#ffffff', '#ffd23a', '#ffffff'][i], 0); X.fill(); } circ(0, -44, 44, null, 6); X.restore();
+  rr(735, 1020, 40, 80, 10, '#ff8ab0', 5); rr(743, 1004, 24, 20, 5, '#ffffff', 4);
+  X.save(); X.translate(840, 1100); rr(-34, -46, 68, 46, 8, '#ff6a3a', 5); ell(0, -80, 22, 40, '#3aa84a', 5); ell(-26, -78, 10, 20, '#3aa84a', 5, -0.5); X.restore();
+  X.save(); X.translate(905, 1100); poly([-22, 0, 22, 0, 28, -46, -28, -46], '#4ad8ff', 5); X.restore();
   // a snowy-mountain picture (the joke of a hot room)
-  X.save(); X.translate(1960, 980); rr(-130, -100, 260, 190, 8, '#b98a5a', 7); rr(-110, -80, 220, 150, 4, '#bfe4ff', 5);
-  poly([-110, 70, -40, -40, 10, 30, 60, -60, 110, 70], '#7aa8d8', 5); poly([-58, -12, -40, -40, -22, -12], '#ffffff', 0); poly([44, -34, 60, -60, 76, -34], '#ffffff', 0); X.restore();
+  X.save(); X.translate(1960, 980); rr(-130, -100, 260, 190, 8, '#ff9a3a', 7); rr(-110, -80, 220, 150, 4, '#8fd8ff', 5);
+  poly([-110, 70, -40, -40, 10, 30, 60, -60, 110, 70], '#4a7ad8', 5); poly([-58, -12, -40, -40, -22, -12], '#ffffff', 0); poly([44, -34, 60, -60, 76, -34], '#ffffff', 0); X.restore();
+  // sun clock
+  X.save(); X.translate(2330, 900); for (let i = 0; i < 12; i++) { X.save(); X.rotate(i * TAU / 12); poly([-14, -62, 14, -62, 0, -92], '#ffd23a', 5); X.restore(); } circ(0, 0, 64, '#fff3b0', 6); line(0, 0, 0, -40, OL, 7); line(0, 0, 30, 10, OL, 7); X.restore();
+  // pink swim ring on a hook
+  X.save(); X.translate(2760, 1060); line(0, -90, 0, -70, OL, 6); circ(0, 0, 76, '#ff6aa0', 7); circ(0, 0, 34, '#127e8a', 6); for (let i = 0; i < 4; i++) { X.save(); X.rotate(i * Math.PI / 2 + 0.4); rr(-12, -76, 24, 42, 4, '#ffffff', 0); X.restore(); } circ(0, 0, 76, null, 7); X.restore();
+  // wainscot (warm wood panels)
+  X.fillStyle = lgrad(0, WT, 0, HW.wallBase, ['#d98a48', '#b86a32']); X.fillRect(L, WT, WD, HW.wallBase - WT);
+  for (let x = L + 40; x < HW.right + 1400; x += 230) rr(x, WT + 24, 190, HW.wallBase - WT - 90, 10, 'rgba(0,0,0,0)', 4, 'rgba(90,40,10,.45)');
+  rr(L, WT - 12, WD, 24, 4, '#f0a860', 6);
+  // surfboard leaning on the wall (left) and a potted palm (right of the window)
+  X.save(); X.translate(150, HW.wallBase - 10); X.rotate(-0.12); ell(0, -260, 62, 270, '#4ad8ff', 7); rr(-10, -520, 20, 510, 6, '#ff4a5a', 0); ell(0, -260, 62, 270, null, 7); X.restore();
+  X.save(); X.translate(1700, HW.wallBase); for (let i = 0; i < 7; i++) { X.save(); X.translate(0, -230); X.rotate(-2.7 + i * 0.4 + 0.04 * Math.sin(t * 1.5 + i)); ell(90, 0, 100, 26, i % 2 ? '#2aa84a' : '#3fc05a', 6); X.restore(); } line(0, -40, 0, -230, OL, 16); line(0, -40, 0, -230, '#b8783a', 8); rr(-70, -80, 140, 80, 12, '#ff6a3a', 6); X.restore();
   // baseboard
-  X.fillStyle = '#fff4e6'; X.fillRect(HW.left - 1500, HW.wallBase - 40, HW.right - HW.left + 3000, 40); line(HW.left - 1500, HW.wallBase - 40, HW.right + 1500, HW.wallBase - 40, OL, 5);
+  X.fillStyle = '#fff4e6'; X.fillRect(L, HW.wallBase - 40, WD, 40); line(L, HW.wallBase - 40, HW.right + 1500, HW.wallBase - 40, OL, 5);
 }
 // thermometer on the wall: level 0..1 (fill height), pop = 0..1 the top bursting
 function hwThermo(t, level, pop = 0) {
@@ -61,13 +92,14 @@ function hwThermo(t, level, pop = 0) {
 // floor: planks converging toward the camera (2.5D: the perspective follows the camera x)
 function hwFloor(cam) {
   const y0 = HW.wallBase, y1 = 2600;
-  X.fillStyle = lgrad(0, y0, 0, y1, ['#d89a62', '#c98850', '#b07440']); X.fillRect(HW.left - 1500, y0, HW.right - HW.left + 3000, y1 - y0);
+  X.fillStyle = lgrad(0, y0, 0, y1, ['#b8662e', '#d98a48', '#a8582a']); X.fillRect(HW.left - 1500, y0, HW.right - HW.left + 3000, y1 - y0);
   const k = 0.55; // how much the near end spreads away from the camera centre
   for (let x = HW.left - 1400; x < HW.right + 1400; x += 150) {
     const xf = x + (x - cam.x) * k;
-    X.beginPath(); X.moveTo(x, y0); X.lineTo(xf, y1); X.strokeStyle = 'rgba(90,40,10,.35)'; X.lineWidth = 4; X.stroke();
+    X.beginPath(); X.moveTo(x, y0); X.lineTo(xf, y1); X.strokeStyle = 'rgba(80,30,8,.45)'; X.lineWidth = 4; X.stroke();
+    X.beginPath(); X.moveTo(x + 8, y0); X.lineTo(xf + 14, y1); X.strokeStyle = 'rgba(255,220,170,.12)'; X.lineWidth = 6; X.stroke();
   }
-  for (const [yy, a] of [[1500, 0.25], [1580, 0.22], [1700, 0.2], [1880, 0.18], [2150, 0.16]]) line(HW.left - 1500, yy, HW.right + 1500, yy, `rgba(90,40,10,${a})`, 3);
+  for (const [yy, a] of [[1500, 0.32], [1580, 0.3], [1700, 0.28], [1880, 0.25], [2150, 0.22]]) line(HW.left - 1500, yy, HW.right + 1500, yy, `rgba(80,30,8,${a})`, 3);
   line(HW.left - 1500, y0, HW.right + 1500, y0, OL, 5);
 }
 // flat things lying on the floor in perspective (rug, towel): trapezoid around x
@@ -77,24 +109,24 @@ function hwRug(x, w, col, stripe, cam) {
   poly([xb0, yb, xb1, yb, xf1, yf, xf0, yf], col, 6);
   if (stripe) for (let i = 1; i < 4; i++) { const u = i / 4; X.beginPath(); X.moveTo(lerp(xb0, xb1, u), yb); X.lineTo(lerp(xf0, xf1, u), yf); X.strokeStyle = stripe; X.lineWidth = 16; X.stroke(); }
 }
-// foreground plane (drawn last, parallax 1.35): low leafy plants along the bottom strip, below the lane, so they
-// slide past the camera without covering the characters
+// foreground plane (screen space, blurred like a shallow depth of field, parallax faster than the set):
+// a beach ball bottom-left and palm leaves top-right, kept at the frame edges so they never cover the characters
 function hwFront(t, cam) {
-  for (const [px, s] of [[260, 1], [1660, 0.9], [2900, 1.05]]) hwPar(cam, 1.35, px, 1300, () => {
-    X.save(); X.translate(px, 2330); X.scale(s, s);
-    rr(-120, -30, 240, 190, 22, '#c8603a', 7); line(-110, 10, 110, 10, 'rgba(255,255,255,.25)', 8);
-    for (let i = 0; i < 7; i++) { const a = -2.5 + i * 0.3 + 0.03 * Math.sin(t * 1.5 + i); X.save(); X.rotate(a + Math.PI / 2); ell(0, -170, 58, 130, i % 2 ? '#3f9a46' : '#4fb24f', 7); line(0, -70, 0, -280, 'rgba(255,255,255,.35)', 5); X.restore(); }
-    X.restore();
-  });
-}
-// warm/cool screen grade: heat 1 = orange sun haze, 0 = neutral; cold 0..1 = blue chill
-function hwGrade(heat, cold = 0) {
-  X.save(); X.setTransform(1, 0, 0, 1, 0, 0);
-  if (heat > 0) { X.globalAlpha = 0.13 * heat; X.fillStyle = '#ff9a3a'; X.fillRect(0, 0, W, H); }
-  if (cold > 0) { X.globalAlpha = 0.16 * cold; X.fillStyle = '#7ac8ff'; X.fillRect(0, 0, W, H); }
+  const px = -(cam.x - 1300) * 0.5 * cam.z, py = -(cam.y - 1250) * 0.25 * cam.z;
+  X.save(); X.setTransform(1, 0, 0, 1, 0, 0); X.filter = 'blur(6px)';
+  X.save(); X.translate(40 + ((px * 0.6) % 1400 + 1400) % 1400 - 200, 1900 + py); X.rotate(t * 0.2);
+  for (let i = 0; i < 6; i++) { X.beginPath(); X.moveTo(0, 0); X.arc(0, 0, 150, i * Math.PI / 3, (i + 1) * Math.PI / 3); X.closePath(); X.fillStyle = ['#ff4a5a', '#ffffff', '#4ad8ff', '#ffffff', '#ffd23a', '#ffffff'][i]; X.fill(); }
+  circ(0, 0, 150, null, 8); X.restore();
+  X.save(); X.translate(1100 + px * 0.3, -60 + py * 0.5); for (let i = 0; i < 4; i++) { X.save(); X.rotate(1.9 + i * 0.32 + 0.04 * Math.sin(t * 1.2 + i)); ell(230, 0, 240, 56, i % 2 ? '#2a9a44' : '#3fbc58', 8); X.restore(); } X.restore();
   X.restore();
 }
-
+// warm/cool screen grade: heat 1 = light sun haze, cold 0..1 = blue chill (kept light so the set stays saturated)
+function hwGrade(heat, cold = 0) {
+  X.save(); X.setTransform(1, 0, 0, 1, 0, 0);
+  if (heat > 0) { X.globalCompositeOperation = 'soft-light'; X.globalAlpha = 0.35 * heat; X.fillStyle = '#ffb040'; X.fillRect(0, 0, W, H); }
+  if (cold > 0) { X.globalCompositeOperation = 'source-over'; X.globalAlpha = 0.09 * cold; X.fillStyle = '#7ac8ff'; X.fillRect(0, 0, W, H); }
+  X.restore();
+}
 // ------------------------------- the fan (selective 3D) ---------------------
 // x, baseY: foot of the stand. o.phi: head yaw (0 = facing camera, -0.9 = facing left/3-4 view, +0.9 right).
 // o.spin: blade angle (rad), o.speed: 0..3+ (blur above ~1.4), o.frost 0..1, o.head: [hx, hy] to override the
