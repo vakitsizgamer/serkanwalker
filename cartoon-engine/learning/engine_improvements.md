@@ -1,0 +1,34 @@
+# Engine improvements log
+
+Newest first. Each entry: what changed, why, how it was tested, and whether old episodes still render identically.
+
+## Lemonade Stand (episode 13)
+- New opt-in set `engine/lemonade.js` (prefix `lm`): sunny shopping street with patterned shop fronts, tiled lower
+  band, string lights, bike/hydrant/pots, perspective sidewalk tiles, gingham mats, blurred foreground; Pip's
+  stand (awning, pitcher, sugar jar, salt shaker, cups, coin jar), Grim's juice machine that grows into the MEGA
+  machine (hopper, pistons, pipes, gauge, lever that follows Grim's hand, safety valve), lemonade jets/pours,
+  a drench overlay, and original chick customers (`lmChick`).
+- `lmFront` blurs its layer once through an offscreen canvas instead of a filter on every draw call (render time
+  per frame 5.3 s → 0.3 s, measured in the chunk logs).
+- `audio/synth.py`: new sounds `coin`, `slurp`, `spit`, `pour`.
+- Old episodes: none of them load `lemonade.js`; the sounds are only added names.
+
+## Heat Wave (episode 12)
+- `engine/heatwave.js` (new set, opt-in): sunny living room with 2.5D planes (`hwPar`, perspective `hwFloor`,
+  `hwRug` in perspective, foreground plants), warm/cool grade (`hwGrade`), projected 3D fan (`hwFan`), wind and
+  snow streams (`hwWind`, `hwSnow`), ice block and ice shell with cracks and shards, chest freezer with a hinged lid.
+- `audio/synth.py`: new sounds `fan_whir`, `freeze`, `shatter`, `chatter`.
+- Learning files (`learning/`) and the style-selection rules.
+- Old episodes: none of them load `heatwave.js`; the new sounds are only added names.
+
+## Domino Trap (episode 11)
+- Acting layer `engine/acting.js` (blinks, eye darts, takes, posture, lean, idle), hand smoothing.
+- New verbs `run`, `slide`, `fall`, `tumble`; `hitStop`/`warpTime`, impact frames; `simBodies`, `dominoChain`;
+  `camPunch`, directional shake; lighting helpers; QA checks (frozen, repetitive, weak hook/ending);
+  chunked render, `patch.sh`, `report.py`.
+- Test: stills of 6 older episodes compared by md5 at 5 times each: identical.
+
+## Ideas queued (not yet built)
+- QA check for per-frame hand speed (> 35 px relative to the body) so hand snaps are caught without stills.
+- QA check for foreground planes covering a character.
+- A reusable "carried prop" helper (hand-anchored with pick-up/set-down blends) instead of per-episode code.

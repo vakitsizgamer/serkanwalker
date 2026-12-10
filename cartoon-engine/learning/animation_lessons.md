@@ -1,0 +1,73 @@
+# Animation lessons (read before every episode; add to it after every episode)
+
+Each lesson: what went wrong (or right), the root cause, the fix, and how to check it next time.
+
+## Hands and acting
+- **Hands snapping on hop landings** (domino-trap, user: "El hareketleri çok saçma duruyor"). Cause: the base rig's
+  drag is raw acceleration, clamped; it jumped a hand-width in one frame. Fix: `RIG.acting = true` (filtered drag,
+  ordered hand keys that blend from the current pose). Check: per-frame hand movement relative to the body < ~35 px.
+- Hand poses must not reach further than ~1.4 R; a poke at 1.6 R looked like a broken arm.
+- A raised hand left without a later `hands(null)` stays up for the rest of the scene. Close every pose.
+- Symmetric "no/stop" hands read better than one hand up.
+- `tumble` must end on whole turns or the body snaps back.
+- Track cursor: `at(t)` cannot go back. Expressions or voices inside loops: use `expr(name, dt)`, `vo(..., { dt })`
+  or `set(o, t)` with an explicit time instead of `at()` (heat-wave hit this three times).
+
+## Staging and camera
+- Characters hidden behind props (the flick behind Pip, fallen dominoes over Pip): check stills for overlaps at
+  every key beat, not only at the start of shots.
+- Arcs that fly too high force the camera to zoom out until the characters are tiny. Keep arcs < ~500 px or cut.
+- Fast camera glides (> ~120 screen px per frame) are flagged as camera jumps: lengthen `ease` to 0.8–1.5 s or cut.
+- Wide shots of two characters far apart leave them tiny: follow the one who moves (`medium`, `follow`, `lead`)
+  and keep the other at the frame edge.
+- Foreground objects on a parallax plane must stay in the bottom strip (below the lane); a floor lamp pole
+  crossed the middle of the frame (heat-wave first stills).
+- Parallax planes need a reference camera position (`hwPar(cam, p, refX, refY, fn)`), otherwise far content drifts
+  out of its window at large camera x.
+- A character behind a counter (lemonade-stand): Pip stands on a hidden step so his eyes clear the counter; to
+  duck he steps down to the lane and squashes, and must stay inside the counter's x range, or his body shows
+  below or beside it (first stills: Pip's body hung under the table). Check: a still in the middle of every duck.
+
+## Effects and props
+- Impact starbursts larger than a character steal the moment; keep r ≤ ~150.
+- A secondary prop line (red back row) that is louder than the main action confuses the eye: lower its contrast.
+- Carried props: position them from `handWorld` every frame and blend in/out over 0.2–0.25 s at pick-up and
+  set-down (fan and ice block in heat-wave) — no pops.
+- Rotating parts (lids, levers): check the sign of `X.rotate` in a still; a freezer lid opened downward at first.
+- Props on a counter in front of a character must stay below his eye line: a 0.85-scale pitcher covered Pip's
+  face in the close-up hook; 0.68 scale and a smaller lift fixed it (lemonade-stand).
+
+## Colour and set dressing
+- **Blurred foreground objects at the frame edges tire the eyes** (lemonade-stand, user: "ekranda takılı hareket
+  ediyor … çok gözü yoruyor"). Cause: screen-space balloons/flowers/leaves (`lmFront`, `hwFront`) sliding at the
+  edges for the whole episode. Fix: removed; depth only from parallax set planes and the perspective floor.
+  Check: no object drawn in screen space over the picture except effects that last under a second.
+- **Pale, empty sets read as dull** (heat-wave v1, user: "Yılbaşı bölümündeki renkler falan çevre daha canlıydı").
+  Cause: light peach wall, few props, and full-screen orange/blue overlays washing out every colour.
+  Fix (match the Christmas room): a saturated, darker patterned wall; a wood wainscot; dense themed props at
+  several heights (shelf, curtains, bunting, pictures, plants, leaning objects); grades only as light soft-light tints (≤ 0.1 alpha). Check: compare a still next to
+  `gift-box` at the same shot size before rendering.
+
+## Sound
+- Every cue name must synthesise before rendering (`python3 -c "import synth; synth.sfx(name)"`).
+- Long machine hums: chain 1 s chunks with gain/pitch following the machine's speed.
+
+## Pacing
+- A calm final 2.5 s (heat-wave 0.19× median) weakens the ending: put one last small visible action (a hop,
+  a lid pop, a look to camera) within the last second.
+- Hook energy improved when the episode opens on a moving object (thermometer popping: 0.91× vs 0.51× in domino-trap).
+- The last-second action worked (lemonade-stand ending 0.96x median, heat-wave 0.16x).
+- A close shot of a small hand action (squeezing a lemon) gives a weak hook (0.56x): open on a bigger motion,
+  e.g. the juice splash with the camera pushing in, or a prop flying into frame.
+- Machines that serve by themselves (Grim's tap, 14–16 s: 0.33x) are waiting beats: give the owner a gesture or
+  move the camera.
+
+## Process
+- QA (`render/qa.js`) first, then stills, then a full render, then `render/report.py`. Fix every critical and
+  major issue before rendering.
+- Weakest scenes in reports are usually dialogue-free "waiting" beats (domino-trap 19–21 s, 25–27 s): give the
+  waiting character a small action or cut shorter.
+- **Render speed** (lemonade-stand): `X.filter = 'blur(6px)'` set once and then ~30 draw calls blurred the full
+  frame on every call (5.3 s per frame, a 50 min render). Draw the foreground sharp into an offscreen canvas and
+  blur it once with one `drawImage` (0.3 s per frame). Check: time the first chunk (`c000.log`, frame 60) and
+  stop the render if it is over ~1 s per frame.

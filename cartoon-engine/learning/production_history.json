@@ -1,0 +1,193 @@
+{
+  "about": "One entry per produced video, newest last. Read before planning the next episode; append after the render report.",
+  "episodes": [
+    {
+      "n": 11,
+      "slug": "domino-trap",
+      "date": "2026-12",
+      "length_s": 34.0,
+      "fps": 60,
+      "dimensional_style": {
+        "choice": "2D",
+        "why": "garden set, side-on chain reaction reads best flat; parallax sky/hills already in the set"
+      },
+      "qa": {
+        "critical": 0,
+        "major": 0,
+        "minor": 20
+      },
+      "report": {
+        "lufs": -13.5,
+        "true_peak_dbfs": -3.4,
+        "size_mb": 43.5,
+        "frozen_runs": 0,
+        "black_runs": 0,
+        "weakest_scenes_s": [
+          [
+            19,
+            21,
+            0.31
+          ],
+          [
+            25,
+            27,
+            0.29
+          ],
+          [
+            30,
+            32,
+            0.45
+          ]
+        ],
+        "hook_energy": 0.51,
+        "ending_energy": 0.45
+      },
+      "problems": [
+        "hands snapped on hop landings (user complaint)",
+        "flick hidden behind Pip; fallen dominoes covered Pip",
+        "ball arcs too high, camera zoomed out too far",
+        "impact starburst too big; red back row too loud",
+        "track at() went backwards in loops"
+      ],
+      "solutions": [
+        "acting layer hand smoothing (filtered drag, ordered hand keys)",
+        "restaged Pip, lowered arcs, smaller starburst, quieter back row",
+        "global cue() for loops"
+      ],
+      "failed_attempts": [
+        "raw-acceleration drag with a lower clamp still snapped"
+      ],
+      "user_feedback": [
+        "El hareketleri çok saçma duruyor -> fixed and re-rendered"
+      ]
+    },
+    {
+      "n": 12,
+      "slug": "heat-wave",
+      "date": "2026-12",
+      "length_s": 38.0,
+      "fps": 60,
+      "reference": "user-supplied short about a stolen fan on a hot day; only the topic was taken (no giant fan, no window gag, no deck chair)",
+      "dimensional_style": {
+        "choice": "2D characters + 2.5D set + one selective-3D prop",
+        "why": "camera travels the length of a room (parallax window city, perspective floor, foreground plants give depth); the fan head must turn and swing over Grim's head, which a flat drawing cannot do convincingly, so only the fan head is projected 3D",
+        "rejected": "full 3D room: no visible gain, slower, and would break the 2D series look"
+      },
+      "qa": {
+        "critical": 0,
+        "major": 0,
+        "minor": 17
+      },
+      "problems": [
+        "track at() went backwards three times (expressions inside loops)",
+        "camera glides too fast at 2.8 s, 22.6 s, 24.5 s",
+        "foreground floor lamp crossed the middle of the frame",
+        "window city drifted out of the window (parallax without a reference position)",
+        "freezer lid opened downward (rotation sign)",
+        "wide shot at 5 s left both characters tiny",
+        "v1 set too pale and empty compared with the Christmas room; colour overlays washed it out"
+      ],
+      "solutions": [
+        "expr(name, dt) / set(o, t) inside loops",
+        "eases lengthened to 1.0–1.5 s",
+        "foreground plants only, below the lane",
+        "hwPar with a reference camera position",
+        "rotate(+a) for the lid",
+        "medium follow shot on the moving character",
+        "saturated set dressing like xmas.js; soft-light heat tint instead of a flat orange overlay"
+      ],
+      "report": {
+        "lufs": -14.4,
+        "true_peak_dbfs": -4.9,
+        "size_mb": 51.2,
+        "frozen_runs": 0,
+        "black_runs": 0,
+        "weakest_scenes_s": [
+          [
+            10,
+            12,
+            0.41
+          ],
+          [
+            11,
+            13,
+            0.44
+          ],
+          [
+            31,
+            33,
+            0.41
+          ]
+        ],
+        "hook_energy": 0.97,
+        "ending_energy": 0.16
+      },
+      "notes": "ending is a calm payoff (Pip relaxing next to the shaking freezer): energy 0.19x; next time end on a last small action (freezer hop, lid pop) right before the cut",
+      "user_feedback": [
+        "Yılbaşı bölümündeki renkler falan çevre daha canlıydı -> set redressed (teal patterned wall, wainscot, bunting, curtains, shelf, palms, DOF beach ball), overlays reduced; re-rendered"
+      ]
+    },
+    {
+      "episode": 13,
+      "slug": "lemonade-stand",
+      "title": "Grim SABOTAGED Pip's Lemonade Stand",
+      "date": "2026-12-10",
+      "duration_s": 40.4,
+      "fps": 60,
+      "style_choice": {
+        "default": "2D characters on a 2.5D street (parallax rooftops, perspective sidewalk tiles)",
+        "selective_3d": "none: the story is about props and liquid, not rotation",
+        "why": "the reference topic only (rival lemonade stand); the set follows the Heat Wave set-look rule"
+      },
+      "source": "user's reference video: only the topic was used; the scenario is original",
+      "qa": {
+        "critical": 0,
+        "major": 0,
+        "minor": 33
+      },
+      "problems": [
+        "pitcher covered Pip's face in the close hook",
+        "ducking Pip showed under the table",
+        "foreground blur made the render 5.3 s per frame",
+        "camera glides at 21.0, 24.7 and 25.3 s too fast"
+      ],
+      "fixes": [
+        "pitcher scale 0.85 -> 0.68, smaller lift",
+        "duck = step down + squash inside the counter's x range",
+        "offscreen canvas + one blur (0.3 s per frame)",
+        "longer ease or a hard cut at the blast"
+      ],
+      "failed_attempts": [
+        "first full render stopped after ~20 min because of the blur cost"
+      ],
+      "report": {
+        "lufs": -14.1,
+        "true_peak_dbfs": -5.0,
+        "size_mb": 61.7,
+        "frozen_runs": 0,
+        "black_runs": 0,
+        "weakest_scenes_s": [
+          [
+            14,
+            16,
+            0.33
+          ],
+          [
+            15,
+            17,
+            0.43
+          ],
+          [
+            31,
+            33,
+            0.34
+          ]
+        ],
+        "hook_energy": 0.56,
+        "ending_energy": 0.96
+      },
+      "notes": "ending fixed with a last action (valve blast + Pip jump): 0.96x vs 0.16x in heat-wave. Hook dropped to 0.56x (a close shot of squeezing is small motion). Weak 14-16 s = Grim's tap serving the chick, 31-33 s = squirts while the camera holds still.",
+      "user_feedback": []
+    }
+  ]
+}

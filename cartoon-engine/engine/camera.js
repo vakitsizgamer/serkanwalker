@@ -4,10 +4,16 @@
 // whip-pan motion smear, iris, grading. Story supplies cam(t) → {x,y,z,r}.
 // ---------------------------------------------------------------------------
 const SHAKES = []; // [t, amp(px), dur]
-function addShake(t, amp, dur = 0.45) { SHAKES.push([t, amp, dur]); }
+function addShake(t, amp, dur = 0.45, ang) { SHAKES.push(ang == null ? [t, amp, dur] : [t, amp, dur, ang]); }   // ang: directional shake (radians, the hit's direction)
+// zoom kick on a big hit: camPunch(t, 0.08) → frame jumps 8 % closer and springs back
+const PUNCHES = [];
+function camPunch(t, amt = 0.07, dur = 0.35) { PUNCHES.push([t, amt, dur]); }
+function punchAt(t) { let z = 1; for (const [t0, amt, dur] of PUNCHES) { const a = t - t0; if (a >= 0 && a < dur) z *= 1 + amt * Math.exp(-a / dur * 4) * Math.cos(a / dur * 3); } return z; }
 function shakeAt(t) {
   let dx = 0, dy = 0, dr = 0;
-  for (const [t0, amp, dur] of SHAKES) { const a = t - t0; if (a > 0 && a < dur) { const k = Math.pow(1 - a / dur, 2) * amp; dx += Math.sin(a * 83) * k; dy += Math.cos(a * 67) * k; dr += Math.sin(a * 51) * k * 0.0006; } }
+  for (const [t0, amp, dur, ang] of SHAKES) { const a = t - t0; if (a > 0 && a < dur) { const k = Math.pow(1 - a / dur, 2) * amp;
+    if (ang == null) { dx += Math.sin(a * 83) * k; dy += Math.cos(a * 67) * k; dr += Math.sin(a * 51) * k * 0.0006; }
+    else { const v = Math.sin(a * 60) * k * 1.3, q = Math.sin(a * 97) * k * 0.25; dx += Math.cos(ang) * v - Math.sin(ang) * q; dy += Math.sin(ang) * v + Math.cos(ang) * q; dr += Math.sin(a * 51) * k * 0.0004; } } }
   // gentle handheld drift
   dx += noise1(t * 0.6) * 5; dy += noise1(t * 0.5 + 40) * 5;
   return { dx, dy, dr };
@@ -18,7 +24,7 @@ function follow(fn, t, lag = 0.25, n = 8) { let sx = 0, sy = 0; for (let i = 0; 
 function applyCam(c, t) {
   const s = shakeAt(t);
   X.setTransform(1, 0, 0, 1, 0, 0);
-  X.translate(W / 2 + s.dx, H / 2 + s.dy); X.rotate((c.r || 0) + s.dr); X.scale(c.z, c.z); X.translate(-c.x, -c.y);
+  X.translate(W / 2 + s.dx, H / 2 + s.dy); X.rotate((c.r || 0) + s.dr); const z = PUNCHES.length ? c.z * punchAt(t) : c.z; X.scale(z, z); X.translate(-c.x, -c.y);
 }
 // directional smear of the current frame (whip pans / fast moves)
 let _smear = null;

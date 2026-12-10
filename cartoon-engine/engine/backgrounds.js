@@ -157,8 +157,8 @@ function gardenBack(t, cam) {
   line(-1500, 1432, 7000, 1432, 'rgba(40,90,30,.35)', 5);
   // stepping-stone path
   for (let i = 0; i < 24; i++) { const x = 300 + i * 125; if (x > 3150) break; ell(x, 1640 + Math.sin(i) * 8, 50, 16, '#e8dcc8', 5); }
-  // house (left)
-  house(t);
+  // house (left) — a set file can replace it with GARDEN_HOUSE(t)
+  if (typeof GARDEN_HOUSE === 'function') GARDEN_HOUSE(t); else house(t);
   // pool
   pool(t);
 }
