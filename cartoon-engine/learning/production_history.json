@@ -99,28 +99,28 @@
       "report": {
         "lufs": -14.4,
         "true_peak_dbfs": -4.9,
-        "size_mb": 38.7,
+        "size_mb": 51.2,
         "frozen_runs": 0,
         "black_runs": 0,
         "weakest_scenes_s": [
           [
+            10,
+            12,
+            0.41
+          ],
+          [
             11,
             13,
-            0.48
+            0.44
           ],
           [
             31,
             33,
-            0.5
-          ],
-          [
-            35,
-            37,
-            0.45
+            0.41
           ]
         ],
-        "hook_energy": 0.91,
-        "ending_energy": 0.19
+        "hook_energy": 0.97,
+        "ending_energy": 0.16
       },
       "notes": "ending is a calm payoff (Pip relaxing next to the shaking freezer): energy 0.19x; next time end on a last small action (freezer hop, lid pop) right before the cut",
       "user_feedback": [
