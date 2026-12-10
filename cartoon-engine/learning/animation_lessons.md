@@ -36,6 +36,11 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - Every cue name must synthesise before rendering (`python3 -c "import synth; synth.sfx(name)"`).
 - Long machine hums: chain 1 s chunks with gain/pitch following the machine's speed.
 
+## Pacing
+- A calm final 2.5 s (heat-wave 0.19× median) weakens the ending: put one last small visible action (a hop,
+  a lid pop, a look to camera) within the last second.
+- Hook energy improved when the episode opens on a moving object (thermometer popping: 0.91× vs 0.51× in domino-trap).
+
 ## Process
 - QA (`render/qa.js`) first, then stills, then a full render, then `render/report.py`. Fix every critical and
   major issue before rendering.
