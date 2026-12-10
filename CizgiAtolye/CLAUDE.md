@@ -59,7 +59,7 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 
 ## Teslim paketi (her videoda)
 - MP4 + kısa açıklama + neyin kontrol edildiği ("sıfır hata" deme).
-- Başlık, Açıklama, Etiketler, Sabit yorum: HER BİRİ AYRI kod bloğunda, blokta sadece yapıştırılacak metin (etiketler kodun dışında).
+- Başlık, Açıklama, Etiketler, Sabit yorum: HER BİRİ AYRI kod bloğunda, blokta sadece yapıştırılacak metin (etiketler de kendi kod bloğunda: virgülle ayrılmış tek satır, toplam ≤500 karakter, YouTube Studio mobilde "Etiketler" alanına tek seferde yapıştırılır).
   - Başlık orta uzunlukta (6–7 kelime), en az bir karakter adı + komik olay, bir emoji.
   - Açıklama "Komik çizgi film serisi…" ile başlar, #çizgifilm #animasyon #komik önce.
   - Etiketlerde hatalı yazımlar (cizgi film, pofi pitir, cizgi atolye) ve İngilizce etiketler de olur.
