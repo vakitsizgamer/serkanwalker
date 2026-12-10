@@ -71,6 +71,22 @@ class Track {
   hide() { return this.set({ hidden: true }); }
   show() { return this.set({ hidden: undefined }); }
   impact(amt = 0.2, dt = 0) { this.imps.push([this.t + dt, amt]); return this; }
+  // acting mode: keys in time order, each pose blends from where the hands actually are (no snap when a key
+  // interrupts a running blend), ease-in-out
+  _handsSmooth(t) {
+    if (!this._hk) {
+      this._hk = this.handKeys.map((k, i) => [k[0], k[1], k[2], i]).sort((a, b) => a[0] - b[0] || a[3] - b[3]);
+      this._hs = []; let cur = null;
+      for (let i = 0; i < this._hk.length; i++) { this._hs.push(cur); cur = this._blend(i, this._hk[i + 1] ? this._hk[i + 1][0] : 1e9); }
+    }
+    let i = -1; for (let j = 0; j < this._hk.length; j++) if (this._hk[j][0] <= t) i = j;
+    return i < 0 ? null : this._blend(i, t);
+  }
+  _blend(i, t) {
+    const [t1, h1, ramp] = this._hk[i], a = this._hs[i] || REST_HANDS, b = h1 || REST_HANDS, k = E.sm(clamp((t - t1) / Math.max(1 / 30, ramp)));
+    if (k >= 1 && !h1) return null;
+    return a.map((p, j) => [lerp(p[0], b[j][0], k), lerp(p[1], b[j][1], k)]);
+  }
   cue(n, g = 1, p = 1, dt = 0) { this.cues.push([this.t + dt, n, g, p]); return this; }
   _cue(t, n, g = 1, p = 1) { if (this.sfx) this.cues.push([t, n, g, p]); }
   // hand pose keyframe (null = rest). ramp = blend time from the previous pose.
@@ -180,9 +196,9 @@ class Track {
   // roll along the ground dx (whole body turns), small bounces, slows down
   tumble(dx, o = {}) {
     const x0 = this.x, y = this.y, t0 = this.t, s = Math.sign(dx) || 1;
-    const d = o.d || Math.max(0.4, Math.abs(dx) / 1100), t1 = t0 + d, n = o.bounces || 3, R = this.R;
+    const d = o.d || Math.max(0.4, Math.abs(dx) / 1100), t1 = t0 + d, n = o.bounces || 3, R = this.R, turns = o.turns || Math.max(1, Math.round(Math.abs(dx) / (R * TAU)));
     this._seg(t0, t1, t => { const k = seg(t, t0, t1), e = E.o2(k); const b = Math.abs(Math.sin(e * n * Math.PI)) * (o.h || 50) * (1 - k);
-      return { x: x0 + dx * e, y: y - b, air: b > 4, rot: dx * e / R }; }, x0 + dx, y);
+      return { x: x0 + dx * e, y: y - b, air: b > 4, noStretch: true, rot: s * turns * TAU * e }; }, x0 + dx, y);
     for (let i = 1; i <= n; i++) { const tb = t0 + d * (1 - Math.pow(1 - i / n, 0.5)); this._cue(tb, 'land_small', 0.4 * (1 - i / (n + 1))); this.imps.push([tb, 0.15]); }
     return this;
   }
@@ -267,6 +283,7 @@ class Track {
   }
   stateAt(t) { const r = {}; for (const [ts, o] of this.sets) { if (ts > t) break; for (const k in o) { if (o[k] === undefined) delete r[k]; else r[k] = o[k]; } } return r; }
   handsAt(t) {
+    if (RIG.acting) return this._handsSmooth(t);
     let i = -1; for (let j = 0; j < this.handKeys.length; j++) if (this.handKeys[j][0] <= t) i = j;
     if (i < 0) return null;
     const [t1, h1, ramp] = this.handKeys[i], h0 = i > 0 ? this.handKeys[i - 1][1] : null, k = E.sm(clamp((t - t1) / Math.max(1e-3, ramp)));

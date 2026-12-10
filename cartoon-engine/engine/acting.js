@@ -43,7 +43,7 @@ const POSTURE = {
 };
 // one-shot body reaction when an expression starts: returns { sx, sy, rot, fy } deltas
 function actTake(name, a, side) {
-  const sp = a < 0.06 ? -0.35 * Math.sin(a / 0.06 * Math.PI / 2) : Math.exp(-(a - 0.06) * 6.5) * Math.cos((a - 0.06) * 17);   // tiny anticipation, then spring
+  const a2 = a - 0.06, sp = a < 0.06 ? -0.35 * Math.sin(a / 0.06 * Math.PI / 2) : a2 < 0.07 ? lerp(-0.35, 1, E.sm(a2 / 0.07)) : Math.exp(-(a2 - 0.07) * 6.5) * Math.cos((a2 - 0.07) * 17);   // tiny anticipation, smooth pop, spring
   switch (name) {
     case 'shock': case 'scared': return { sy: 0.2 * sp, sx: -0.12 * sp, rot: 0, fy: -0.12 * sp };
     case 'angry': return { sy: -0.12 * sp, sx: 0.1 * sp, rot: a < 0.45 ? 0.035 * Math.sin(a * 70) : 0, fy: 0.05 * sp };
@@ -54,8 +54,31 @@ function actTake(name, a, side) {
     default: return { sy: 0.05 * sp, sx: -0.03 * sp, rot: 0, fy: 0 };
   }
 }
+// smooth follow-through for the hands: velocity changes filtered through a half-sine kernel (0.25 s), so hands
+// lag and settle instead of snapping a full hand-width in one frame on every hop landing (the base rig's drag
+// is raw acceleration clamped to ±0.45 R)
+const ACT_DRAG = { win: 0.25, n: 15, gx: 0.0006, gy: 0.00022, max: 0.32 };
+function actDrag(C, t) {
+  const { win, n, gx, gy, max } = ACT_DRAG, h = win / n, xs = [];
+  for (let i = 0; i <= n + 1; i++) { const p = C.base(t - i * h); if (p.hidden) return null; xs.push(p); }
+  let dx = 0, dy = 0;
+  for (let i = 0; i < n; i++) {
+    const v0x = (xs[i].x - xs[i + 1].x) / h, v1x = (xs[i + 1].x - xs[i + 2].x) / h, v0y = (xs[i].y - xs[i + 1].y) / h, v1y = (xs[i + 1].y - xs[i + 2].y) / h;
+    const k = Math.sin(Math.PI * (i + 0.5) / n);
+    dx += (v0x - v1x) * k; dy += (v0y - v1y) * k;
+  }
+  return [-max * Math.tanh(dx * gx / max), -max * Math.tanh(dy * gy / max)];
+}
 function actPass(id, t, b, C) {
   const R = b.R, side = (b.faceX || 0) < 0 ? -1 : 1;
+  if (ACT.drag !== false) { const d = actDrag(C, t); if (d) b.drag = d; }
+  // squash/stretch without one-frame pops: landing squash gets a 2–3 frame attack, the airborne stretch fades
+  // in and out over ~0.06 s around take-off and landing
+  if (ACT.soft !== false) {
+    let q = 0; for (const [ti, amt] of C.impacts) { const a = t - ti; if (a >= 0 && a < 0.6) q += amt * (1 - Math.exp(-a * 55)) * Math.exp(-a * 9) * Math.cos(a * 24); }
+    b.q = q;
+    if (!b.noStretch) { let n = 0, m = 0; for (let i = -3; i <= 3; i++) { const p = C.base(t + i / 60); m++; if (p.air) n++; } b.st = Math.min(0.16, clamp(Math.hypot(b.vx || 0, b.vy || 0) / 5200, 0, 0.3) * E.sm(n / m)); const p0 = C.base(t - 0.04), p1 = C.base(t + 0.04); b.dir = Math.atan2(p1.y - p0.y, p1.x - p0.x); }
+  }
   if (ACT.blink) b.blink = actBlinkAt(id, C, t);
   // eyes: ease toward the target with an overshoot; small idle saccades
   if (ACT.eyes && b.look && !b.noLookLag) {

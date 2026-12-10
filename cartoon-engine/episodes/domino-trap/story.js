@@ -63,16 +63,16 @@ const TIP = LEVT + 0.05, POUR0 = TIP + 0.15, SPLASH = TIP + 0.32, SNAP = SPLASH 
 const THROW = BONK1 + 1.85, BONK2 = THROW + 1.25, WALK = BONK2 + 1.2, POSTHIT = WALK + 1.0, CAPHIT = POSTHIT + 0.62;
 
 // ------------------------------- characters -----------------------------------
-const UPH = [[-1.15, -0.9], [1.15, -0.9]];
+const UPH = [[-1.02, -0.68], [1.02, -0.68]];
 const domHold = hp => { const [x, y] = hp[1]; dominoDraw(x, y + DH / 2, 0, '#fdf8ec', '#2a1638'); };
 const G = track('grim', ALAST - 116, LANE, { expr: 'determined', set: { faceX: 0.3, hold: domHold, sweat: 0.6 } }).face(1).look([ALAST, FY - 60]);
-G.hands([[-1.0, 0.2], [1.25, 0.1]], 0.01).hands([[-1.0, 0.25], [1.28, 0.62]], 0.8, 0.05).set({ noBreath: true }, 0);
-G.at(0.92).set({ hold: undefined }).cue('tink', 0.5, 0.8).cue('domino', 0.5).hands([[-1.0, 0.2], [1.2, 0.35]], 0.3, 0.1);
+G.hands([[-0.75, 0.42], [1.2, 0.12]], 0.01).hands([[-0.72, 0.46], [1.24, 0.6]], 0.8, 0.05).set({ noBreath: true }, 0);
+G.at(0.92).set({ hold: undefined }).cue('tink', 0.5, 0.8).cue('domino', 0.5).hands([[-0.75, 0.42], [1.05, 0.3]], 0.35, 0.1);
 G.at(1.05).expr('scared').vo('gasp', { pitch: 1.1 }).set({ sweat: 1 });
 G.at(2.15).expr('evil').set({ sweat: undefined, noBreath: undefined }).vo('giggle').hands(null, 0.3);
 G.at(2.7).look([2300, LANE - 200]).walkTo(2740, { gain: 0.18, sfx: 'tiptoe' }).face(-1).look([1500, LANE - 120]);
-G.at(9.4).expr('evil').hands([[-0.55, 0.15], [0.55, 0.15]], 0.15);                                     // rubs hands
-for (let t = 9.6; t < FLIP - 0.75; t += 0.22) G.at(t).hands([[-0.45, 0.1], [0.62, 0.2]], 0.08).hands([[-0.62, 0.2], [0.45, 0.1]], 0.08, 0.11);
+G.at(9.4).expr('evil').hands([[-0.32, 0.38], [0.32, 0.38]], 0.25);                                     // rubs hands
+for (let t = 9.7; t < FLIP - 0.9; t += 0.36) G.at(t).hands([[-0.26, 0.34], [0.38, 0.42]], 0.17).hands([[-0.38, 0.42], [0.26, 0.34]], 0.17, 0.18);
 G.at(FLIP - 0.5).hands(null, 0.2).look([SEE_X, LANE - 300]);
 G.at(FLIP + 0.1).expr('excited').hands(UPH, 0.12).jumpTo(2740, LANE, { h: 110, antic: false }).vo('yay', { pitch: 0.9 });
 G.at(LAUNCH + 0.9).hands(null, 0.3).expr('evil').look([1100, 900]);
@@ -86,7 +86,7 @@ G.at(LASTTAP).expr('shock').set({ noBreath: true });
 G.at(LASTTAP + 0.9).expr('happy').set({ noBreath: undefined }).vo('aww', { pitch: 1.2 });
 G.at(LASTTAP + 1.6).expr('laugh').vo('laugh', { n: 4 }).hands(UPH, 0.15).set({ rot: -0.12 }).set({ rot: undefined }, LASTTAP + 3.1);
 G.at(20.95).hands(null, 0.2).expr('confused').look('pip');
-G.at(22.3).expr('shock').vo('gasp').hands([[-1.2, -0.2], [1.3, -0.5]], 0.12);
+G.at(22.3).expr('shock').vo('gasp').hands([[-1.15, -0.55], [1.15, -0.55]], 0.15);
 for (let t = 22.45; t < 22.95; t += 0.16) G.at(t).set({ rot: 0.1 }).set({ rot: -0.1 }, t + 0.08);
 G.at(22.95).set({ rot: undefined }).look([1000, 1180]);
 G.at(SPLASH).expr('shock').set({ wet: 1 }).hands(null, 0.1).impact(0.4).vo('oof', { dt: 0.05 });
@@ -110,14 +110,14 @@ P.at(GRAB + 0.55).face(-1).expr('happy').hopTo(470, { n: 2 }).face(1);
 P.set({ hold: cupHold(1, true) }).expr('chew').set({ sx: 1.05, sy: 0.95 });
 for (let t = 10.0; t < 20.5; t += 0.55) if (Math.abs(t - CAPT) > 0.6) cue(t, 'munch', 0.35, 1.2 + 0.1 * Math.sin(t * 3));
 P.at(CAPT + 0.05).expr('confused').look(CAP).at(CAPT + 0.8).expr('chew').look([700, LANE - 60]);
-P.at(20.6).set({ hold: undefined, sx: undefined, sy: undefined }).expr('happy').look('grim').cue('ding', 0.3, 1.4);
-P.at(21.0).jumpTo(LASTX + 170, LANE, { h: 330 }).face(-1).look([LASTX, BY - 110]);
+P.at(20.6).set({ hold: undefined, sx: undefined, sy: undefined }).hands(null, 0.35).expr('happy').look('grim').cue('ding', 0.3, 1.4);
+P.at(21.0).jumpTo(LASTX + 140, LANE, { h: 330 }).face(-1).look([LASTX, BY - 110]);
 P.at(22.25).expr('tongue').vo('giggle', { dt: 0.1 });
-P.at(FLICK - 0.22).hands(P.handPose(P.frontIndex(), 1.25, -0.55), 0.1).hands(P.handPose(P.frontIndex(), 1.72, -0.72), 0.06, 0.16).cue('tap', 0.6, 1.3, 0.22).hands(null, 0.3, 0.5);
+P.at(FLICK - 0.22).hands(P.handPose(P.frontIndex(), 1.05, -0.45), 0.14).hands(P.handPose(P.frontIndex(), 1.32, -0.62), 0.07, 0.16).cue('tap', 0.6, 1.3, 0.22).hands(null, 0.3, 0.5);
 P.at(SPLASH + 0.2).expr('laugh').vo('laugh', { n: 3 }).look('grim');
 P.at(BONK1 + 0.2).expr('laugh').vo('giggle', { pitch: 1.1 });
 P.at(BONK2 + 0.15).expr('laugh').vo('laugh', { n: 4 }).set({ rot: 0.18 }).set({ rot: undefined }, BONK2 + 1.5);
-P.at(CAPHIT + 0.25).expr('laugh').vo('laugh', { n: 5, pitch: 1.1 }).jumpTo(LASTX + 170, LANE, { h: 60, antic: false });
+P.at(CAPHIT + 0.25).expr('laugh').vo('laugh', { n: 5, pitch: 1.1 }).jumpTo(LASTX + 140, LANE, { h: 60, antic: false });
 G.build(); P.build(); linkProps();
 
 // ------------------------------- props / draw helpers -------------------------
@@ -251,6 +251,7 @@ function drawScene(t) {
   if (t < GRAB) cupcake(PLATE, LANE + 2, 0.46);
   const d0 = domA(0, t), top0 = [d0.x + Math.sin(d0.a) * DH, FY - Math.cos(d0.a) * DH];
   if (t < TA + 0.6) { const from = t < GRAB ? [PLATE + 20, LANE - 10] : handWorld('pip', t, PH, p); withAlpha(1 - seg(t, TA + 0.3, TA + 0.6), () => { X.beginPath(); X.moveTo(from[0], from[1]); X.quadraticCurveTo((from[0] + top0[0]) / 2, Math.max(from[1], top0[1]) + (t < GRAB ? 40 : 4), top0[0], top0[1]); X.strokeStyle = '#ffffff'; X.lineWidth = 4; X.stroke(); }); }
+  if (t < 2.6) drawWhite(t);
   drawActor('grim', t, g);
   if (t >= BONK1 - 0.02 || t < SNAP) {}
   drawActor('pip', t, p);
@@ -262,7 +263,7 @@ function drawScene(t) {
   crateDraw(); seesawDraw(t);
   ballDraw(ballA(t), '#ffd24a', '#ffffff', 40);
   ballDraw(ballB(t), '#e8343a', '#ffb0b0', 46);
-  for (let i = DA.n - 1; i >= 0; i--) { const d = domA(i, t); if (i === AN - 1 && t < 0.92) continue; dominoDraw(d.x, FY, d.a, '#fdf8ec', '#2a1638'); }
+  if (t >= 2.6) drawWhite(t);
   // cap pops off when Grim walks into the post and lands on the bucket
   if (t >= POSTHIT && t < CAPHIT + 0.6) { const gg = evalChar('grim', CAPHIT), hy = gg.y - gg.R * 2 - 110; const k = seg(t, POSTHIT, CAPHIT); const a = arc(Math.min(t, CAPHIT), POSTHIT, CAPHIT, CAP[0], CAP[1], gg.x, hy, 160); const bnc = t > CAPHIT ? -Math.sin(seg(t, CAPHIT, CAPHIT + 0.6) * Math.PI) * 60 : 0; ell(a.x + (t > CAPHIT ? 40 * seg(t, CAPHIT, CAPHIT + 0.6) : 0), a.y + bnc, 30, 30, '#e8343a', 6); }
   else if (t >= CAPHIT + 0.6) { const gg = evalChar('grim', t); ell(gg.x + 40, gg.y - gg.R * 2 - 120, 30, 26, '#e8343a', 6); }
@@ -281,6 +282,7 @@ function drawScene(t) {
   grade(t, 0); vignette(0.18);
   if (t < 0.1) flash(0.5 * (1 - t / 0.1));
 }
+function drawWhite(t) { for (let i = DA.n - 1; i >= 0; i--) { const d = domA(i, t); if (i === AN - 1 && t < 0.92) continue; dominoDraw(d.x, FY, d.a, '#fdf8ec', '#2a1638'); } }
 function bushDraw(x, y) { for (const [dx, dy, r] of [[-90, -70, 80], [0, -110, 100], [95, -72, 82], [-40, -40, 70], [50, -40, 70]]) ell(x + dx, y + dy, r, r * 0.85, '#4aa244', 6); for (const [dx, dy, r] of [[-60, -95, 40], [30, -140, 46], [100, -95, 36]]) ell(x + dx, y + dy, r, r * 0.8, '#5fbe55', 0); }
 function star5(x, y, r, col) { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr2 = i % 2 ? r * 0.45 : r; p.push(x + Math.cos(a) * rr2, y + Math.sin(a) * rr2); } X.beginPath(); X.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) X.lineTo(p[i], p[i + 1]); X.closePath(); X.fillStyle = col; X.fill(); X.lineWidth = 4; X.strokeStyle = OL; X.stroke(); }
 function renderFrame(f) { renderBlurred(tt => drawScene(warpTime(tt)), f / FPS, CUTS, 3); }

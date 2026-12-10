@@ -64,7 +64,11 @@ Commit and push only to the session's development branch; no pull request unless
 The template loads all of them; older episodes keep working without them.
 - `engine/acting.js` with `RIG.acting = true`: irregular and double blinks (also on expression changes and hits),
   eye darts and look lag with overshoot, a take (anticipation + spring) on every expression change, posture per
-  expression, lean from speed and acceleration, idle weight shift.
+  expression, lean from speed and acceleration, idle weight shift. It also smooths the hands: follow-through drag
+  through a 0.25 s filter (the base rig's raw drag snapped a hand-width in one frame on hop landings), hand poses in
+  time order that blend from where the hands are (no jump when a pose interrupts another), landing squash with a
+  short attack and air stretch that fades in/out. Check: per-frame hand movement relative to the body stays under
+  ~35 px (deliberate spins excepted).
 - New verbs in `engine/actions.js`: `.run(x)` (fast flat strides), `.slide(x, { backwards })` (decelerating, leans
   back, `slide` event for dust), `.fall(x, y)` (gravity drop with landing), `.tumble(dx)` (roll with small bounces).
 - `engine/timing.js`: `hitStop(t, 0.08)` freezes the picture at an impact and catches up (sound stays in sync;
