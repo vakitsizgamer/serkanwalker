@@ -66,7 +66,9 @@ Commit and push only to the session's development branch; no pull request unless
    no frozen runs, and look at frames pulled from the final file.
 6. Copy to `videolar/Pip_ve_Grim_<Name>.mp4`, fill in `episodes/<slug>/youtube.md` (3 title options with
    `#shorts`, description ending with "Team Pip or Team Grim?" + subscribe line + hashtags, tags under 500
-   characters), add the episode to `SERIES.md`, commit, push, and send the video to the user.
+   characters), add the episode to `SERIES.md`, commit, push the code and text files, and send the video to the user.
+   **Never commit or push video files to GitHub** (the user's choice: uploads take too long). `videolar/*.mp4` is in
+   `.gitignore`; the video stays local and reaches the user only through the file send.
    In the same reply, also paste the episode's title options, description and tags into the chat as
    separate code blocks, so the user can copy them (the user asked for this).
    Also write a `## TikTok` section in `youtube.md`: one ready-to-paste TikTok caption in ENGLISH (the user wants
