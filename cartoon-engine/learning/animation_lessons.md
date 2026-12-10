@@ -38,11 +38,14 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
   face in the close-up hook; 0.68 scale and a smaller lift fixed it (lemonade-stand).
 
 ## Colour and set dressing
+- **Blurred foreground objects at the frame edges tire the eyes** (lemonade-stand, user: "ekranda takılı hareket
+  ediyor … çok gözü yoruyor"). Cause: screen-space balloons/flowers/leaves (`lmFront`, `hwFront`) sliding at the
+  edges for the whole episode. Fix: removed; depth only from parallax set planes and the perspective floor.
+  Check: no object drawn in screen space over the picture except effects that last under a second.
 - **Pale, empty sets read as dull** (heat-wave v1, user: "Yılbaşı bölümündeki renkler falan çevre daha canlıydı").
   Cause: light peach wall, few props, and full-screen orange/blue overlays washing out every colour.
   Fix (match the Christmas room): a saturated, darker patterned wall; a wood wainscot; dense themed props at
-  several heights (shelf, curtains, bunting, pictures, plants, leaning objects); a blurred foreground object at
-  the frame edges for depth; grades only as light soft-light tints (≤ 0.1 alpha). Check: compare a still next to
+  several heights (shelf, curtains, bunting, pictures, plants, leaning objects); grades only as light soft-light tints (≤ 0.1 alpha). Check: compare a still next to
   `gift-box` at the same shot size before rendering.
 
 ## Sound

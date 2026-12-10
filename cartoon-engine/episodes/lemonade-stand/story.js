@@ -193,7 +193,7 @@ P.at(GTAKE + 0.05).set({ hold: undefined }).hands(null, 0.25, 0.1);
 P.at(35.6).expr('laugh').vo('giggle', { n: 7 });
 P.at(36.4).expr('tongue');
 P.at(LAST + 0.02).expr('shock').jumpTo(PEND, LANE, { h: 300, antic: false }).expr('laugh').vo('laugh', { n: 5 });
-P.at(39.6).look([PEND, LANE - 600]).expr('joy').hopTo(PEND + 30, { n: 1, h: 60 });
+P.at(39.6).look([PEND, LANE - 600]).expr('joy').hopTo(PEND - 40, { n: 1, h: 60 });
 P.build(); linkProps();
 const PFLIP = (P.events.filter(e => e.type === 'land' && e.t > OFF)[0] || { t: OFF + 0.8 }).t;
 
@@ -460,7 +460,6 @@ function drawScene(t) {
   for (const tr of [P, G]) for (const e of tr.events) if (e.type === 'land' && Math.abs(t - e.t) < 0.8 && e.y >= LANE - 2) dust(e.x, LANE, e.t, t, 5, 46);
   for (const tr of [G]) for (const e of tr.events) if (e.type === 'slide' && t > e.t0 && t < e.t1 + 0.4) dust(lerp(e.x0, e.x1, seg(t, e.t0, e.t1)), LANE, Math.max(e.t0, t - 0.3), t, 3, 40, '#fff2c0');
   drawImpactFrames(t);
-  lmFront(t, c);
   X.setTransform(1, 0, 0, 1, 0, 0);
   lmGrade(); grade(t, 0); vignette(0.16);
   if (t < 0.08) flash(0.4 * (1 - t / 0.08));

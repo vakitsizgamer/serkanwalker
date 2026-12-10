@@ -16,7 +16,7 @@ the choice in `production_history.json`.
 - Pip and Grim are always drawn by the 2D rig (`engine/characters.js`), in every technique.
 - No photorealism; 3D parts keep the 6–9 px outline and the cartoon palette.
 - Do not switch technique inside a shot; switch at a cut or keep the set's planes constant.
-- 2.5D planes: far plane (sky, city) p ≈ 0.3–0.45; world p = 1; foreground p ≈ 1.3–1.4, kept below the lane.
+- 2.5D planes: far plane (sky, city) p ≈ 0.3–0.45; world p = 1. No blurred foreground plane (the user found it tiring).
 - Selective 3D in Canvas2D: project the object's points from a real angle (see `hwFan` in `engine/heatwave.js`)
   rather than loading a 3D engine; it renders at the same speed as the rest.
 
@@ -28,5 +28,5 @@ the choice in `production_history.json`.
 ## Set look (standing rule from the user)
 The redressed Heat Wave room (episode 12) is the reference: vivid colours, a full environment, many props. Every
 new set, whatever its theme or technique, is at least that colourful and full: saturated patterned wall, lower
-band, dense props at several heights, rich floor and rug, blurred foreground object at the edges, light tints only.
+band, dense props at several heights, rich floor and rug, light tints only. No blurred foreground objects on the screen edges.
 Never plain or sparse. See CLAUDE.md "Set look".

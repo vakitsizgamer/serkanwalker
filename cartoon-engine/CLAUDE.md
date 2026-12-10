@@ -20,8 +20,9 @@ Commit and push only to the session's development branch; no pull request unless
   or sparse like the first Heat Wave version. Each set keeps its own theme (garden, kitchen, beach, snow…), but
   always: a saturated, darker patterned wall or backdrop (never pale or washed out), a lower band (wood wainscot or
   similar), many colourful themed props at several heights (shelves, curtains, bunting, pictures, plants, objects
-  leaning on the wall), a rich floor with a patterned rug, and a blurred foreground object at the frame edges for
-  depth (screen-space `blur(6px)`, see `hwFront`). Colour grades only as light tints (soft-light, alpha ≤ 0.1); no
+  leaning on the wall) and a rich floor with a patterned rug. **No blurred foreground objects stuck to the screen**
+  (no `hwFront`/`lmFront` balloons, flowers or leaves at the frame edges): the user said they tire the eyes; depth
+  comes from parallax set planes and the perspective floor only. Colour grades only as light tints (soft-light, alpha ≤ 0.1); no
   full-screen overlay that dulls the colours. Before rendering, put a still next to a Heat Wave still at the same
   shot size and check the new set is at least as colourful and full.
 - Copyright: our own characters and stories only. Genre conventions are fine; never recreate another show's
