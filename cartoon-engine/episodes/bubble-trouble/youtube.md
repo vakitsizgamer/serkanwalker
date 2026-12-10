@@ -26,8 +26,8 @@ pip and grim, pip & grim, cartoon shorts, funny cartoon, animated shorts, bubble
 
 ## TikTok
 ```
-Her patlatılan baloncuk İKİYE katlanıyor 🫧😳
-Grim 1 baloncuğu patlattı… sonunda 1.073.741.824 oldu! Sonuna kadar izle 👀
+Every bubble he pops DOUBLES 🫧😳
+Grim popped 1 bubble… it ended at 1,073,741,824! Watch till the end 👀
 
-#pipvegrim #çizgifilm #baloncuk #ikiyekatla #cartoon #fyp
+#pipandgrim #cartoon #animation #bubbles #funny #fyp
 ```

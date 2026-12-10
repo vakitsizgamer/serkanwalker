@@ -26,8 +26,8 @@ pip and grim, pip & grim, cartoon shorts, funny cartoon, animated shorts, domino
 
 ## TikTok
 ```
-Grim mükemmel tuzağı kurdu… ama kimin için? 😈🪣
-Tek bir cupcake, yüzlerce domino ve son saniyede tek bir dokunuş 👆💦
+Grim built the perfect trap… but for who? 😈🪣
+One cupcake, hundreds of dominoes and one last-second poke 👆💦
 
-#pipvegrim #çizgifilm #domino #zincirleme #cartoon #fyp
+#pipandgrim #cartoon #animation #dominoes #funny #fyp
 ```

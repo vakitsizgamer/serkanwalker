@@ -26,8 +26,8 @@ pip and grim, pip & grim, cartoon shorts, funny cartoon, animated shorts, sprink
 
 ## TikTok
 ```
-Pip serinlemek istedi, Grim fıskiyeyi ona çevirdi 💦😈
-Ama fıskiyenin kendi planı vardı… 🌀
+Pip wanted to cool off, Grim turned the sprinkler on him 💦😈
+But the sprinkler had its own plans… 🌀
 
-#pipvegrim #çizgifilm #yaz #komik #cartoon #fyp
+#pipandgrim #cartoon #animation #summer #funny #fyp
 ```

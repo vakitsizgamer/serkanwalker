@@ -59,9 +59,9 @@ Commit and push only to the session's development branch; no pull request unless
    characters), add the episode to `SERIES.md`, commit, push, and send the video to the user.
    In the same reply, also paste the episode's title options, description and tags into the chat as
    separate code blocks, so the user can copy them (the user asked for this).
-   Also write a `## TikTok` section in `youtube.md`: one ready-to-paste TikTok caption in Turkish (a short hook
-   line + one teaser line + 4–6 hashtags mixing Turkish and English, e.g. #pipvegrim #çizgifilm #animasyon #komik
-   #cartoon #fyp; under ~150 characters before the hashtags) and paste it into the chat as its own code block too.
+   Also write a `## TikTok` section in `youtube.md`: one ready-to-paste TikTok caption in ENGLISH (the user wants
+   no Turkish on TikTok: a short hook line + one teaser line + 4–6 English hashtags, e.g. #pipandgrim #cartoon
+   #animation #funny #fyp; under ~150 characters before the hashtags) and paste it into the chat as its own code block too.
    TikTok account: display name "Pip & Grim", profile photo `branding/Pip_ve_Grim_tiktok_1080.png`.
 
 ## Engine upgrade (opt-in; old episodes never load these, so they render byte-identical)
