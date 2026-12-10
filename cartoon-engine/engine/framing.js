@@ -17,6 +17,7 @@
 // follow: seconds of lag to track moving subjects (false = frame them as they are at the shot start).
 // push: slow zoom-in over the shot (0.08 = 8 %). dx / dy: world offsets. zmin / zmax clamp.
 // ease: seconds to glide from the previous framing instead of cutting (no CUTS entry, the camera travels).
+// lead: seconds of look-ahead (frames where moving subjects are going). curve: ease name for the glide (default 'io').
 // Every other shot start is a hard cut; following only samples times inside the current shot, so cuts stay crisp.
 // ---------------------------------------------------------------------------
 const SHOT_SIZE = { close: 0.3, medium: 0.21, wide: 0.14, extreme: 0.42 };
@@ -47,6 +48,7 @@ function shots(list, o = {}) {
     for (let j = 0; j < n; j++) { const b = box(sh, Math.max(t0, tt - lag * j / n)); if (!b) continue; cx += b.cx; cy += b.cy; w += b.w; h += b.h; ch += b.ch; m++; }
     if (!m) return { x: W / 2, y: H / 2, z: 1, r: 0 };
     cx /= m; cy /= m; w /= m; h /= m; ch /= m;
+    if (sh.lead) { const b2 = box(sh, Math.max(t0, tt) + sh.lead); if (b2) cx += (b2.cx - box(sh, Math.max(t0, tt)).cx) * 0.6; }   // look-ahead
     const frac = typeof sh.size === 'number' ? sh.size : SHOT_SIZE[sh.size || 'medium'];
     let z = Math.min(H * frac / ch, W * 0.86 / Math.max(1, w), H * 0.8 / Math.max(1, h));
     z = clamp(z, sh.zmin || o.zmin || 0.55, sh.zmax || o.zmax || 2.6) * (sh.z || 1) * (1 + (sh.push || 0) * k);
@@ -57,7 +59,7 @@ function shots(list, o = {}) {
   function blended(i, t) {
     const sh = list[i];
     if (!sh.ease || i === 0) return frame(i, t);
-    const k = E.io(seg(t, sh.t, sh.t + sh.ease)); if (k >= 1) return frame(i, t);
+    const k = (E[sh.curve] || E.io)(seg(t, sh.t, sh.t + sh.ease)); if (k >= 1) return frame(i, t);
     const a = blended(i - 1, t), b = frame(i, t);
     return { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), z: a.z * Math.pow(b.z / a.z, k), r: lerp(a.r || 0, b.r || 0, k) };
   }

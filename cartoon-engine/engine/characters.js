@@ -58,7 +58,7 @@ function exprAt(tl, t) {
 // base(t) must return {x,y (contact point), air?, sx?, sy?, rot?, faceX?, faceY?, look?:[wx,wy] | lx,ly,
 //   hands?:[[x,y],[x,y]] in R units from centre, feet?, closedEyes?, wink?, mouth?, extras...}
 const CHARS = {};
-const RIG = { aura: false, breath: false, blur: 0 };
+const RIG = { aura: false, breath: false, blur: 0, acting: false };
 function defineChar(id, base, exprTL, impacts, opts = {}) { CHARS[id] = { id, base, exprTL, impacts, opts }; }
 
 function evalChar(id, t) {
@@ -93,6 +93,7 @@ function evalChar(id, t) {
     const dx = b.look[0] - ex, dy = b.look[1] - ey, L = Math.max(1, Math.hypot(dx, dy));
     b.lx = clamp(dx / L * Math.min(1, L / 120)); b.ly = clamp(dy / L * Math.min(1, L / 120));
   }
+  if (RIG.acting && typeof actPass === 'function') actPass(id, t, b, C);   // engine/acting.js (opt-in)
   return b;
 }
 

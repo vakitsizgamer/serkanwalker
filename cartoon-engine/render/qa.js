@@ -22,9 +22,13 @@ const HINT = {
   'prop-floating': 'Prop rests in mid-air. Put it on the ground (defineProp y = ground) or declare the surface in window.QA.surfaces.',
   'grab-reach': 'Character grabs a prop that is not near its hand: stop the character closer (hand reach is about 1.4 R in front) or pass grab({ reach }).',
   'prop-teleport': 'Prop jumps between frames. Use grab/throw/place so it travels, or hide it during the jump.',
+  frozen: 'A visible character holds the same spot and expression for over 2.5 s. Give it a reaction (look, expression, small hop) or enable RIG.acting for idle life.',
+  repetitive: 'Four or more identical moves in a row look mechanical. Vary distance, timing or the verb (run / slide / jumpTo).',
+  'weak-hook': 'Nothing much happens in the first 1.5 s. Open on motion, a hit or a strong expression.',
+  'weak-ending': 'The last 2.5 s have no impact or sound. End on a gag (hit, pop, laugh) rather than a fade.',
 };
 const SEV = { 'page-error': 'critical', teleport: 'critical', 'camera-jump': 'major', floating: 'major', sunk: 'major', 'prop-floating': 'major', 'prop-teleport': 'major', 'grab-reach': 'major',
-  offscreen: 'minor', cropped: 'minor', overlap: 'minor', static: 'minor', 'sfx-no-impact': 'minor', 'silent-impact': 'minor' };
+  offscreen: 'minor', cropped: 'minor', frozen: 'minor', repetitive: 'minor', 'weak-hook': 'major', 'weak-ending': 'major', overlap: 'minor', static: 'minor', 'sfx-no-impact': 'minor', 'silent-impact': 'minor' };
 
 (async () => {
   const args = process.argv.slice(2), epDir = args[0];
@@ -45,7 +49,7 @@ const SEV = { 'page-error': 'critical', teleport: 'critical', 'camera-jump': 'ma
     const onSurface = (x, y) => (lane != null && Math.abs(y - lane) <= tolY) || surf.some(s => x >= s.x0 && x <= s.x1 && Math.abs(y - s.y) <= tolY);
     const cutBetween = (a, b) => cuts.some(c => c > a + 1e-6 && c <= b + 1e-6);
     const add = (check, who, t, detail) => out.push({ check, who, t: +t.toFixed(3), detail });
-    let prev = null, still = null;
+    let prev = null, still = null; const froz = {}, hookMove = {};
     for (let f = 0; f <= Math.round(T * fps); f++) {
       const t = Math.min(f / fps, T - 1e-4), cur = {};
       for (const id of ids) { const s = evalChar(id, t); cur[id] = s; }
@@ -77,6 +81,9 @@ const SEV = { 'page-error': 'critical', teleport: 'critical', 'camera-jump': 'ma
       // dead air: nothing (characters, expressions, props, camera) changes
       const sig = ids.map(id => { const s = cur[id]; return s.hidden ? 'h' : `${s.x.toFixed(0)},${s.y.toFixed(0)},${s.ex.name},${(s.rot || 0).toFixed(2)}`; }).join('|') + '|' + Object.values(pst).map(p => `${p.x.toFixed(0)},${p.y.toFixed(0)}`).join('|') + (c ? `|${c.x.toFixed(0)},${c.y.toFixed(0)},${c.z.toFixed(3)}` : '');
       if (still && still.sig === sig) { if (t - still.t0 > 1.5) add('static', 'scene', t, ''); } else still = { sig, t0: t };
+      for (const id of ids) { const s = cur[id]; if (s.hidden) { delete froz[id]; continue; } const k = `${s.x.toFixed(0)},${s.y.toFixed(0)},${s.ex.name}`;
+        if (froz[id] && froz[id].k === k) { if (t - froz[id].t0 > 2.5) add('frozen', id, t, ''); } else froz[id] = { k, t0: t };
+        if (t <= 1.5) { const h = hookMove[id] || (hookMove[id] = { x0: s.x, y0: s.y, d: 0, ex: new Set() }); h.d = Math.max(h.d, Math.hypot(s.x - h.x0, s.y - h.y0)); h.ex.add(s.ex.name); } }
       prev = { t, chars: cur, props: pst, cam: c };
     }
     // grabs must happen within reach of the hand
@@ -88,6 +95,17 @@ const SEV = { 'page-error': 'critical', teleport: 'critical', 'camera-jump': 'ma
     for (const [ts, amp] of shakes) impacts.push([ts, amp / 40]);
     for (const q of cues) if (IMP.test(q.n) && q.g > 0.2 && !impacts.some(([ti]) => Math.abs(ti - q.t) <= 0.12)) add('sfx-no-impact', q.n, q.t, `cue ${q.n} at ${q.t}s`);
     for (const id of ids) for (const [ti, a] of CHARS[id].impacts) if (a >= 0.25 && ti <= T && !cues.some(q => Math.abs(q.t - ti) <= 0.12)) add('silent-impact', id, ti, `impact ${a}`);
+    // story shape: hook and ending
+    const busy = (a, b) => cues.filter(q => q.t >= a && q.t <= b).length + ids.reduce((n, id) => n + CHARS[id].impacts.filter(([ti, x]) => ti >= a && ti <= b && Math.abs(x) >= 0.15).length, 0);
+    const moved = Object.values(hookMove).some(h => h.d > 120 || h.ex.size > 1);
+    if (busy(0, 1.5) < 2 && !moved) add('weak-hook', 'story', 0, 'no hit, sound or big move before 1.5 s');
+    if (busy(T - 2.5, T) < 1) add('weak-ending', 'story', T - 2.5, 'no hit or sound in the last 2.5 s');
+    // repetitive move segments (identical duration and distance, 4+ in a row)
+    const TR = g('TRACKS') || {};
+    for (const id in TR) { const sg = TR[id].segs || []; let run = 1;
+      for (let i = 1; i < sg.length; i++) { const a = sg[i - 1], b = sg[i], la = a.f(a.t1).x - a.f(a.t0).x, lb = b.f(b.t1).x - b.f(b.t0).x;
+        const same = Math.abs((a.t1 - a.t0) - (b.t1 - b.t0)) < 0.02 && Math.abs(la - lb) < 10 && Math.abs(lb) > 30;
+        run = same ? run + 1 : 1; if (run === 4) add('repetitive', id, b.t0, '4 identical moves in a row'); } }
     // ignore rules
     return out.filter(i => !(QA.ignore || []).some(r => (!r.check || r.check === i.check) && (!r.who || r.who === i.who) && i.t >= (r.t0 ?? -1) && i.t <= (r.t1 ?? 1e9)));
   }, fps);
@@ -102,7 +120,7 @@ const SEV = { 'page-error': 'critical', teleport: 'critical', 'camera-jump': 'ma
   }
   for (const i of issues) { i.severity = SEV[i.check] || 'minor'; i.fix = HINT[i.check]; }
   // static ranges start 1.5 s earlier than detected
-  for (const i of issues) if (i.check === 'static') i.t0 = +(i.t0 - 1.5).toFixed(2);
+  for (const i of issues) if (i.check === 'static') i.t0 = +(i.t0 - 1.5).toFixed(2); else if (i.check === 'frozen') i.t0 = +(i.t0 - 2.5).toFixed(2);
   const order = { critical: 0, major: 1, minor: 2 };
   issues.sort((a, b) => order[a.severity] - order[b.severity] || a.t0 - b.t0);
   const count = s => issues.filter(i => i.severity === s).length;

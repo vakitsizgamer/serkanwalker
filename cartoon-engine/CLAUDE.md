@@ -11,6 +11,8 @@ Commit and push only to the session's development branch; no pull request unless
 - No dialogue and no on-screen text in episodes (sound effects and music only), so any country can watch.
 - Format: 1080x1920, **60 fps**, 35–50 s, H.264 + AAC, loudness about -14 LUFS.
 - Structure: hook 0–2 s · conflict 2–8 s · escalation 8–20 s · twist 20–35 s · payoff 35–45 s.
+  Story shape for every new episode: HOOK → SETUP → PROBLEM → ESCALATION → CHAOTIC PAYOFF → FUNNY ENDING;
+  each escalation step must add a new visual idea (a new gadget, place or kind of motion), never a repeat.
   The pattern that works: Grim strikes → Pip's first answer fails → each side escalates with a bigger gadget →
   Grim's biggest move backfires on himself → Pip gets a clever last laugh → a final tiny gag on Grim.
 - Copyright: our own characters and stories only. Genre conventions are fine; never recreate another show's
@@ -57,6 +59,28 @@ Commit and push only to the session's development branch; no pull request unless
    characters), add the episode to `SERIES.md`, commit, push, and send the video to the user.
    In the same reply, also paste the episode's title options, description and tags into the chat as
    separate code blocks, so the user can copy them (the user asked for this).
+
+## Engine upgrade (opt-in; old episodes never load these, so they render byte-identical)
+The template loads all of them; older episodes keep working without them.
+- `engine/acting.js` with `RIG.acting = true`: irregular and double blinks (also on expression changes and hits),
+  eye darts and look lag with overshoot, a take (anticipation + spring) on every expression change, posture per
+  expression, lean from speed and acceleration, idle weight shift.
+- New verbs in `engine/actions.js`: `.run(x)` (fast flat strides), `.slide(x, { backwards })` (decelerating, leans
+  back, `slide` event for dust), `.fall(x, y)` (gravity drop with landing), `.tumble(dx)` (roll with small bounces).
+- `engine/timing.js`: `hitStop(t, 0.08)` freezes the picture at an impact and catches up (sound stays in sync;
+  render with `renderBlurred(tt => drawScene(warpTime(tt)), …)`), `impactFrame(t, x, y)` + `drawImpactFrames(t)`.
+- `engine/physics.js`: `simBodies({ ground, bodies })` precomputed bouncing/rolling/colliding circles
+  (`SIM.at(id, t)`, `SIM.events` for cues), `dominoChain({ x0, n, gap, h, t0 })` (`DOM.at(i, t)`, `DOM.hits`).
+- Camera: shots take `lead` (look-ahead seconds) and `curve` (ease name for the glide); `camPunch(t, 0.08)` zoom kick;
+  `addShake(t, amp, dur, angle)` directional shake (old 3-argument calls unchanged).
+- `engine/lighting.js`: `softShadow`, `lightPass`, `rimGlow`, `vignette`.
+- QA (`render/qa.js`) also flags frozen characters (> 2.5 s), 4+ identical moves in a row, a weak hook
+  (first 1.5 s) and a weak ending (last 2.5 s).
+- Render: `render_all.sh` now renders ~4 s chunks into `out/chunks/<slug>/` (JOBS in parallel);
+  `./render/patch.sh episodes/<slug> out/<slug>.mp4 t0 t1` re-renders only the chunks touching t0–t1.
+  After every render run `python3 render/report.py out/<slug>.mp4 episodes/<slug>` → `out/<slug>_report.md`
+  (format, decode, loudness, frozen/black runs, pacing graph, weakest scenes, QA) and give the user a short
+  QA report with the weakest scenes.
 
 ## Useful facts
 - Everything is a function of time, so `FPS` (engine/core.js) only sets sampling density.

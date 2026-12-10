@@ -5,6 +5,7 @@
 //  Replace each block below; keep the window.* exports at the bottom.
 // ===========================================================================
 RIG.aura = true; RIG.breath = true;            // Grim's red glow + idle breathing (series look)
+RIG.acting = true;                              // engine/acting.js: irregular blinks, eye darts, takes, lean, idle weight shift
 const T_END = 45.0; window.T_TOTAL = T_END;     // 35–50 s
 const LANE = GAR.lane;                          // ground line of the set (garden set: 1600)
 const CUES = []; const cue = (t, n, g = 1, p = 1) => CUES.push({ t: +t.toFixed(3), n, g, p });
@@ -49,11 +50,12 @@ function drawScene(t) {
   drawProps(t, Object.keys(PROPS), { shadow: LANE });
   drawActor('grim', t, g);
   drawActor('pip', t, p);
+  drawImpactFrames(t);                           // engine/timing.js impactFrame(t, x, y)
   for (const e of P.events) if (e.type === 'land') dust(e.x, LANE, e.t, t, 5, 50);
   gardenFront(t, c);
   X.setTransform(1, 0, 0, 1, 0, 0);
   grade(t, 0);
 }
-function renderFrame(f) { renderBlurred(drawScene, f / FPS, CUTS, 3); }
+function renderFrame(f) { renderBlurred(tt => drawScene(warpTime(tt)), f / FPS, CUTS, 3); }   // warpTime: hitStop() freezes
 window.renderFrame = renderFrame;
 window.ready = true;

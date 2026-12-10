@@ -154,6 +154,38 @@ class Track {
     for (let tt = t0 + 0.15; tt < t1 - 0.1; tt += 0.42) this._cue(tt, o.sfx || 'scrape', 0.4);
     return this;
   }
+  // ---- verbs added with the acting upgrade (opt-in: old tracks never call them) ----
+  // fast run: longer, flatter strides than hopTo
+  run(x1, o = {}) { return this.hopTo(x1, Object.assign({ stride: 135, h: 26, gain: 0.4 }, o, { d: o.d || Math.max(0.25, Math.abs(x1 - this.x) / (1350 * this.prof.speed)) })); }
+  // decelerating slide on the ground (after a run, a slip, a shove): leans back, squashed, scrape cues
+  slide(x1, o = {}) {
+    const x0 = this.x, y = this.y, dx = x1 - x0, s = Math.sign(dx) || this.dir, t0 = this.t;
+    const d = o.d || Math.max(0.35, Math.abs(dx) / 900), t1 = t0 + d;
+    if (o.face !== false) this.face(o.backwards ? -s : s);
+    this._seg(t0, t1, t => { const k = seg(t, t0, t1), e = E.o(k), v = 1 - k;
+      return { x: x0 + dx * e, y, rot: -s * (o.lean != null ? o.lean : 0.28) * v * (o.backwards ? -1 : 1), sx: 1 + 0.12 * v, sy: 1 - 0.1 * v }; }, x1, y);
+    this.events.push({ type: 'slide', t0, t1, x0, x1, y });
+    this._cue(t0, o.sfx || 'scrape', 0.5); this.imps.push([t1, 0.12]);
+    return this;
+  }
+  // drop under gravity from the current spot to (x1, y1) (off a ledge, out of a bucket…)
+  fall(x1, y1, o = {}) {
+    const x0 = this.x, y0 = this.y, t0 = this.t, g = o.g || 2800;
+    const d = o.d || Math.max(0.2, Math.sqrt(2 * Math.max(1, y1 - y0) / g)), t1 = t0 + d;
+    this._seg(t0, t1, t => { const k = seg(t, t0, t1); return { x: lerp(x0, x1, k), y: y0 + (y1 - y0) * k * k, air: t < t1, sx: 1 - 0.08 * k, sy: 1 + 0.12 * k }; }, x1, y1);
+    this._cue(t1, o.landSfx || (this.prof.heavy ? 'thud' : 'land_small'), 0.8);
+    this._land(o, o.land || this.prof.land * 1.3);
+    return this;
+  }
+  // roll along the ground dx (whole body turns), small bounces, slows down
+  tumble(dx, o = {}) {
+    const x0 = this.x, y = this.y, t0 = this.t, s = Math.sign(dx) || 1;
+    const d = o.d || Math.max(0.4, Math.abs(dx) / 1100), t1 = t0 + d, n = o.bounces || 3, R = this.R;
+    this._seg(t0, t1, t => { const k = seg(t, t0, t1), e = E.o2(k); const b = Math.abs(Math.sin(e * n * Math.PI)) * (o.h || 50) * (1 - k);
+      return { x: x0 + dx * e, y: y - b, air: b > 4, rot: dx * e / R }; }, x0 + dx, y);
+    for (let i = 1; i <= n; i++) { const tb = t0 + d * (1 - Math.pow(1 - i / n, 0.5)); this._cue(tb, 'land_small', 0.4 * (1 - i / (n + 1))); this.imps.push([tb, 0.15]); }
+    return this;
+  }
   // custom motion for d seconds: fn(t) → {x, y, air?, rot?, sx?, sy?} in absolute time (e.g. riding a vehicle,
   // hanging on to something, being sucked along a curve). The track continues from fn(t0 + d).
   path(d, fn, o = {}) { const t0 = this.t, t1 = t0 + d, e = fn(t1); this._seg(t0, t1, fn, e.x, e.y); if (o.land) this._land(o, o.land); return this; }
