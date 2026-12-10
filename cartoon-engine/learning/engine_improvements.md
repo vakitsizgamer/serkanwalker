@@ -2,6 +2,17 @@
 
 Newest first. Each entry: what changed, why, how it was tested, and whether old episodes still render identically.
 
+## Lemonade Stand (episode 13)
+- New opt-in set `engine/lemonade.js` (prefix `lm`): sunny shopping street with patterned shop fronts, tiled lower
+  band, string lights, bike/hydrant/pots, perspective sidewalk tiles, gingham mats, blurred foreground; Pip's
+  stand (awning, pitcher, sugar jar, salt shaker, cups, coin jar), Grim's juice machine that grows into the MEGA
+  machine (hopper, pistons, pipes, gauge, lever that follows Grim's hand, safety valve), lemonade jets/pours,
+  a drench overlay, and original chick customers (`lmChick`).
+- `lmFront` blurs its layer once through an offscreen canvas instead of a filter on every draw call (render time
+  per frame 5.3 s → 0.3 s, measured in the chunk logs).
+- `audio/synth.py`: new sounds `coin`, `slurp`, `spit`, `pour`.
+- Old episodes: none of them load `lemonade.js`; the sounds are only added names.
+
 ## Heat Wave (episode 12)
 - `engine/heatwave.js` (new set, opt-in): sunny living room with 2.5D planes (`hwPar`, perspective `hwFloor`,
   `hwRug` in perspective, foreground plants), warm/cool grade (`hwGrade`), projected 3D fan (`hwFan`), wind and

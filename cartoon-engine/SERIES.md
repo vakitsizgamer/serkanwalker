@@ -15,6 +15,7 @@
 | 10 | bubble-trouble | Grim Popped Pip's Bubble (doubling counter) | 36 s | 60 | videolar/Pip_ve_Grim_Bubble_Trouble.mp4 |
 | 11 | domino-trap | Grim's DOMINO TRAP Backfired (first episode on the upgraded engine) | 34 s | 60 | videolar/Pip_ve_Grim_Domino_Trap.mp4 |
 | 12 | heat-wave | Grim STOLE Pip's Fan in a Heat Wave (2.5D set, 3D fan) | 38 s | 60 | videolar/Pip_ve_Grim_Heat_Wave.mp4 |
+| 13 | lemonade-stand | Grim SABOTAGED Pip's Lemonade Stand (street set, chick customers, MEGA machine) | 40 s | 60 | videolar/Pip_ve_Grim_Lemonade_Stand.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 
@@ -24,7 +25,7 @@ Each follows the series pattern: Grim strikes, Pip's first answer fails, both es
 1. ~~**The Gift Box** (December)~~ (used: episode 3): Grim swaps Pip's present for a spring-loaded joke box. Pip re-wraps it; boxes get bigger and bigger; the giant box springs Grim onto the top of the Christmas tree as the star.
 2. **Kite Day**: Grim snips Pip's kite string with scissors on a stick. Pip builds a bigger kite; Grim brings a fan; the wind lifts Grim away dangling from Pip's kite tail.
 3. ~~**Wet Paint**~~ (used: episode 5): Pip paints a fence; Grim flicks paint at him. Paint rollers, buckets, a paint cannon; Grim ends up painted as a ladybug.
-4. **Lemonade Stand**: Grim opens a rival stand next to Pip's and sabotages the sugar. Sign war, giant lemon squeezer; Grim's squeezer squirts him and Pip sells "Grim-ade".
+4. ~~**Lemonade Stand**~~ (made: episode 13): Grim opens a rival stand next to Pip's and sabotages the sugar. Sign war, giant lemon squeezer; Grim's squeezer squirts him and Pip sells "Grim-ade".
 5. **Sandcastle**: Grim stomps Pip's sandcastle. Bigger castles, a moat, a bucket catapult; the tide comes in and Grim is left as the castle's top tower.
 7. ~~**Robot Vacuum, Part 2**~~ (used: episode 7): the red-eyed robot chases both through the dusk garden.
 6. **Leaf Pile** (autumn): Pip rakes, Grim leaf-blows it all back. Rakes vs blowers; the blower runs in reverse and Grim becomes a leaf scarecrow.

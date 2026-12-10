@@ -24,6 +24,9 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
   crossed the middle of the frame (heat-wave first stills).
 - Parallax planes need a reference camera position (`hwPar(cam, p, refX, refY, fn)`), otherwise far content drifts
   out of its window at large camera x.
+- A character behind a counter (lemonade-stand): Pip stands on a hidden step so his eyes clear the counter; to
+  duck he steps down to the lane and squashes, and must stay inside the counter's x range, or his body shows
+  below or beside it (first stills: Pip's body hung under the table). Check: a still in the middle of every duck.
 
 ## Effects and props
 - Impact starbursts larger than a character steal the moment; keep r ≤ ~150.
@@ -31,6 +34,8 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - Carried props: position them from `handWorld` every frame and blend in/out over 0.2–0.25 s at pick-up and
   set-down (fan and ice block in heat-wave) — no pops.
 - Rotating parts (lids, levers): check the sign of `X.rotate` in a still; a freezer lid opened downward at first.
+- Props on a counter in front of a character must stay below his eye line: a 0.85-scale pitcher covered Pip's
+  face in the close-up hook; 0.68 scale and a smaller lift fixed it (lemonade-stand).
 
 ## Colour and set dressing
 - **Pale, empty sets read as dull** (heat-wave v1, user: "Yılbaşı bölümündeki renkler falan çevre daha canlıydı").
@@ -48,9 +53,18 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - A calm final 2.5 s (heat-wave 0.19× median) weakens the ending: put one last small visible action (a hop,
   a lid pop, a look to camera) within the last second.
 - Hook energy improved when the episode opens on a moving object (thermometer popping: 0.91× vs 0.51× in domino-trap).
+- The last-second action worked (lemonade-stand ending 0.96x median, heat-wave 0.16x).
+- A close shot of a small hand action (squeezing a lemon) gives a weak hook (0.56x): open on a bigger motion,
+  e.g. the juice splash with the camera pushing in, or a prop flying into frame.
+- Machines that serve by themselves (Grim's tap, 14–16 s: 0.33x) are waiting beats: give the owner a gesture or
+  move the camera.
 
 ## Process
 - QA (`render/qa.js`) first, then stills, then a full render, then `render/report.py`. Fix every critical and
   major issue before rendering.
 - Weakest scenes in reports are usually dialogue-free "waiting" beats (domino-trap 19–21 s, 25–27 s): give the
   waiting character a small action or cut shorter.
+- **Render speed** (lemonade-stand): `X.filter = 'blur(6px)'` set once and then ~30 draw calls blurred the full
+  frame on every call (5.3 s per frame, a 50 min render). Draw the foreground sharp into an offscreen canvas and
+  blur it once with one `drawImage` (0.3 s per frame). Check: time the first chunk (`c000.log`, frame 60) and
+  stop the render if it is over ~1 s per frame.

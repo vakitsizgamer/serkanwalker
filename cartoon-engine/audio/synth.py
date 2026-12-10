@@ -381,6 +381,22 @@ def sfx(name):
         for k in range(14):
             c = fft_filter(noise(0.012), 2000, 7000) * env(int(0.012 * SR), 0.0003, curve=10); i = int((k * 0.055 + 0.01 * np.sin(k)) * SR); out[i:i + len(c)] += c
         return out
+    if name == 'coin':  # bright coin clink with a short ringing tail
+        d = 0.5; t = T(d); out = np.zeros(len(t))
+        for k, (f, t0) in enumerate([(2637, 0.0), (3520, 0.07)]):
+            i = int(t0 * SR); tt = t[:len(t) - i]; out[i:] += (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * f * 2.76 * tt)) * np.exp(-tt * 9) * (0.8 if k else 1)
+        return out + fft_filter(noise(d), 4000, 12000) * env(len(t), 0.0003, curve=60) * 0.5
+    if name == 'slurp':  # sucking a drink through a straw: gurgly band noise with bubbles
+        d = 0.6; t = T(d); g = tv_filter(noise(d), lambda tt: 500 + 900 * tt, lambda tt: 2200 + 1800 * tt) * (0.55 + 0.45 * np.sin(2 * np.pi * 23 * t)) * np.sin(np.pi * t / d) ** 0.6
+        for k in range(5): ph, _ = sweep(300 + k * 60, 900 + k * 80, 0.04); c = np.sin(ph) * np.sin(np.linspace(0, np.pi, len(ph))) * 0.5; i = int((0.08 + k * 0.1) * SR); g[i:i + len(c)] += c
+        return g * 1.4
+    if name == 'spit':  # spit-take: plosive burst + wet spray
+        d = 0.55; t = T(d); b = fft_filter(noise(d), 150, 1500) * env(len(t), 0.001, curve=22) * 1.6
+        return b + fft_filter(noise(d), 2500, 9000) * np.minimum(1, t / 0.02) * np.exp(-t * 6) * 0.9
+    if name == 'pour':  # liquid pouring into a cup: gurgle whose pitch rises as it fills
+        d = 0.9; t = T(d); out = fft_filter(noise(d), 300, 2500) * 0.35 * np.sin(np.pi * t / d) ** 0.5; rs = np.random.RandomState(7)
+        for k in range(16): f0 = 350 + 700 * k / 16 + rs.uniform(-60, 60); ph, _ = sweep(f0, f0 * 1.8, 0.035); c = np.sin(ph) * np.sin(np.linspace(0, np.pi, len(ph))) * 0.45; i = int(rs.uniform(0, d - 0.05) * SR); out[i:i + len(c)] += c
+        return out
     if name == 'domino':  # hard wooden tile clacking onto the next
         d = 0.09; t = T(d); return (np.sin(2 * np.pi * 1350 * t) * 0.6 + np.sin(2 * np.pi * 2900 * t) * 0.3 + fft_filter(noise(d), 1500, 7000) * 0.9) * env(len(t), 0.0002, curve=45)
     if name == 'knock':  # knuckles on a wall
