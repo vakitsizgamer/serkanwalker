@@ -358,6 +358,8 @@ def sfx(name):
     if name == 'rattle':  # frames and books rattling on the shelf
         d = 0.6; t = T(d); g = (RNG.uniform(0, 1, len(t)) > 0.985) * RNG.uniform(-1, 1, len(t))
         return fft_filter(g, 1500, 9000) * np.exp(-t * 4) * 4 + sum(np.sin(2 * np.pi * f * t) for f in (2200, 3100)) * (np.sin(2 * np.pi * 28 * t) > 0.6) * np.exp(-t * 5) * 0.15
+    if name == 'domino':  # hard wooden tile clacking onto the next
+        d = 0.09; t = T(d); return (np.sin(2 * np.pi * 1350 * t) * 0.6 + np.sin(2 * np.pi * 2900 * t) * 0.3 + fft_filter(noise(d), 1500, 7000) * 0.9) * env(len(t), 0.0002, curve=45)
     if name == 'knock':  # knuckles on a wall
         d = 0.18; t = T(d); ph, _ = sweep(320, 140, d)
         return np.sin(ph) * env(len(t), 0.0005, curve=18) + fft_filter(noise(d), 400, 3000) * env(len(t), 0.0003, curve=40) * 0.8

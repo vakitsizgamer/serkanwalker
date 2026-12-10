@@ -66,7 +66,7 @@ function dominoChain(o) {
   const hits = start.slice(1);
   const rest = i => i < n - 1 ? Math.min(thMax, thHit + (o.lean != null ? o.lean : 0.3)) : thMax;   // each leans on the next, the last lies flat
   return {
-    n, hits, start, end: start[n - 1] + dur[n - 1],
+    n, hits, start, dur, end: start[n - 1] + dur[n - 1],
     at(i, t) {
       const x = o.x0 + i * gap * dir, a = t - start[i];
       if (a <= 0) return { x, angle: 0, falling: false };
