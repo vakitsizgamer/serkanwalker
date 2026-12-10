@@ -23,3 +23,11 @@ Subscribe for more Pip & Grim cartoons.
 ```
 pip and grim, pip & grim, cartoon shorts, funny cartoon, animated shorts, domino, dominoes, domino effect, chain reaction, rube goldberg machine, trap backfired, bucket of water, satisfying animation, slapstick, cartoon for kids, 2d animation, no dialogue cartoon, shorts
 ```
+
+## TikTok
+```
+Grim mükemmel tuzağı kurdu… ama kimin için? 😈🪣
+Tek bir cupcake, yüzlerce domino ve son saniyede tek bir dokunuş 👆💦
+
+#pipvegrim #çizgifilm #domino #zincirleme #cartoon #fyp
+```

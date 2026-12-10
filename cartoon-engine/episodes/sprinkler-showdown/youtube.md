@@ -23,3 +23,11 @@ Subscribe for more Pip & Grim cartoons.
 ```
 pip and grim, pip & grim, cartoon shorts, funny cartoon, animated shorts, sprinkler, water fight, summer cartoon, hot day, garden cartoon, slapstick, cartoon for kids, funny animation, 2d animation, no dialogue cartoon, shorts
 ```
+
+## TikTok
+```
+Pip serinlemek istedi, Grim fıskiyeyi ona çevirdi 💦😈
+Ama fıskiyenin kendi planı vardı… 🌀
+
+#pipvegrim #çizgifilm #yaz #komik #cartoon #fyp
+```

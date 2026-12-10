@@ -23,3 +23,11 @@ Subscribe for more Pip & Grim cartoons.
 ```
 pip and grim, pip & grim, cartoon shorts, funny cartoon, animated shorts, bubbles, soap bubbles, every pop doubles, doubling challenge, 1 billion, satisfying animation, what if, slapstick, cartoon for kids, 2d animation, no dialogue cartoon, shorts
 ```
+
+## TikTok
+```
+Her patlatılan baloncuk İKİYE katlanıyor 🫧😳
+Grim 1 baloncuğu patlattı… sonunda 1.073.741.824 oldu! Sonuna kadar izle 👀
+
+#pipvegrim #çizgifilm #baloncuk #ikiyekatla #cartoon #fyp
+```
