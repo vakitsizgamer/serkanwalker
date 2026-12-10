@@ -24,3 +24,8 @@ the choice in `production_history.json`.
 - `parallax(cam, p, fn)` (backgrounds.js), `hwPar(cam, p, refX, refY, fn)` (heatwave.js): parallax planes.
 - `hwFloor(cam)`: plank floor whose perspective follows the camera.
 - `hwFan(x, y, { phi, spin, speed })`: projected 3D fan head (yaw, blades, grille, blur).
+
+## Set look (standing rule from the user)
+Every environment, whatever the technique, is dressed like the Christmas room and the redressed Heat Wave room:
+saturated patterned wall, wainscot/lower band, dense props at several heights, rich floor and rug, blurred
+foreground object at the edges, light tints only. See CLAUDE.md "Set look".

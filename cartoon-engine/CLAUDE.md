@@ -15,6 +15,14 @@ Commit and push only to the session's development branch; no pull request unless
   each escalation step must add a new visual idea (a new gadget, place or kind of motion), never a repeat.
   The pattern that works: Grim strikes → Pip's first answer fails → each side escalates with a bigger gadget →
   Grim's biggest move backfires on himself → Pip gets a clever last laugh → a final tiny gag on Grim.
+- **Set look (the user's standing choice, from now on):** every set is as vivid and full as the Christmas room
+  (`engine/xmas.js`) and the redressed Heat Wave room (`engine/heatwave.js`): a saturated, darker patterned wall
+  (never pale or washed out), a wood wainscot or similar lower band, dense themed props at several heights
+  (shelves, curtains, bunting/garlands, pictures, plants, objects leaning on the wall), a rich floor with a
+  patterned rug, and a blurred foreground object at the frame edges for depth (screen-space `blur(6px)`, like
+  `frontDOF` / `hwFront`). Colour grades only as light tints (soft-light, alpha ≤ 0.1); no full-screen overlay
+  that dulls the colours. Before rendering, put a still next to a `gift-box` still at the same shot size and check
+  the new set is at least as colourful and full.
 - Copyright: our own characters and stories only. Genre conventions are fine; never recreate another show's
   characters, gags or sets (this includes the reference videos the user supplied).
 
