@@ -17,11 +17,12 @@ html,body{margin:0;background:#222}canvas{display:block}
 //   ?chase   -> 2560x1440 banner v2: dusk garden, the robot vacuum chasing Grim, Pip laughing
 //   ?tiktok  -> 1080x1080 TikTok profile photo (shown as a small circle: faces fill it, bold contrast)
 //   ?vertical -> 1080x1920 TikTok background / pinned intro post (key content clear of TikTok's bottom + right UI)
+//   ?cover   -> 2160x800 TikTok profile cover (the app crops about 2.7:1; everything kept inside)
 //   ?guides  -> also draw the crop guides (for checking only, never for upload)
 RIG.aura = true;
-const mode = location.search.includes('vertical') ? 'vertical' : location.search.includes('tiktok') ? 'tiktok' : location.search.includes('chase') ? 'chase' : location.search.includes('banner') ? 'banner' : 'avatar', guides = location.search.includes('guides');
+const mode = location.search.includes('cover') ? 'cover' : location.search.includes('vertical') ? 'vertical' : location.search.includes('tiktok') ? 'tiktok' : location.search.includes('chase') ? 'chase' : location.search.includes('banner') ? 'banner' : 'avatar', guides = location.search.includes('guides');
 const cv = document.getElementById('c');
-[cv.width, cv.height] = mode === 'vertical' ? [1080, 1920] : mode === 'tiktok' ? [1080, 1080] : mode !== 'avatar' ? [2560, 1440] : [800, 800];
+[cv.width, cv.height] = mode === 'cover' ? [2160, 800] : mode === 'vertical' ? [1080, 1920] : mode === 'tiktok' ? [1080, 1080] : mode !== 'avatar' ? [2560, 1440] : [800, 800];
 setCtx(cv.getContext('2d'));
 const T0 = 0.5; // a moment where neither character blinks
 
@@ -104,6 +105,26 @@ function drawVertical() {
   const grim = pose('grim', { x: 0, y: 0, look: [-400, -80], faceX: -0.3, hands: [[-1.12, 0.25], [1.08, 0.3]] }, 'evil');
   grim.mouthAmt = 1.25; drawChar('grim', T0, grim); X.restore();
   if (guides) { X.fillStyle = 'rgba(255,0,170,.25)'; X.fillRect(0, h - 480, w, 480); X.fillRect(w - 150, 600, 150, h - 1080); }
+}
+function drawCover() {
+  const w = 2160, h = 800, cx = 1080;
+  X.fillStyle = lgrad(0, 0, 0, h, ['#1f8fe0', '#43aef0', '#7ccaf5', '#b6e3fa']); X.fillRect(0, 0, w, h);
+  const sg = X.createRadialGradient(cx, 380, 40, cx, 380, 900); sg.addColorStop(0, 'rgba(220,245,255,.55)'); sg.addColorStop(1, 'rgba(220,245,255,0)'); X.fillStyle = sg; X.fillRect(0, 0, w, h);
+  rays(cx, 380, 1800, 28, 0.05, 'rgba(255,255,255,.14)');
+  for (const [x0, y0, s] of [[200, 120, 1.0], [1960, 110, 0.9], [1080, 70, 0.6]]) for (let i = 0; i < 5; i++) ell(x0 + (i - 2) * 70 * s, y0 + Math.sin(i * 1.7) * 20 * s, 90 * s, 60 * s, '#ffffff', 0);
+  hills(w, 640, 40, '#8fd27a', 1.2); hills(w, 710, 40, '#5fb256', 3.4); X.fillStyle = '#5fb256'; X.fillRect(0, 760, w, 40);
+  confetti(w, h, 90, 5, (x, y) => x > 380 && x < 1780 && y > 160 && y < 640);
+  title('PIP', cx - 330, 430, 210, ['#fff27a', '#ffc21a', '#f59a0c']);
+  title('&', cx - 20, 415, 150, ['#ffffff', '#dbe9f5']);
+  title('GRIM', cx + 300, 430, 210, ['#ff7a7a', '#d0243a', '#6a0c1e']);
+  X.font = '700 60px Fred'; X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 14; X.strokeStyle = OL; X.strokeText('CARTOON SHORTS', cx, 530); X.fillStyle = '#ffffff'; X.fillText('CARTOON SHORTS', cx, 530);
+  const S = 1.75, feet = 690;
+  X.save(); X.translate(300, feet); X.scale(S, S);
+  const pip = pose('pip', { x: 0, y: 0, look: [400, -60], faceX: 0.3, hands: [[-1.12, 0.3], [1.0, -0.95]] }, 'excited');
+  pip.mouthAmt = 1.3; drawChar('pip', T0, pip); X.restore();
+  X.save(); X.translate(1860, feet); X.scale(S, S);
+  const grim = pose('grim', { x: 0, y: 0, look: [-400, -60], faceX: -0.3, hands: [[-1.12, 0.3], [1.08, 0.3]] }, 'evil');
+  grim.mouthAmt = 1.25; drawChar('grim', T0, grim); X.restore();
 }
 function hills(w, base, amp, col, seed, snow) {
   X.beginPath(); X.moveTo(0, 1440);
@@ -193,5 +214,5 @@ function drawChase() {
     X.strokeStyle = '#ff00aa'; X.strokeRect(sx, sy, sw, sh); X.strokeStyle = '#00a0ff'; X.strokeRect(0, sy, w, sh); X.restore();
   }
 }
-document.fonts.load('100px Lucky').then(() => document.fonts.load('700 50px Fred')).then(() => { mode === 'vertical' ? drawVertical() : mode === 'tiktok' ? drawTikTok() : mode === 'chase' ? drawChase() : mode === 'banner' ? drawBanner() : drawAvatar(); window.ready = true; });
+document.fonts.load('100px Lucky').then(() => document.fonts.load('700 50px Fred')).then(() => { mode === 'cover' ? drawCover() : mode === 'vertical' ? drawVertical() : mode === 'tiktok' ? drawTikTok() : mode === 'chase' ? drawChase() : mode === 'banner' ? drawBanner() : drawAvatar(); window.ready = true; });
 </script></body></html>
