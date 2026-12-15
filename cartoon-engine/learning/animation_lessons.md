@@ -71,3 +71,14 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
   frame on every call (5.3 s per frame, a 50 min render). Draw the foreground sharp into an offscreen canvas and
   blur it once with one `drawImage` (0.3 s per frame). Check: time the first chunk (`c000.log`, frame 60) and
   stop the render if it is over ~1 s per frame.
+
+## Bubble Gum (episode 14)
+- A big object attached to a character's face (a bubble 2.8x his radius) hides the character when drawn in
+  front. Draw it on the `behind` layer and put only a small connector (gum knob + tube at the mouth) on `front`.
+  Check: a still at the bubble's largest size shows the face.
+- `path()` and `jumpTo()` move the track clock to their end: schedule expressions, hands and voices for that
+  time first (`G.at(t).expr(...)`, then `G.t = start` and the paths), or pass `dt` to `hands`/`expr`/`vo`.
+- A character orbiting on a fan blade needs a shot framed on the whole orbit (pts at both ends) with `z` ~1.2;
+  framing on the character at the shot start leaves him cropped half a turn later.
+- A close chewing beat with one small bubble (2–4 s) was the calmest window (0.24x): make the first bubble
+  bigger or cut it shorter.

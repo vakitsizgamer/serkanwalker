@@ -16,6 +16,7 @@
 | 11 | domino-trap | Grim's DOMINO TRAP Backfired (first episode on the upgraded engine) | 34 s | 60 | videolar/Pip_ve_Grim_Domino_Trap.mp4 |
 | 12 | heat-wave | Grim STOLE Pip's Fan in a Heat Wave (2.5D set, 3D fan) | 38 s | 60 | videolar/Pip_ve_Grim_Heat_Wave.mp4 |
 | 13 | lemonade-stand | Grim SABOTAGED Pip's Lemonade Stand (street set, chick customers, MEGA machine) | 40 s | 60 | videolar/Pip_ve_Grim_Lemonade_Stand.mp4 |
+| 14 | bubble-gum | Grim STOLE ALL the Bubble Gum (candy playroom, gumball machine, 3D ceiling fan) | 38.6 s | 60 | videolar/Pip_ve_Grim_Bubble_Gum.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 
@@ -31,7 +32,7 @@ Each follows the series pattern: Grim strikes, Pip's first answer fails, both es
 6. **Leaf Pile** (autumn): Pip rakes, Grim leaf-blows it all back. Rakes vs blowers; the blower runs in reverse and Grim becomes a leaf scarecrow.
 7. **Robot Vacuum**: Grim's remote-controlled vacuum eats Pip's toys. Pip builds ramps and traps; the vacuum swallows the remote and chases Grim.
 8. **Pumpkin Night** (October): Grim keeps scaring Pip with masks. Scarier and scarier; Pip's glowing pumpkin carving scares Grim into a bucket.
-9. **Bubble Gum**: Grim steals Pip's gum and blows a huge bubble. Pip pops it with a pin on a pole; the gum sticks Grim to the ceiling fan.
+9. ~~**Bubble Gum**~~ (made: episode 14): Grim steals Pip's gum and blows a huge bubble. Pip pops it with a pin on a pole; the gum sticks Grim to the ceiling fan.
 10. **Snack Vending Machine**: Grim jams the machine so Pip's snack hangs on the edge. Shaking, tilting, a magnet; Grim ends up stuck inside behind the glass.
 
-Next suggested: **Bubble Gum** or **Robot Vacuum** (indoor, works any season); **Kite Day** for spring.
+Next suggested: **Snack Vending Machine** (indoor, works any season); **Kite Day** for spring.

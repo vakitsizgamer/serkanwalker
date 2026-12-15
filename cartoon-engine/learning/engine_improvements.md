@@ -32,3 +32,12 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
 - QA check for per-frame hand speed (> 35 px relative to the body) so hand snaps are caught without stills.
 - QA check for foreground planes covering a character.
 - A reusable "carried prop" helper (hand-anchored with pick-up/set-down blends) instead of per-episode code.
+
+## Bubble Gum (episode 14)
+- New set `engine/gum.js` (prefix `gm`): candy playroom with perspective ceiling (`gmBack`), checker floor
+  (`gmFloor`), round rugs (`gmRug`), gumball machine with removable globe (`gmMachine`, `gmGlobe`, `gmChute`,
+  `gmCrank`), gum bubble / pop / face goo / body splats / stretchy strand (`gmBubble`, `gmPop`, `gmGoo`,
+  `gmSplats`, `gmStrand`), selective-3D ceiling fan drawn in two passes so a character can pass behind and in
+  front of the hub (`gmFan(..., { front })`, `gmBladeTip`), pushpin, broom, wall switch.
+- Fan angle precomputed by integrating the speed curve; the switch-off deceleration length is solved so the
+  blade stops at a chosen angle (story.js `FAND`). Checked in stills (30.4 s, Grim stops left of the hub).

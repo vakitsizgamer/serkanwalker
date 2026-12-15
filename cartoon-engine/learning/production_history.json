@@ -188,6 +188,41 @@
       },
       "notes": "ending fixed with a last action (valve blast + Pip jump): 0.96x vs 0.16x in heat-wave. Hook dropped to 0.56x (a close shot of squeezing is small motion). Weak 14-16 s = Grim's tap serving the chick, 31-33 s = squirts while the camera holds still.",
       "user_feedback": []
+    },
+    {
+      "episode": 14,
+      "slug": "bubble-gum",
+      "title": "Grim STOLE ALL the Bubble Gum",
+      "length_s": 38.6,
+      "style": "2D characters on a 2.5D candy playroom (perspective ceiling and checker floor, parallax round window); selective 3D ceiling fan (blades projected from a real angle so Grim circles in front of and behind the hub). No blurred foreground plane (user rule).",
+      "qa": {
+        "critical": 0,
+        "major": 0,
+        "minor": 35
+      },
+      "report": {
+        "loudness_lufs": -13.6,
+        "true_peak_dbfs": -3.7,
+        "size_mb": 50.6,
+        "decode": "clean",
+        "frozen": "none",
+        "hook_energy": 1.06,
+        "ending_energy": 0.67,
+        "weakest": [
+          "2.0-4.0 s 0.24x (Pip chewing, first small bubble)",
+          "32.0-34.0 s 0.58x (bubble in Grim's face, steam)"
+        ]
+      },
+      "render": "~0.2 s per frame (c000.log), about 4 min for 2316 frames, 4 parallel",
+      "problems": [
+        "track at() going back after path()/jumpTo() (8 times): scheduled expressions before the move or used dt offsets",
+        "Grim's mega bubble hid Grim completely when drawn in front: moved it to the 'behind' layer with a gum knob/tube at the mouth in front",
+        "Grim's stuffed cheeks (sx 1.32) read as a lying blob: 1.22",
+        "spin shot too wide (Grim ~90 px): framed the whole orbit with z 1.2",
+        "impactFrame r 230 too big: 140",
+        "final wide shot was mostly empty wall: close on Pip, then a cut to a close on Grim for the last hiccup"
+      ],
+      "user_feedback": null
     }
   ]
 }
