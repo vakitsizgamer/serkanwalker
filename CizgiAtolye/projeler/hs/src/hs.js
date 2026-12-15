@@ -12,14 +12,14 @@ const DJ0=DINO,DJ1=DINO+.45,CH1=LAND-.05;       /* Dino atlar, kemirir */
 const BOT0=CAT+.15,BOT1=CAT+.7;                 /* şişe Pofi'nin kafasına düşer */
 /* ---------- mekân ---------- */
 const BED={X:40,Z:1560};                        /* ekim tarhı */
-const HAY={X:40,Z:2090,W:330,D:170,H:300};      /* arkada saman balyaları; Dino üstünde */
+const HAY={X:200,Z:2090,W:330,D:170,H:300};      /* arkada saman balyaları; Dino üstünde */
 const CRATE={X:-430,Z:2300,H:400};              /* kasa yığını; Mırmır üstünde */
-const FSTEP={X:135,Z:2060,Y:300};
-const SPOT={P:[-670,1600],T:[-210,1680],B:[430,1700],N:[HAY.X-40,HAY.Z-20],D:[FSTEP.X,FSTEP.Z]};
+const FSTEP={X:205,Z:2060,Y:300};
+const SPOT={P:[-670,1600],T:[-210,1680],B:[525,1700],N:[HAY.X-170,HAY.Z-20],D:[FSTEP.X,FSTEP.Z]};
 function carH(t){if(t<CAR)return 0;if(t<CARUP)return CARH*back(ramp(t,CAR,CARUP))/1.0;if(t<DJ1)return CARH;if(t<CH1){const u=ramp(t,DJ1,CH1);return CARH*(1-u)-Math.abs(Math.sin(u*40))*8}return 0}
 const RET0=S('P2')+1.2,RET1=RET0+1.2,HOP1=RET1+.4,GONE=RET1+2.2;
 function melon(t){/* karpuz: [X,Z,r,rot] */if(t<MEL||t>GONE)return null;const r=150*back(clamp((t-MEL)/.4));
- const A=[BED.X,BED.Z],B_=[420,2030],C=[1700,2060],Dd=[300,2000],Ee=[-1600,2060];let X=A[0],Z=A[1];
+ const A=[BED.X,BED.Z],B_=[420,2030],C=[1700,2060],Dd=[300,2000],Ee=[1700,2060];let X=A[0],Z=A[1];
  if(t>=MEL+.5&&t<MEL+1.6){const u=easeIn(ramp(t,MEL+.5,MEL+1.6));X=lerp(A[0],B_[0],u);Z=lerp(A[1],B_[1],u)}
  else if(t>=MEL+1.6&&t<RET0){const u=ramp(t,MEL+1.6,MEL+2.8);X=lerp(B_[0],C[0],u);Z=lerp(B_[1],C[1],u)}
  else if(t>=RET0&&t<RET1){const u=easeOut(ramp(t,RET0,RET1));X=lerp(C[0],Dd[0],u);Z=lerp(C[1],Dd[1],u)}
@@ -40,15 +40,17 @@ function track(k,t){let X,Z,Y=0,walk=0,vis=true;
  if(k==='B'){X=SPOT.B[0];Z=SPOT.B[1];const u=easeIO(ramp(t,.4,1.6));X=lerp(1250,SPOT.B[0],u);if(u>0&&u<1)walk=1;
   if(iS(t,'B2',0,-1.5))Y=hop(t,S('B2'),S('B2')+.4,30)}
  if(k==='N'){X=SPOT.N[0];Z=SPOT.N[1];Y=HAY.H;
-  if(t>=DJ0){const u=ramp(t,DJ0,DJ1);X=lerp(SPOT.N[0],190,easeIO(u));Z=lerp(SPOT.N[1],1560,easeIO(u));Y=lerp(HAY.H,0,u)+Math.sin(u*Math.PI)*180;if(u>=1)Y=0}
-  if(t>=CH1-.25){const u=ramp(t,CH1-.25,CH1+.3);X=lerp(190,SPOT.N[0],easeIO(u));Z=lerp(1560,SPOT.N[1],easeIO(u));Y=lerp(0,HAY.H,u)+Math.sin(u*Math.PI)*200}
+  if(t>=CAR+.6){const u=ramp(t,CAR+.6,CAR+1.1);X=lerp(SPOT.N[0],-110,easeIO(u));Z=lerp(SPOT.N[1],1520,easeIO(u));Y=lerp(HAY.H,0,u)+Math.sin(u*Math.PI)*180;if(u>=1)Y=hop(t,DJ0,DJ1,70)}
+  if(t>=CH1-.25){const u=ramp(t,CH1-.25,CH1+.3);X=lerp(-110,SPOT.N[0],easeIO(u));Z=lerp(1520,SPOT.N[1],easeIO(u));Y=lerp(0,HAY.H,u)+Math.sin(u*Math.PI)*200}
   }
  if(k==='D'){X=SPOT.D[0];Z=SPOT.D[1];const m=melon(t);
   Y=FSTEP.Y;
   if(t>=MEL+1.0&&t<RET0){const u=ramp(t,MEL+1.0,MEL+2.2);X=lerp(FSTEP.X,1800,easeIn(u));Z=lerp(FSTEP.Z,2060,u);Y=lerp(FSTEP.Y,0,clamp(u*4))+hop(t,MEL+1.0,MEL+1.3,60);walk=u<1?1:0;if(u>=1)vis=false}
   else if(t>=RET0&&t<RET1&&m){X=m[0];Z=m[1]-10;Y=m[2]*2-8}
   else if(t>=RET1&&t<HOP1){const u=ramp(t,RET1,HOP1);X=lerp(Dd_X(),FSTEP.X,u);Z=lerp(1990,FSTEP.Z,u);Y=lerp(292,FSTEP.Y,u)+Math.sin(u*Math.PI)*120}
-  if(inR(t,CAR,CAR+.5))Y+=hop(t,CAR,CAR+.5,50)}
+  const G=[295,1840];
+  if(t>=CAR&&t<LAND+.7){let u;if(t<CAR+.5){u=ramp(t,CAR,CAR+.5);X=lerp(FSTEP.X,G[0],u);Z=lerp(FSTEP.Z,G[1],u);Y=lerp(FSTEP.Y,0,u)+Math.sin(u*Math.PI)*120}
+   else if(t<LAND+.2){X=G[0];Z=G[1];Y=0}else{u=ramp(t,LAND+.2,LAND+.7);X=lerp(G[0],FSTEP.X,u);Z=lerp(G[1],FSTEP.Z,u);Y=lerp(0,FSTEP.Y,u)+Math.sin(u*Math.PI)*120}}}
  if(k==='C'){X=CRATE.X;Z=CRATE.Z-30;Y=CRATE.H}
  return {X,Y,Z,walk,vis}}
 const HGT={P:430,T:312,B:470,D:220,N:300,C:240};
@@ -58,8 +60,8 @@ const KEYS=['P','T','B','D','N','C'];
 function fr(x,zf,W,fy=1560){const d=Math.max(W*.88,700);const z=zf-d;const sF=FOC/d;const y=760;return {x,y,z,h:fy-y*sF}}
 const CAMFIX=fr(-150,1650,1650,1470);
 function camAt3(t){return {x:CAMFIX.x,y:CAMFIX.y,z:CAMFIX.z,h:CAMFIX.h}}
-const SW=[0,1080,1130],SL=[0,780,1060],SR_=[338,1080,1060];
-const CAM2=[[0,SL,0],[S('B1')-.3,SW,.5],[S('T1')-.3,SL,.5],[MEL-.1,SW,.35],[S('P2')-.3,SL,.5],[WALK1-.1,SW,.5],[LAND+.3,SL,.5],[S('B3')-.3,SW,.5]];
+const SW=[0,1130,1150],SL=[20,880,1090],SR_=[338,1080,1060];
+const CAM2=[[0,SL,0],[S('B1')-.3,SW,.5],[S('T1')-.3,SL,.5],[MEL-.1,SW,.35],[S('P2')-.3,SL,.5],[RET0-.2,SW,.5],[WALK1-.1,SW,.5],[LAND+.3,SL,.5],[S('B3')-.3,SW,.5]];
 function cam2(t){let i=0;for(let j=0;j<CAM2.length;j++)if(t>=CAM2[j][0])i=j;let v=CAM2[i][1];
  if(i>0&&t<CAM2[i][0]+CAM2[i][2]){const u=easeIO((t-CAM2[i][0])/CAM2[i][2]);const p=CAM2[i-1][1];v=v.map((x,k)=>lerp(p[k],x,u))}
  let s=1080/(v[1]-v[0]);let cx=(v[0]+v[1])/2,yc=v[2];
@@ -69,7 +71,7 @@ function cam2(t){let i=0;for(let j=0;j<CAM2.length;j++)if(t>=CAM2[j][0])i=j;let 
  return `translate(${540+Math.sin(t*83)*sh} ${yc+Math.cos(t*71)*sh*.8}) scale(${s}) translate(${-cx} -1255)`}
 function POS(t){CAM=camAt3(t);const o={_3:{}};
  for(const k of KEYS){const w=track(k,t);o._3[k]=w;let yb=w.Y;if(w.walk)yb+=Math.abs(Math.sin(t*10))*14;
-  const gY=k==='N'&&(t<DJ1||t>=CH1+.3)?HAY.H:(k==='C'?CRATE.H:(k==='T'&&t>=WALK2&&t<LAND?40+carH(t):(k==='D'?(inR(t,RET0,RET1)?w.Y:(w.Y>=FSTEP.Y-1&&!w.walk?FSTEP.Y:0)):0)));
+  const gY=k==='N'&&(t<CAR+1.1||t>=CH1+.3)?HAY.H:(k==='C'?CRATE.H:(k==='T'&&t>=WALK2&&t<LAND?40+carH(t):(k==='D'?(inR(t,RET0,RET1)?w.Y:(w.Y>=FSTEP.Y-1&&!w.walk?FSTEP.Y:0)):0)));
   const p=P3(w.X,yb,w.Z),g=P3(w.X,gY,w.Z);o[k]={b:[p[0],p[1]],x:p[0],y:p[1],s:p[2],gy:g[1],vis:w.vis&&w.Z-CAM.z>200,air:w.Y>gY+5,walk:w.walk}}
  return o}
 function wp(X,Y,Z){const p=P3(X,Y,Z);return [p[0],p[1]]}
@@ -244,8 +246,8 @@ function overlay(t,o){let h='',w='';
  w+=word(bd[0]+20,bd[1]-260,'BOİNG!',(t-TOM0)/.6,'#FFE14D',-8,70);
  if(o.P.vis){const f=o.P;w+=word(f.x+60*f.s,f.y-470*f.s,'ŞAP!',(t-TOMHIT)/.7,'#E8413C',8,80)}
  w+=word(bd[0],bd[1]-330,'POF!',(t-MEL)/.7,'#3DD66B',6,90);
- if(inR(t,CAR,CAR+1.4))w+=word(bd[0]+160,bd[1]-500,'GÜM GÜM!',(t-CAR)/1.4,'#FF8A2A',Math.sin(t*30)*4,74);
- if(inR(t,DJ1,CH1)){const n=Math.floor((t-DJ1)*3);if(n%2===0){const p=wp(BED.X+200,240,BED.Z-60);w+=word(p[0],p[1]-((t-DJ1)*3%1)*40,'KITIR!',((t-DJ1)*3%1),'#FFFFFF',-6,54)}}
+ if(inR(t,CAR,CAR+1.4))w+=word(bd[0]-260,bd[1]-470,'GÜM GÜM!',(t-CAR)/1.4,'#FF8A2A',Math.sin(t*30)*4,74);
+ if(inR(t,DJ1,CH1)){const n=Math.floor((t-DJ1)*3);if(n%2===0){const p=wp(BED.X-250,260,BED.Z-60);w+=word(p[0],p[1]-((t-DJ1)*3%1)*40,'KITIR!',((t-DJ1)*3%1),'#FFFFFF',-6,54)}}
  if(o.P.vis)w+=word(headTop(o,'P')[0],headTop(o,'P')[1]-60,'TONK!',(t-BOT1)/.6,'#FFFFFF',-6,66);
  if(t>=BOT1&&t<BOT1+1.1&&o.C.vis)w+=word(o.C.x+30,o.C.y-260*o.C.s,'MİYAV!',(t-BOT1)/1.1,'#FFFFFF',6,64);
  h+=`<g transform="${cam2(t)}">${w}</g>`;
