@@ -96,13 +96,28 @@ function human(o,t=0){const s=o.s||1,f=o.face||0,sk=o.skin||'#F2C29B',sh=o.shirt
  if(o.kind==='pilot')h+=`<path d="M0 -450 L0 -190" stroke="#C9CED8" stroke-width="6"/><rect x="34" y="-410" width="44" height="30" rx="5" fill="#FFD23F" stroke="${INK}" stroke-width="4"/>`;
  if(o.kind==='vest')h+=`<path d="M-108 -380 C-100 -430 -60 -448 -30 -450 L-20 -190 L-108 -200Z M108 -380 C100 -430 60 -448 30 -450 L20 -190 L108 -200Z" fill="${o.vestC||'#5A3A22'}" stroke="${INK}" stroke-width="6"/>`;
  if(o.kind==='tourist')h+=`<path d="M-70 -445 L60 -200" stroke="#3A3F52" stroke-width="7"/>`;
- /* kollar */
- const arm=(side,ang,bend)=>{const sx=side*96,sy=-415+breathe*.3;const a=(ang)*Math.PI/180;const L1=120,L2=115;
-  const ex=sx+side*Math.sin(a)*L1*.35+Math.sin(a)*L1*side*0,ey=sy+Math.cos(a)*L1;
-  const e2=[sx+side*Math.sin(a)*L1,sy+Math.cos(a)*L1];const b2=a+(bend||0)*Math.PI/180;const hx=e2[0]+side*Math.sin(b2)*L2,hy=e2[1]+Math.cos(b2)*L2;
-  return {d:`M${sx} ${sy} L${f1(e2[0])} ${f1(e2[1])} L${f1(hx)} ${f1(hy)}`,hx,hy}};
- const A=[arm(-1,o.aL||8,o.bL||0),arm(1,o.aR||8,o.bR||0)];
- const armS=a=>`<path d="${a.d}" fill="none" stroke="${INK}" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/><path d="${a.d}" fill="none" stroke="${sh}" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${f1(a.hx)}" cy="${f1(a.hy)}" r="27" fill="${sk}" stroke="${INK}" stroke-width="7"/>`;
+ /* kollar: omuz -> dirsek -> el, yumuşak eğri; hareket türü (act) zamana bağlı */
+ const sd=o.seed||0;let aL=o.aL==null?8:o.aL,bL=o.bL||0,aR=o.aR==null?8:o.aR,bR=o.bR||0;
+ const ac=o.act;const w2=(f,p=0)=>Math.sin(t*f+sd*1.7+p);
+ if(ac==='photo'){const ph=((t+sd*1.3)%6)/6;const up=ph<.55;aL=up?150:10;bL=up?103:10;aR=up?150:12;bR=up?103:14}
+ if(ac==='wave'){aR=150+w2(7)*12;bR=25+w2(7,1)*20}
+ if(ac==='cheer'){aL=155+w2(9)*10;bL=15;aR=155+w2(9,1.5)*10;bR=15}
+ if(ac==='clap'){aL=30;aR=30;bL=bR=226+w2(13)*12}
+ if(ac==='talk'){aR=26+w2(2.1)*12;bR=190+w2(3.2)*40;aL=10+w2(1.3)*4}
+ if(ac==='drink'){const ph=((t+sd)%5)/5;aR=ph<.3?150:30;bR=ph<.3?100:228;aL=12}
+ if(ac==='pour'){aL=30;bL=228;aR=50+w2(1.6)*8;bR=30+w2(1.6,1)*25}
+ if(ac==='knead'){aL=aR=16;bL=-55+w2(6)*18;bR=-55+w2(6,Math.PI)*18}
+ if(ac==='pull'){aL=40+w2(3)*6;aR=44+w2(3,1)*6;bL=bR=-20}
+ if(ac==='carry'){aL=aR=165;bL=bR=28}
+ if(ac==='point'){aR=100;bR=4}
+ if(ac==='hold'){aR=30;bR=228}
+ const arm=(side,ang,bend)=>{const sx=side*96,sy=-415+breathe*.3;bend=clamp(bend,-90,260);
+  const a=ang*Math.PI/180,b2=(ang+bend)*Math.PI/180,L1=118,L2=112;
+  const ex=sx+side*Math.sin(a)*L1,ey=sy+Math.cos(a)*L1,hx=ex+side*Math.sin(b2)*L2,hy=ey+Math.cos(b2)*L2;
+  const cx=2*ex-(sx+hx)/2,cy=2*ey-(sy+hy)/2;const qx=lerp(cx,ex,.45),qy=lerp(cy,ey,.45);
+  return {d:`M${sx} ${sy} Q${f1(qx)} ${f1(qy)} ${f1(hx)} ${f1(hy)}`,hx,hy}};
+ const A=[arm(-1,aL,bL),arm(1,aR,bR)];
+ const armS=a=>`<path d="${a.d}" fill="none" stroke="${INK}" stroke-width="54" stroke-linecap="round"/><path d="${a.d}" fill="none" stroke="${shade(sh,-.05)}" stroke-width="40" stroke-linecap="round"/><path d="${a.d}" fill="none" stroke="#FFF" stroke-width="8" stroke-linecap="round" opacity=".18" transform="translate(-6 -4)"/><circle cx="${f1(a.hx)}" cy="${f1(a.hy)}" r="27" fill="${sk}" stroke="${INK}" stroke-width="7"/>`;
  h+=armS(A[0]);
  /* kafa */
  const hx0=f*14,hy0=-560+breathe*.5;
@@ -126,7 +141,7 @@ function human(o,t=0){const s=o.s||1,f=o.face||0,sk=o.skin||'#F2C29B',sh=o.shirt
  h+=`<ellipse cx="${ex+f*12}" cy="${ey+30}" rx="13" ry="11" fill="${shade(sk,-.12)}" stroke="${INK}" stroke-width="4"/>`;
  h+=`<circle cx="${ex-56}" cy="${ey+38}" r="14" fill="#FF8FA3" opacity=".45"/><circle cx="${ex+56}" cy="${ey+38}" r="14" fill="#FF8FA3" opacity=".45"/>`;
  if(o.mustache)h+=`<path d="M${ex-44+f*10} ${ey+54} Q${ex-20} ${ey+36} ${ex+f*10} ${ey+48} Q${ex+20} ${ey+36} ${ex+44+f*10} ${ey+54} Q${ex+20} ${ey+60} ${ex+f*10} ${ey+54} Q${ex-20} ${ey+60} ${ex-44+f*10} ${ey+54}Z" fill="${o.mustC||hc}" stroke="${INK}" stroke-width="4"/>`;
- const m=o.mouth||'smile',my=ey+(o.mustache?66:58),mx=ex+f*12;
+ const m=o.act==='talk'&&!o.mouth?(Math.sin(t*9+sd)>.2?'o':'smile'):(o.act==='cheer'&&!o.mouth?'laugh':(o.mouth||'smile')),my=ey+(o.mustache?66:58),mx=ex+f*12;
  if(m==='smile')h+=`<path d="M${mx-20} ${my} Q${mx} ${my+16} ${mx+20} ${my}" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
  if(m==='o')h+=`<ellipse cx="${mx}" cy="${my+6}" rx="13" ry="17" fill="#7A2230" stroke="${INK}" stroke-width="5"/>`;
  if(m==='laugh')h+=`<path d="M${mx-26} ${my-2} Q${mx} ${my+40} ${mx+26} ${my-2}Z" fill="#7A2230" stroke="${INK}" stroke-width="5"/><path d="M${mx-16} ${my+14} Q${mx} ${my+26} ${mx+16} ${my+14}" fill="#FF8FA3"/>`;
@@ -136,7 +151,7 @@ function human(o,t=0){const s=o.s||1,f=o.face||0,sk=o.skin||'#F2C29B',sh=o.shirt
  const hr=[A[1].hx,A[1].hy],hl=[A[0].hx,A[0].hy];
  if(o.prop==='tray')h+=`<g transform="translate(${f1(hr[0])} ${f1(hr[1]-24)})"><ellipse rx="70" ry="14" fill="#D8D8E0" stroke="${INK}" stroke-width="5"/>${[-40,0,40].map(x=>`<path d="M${x-11} -12 Q${x-15} -40 ${x-9} -48 L${x+9} -48 Q${x+15} -40 ${x+11} -12Z" fill="#C0392B" stroke="${INK}" stroke-width="3" opacity=".9"/><rect x="${x-14}" y="-14" width="28" height="6" rx="3" fill="#E8EEF2" stroke="${INK}" stroke-width="2"/>`).join('')}</g>`;
  if(o.prop==='tea')h+=`<g transform="translate(${f1(hr[0])} ${f1(hr[1]-20)})"><path d="M-12 18 Q-17 -12 -10 -22 L10 -22 Q17 -12 12 18Z" fill="#B03020" stroke="${INK}" stroke-width="4"/><path d="M-8 -16 L8 -16" stroke="#FFF" stroke-width="3" opacity=".6"/><ellipse cy="22" rx="20" ry="5" fill="#E8EEF2" stroke="${INK}" stroke-width="3"/></g>`;
- if(o.prop==='camera')h+=`<g transform="translate(${f1(hr[0]-10)} ${f1(hr[1]-30)})"><rect x="-44" y="-28" width="88" height="58" rx="10" fill="#3A3F52" stroke="${INK}" stroke-width="5"/><circle r="20" fill="#1B1B1F" stroke="#8C99A6" stroke-width="5"/><circle cx="-6" cy="-6" r="5" fill="#FFF" opacity=".6"/>${o.flash?`<circle cx="30" cy="-22" r="${40*o.flash}" fill="#FFFFFF" opacity="${o.flash}"/>`:''}</g>`;
+ if(o.prop==='camera')h+=`<g transform="translate(${f1(hr[0]-10)} ${f1(hr[1]-30)})"><rect x="-44" y="-28" width="88" height="58" rx="10" fill="#3A3F52" stroke="${INK}" stroke-width="5"/><circle r="20" fill="#1B1B1F" stroke="#8C99A6" stroke-width="5"/><circle cx="-6" cy="-6" r="5" fill="#FFF" opacity=".6"/>${(o.act==='photo'&&((t+sd*1.3)%6)/6>.4&&((t+sd*1.3)%6)/6<.45)?`<circle cx="30" cy="-22" r="40" fill="#FFFFFF" opacity=".9"/>`:''}${o.flash?`<circle cx="30" cy="-22" r="${40*o.flash}" fill="#FFFFFF" opacity="${o.flash}"/>`:''}</g>`;
  if(o.prop==='rope')h+=``;
  if(o.prop==='bread')h+=`<g transform="translate(${f1(hr[0])} ${f1(hr[1]-10)})"><ellipse rx="70" ry="22" fill="#E8B26A" stroke="${INK}" stroke-width="5"/><path d="M-40 -6 Q-30 -14 -20 -6 M-6 -8 Q4 -16 14 -8 M24 -6 Q34 -14 44 -6" stroke="#A86E3C" stroke-width="4" fill="none"/></g>`;
  if(o.prop==='reins')h+=``;

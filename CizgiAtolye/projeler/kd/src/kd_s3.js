@@ -12,7 +12,7 @@ function fieldBackPlain(t){let h=`<rect x="-200" y="-200" width="2320" height="8
  for(const [X,Z,H,W,sd] of [[-2300,3300,1500,620,11],[-1500,4200,2000,760,12],[-3000,4800,1700,700,13],[1700,3500,1400,600,14],[2500,4500,2100,820,15],[900,5600,1500,600,16],[-600,6200,1800,700,17],[3300,3200,1200,520,18]]){const p=P3(X,0,Z);h+=chimney(p[0],p[1],H*p[2],W*p[2],sd)}
  /* çoban + koyunlar */
  const cx=2600-((t-HOLE)*40),p=P3(cx,0,5200);for(let i=0;i<6;i++){const q=P3(cx-200-i*160,0,5100+(i%2)*200);h+=`<g transform="translate(${f1(q[0])} ${f1(q[1])}) scale(${q[2].toFixed(3)})">${blob(0,-90,[[0,0,70],[-50,10,50],[50,10,50],[0,-30,50]],'#F4F0E6',5)}<circle cx="-80" cy="-80" r="34" fill="#3A3030" stroke="${INK}" stroke-width="5"/><rect x="-40" y="-40" width="16" height="40" fill="${INK}"/><rect x="24" y="-40" width="16" height="40" fill="${INK}"/></g>`}
- h+=human({x:p[0],y:p[1],s:p[2]*1.05,kind:'vest',hair:'cap',shirt:'#8A6A4A',pants:'#4A3A2A',vestC:'#5A3A22',mustache:true,walk:t*7,flip:true,face:-.4,aR:160,bR:-20,seed:12},t);
+ h+=human({x:p[0],y:p[1],s:p[2]*1.05,kind:'vest',hair:'cap',shirt:'#8A6A4A',pants:'#4A3A2A',vestC:'#5A3A22',mustache:true,walk:t*7,flip:true,face:-.4,act:'point',seed:12},t);
  return h}
 TRACK.HOLE=function(k,t){if(k==='B'){let X,Y,Z;const K=[[HOLE,-1700,1900,700],[HOLE+1.4,-420,1900,0]];[X,Z,Y]=kf(t,K);let fly=t<HOLE+1.4;
   if(t>DJMP+.8){const u=ramp(t,DJMP+.8,DJMP+1.5);X=lerp(-420,HOLEP.X,u);Z=lerp(1900,HOLEP.Z,u);Y=Math.sin(u*Math.PI)*260-u*u*400;fly=1}return {X,Y,Z,fly,vis:Y>-250,noSh:fly}}

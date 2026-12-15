@@ -25,7 +25,7 @@ function nextSpk(t,not){for(const l of L)if(l.s>t&&l.who!==not)return l.who;retu
 function cam2v(t){const sc=scn(t);const SH=SHOTS[sc]||[[0,{cx:960,cy:540,s:1},0]];let i=0;for(let j=0;j<SH.length;j++)if(t>=SH[j][0])i=j;let v=SH[i][1];
  if(i>0&&t<SH[i][0]+SH[i][2]){const u=easeIO((t-SH[i][0])/SH[i][2]);const p=SH[i-1][1];v={cx:lerp(p.cx,v.cx,u),cy:lerp(p.cy,v.cy,u),s:lerp(p.s,v.s,u)}}
  return v}
-function cam2(t){const v=cam2v(t);let s=v.s;for(const a of PUNCH){const k=clamp(1-Math.abs(t-a-.05)/.18);s*=1+.03*k}
+function cam2(t){const v=cam2v(t);let s=v.s*transZoom(t);for(const a of PUNCH){const k=clamp(1-Math.abs(t-a-.05)/.18);s*=1+.03*k}
  let cx=v.cx,cy=v.cy;if(!FREECAM[scn(t)]){const hw=960/s,hh=540/s;cx=clamp(cx,hw,1920-hw);cy=clamp(cy,hh,1080-hh)}
  let sh=0;for(const [a,amp,d] of SHAKES)if(inR(t,a,a+d))sh=Math.max(sh,amp*(1-ramp(t,a,a+d)));
  return `translate(${960+Math.sin(t*83)*sh} ${540+Math.cos(t*71)*sh*.8}) scale(${s}) translate(${-cx} ${-cy})`}
@@ -103,12 +103,12 @@ function NS_(t,o){const f=o.N;const s=f.s*BASE.N;const tg=faceOf(o,lookFor('N',t
 const ACTP={},ACTT={},ACTD={},ACTC={},ACTB={},ACTN={},LOOKS={},TRACK={},SHOTS={},FREECAM={},BACKS={},ITEMS={},FXS={};
 const PUNCH=[],SHAKES=[];
 /* ---------- geçiş katmanı ---------- */
-function transSVG(t){let h='';for(const [nm,t0] of SCN){if(!t0)continue;const ty=TRANS[nm];const d=t-t0;if(d<-.45||d>.45)continue;
- const k=1-Math.abs(d)/.45;/* 1 = tam kapalı (sınırda) */
- if(ty==='cloud'){const u=d<0?(d+.45)/.45:1+d/.45;/* 0..2 */let g='';for(let i=0;i<9;i++){const y=60+i*125,x=lerp(2600,-700,u/2)+((i%3)-1)*180;g+=`<g transform="translate(${x} ${y}) scale(${3.6+(i%2)*.8})">${blob(0,0,[[0,0,60],[-62,14,42],[64,12,46],[22,-30,46],[-28,-22,38],[110,20,40],[-110,22,40]],'#FFFFFF',3)}</g>`}h+=g;
-  if(k>.75)h+=`<rect width="1920" height="1080" fill="#FFFFFF" opacity="${(k-.75)/.25}"/>`}
- if(ty==='iris'){const r=d<0?lerp(1200,0,easeIn((d+.45)/.45)):lerp(0,1200,easeOut(d/.45));h+=`<path d="M0 0 H1920 V1080 H0Z M${960-r} 540 a${r} ${r} 0 1 0 ${2*r} 0 a${r} ${r} 0 1 0 ${-2*r} 0Z" fill="#000" fill-rule="evenodd"/>`}
- if(ty==='dark')h+=`<rect width="1920" height="1080" fill="#000" opacity="${easeIO(k)}"/>`;
- if(ty==='flash')h+=`<rect width="1920" height="1080" fill="#FFF8E0" opacity="${easeIO(k)}"/>`;
- if(ty==='whip'){const u=d<0?(d+.45)/.45:1+d/.45;let g='';for(let i=0;i<30;i++){const y=hsh(i*3.1)*1080;g+=`<rect x="0" y="${y}" width="1920" height="${8+hsh(i)*30}" fill="#3A2618" opacity="${.6*k}"/>`}h+=`<rect width="1920" height="1080" fill="#2A1A10" opacity="${k}"/>`+g}}
+/* geçiş: silme/perde yok. Çıkan sahne odağa doğru yakınlaşır, sınırda yumuşak bir renk dalışı (mağarada koyu, açık havada sıcak beyaz), giren sahne yakından açılır */
+const TRW=.5,TRDIP=.28;
+function trDark(nm){return /^(HOLE|UG|UGK|TUN|UG2|CHASE|NARROW)$/.test(nm)}
+function transZoom(t){let m=1;for(const [nm,t0] of SCN){if(!t0)continue;const d=t-t0;if(d<-TRW||d>TRW)continue;
+  m*=d<0?1+.14*easeIn((d+TRW)/TRW):1+.14*(1-easeOut(d/TRW))}return m}
+function transSVG(t){let h='';for(let i=1;i<SCN.length;i++){const [nm,t0]=SCN[i];const d=t-t0;if(d<-TRDIP||d>TRDIP)continue;
+ const k=easeIO(1-Math.abs(d)/TRDIP);const dark=trDark(nm)||trDark(SCN[i-1][0]);
+ h+=`<rect width="1920" height="1080" fill="${dark?'#140C08':'#FFF4E2'}" opacity="${k.toFixed(3)}"/>`}
  return h}

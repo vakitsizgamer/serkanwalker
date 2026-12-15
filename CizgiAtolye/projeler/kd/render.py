@@ -20,7 +20,7 @@ async def shot(out,ts):
         br,pg,errs=await page(p);ims=[]
         for t in ts:
             await pg.evaluate(f"render({t})");b=await pg.screenshot(type='jpeg',quality=80)
-            im=Image.open(io.BytesIO(b)).resize((270,480) if VH>VW else (480,270));d=ImageDraw.Draw(im);d.rectangle([0,0,44,16],fill='black');d.text((2,2),str(t),fill='yellow');ims.append(im)
+            im=Image.open(io.BytesIO(b)).resize((270,480) if VH>VW else ((960,540) if os.environ.get("BIG") else (480,270)));d=ImageDraw.Draw(im);d.rectangle([0,0,44,16],fill='black');d.text((2,2),str(t),fill='yellow');ims.append(im)
         print('hatalar:',errs[:5]);await br.close()
     c=min(6,len(ims));r=(len(ims)+c-1)//c;cw,chh=ims[0].size;G=Image.new('RGB',(cw*c,chh*r))
     for i,im in enumerate(ims):G.paste(im,((i%c)*cw,(i//c)*chh))

@@ -29,17 +29,17 @@ function fieldHumans(t,sunset){const r=[];const add=(X,Z,o)=>{const p=P3(X,0,Z);
  /* pilot: sepetin yanında -> çaycıya gider */
  if(!sunset){let X=800,Z=1950,walk=null,face=-.4,flip=true,aR=10,bR=0,prop='',mouth='smile',aL=10;
   if(t>PILOTGO){const u=ramp(t,PILOTGO,PILOTGO+3.4);X=lerp(800,1260,easeIO(u));Z=lerp(1950,2480,easeIO(u));if(u<1){walk=t*9;flip=false;face=.4}else{face=.5;flip=false}}
-  if(t>PILOTGO+3.6){prop='tea';aR=150;bR=-100}
-  if(t>LIFT+.3){face=-.6;flip=true;mouth='o';aL=150;prop='tea';aR=170;bR=-40}
-  add(X,Z,{kind:'pilot',hair:'pilotcap',shirt:'#1F3A6E',pants:'#2A3550',mustache:true,face,flip,walk,aR,bR,aL,prop,mouth,seed:1,look:[flip?-1:1,0]});
-  add(1520,2540,{kind:'vest',hair:'short',shirt:'#FFFFFF',pants:'#3A3F52',vestC:'#7A2230',mustache:true,prop:'tray',aR:120,bR:-70,face:-.5,flip:true,seed:2,mouth:t>LIFT+.5?'o':'smile'});}
- else{add(1300,2500,{kind:'pilot',hair:'pilotcap',shirt:'#1F3A6E',pants:'#2A3550',mustache:true,prop:'tea',aR:150,bR:-100,face:-.5,flip:true,seed:1,mouth:t>EV.FIN+1?'o':'smile'})}
+  let act=null;if(t>PILOTGO+3.6){prop='tea';act='drink'}
+  if(t>LIFT+.3){face=-.6;flip=true;mouth='o';prop='tea';act='point'}
+  add(X,Z,{kind:'pilot',hair:'pilotcap',shirt:'#1F3A6E',pants:'#2A3550',mustache:true,face,flip,walk,aR,bR,aL,act,prop,mouth,seed:1,look:[flip?-1:1,0]});
+  add(1520,2540,{kind:'vest',hair:'short',shirt:'#FFFFFF',pants:'#3A3F52',vestC:'#7A2230',mustache:true,prop:'tray',act:'hold',face:-.5,flip:true,seed:2,mouth:t>LIFT+.5?'o':'smile'});}
+ else{add(1300,2500,{kind:'pilot',hair:'pilotcap',shirt:'#1F3A6E',pants:'#2A3550',mustache:true,prop:'tea',act:'drink',face:-.5,flip:true,seed:1,mouth:t>EV.FIN+1?'o':'smile'})}
  /* turistler */
  const fl=(a)=>{let f=0;for(const q of a){const k=(t-q)/.25;if(k>0&&k<1)f=1-k}return f};
- add(-2550,3500,{kind:'tourist',hair:'sunhat',shirt:'#FF8FA3',pants:'#E8EEF2',prop:'camera',aR:160,bR:-120,face:.4,skin:'#F6D0B0',hairC:'#7A4A22',flash:fl([6,19,LIFT+.4,BFLY+.6]),seed:3,mouth:t>LIFT?'o':'smile'});
- add(-2250,3650,{kind:'tourist',hair:'short',shirt:'#3DB84A',pants:'#C9925E',prop:'camera',aR:150,bR:-110,face:.5,hairC:'#E8C060',skin:'#F8DCC4',flash:fl([11,33,PGRAB+.5]),seed:4});
- add(-1500,3900,{kind:'vest',hair:'cap',shirt:'#E8EEF2',pants:'#3A3F52',vestC:'#E8413C',aR:170,bR:-20,aL:160,face:.2,seed:5,mustache:true});
- add(2100,4300,{hair:'scarf',hairC:'#1F3A6E',dress:true,shirt:'#FF8A2A',pants:'#5A3A6E',aR:40,face:-.2,seed:6});
+ add(-2550,3500,{kind:'tourist',hair:'sunhat',shirt:'#FF8FA3',pants:'#E8EEF2',prop:'camera',act:'photo',face:.4,skin:'#F6D0B0',hairC:'#7A4A22',flash:fl([6,19,LIFT+.4,BFLY+.6]),seed:3,mouth:t>LIFT?'o':'smile'});
+ add(-2250,3650,{kind:'tourist',hair:'short',shirt:'#3DB84A',pants:'#C9925E',prop:'camera',act:'photo',face:.5,hairC:'#E8C060',skin:'#F8DCC4',flash:fl([11,33,PGRAB+.5]),seed:4});
+ add(-1500,3900,{kind:'vest',hair:'cap',shirt:'#E8EEF2',pants:'#3A3F52',vestC:'#E8413C',act:t>LIFT?'cheer':'talk',face:.2,seed:5,mustache:true});
+ add(2100,4300,{hair:'scarf',hairC:'#1F3A6E',dress:true,shirt:'#FF8A2A',pants:'#5A3A6E',act:'wave',face:-.2,seed:6});
  return r}
 function fieldItems(t,o,sunset){const r=[];const ly=sunset?0:LIFTY(t);
  /* bizim balon */
@@ -53,8 +53,8 @@ function fieldItems(t,o,sunset){const r=[];const ly=sunset?0:LIFTY(t);
    if(t<UNTIE+.8){r.push([.9,''])}
    r.push([P3(1080,0,2050)[2],bill(1080,0,2050,`<rect x="-14" y="-90" width="28" height="100" rx="5" fill="#8A5A30" stroke="${INK}" stroke-width="6"/>`)])}}
  else{/* final: küp-balon yerde, sönük */
-  const p=P3(FPOT.X,0,FPOT.Z);r.push([p[2],`<g transform="translate(${f1(p[0])} ${f1(p[1])}) scale(${(p[2]*1.6).toFixed(4)})">${potSVG('kup',1,'#C2693E')}</g>`]);
-  r.push([p[2]-.01,`<g transform="translate(${f1(p[0]+260*p[2])} ${f1(p[1])}) scale(${(p[2]).toFixed(4)})"><path d="M-260 0 C-240 -120 120 -160 260 -40 C280 -10 200 0 -260 0Z" fill="#E8413C" stroke="${INK}" stroke-width="8"/><path d="M-200 -30 C-120 -90 60 -110 180 -50" stroke="#FFD23F" stroke-width="26" fill="none"/></g>`]);
+  const p=P3(FPOT.X,0,FPOT.Z);{const tk=`translate(${f1(p[0])} ${f1(p[1])}) scale(${(p[2]*1.6).toFixed(4)})`;r.push([p[2]-.008,`<g transform="${tk}">${flyPot(false)}</g>`],[p[2],`<g transform="${tk}">${flyPot(true)}</g>`])}
+  r.push([p[2]-.01,`<g transform="translate(${f1(p[0]+700*p[2])} ${f1(p[1])}) scale(${(p[2]*1.3).toFixed(4)})"><path d="M-260 0 C-240 -120 120 -160 260 -40 C280 -10 200 0 -260 0Z" fill="#E8413C" stroke="${INK}" stroke-width="8"/><path d="M-200 -30 C-120 -90 60 -110 180 -50" stroke="#FFD23F" stroke-width="26" fill="none"/></g>`]);
   /* yere inmiş diğer balonlar */
   for(const [X,Z,c] of [[-1900,3600,['#3B7FE0','#FFFFFF']],[2200,4200,['#3DB84A','#FFD23F']]])r.push([P3(X,0,Z)[2],balWorld(X,0,Z,1.3,{R:300,cols:[c[0],c[1],null],deflate:.55,flame:0},t)]);
   for(const hz of HORSES(t))r.push(hz)}
@@ -128,7 +128,7 @@ function HORSES(t){const r=[];const X=horseX(t);const gal=t>GALLOP||inR(t,HORSE,
  const p2=P3(X+700,0,2250);r.push([p2[2],horseSVG({x:p2[0],y:p2[1],s:p2[2]*.95,col:'#E8E0D0',gallop:gal,dir:t>GALLOP?1:-1},t)]);
  /* rehber */
  const gx=t<GALLOP?X+260:lerp(X+260,X-200,ramp(t,GALLOP,GALLOP+.5));const p3=P3(t<GALLOP?X+350:1300+Math.max(0,t-GALLOP-.6)*500,0,2120);
- r.push([p3[2],human({x:p3[0],y:p3[1],s:p3[2]*1.05,kind:'vest',hair:'cap',shirt:'#FFFFFF',pants:'#3A3F52',vestC:'#2E6FB0',mustache:true,face:t<GALLOP?-.5:.5,flip:t<GALLOP,walk:(inR(t,HORSE,HORSE+2.2)||t>GALLOP+.6)?t*10:null,aR:t>GALLOP?160:20,mouth:t>GALLOP?'o':'smile',seed:9},t)]);return r}
+ r.push([p3[2],human({x:p3[0],y:p3[1],s:p3[2]*1.05,kind:'vest',hair:'cap',shirt:'#FFFFFF',pants:'#3A3F52',vestC:'#2E6FB0',mustache:true,face:t<GALLOP?-.5:.5,flip:t<GALLOP,walk:(inR(t,HORSE,HORSE+2.2)||t>GALLOP+.6)?t*10:null,act:t>GALLOP?'wave':null,mouth:t>GALLOP?'o':'smile',seed:9},t)]);return r}
 TRACK.FIN=function(k,t){const t0=FIN;
  if(k==='P'){let X=-380,Z=1650,Y=0,walk=0,dir=0,run=0;const K=[[t0,FPOT.X-80,FPOT.Z],[t0+1.2,-380,1650]];[X,Z]=kf(t,K);Y=t<t0+1.2?arcY(t,t0,t0+1.2,300):0;
   if(t>E('T69')+.3){const K2=[[E('T69')+.3,-380,1650],[GALLOP-.1,horseX(GALLOP)-420,1960]];[X,Z]=kf(t,K2);if(moving(t,K2)){walk=1;run=1;dir=1}}
@@ -137,7 +137,7 @@ TRACK.FIN=function(k,t){const t0=FIN;
   if(t>TJUMPH){const u=ramp(t,TJUMPH,TJUMPH+.7);const hx=horseX(t);X=lerp(-20,hx,easeIO(u));Z=lerp(1650,1975,u);Y=Math.sin(u*Math.PI)*380+u*330;if(u>=1){X=hx-20;Y=330+(t>GALLOP?Math.abs(Math.sin(t*16))*30:0)}}
   return {X,Y,Z,noSh:t>TJUMPH,gY:t>TJUMPH+.7?330:0}}
  if(k==='D'){let X=260,Z=1600;const K=[[t0+.5,FPOT.X+80,FPOT.Z],[t0+1.6,260,1600]];[X,Z]=kf(t,K);let Y=t<t0+1.6?arcY(t,t0+.5,t0+1.6,300):0;if(t>GALLOP+.2){const K2=[[GALLOP+.2,260,1600],[GALLOP+2.8,2200,1800]];[X,Z]=kf(t,K2);return {X,Y:0,Z,walk:1,run:1,dir:1}}return {X,Y,Z}}
- if(k==='C')return {X:FPOT.X,Y:300*1.6*.7,Z:FPOT.Z-10,gY:300*1.6*.7};
+ if(k==='C')return {X:FPOT.X+300,Y:345*1.6-6,Z:FPOT.Z-14,gY:345*1.6-6};
  if(k==='B'){const K=[[t0+.2,FPOT.X+150,FPOT.Z],[t0+1.6,-760,1760]];const [X,Z]=kf(t,K);return {X,Y:t<t0+1.6?arcY(t,t0+.2,t0+1.6,500):0,Z,fly:t<t0+1.6}}
  if(k==='N'){const K=[[t0+.7,FPOT.X+100,FPOT.Z],[t0+1.9,-1020,1700]];const [X,Z]=kf(t,K);return {X,Y:t<t0+1.9?arcY(t,t0+.7,t0+1.9,350):0,Z}}};
 TGT.HORSE=o=>wp(horseX(TNOW),420,1980);TGT.POT=o=>wp(FPOT.X,450,FPOT.Z);

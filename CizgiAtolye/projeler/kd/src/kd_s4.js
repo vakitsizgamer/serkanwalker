@@ -69,12 +69,16 @@ PUNCH.push(SPLAT,DJUMP+.5,CLAY,DSHAKE);SHAKES.push([DJUMP+.5,6,.3]);
 function vilBack(t){let h=villageBack(t,false);h+=caveDoor();h+=potRack(-200,3300,t)+potRack(900,3400,t);
  /* tandır başında ekmek yapan teyze + koşan çocuklar */
  {const p=P3(1500,0,3000);h+=`<g transform="translate(${f1(p[0])} ${f1(p[1])}) scale(${p[2].toFixed(3)})"><path d="M-130 0 C-140 -140 140 -140 130 0Z" fill="${lg('#D9A87A','#9A6A3A')}" stroke="${INK}" stroke-width="7"/><ellipse cy="-110" rx="70" ry="16" fill="#2A1A10"/><path d="M-20 -130 q10 -40 0 -80 q-10 -30 0 -60" stroke="#E8E2D8" stroke-width="10" fill="none" opacity=".5"/></g>`;
-  const q=P3(1250,0,3000);h+=human({x:q[0],y:q[1],s:q[2]*1.1,kind:'vest',hair:'scarf',dress:'#B03A2E',shirt:'#E8B23A',vestC:'#1F3A6E',face:.4,aR:-40+Math.sin(t*5)*30,prop:'bread',mouth:'smile',seed:4},t)}
- for(let i=0;i<2;i++){const ph=(t*.09+i*.5)%1;const X=lerp(-2200,2400,ph);const p=P3(X,0,3600+i*200);h+=human({x:p[0],y:p[1],s:p[2]*.75,kind:'vest',hair:i?'long':'short',shirt:i?'#FF8FA3':'#3DB84A',pants:'#3A3F52',vestC:i?'#FFD23F':'#E8413C',walk:t*14+i,face:.5,aL:150,aR:150,mouth:'laugh',seed:20+i},t)}
+  const q=P3(1250,0,3000);h+=human({x:q[0],y:q[1],s:q[2]*1.1,kind:'vest',hair:'scarf',dress:'#B03A2E',shirt:'#E8B23A',vestC:'#1F3A6E',face:.4,act:'knead',prop:'bread',mouth:'smile',seed:4},t)}
+ /* çocuklar: sabit, top oynuyor (vilItems) */
  return h}
 function vilItems(t,o){const r=[];
+ /* iki çocuk: yerinde top atıp tutuyor (yürüme döngüsü yok) */
+ {const bp=(t*.8)%2,u=bp<1?bp:2-bp;for(let i=0;i<2;i++){const X=-1450+i*360,Z=2850;const p=P3(X,0,Z);r.push([p[2],human({x:p[0],y:p[1],s:p[2]*.75,kind:'vest',hair:i?'long':'short',shirt:i?'#FF8FA3':'#3DB84A',pants:'#3A3F52',vestC:i?'#FFD23F':'#E8413C',face:i?-.5:.5,flip:!!i,act:(i?u>.85:u<.15)?'clap':'cheer',mouth:'laugh',seed:20+i},t)])}
+  const p0=P3(-1450,0,2850),p1=P3(-1090,0,2850);const bx=lerp(p0[0],p1[0],u),by=lerp(p0[1],p1[1],u)-p0[2]*(520+Math.sin(u*Math.PI)*260);
+  r.push([p0[2]+.001,`<circle cx="${f1(bx)}" cy="${f1(by)}" r="${f1(p0[2]*40)}" fill="${rg('#FF6A5A','#C0392B')}" stroke="${INK}" stroke-width="${f1(p0[2]*7)}"/>`])}
  /* tezgâh */{const p=P3(WHL.X,0,WHL.Z);const cl=t<SPLAT?1:0;r.push([p[2],`<g transform="translate(${f1(p[0])} ${f1(p[1])}) scale(${(p[2]*1.4).toFixed(4)})">${wheelSVG(wheelSpin(t),cl,'#B9774A')}</g>`])}
- /* çömlekçi usta (tezgâhın arkasında, oturuyor) */{const p=P3(WHL.X-60,0,WHL.Z+400);r.push([p[2],human({x:p[0],y:p[1],s:p[2]*1.15,kind:'potter',hair:'cap',mustache:true,shirt:'#E8E0D0',pants:'#4A3A2A',face:t>SPLAT&&t<SPLAT+3?0:.3,mouth:inR(t,SPLAT+.2,SPLAT+3)?'laugh':(inR(t,SPIN,SPLAT)?'o':'smile'),aL:inR(t,SPIN,SPLAT)?160:30,aR:inR(t,SPIN,SPLAT)?160:-30,seed:3},t)])}
+ /* çömlekçi usta (tezgâhın arkasında, oturuyor) */{const p=P3(WHL.X-60,0,WHL.Z+400);r.push([p[2],human({x:p[0],y:p[1],s:p[2]*1.15,kind:'potter',hair:'cap',mustache:true,shirt:'#E8E0D0',pants:'#4A3A2A',face:t>SPLAT&&t<SPLAT+3?0:.3,mouth:inR(t,SPLAT+.2,SPLAT+3)?'laugh':(inR(t,SPIN,SPLAT)?'o':'smile'),act:inR(t,SPIN,SPLAT)?'cheer':(t>SPLAT+3?'clap':'talk'),seed:3},t)])}
  /* çamur teknesi */{const p=P3(TUB.X,0,TUB.Z);const s=p[2];const back=`<g transform="translate(${f1(p[0])} ${f1(p[1])}) scale(${s.toFixed(4)})"><ellipse cy="-150" rx="300" ry="70" fill="#7A4A2A" stroke="${INK}" stroke-width="8"/><ellipse cy="-146" rx="270" ry="56" fill="${lg('#A8653A','#7A4422')}"/></g>`;
   const front=`<g transform="translate(${f1(p[0])} ${f1(p[1])}) scale(${s.toFixed(4)})"><path d="M-300 -150 C-300 -40 -260 0 -220 0 L220 0 C260 0 300 -40 300 -150 C300 -100 -300 -100 -300 -150Z" fill="${lg('#C9A26A','#8A6A3A',0)}" stroke="${INK}" stroke-width="8"/>${[...Array(5)].map((_,i)=>`<path d="M${-240+i*120} -108 V-8" stroke="#6A4A2A" stroke-width="5"/>`).join('')}<path d="M-260 -120 Q0 -90 260 -120" stroke="#FFF" stroke-width="8" fill="none" opacity=".3"/></g>`;
   r.push([s-.003,back],[s+.003,front])}
@@ -97,16 +101,16 @@ function clayMask(o,t){const f=o.P;const ht=headTop(o,'P');const s=f.s*BASE.P;co
  return `<g transform="translate(${ht[0]} ${ht[1]+40*s}) scale(${s*k})" opacity="${k}"><path d="M-180 -10 C-170 -80 -60 -110 10 -100 C110 -100 190 -60 190 10 C170 40 150 20 140 70 C120 100 110 40 90 50 C60 60 40 110 20 60 C0 30 -40 90 -60 50 C-90 20 -120 80 -140 40 C-160 20 -190 40 -180 -10Z" fill="${lg('#B8743E','#8A4A22')}" stroke="${INK}" stroke-width="7"/><ellipse cx="-60" cy="-60" rx="40" ry="14" fill="#FFF" opacity=".25"/></g>`}
 function spots(o,k,t){const f=o[k];const c=faceOf(o,k);let h='';for(let i=0;i<4;i++){const dx=(hsh(i*7.1+k.charCodeAt(0))-.5)*260*f.s,dy=(hsh(i*3.3+k.charCodeAt(0))-.3)*220*f.s;h+=`<ellipse cx="${c[0]+dx}" cy="${c[1]+dy}" rx="${(14+i*4)*f.s*1.4}" ry="${(10+i*3)*f.s*1.4}" fill="#9A5A30" stroke="${INK}" stroke-width="2"/>`}return h}
 /* ---------- KÖY B: fırın avlusu (gün batımı) ---------- */
-const KUP={X:250,Z:2100,k:1.6},KILN={X:-650,Z:2500};const KH=300*KUP.k;
+const KUP={X:250,Z:2400,k:1.6},KILN={X:-650,Z:2500};const KH=345*KUP.k;/* küp = uçuştaki geniş ağızlı küp (flyPot) */
 function kupLift(t){let y=0,r=0;if(inR(t,TRY1+.6,S('P59'))){y=Math.max(0,Math.sin((t-TRY1)*9))*14;r=Math.sin(t*11)*2.5}
  if(inR(t,INFLATE+1.2,LEAK+.6)){y=lerp(0,90,easeOut(ramp(t,INFLATE+1.2,INFLATE+2.6)));r=Math.sin(t*3)*2}if(inR(t,LEAK+.6,LEAK+1.1))y=lerp(90,0,easeIn(ramp(t,LEAK+.6,LEAK+1.1)));
  if(t>ACHOO){y+=easeIn(ramp(t,ACHOO,ACHOO+1.8))*3200;r=Math.sin(t*8)*3}return {y,r}}
 function envState(t){/* 0 sönük yerde, 1 dolu */if(t<INFLATE)return 0;if(t<LEAK)return easeOut(ramp(t,INFLATE,INFLATE+2.2));if(t<LEAK+2.2)return lerp(1,.35,ramp(t,LEAK,LEAK+1.8));if(t<BOARD-1)return .35;return lerp(.35,.85,ramp(t,BOARD-1,BOARD+1.5))}
 const INK_={};
-const KSPOT={P:[-110,170,10],T:[110,200,10],D:[-210,250,14],B:[220,215,12],N:[0,190,30]};
+const KSPOT={P:[235,KH-70,12],T:[-235,KH-70,12],N:[0,KH-40,24],D:[-420,KH-6,-14],B:[820,KH+380,0]};
 TRACK.VILB=function(k,t){const t0=DUSK;const L_=kupLift(t);
- const home={P:[-260,1720],T:[-620,1680],D:[-960,1760],B:[760,1950],N:[980,1650]}[k];
- if(k==='C')return {X:KUP.X,Y:KH*.7+L_.y,Z:KUP.Z+10,gY:KH*.7+L_.y};
+ const home={P:[-240,1720],T:[-740,1680],D:[-1090,1760],B:[760,1950],N:[980,1650]}[k];
+ if(k==='C')return {X:KUP.X+420,Y:KH-6+L_.y,Z:KUP.Z-14,gY:KH-6+L_.y};
  if(!home)return {X:0,Y:0,Z:3000,vis:false};let [X,Z]=home;let Y=0,walk=0,dir=0,fly=0,noSh=0;
  if(t<t0+1.2){X-=300*(1-easeOut(ramp(t,t0,t0+1.2)))}
  if(k==='B'){Y=0;if(inR(t,S('B14')+.4,PATCH)){const u=ramp(t,S('B14')+.4,TRY1);const rim=[KUP.X+40,KH+260,KUP.Z];X=lerp(home[0],rim[0],easeIO(u));Z=lerp(home[1],rim[2]-10,u);Y=lerp(0,rim[1],easeIO(u));fly=1;
@@ -136,18 +140,21 @@ FREECAM.VILB=true;
 PUNCH.push(TRY1,LEAK,PEPPER,ACHOO);SHAKES.push([LEAK+1.1,8,.35],[ACHOO,14,.6]);
 function vilbBack(t){let h=villageBack(t,true);h+=potRack(1300,3300,t);
  /* köylüler: el sallayan usta, alkışlayan çocuklar */
- {const p=P3(-1500,0,2900);h+=human({x:p[0],y:p[1],s:p[2]*1.1,kind:'potter',hair:'cap',mustache:true,shirt:'#E8E0D0',pants:'#4A3A2A',face:.4,aR:t>ACHOO?150+Math.sin(t*10)*20:-20,aL:inR(t,LEAK,LEAK+2)?160:20,mouth:t>ACHOO?'laugh':(inR(t,INFLATE,LEAK)?'o':'smile'),seed:3},t)}
- for(let i=0;i<3;i++){const p=P3(1500+i*260,0,2900+i*120);const cl=t>ACHOO||inR(t,INFLATE+1,LEAK);h+=human({x:p[0],y:p[1],s:p[2]*.78,kind:'vest',hair:['short','long','cap'][i],shirt:['#3DB84A','#FF8FA3','#3B7FE0'][i],vestC:['#E8413C','#FFD23F','#FF8A2A'][i],face:-.4,aL:cl?120+Math.sin(t*14+i)*40:10,aR:cl?120+Math.cos(t*14+i)*40:-10,mouth:cl?'laugh':'smile',seed:30+i},t)}
+ {const p=P3(-1500,0,2900);h+=human({x:p[0],y:p[1],s:p[2]*1.1,kind:'potter',hair:'cap',mustache:true,shirt:'#E8E0D0',pants:'#4A3A2A',face:.4,act:t>ACHOO?'wave':(inR(t,LEAK,LEAK+2)?'cheer':'talk'),mouth:t>ACHOO?'laugh':(inR(t,INFLATE,LEAK)?'o':'smile'),seed:3},t)}
+ for(let i=0;i<3;i++){const p=P3(1500+i*260,0,2900+i*120);const cl=t>ACHOO||inR(t,INFLATE+1,LEAK);h+=human({x:p[0],y:p[1],s:p[2]*.78,kind:'vest',hair:['short','long','cap'][i],shirt:['#3DB84A','#FF8FA3','#3B7FE0'][i],vestC:['#E8413C','#FFD23F','#FF8A2A'][i],face:-.4,act:cl?(i==1?'cheer':'clap'):(i==2?'point':'hold'),mouth:cl?'laugh':'smile',seed:30+i},t)}
  return h}
 function vilbItems(t,o){const r=[];const L_=kupLift(t);
  /* fırın */{const p=P3(KILN.X,0,KILN.Z);r.push([p[2],kiln(p[0],p[1],p[2]*1.6,t,inR(t,P60S(),LEAK+3)||t>BOARD-1?1:0)])}
  /* balon zarfı: önce yerde serili, sonra küpün üstünde şişer */
  {const e=envState(t);const p=P3(KUP.X,KH+L_.y,KUP.Z+30);const s=p[2]*1.25;
   if(e<.02){const q=P3(950,0,2600);r.push([q[2]-.01,`<g transform="translate(${f1(q[0])} ${f1(q[1])}) scale(${q[2].toFixed(4)})"><path d="M-500 0 C-480 -110 -200 -150 100 -130 C350 -120 520 -60 540 0Z" fill="#E8413C" stroke="${INK}" stroke-width="8"/><path d="M-420 -40 C-250 -110 50 -120 300 -80" stroke="#FFD23F" stroke-width="34" fill="none"/><path d="M-200 -30 C-40 -70 160 -70 360 -30" stroke="#1F3A6E" stroke-width="20" fill="none"/>${t>PATCH+.3?`<g transform="translate(-60 -95)"><ellipse rx="70" ry="30" fill="#9A5A30" stroke="${INK}" stroke-width="5"/><path d="M-70 -20 L70 20 M-70 20 L70 -20" stroke="#E8E0D0" stroke-width="14"/></g>`:''}</g>`])}
-  else{const env=balloonSVG({R:300,cols:['#E8413C','#FFD23F','#1F3A6E'],flame:0,noBasket:true,ropeY:200,deflate:1-e},t);
-   const patch=(t<LEAK+.2)?`<g transform="translate(60 ${-200-600*e})"><ellipse rx="60" ry="26" fill="#9A5A30" stroke="${INK}" stroke-width="5"/><path d="M-60 -18 L60 18 M-60 18 L60 -18" stroke="#E8E0D0" stroke-width="12"/></g>`:'';
-   r.push([p[2]-.012,`<g transform="translate(${f1(p[0])} ${f1(p[1])}) rotate(${L_.r}) scale(${s.toFixed(4)})">${env}${patch}</g>`])}}
- /* dev küp */{const p=P3(KUP.X,L_.y,KUP.Z);r.push([p[2],`<g transform="translate(${f1(p[0])} ${f1(p[1])}) rotate(${L_.r}) scale(${(p[2]*KUP.k).toFixed(4)})">${potSVG('kup',1,'#C2693E')}</g>`]);
+  else{const e2=balloonEnv({R:290,cols:['#E8413C','#FFD23F','#1F3A6E'],ropeY:510,deflate:1-e});
+   const patch=(t<LEAK+.2)?`<g transform="translate(60 ${-560-600*e})"><ellipse rx="60" ry="26" fill="#9A5A30" stroke="${INK}" stroke-width="5"/><path d="M-60 -18 L60 18 M-60 18 L60 -18" stroke="#E8E0D0" stroke-width="12"/></g>`:'';
+   const bk=[-1,1].map(q=>`<path d="M${q*215*(.4+.6*e)} ${-600+(1-e)*80} L${q*262} ${FRIM-24}" stroke="${shade(INK,.25)}" stroke-width="7"/>`).join('');
+   const fr=[-1,1].map(q=>`<path d="M${q*250*(.4+.6*e)} ${-600+(1-e)*80} Q${q*296} -470 ${q*302} ${FRIM+70}" stroke="${INK}" stroke-width="11" fill="none"/><path d="M${q*250*(.4+.6*e)} ${-600+(1-e)*80} Q${q*296} -470 ${q*302} ${FRIM+70}" stroke="#C9A26A" stroke-width="5" fill="none"/><circle cx="${q*302}" cy="${FRIM+70}" r="10" fill="#8A6A3A" stroke="${INK}" stroke-width="4"/>`).join('');
+   const pk=P3(KUP.X,L_.y,KUP.Z),ks=pk[2]*KUP.k,trk=`translate(${f1(pk[0])} ${f1(pk[1])}) rotate(${L_.r}) scale(${ks.toFixed(4)})`;
+   r.push([pk[2]-.012,`<g transform="${trk}">${e2.svg}${patch}${bk}</g>`],[pk[2]+.004,`<g transform="${trk}">${fr}</g>`])}}
+ /* dev küp */{const p=P3(KUP.X,L_.y,KUP.Z);const tk=`translate(${f1(p[0])} ${f1(p[1])}) rotate(${L_.r}) scale(${(p[2]*KUP.k).toFixed(4)})`;r.push([p[2]-.011,`<g transform="${tk}">${flyPot(false)}</g>`],[p[2],`<g transform="${tk}">${flyPot(true)}</g>`]);
   if(t>BOARD){const q=P3(KUP.X+40,KH-10+L_.y,KUP.Z-12);r.push([q[2],pepperString(q[0],q[1],90*q[2]*2,q[2]*1.3,t)])}}
  /* biber dizisi asılı direk (Dino'nun burnu) */{const p=P3(1300,0,2000);r.push([p[2],`<g transform="translate(${f1(p[0])} ${f1(p[1])}) scale(${p[2].toFixed(4)})"><rect x="-12" y="-520" width="24" height="520" fill="#8A5A30" stroke="${INK}" stroke-width="5"/><rect x="-160" y="-530" width="200" height="20" fill="#8A5A30" stroke="${INK}" stroke-width="5"/>${pepperString(-130,-510,200,1,t)}${pepperString(-70,-510,240,1,t+1)}</g>`])}
  /* ön plan */
