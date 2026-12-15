@@ -1,0 +1,15 @@
+LINES={
+'P':["Sakin ol Pıtır. Dedektif Pofi iş başında.",
+"Hmm. Bu bir çorap, Fıstık.",
+"Bu da muz.",
+"Pıtır... kumanda sırtına yapışmış. En başından beri.",
+"Pilleri yok.",
+"Mırmır...?"],
+'T':["Kumandam yok! Kumandam kayboldu!",
+"Fıstık aldı! Ağzında bir şey var!",
+"Dino! Arkanda ne var?",
+"Ben mi? Olamaz!",
+"Hehe... kim koydu bunu oraya?",
+"Neden açılmıyor?"],
+'B':["Merak etmeyin, iz bulucum her şeyi bulur.",
+"Teknik olarak... sinyal tam burada!"]}
