@@ -60,7 +60,7 @@ const KEYS=['P','T','B','D','N','C'];
 function fr(x,zf,W,fy=1560){const d=Math.max(W*.88,700);const z=zf-d;const sF=FOC/d;const y=760;return {x,y,z,h:fy-y*sF}}
 const CAMFIX=fr(-150,1650,1650,1470);
 function camAt3(t){return {x:CAMFIX.x,y:CAMFIX.y,z:CAMFIX.z,h:CAMFIX.h}}
-const SW=[0,1130,1150],SL=[20,880,1090],SR_=[338,1080,1060];
+const SW=[0,1130,1150],SL=[-10,860,1090],SR_=[338,1080,1060];
 const CAM2=[[0,SL,0],[S('B1')-.3,SW,.5],[S('T1')-.3,SL,.5],[MEL-.1,SW,.35],[S('P2')-.3,SL,.5],[RET0-.2,SW,.5],[WALK1-.1,SW,.5],[LAND+.3,SL,.5],[S('B3')-.3,SW,.5]];
 function cam2(t){let i=0;for(let j=0;j<CAM2.length;j++)if(t>=CAM2[j][0])i=j;let v=CAM2[i][1];
  if(i>0&&t<CAM2[i][0]+CAM2[i][2]){const u=easeIO((t-CAM2[i][0])/CAM2[i][2]);const p=CAM2[i-1][1];v=v.map((x,k)=>lerp(p[k],x,u))}
@@ -117,7 +117,7 @@ function PS(t,o){const f=o.P;const c={S:PS_*f.s*BASE.P/.9,px:f.x,py:f.y+28*PS_*f
  if(t>E('B3')){lid=.6;brow=-8;H={m:'hips'}}
  if(tg)c.yaw=clamp((tg[0]-f.x)/700,-1,1)*.3;
  if(!wide&&eyes==='open'){const ph=(t+.7)%3.6;if(ph<.11)eyes='blink'}
- c.look=pupil(toW(c,[400,356]),tg,16);Object.assign(c,{eyes,wide,lid,brow,tilt:0,closed,H,sweat:false});return c}
+ c.look=pupil(toW(c,[400,356]),tg,16);{const q=sqz(t,[[TOMHIT,.13],[BOT1,.17],[DINO+.9,.08]]);c.sy*=1-q;c.sx*=1+q*.8}Object.assign(c,{eyes,wide,lid,brow,tilt:0,closed,H,sweat:false});return c}
 /* ---------- PITIR ---------- */
 function bedTg(c,lift=0){const b=wp(BED.X,60+lift,BED.Z);const sh=toW(c,[600,470]);const dx=b[0]-sh[0],dy=b[1]-sh[1];const d=Math.hypot(dx,dy)||1;return [b[0]+dx/d*170*c.S,b[1]+dy/d*170*c.S]}
 function TS(t,o){const f=o.T;const c={S:TS_*f.s*BASE.T/.74,px:f.x,py:f.y+28*TS_*f.s,rot:0,sx:1,sy:1,yaw:0,glint:true};
@@ -144,6 +144,7 @@ function TS(t,o){const f=o.T;const c={S:TS_*f.s*BASE.T/.74,px:f.x,py:f.y+28*TS_*
  if(o.T.walk)c.yaw=.35;
  if(!wide){const ph=(t+1.9)%3.3;if(ph<.11)eyes='blink'}
  c.look=pupil(toW(c,[400,400]),tg,22);
+ {const q=sqz(t,[[LAND+.7,.18],[WALK2,.1],[CAR,.14]]);c.sy*=1-q;c.sx*=1+q*.8;if(inR(t,LAND,LAND+.6)){c.sy*=1.08;c.sx*=.94}}
  Object.assign(c,{eyes,wide,lid,brow,closed,H,alpha:1});return c}
 function backArms(q,t,o){['TbArmLo','TbArmLi','TbArmRo','TbArmRi'].forEach(i=>$(i).setAttribute('d',''))}
 /* ---------- köpek, kedi, Bıdık, Dino ---------- */
@@ -275,6 +276,9 @@ function setBack(t){let h='';
  const cols=['#FF6FA8','#FFFFFF','#9D7CFF','#FFD23F','#FF8A5A'];
  for(let i=0;i<70;i++){const X=-2000+(i*397)%3800,Z=1350+(i*211)%1250;const p=P3(X,0,Z);
   if(i%3===0)h+=flower(p[0],p[1],p[2]*.9,cols[i%5]);else h+=`<path transform="translate(${p[0]} ${p[1]}) scale(${p[2]})" d="M-24 0 L-14 -38 L-6 -4 L2 -50 L10 -4 L18 -34 L26 0Z" fill="#5FAE45" stroke="#3E7A2E" stroke-width="3" stroke-linejoin="round"/>`}
+ /* kelebekler */
+ for(const [ph,col,Z] of [[0,'#FFD23F',2400],[2.1,'#9D7CFF',2000],[4.2,'#FF6FA8',2800]]){const X=Math.sin(t*.35+ph)*900-100,Y=380+Math.sin(t*1.3+ph*2)*90;const p=P3(X,Y,Z);const fl=Math.abs(Math.sin(t*18+ph));
+  h+=`<g transform="translate(${p[0]} ${p[1]}) scale(${p[2]*1.4})"><ellipse cx="-12" cy="-4" rx="${14*fl+2}" ry="12" fill="${col}" stroke="${INK}" stroke-width="3"/><ellipse cx="12" cy="-4" rx="${14*fl+2}" ry="12" fill="${col}" stroke="${INK}" stroke-width="3"/><ellipse rx="3.5" ry="11" fill="${INK}"/></g>`}
  /* ön plan: sebze tarhları (ekranın altı boş kalmasın) */
  {const rows=[[1060,-760,560],[1230,-700,520]];
   for(const [Z,x0,x1] of rows){h+=poly([[x0-80,1,Z-70],[x1+80,1,Z-70],[x1+80,1,Z+70],[x0-80,1,Z+70]],'#8A5A30',`stroke="${INK}" stroke-width="5" stroke-linejoin="round"`);
@@ -282,6 +286,57 @@ function setBack(t){let h='';
    for(let x=x0,j=0;x<=x1;x+=150,j++){const p=P3(x,0,Z);h+=(j+Math.round(Z/100))%3===1?pumpkin(p[0],p[1],p[2]*.85):cabbage(p[0],p[1],p[2]*.85)}}}
  return h}
 function lightsSVG(t){const p=P3(900,2600,9000);return `<circle cx="${p[0]}" cy="${p[1]}" r="320" fill="url(#sunHalo)" opacity=".5"/><rect x="-200" y="-200" width="1480" height="2400" fill="url(#warmG)" opacity=".18"/>`}
+/* ---------- Pip&Grim tarzı efektler (zamanın saf fonksiyonu) ---------- */
+function sqz(t,L){let q=0;for(const [t0,a] of L){const d=t-t0;if(d>0&&d<.9)q+=a*Math.exp(-d*7)*Math.cos(d*24)}return q}
+function hsh(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function puffS(x,y,r,a,col='#FFFAF0'){return `<g opacity="${a}"><circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#C8B89A" stroke-width="${Math.max(1.5,r*.08)}"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.35}" fill="#FFFFFF" opacity=".8"/></g>`}
+function dustFX(x,y,t0,t,n=6,sz=40,col){const k=(t-t0)/.7;if(k<=0||k>=1)return '';let h='';const eo=1-Math.pow(1-k,3);
+ for(let i=0;i<n;i++){const d=i-(n-1)/2;h+=puffS(x+d*sz*.9*(.4+eo),y-k*26-Math.abs(d)*4,sz*(.5+k*.6),.9*(1-k),col)}return h}
+function burstFX(x,y,t0,t,r=110,col='#FFF36A',dur=.3){const k=(t-t0)/dur;if(k<=0||k>=1)return '';const sc=k<.3?back(k/.3):1;const pts=[];
+ for(let i=0;i<20;i++){const rr=i%2?r*.45:r*(.9+.2*hsh(i+t0));const a=i/20*6.2832;pts.push((Math.cos(a)*rr).toFixed(1)+','+(Math.sin(a)*rr).toFixed(1))}
+ return `<g opacity="${1-k*k}" transform="translate(${x} ${y}) rotate(${t0*170}) scale(${sc})"><polygon points="${pts.join(' ')}" fill="${col}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/></g>`}
+function ringFX(x,y,t0,t,rmax=170,dur=.35,col='#FFFFFF'){const k=(t-t0)/dur;if(k<=0||k>=1)return '';return `<circle cx="${x}" cy="${y}" r="${(1-Math.pow(1-k,3))*rmax}" fill="none" stroke="${col}" stroke-width="${20*(1-k)+3}" opacity="${1-k}"/>`}
+function dropsFX(x,y,t0,t,n,spd,seed,col='#9FE6FF',dur=1,grav=2400,size=1){const a=t-t0;if(a<=0||a>dur)return '';let h='';
+ for(let i=0;i<n;i++){const R1=hsh(seed+i),R2=hsh(seed+i*7.3),R3=hsh(seed+i*3.1);const ang=-Math.PI/2+(R1-.5)*2.4,v=spd*(.4+R2*.8);const px=x+Math.cos(ang)*v*a,py=y+Math.sin(ang)*v*a+grav*a*a*.5;const r=(8+R3*12)*size*(1-a/dur*.5);
+  h+=`<g opacity="${1-Math.pow(a/dur,3)}"><ellipse cx="${px}" cy="${py}" rx="${r*.8}" ry="${r}" fill="${col}" stroke="${INK}" stroke-width="3"/><ellipse cx="${px-r*.25}" cy="${py-r*.3}" rx="${r*.25}" ry="${r*.3}" fill="#FFF"/></g>`}return h}
+function clodsFX(x,y,t0,t,n,seed,dur=.9){const a=t-t0;if(a<=0||a>dur)return '';let h='';
+ for(let i=0;i<n;i++){const R1=hsh(seed+i),R2=hsh(seed+i*5.7);const ang=-Math.PI/2+(R1-.5)*2.8,v=380+R2*420;const px=x+Math.cos(ang)*v*a,py=y+Math.sin(ang)*v*a+2200*a*a;const r=8+R2*10;
+  h+=`<rect x="${px-r}" y="${py-r*.8}" width="${2*r}" height="${1.6*r}" rx="${r*.4}" fill="${i%3?'#8A5A30':'#5FAE45'}" stroke="${INK}" stroke-width="3" opacity="${1-a/dur}" transform="rotate(${a*400+i*40} ${px} ${py})"/>`}return h}
+function sparkFX(x,y,t0,t,n=7,rad=110,dur=.8,col='#FFF6A0'){const k=(t-t0)/dur;if(k<=0||k>=1)return '';let h='';
+ for(let i=0;i<n;i++){const a=i/n*6.2832+t0,r=rad*(1-Math.pow(1-k,3))*(.6+.4*hsh(i+t0));const sc=Math.sin(k*Math.PI)*(.6+.5*hsh(i*3+t0));const cx=x+Math.cos(a)*r,cy=y+Math.sin(a)*r;
+  h+=`<path transform="translate(${cx} ${cy}) rotate(${k*170}) scale(${sc})" d="M0 -26 L6 -6 L26 0 L6 6 L0 26 L-6 6 L-26 0 L-6 -6Z" fill="${col}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`}return h}
+function focusFX(t,a,cx=540,cy=900){if(a<=0)return '';let h='';const sd=Math.floor(t*15);for(let i=0;i<44;i++){const ang=hsh(sd*53+i)*6.2832,r0=480+hsh(sd*17+i)*240;
+  h+=`<polygon points="${cx+Math.cos(ang)*r0},${cy+Math.sin(ang)*r0} ${cx+Math.cos(ang+.02)*1600},${cy+Math.sin(ang+.02)*1600} ${cx+Math.cos(ang-.02)*1600},${cy+Math.sin(ang-.02)*1600}"/>`}
+ return `<g fill="#FFFFFF" opacity="${.55*a}">${h}</g>`}
+function fxWorld(t,o){let h='';const g=(X,Z,Y=0)=>wp(X,Y,Z);
+ /* domates darbesi */
+ if(o.P.vis){const f=o.P,fc=[f.x+20*f.s,f.y-250*f.s];h+=burstFX(fc[0],fc[1],TOMHIT,t,95,'#FF6A5A')+dropsFX(fc[0],fc[1],TOMHIT,t,9,700,11,'#E8413C',.8)}
+ /* tarhtan domates fırlar */
+ {const b=g(BED.X,BED.Z);h+=dustFX(b[0],b[1],TOM0,t,4,26)+clodsFX(b[0],b[1]-10,TOM0,t,6,3)}
+ /* Bıdık yürüyerek gelir */
+ {const b=g(SPOT.B[0],SPOT.B[1]);h+=dustFX(b[0]+40,b[1],1.55,t,4,24)}
+ /* damlalar tarha düşer */
+ for(const td of [DR1+.25,DR2+.2,DR2+.45]){const b=g(BED.X,BED.Z);h+=dropsFX(b[0],b[1]-10,td,t,6,380,td*10,'#3DD66B',.55,2400,.6)}
+ /* karpuz patlar ve yuvarlanır */
+ {const b=g(BED.X,BED.Z);h+=burstFX(b[0],b[1]-80,MEL,t,150,'#9CF07A',.35)+clodsFX(b[0],b[1]-20,MEL,t,12,21)+dustFX(b[0],b[1],MEL+.05,t,7,44)}
+ {const m=melon(t);if(m&&(inR(t,MEL+.4,RET0)||t>RET1+.3)){for(let i=0;i<3;i++){const tt=Math.floor(t*8-i)/8;const mm=melon(tt);if(mm){const q=P3(mm[0],0,mm[1]);h+=puffS(q[0],q[1]-6,(18+(t-tt)*40)*q[2]*1.4,.6*(1-(t-tt)/.4))}}}}
+ /* Fıstık hay'dan atlar / iner */
+ {const f=o.D;if(f.vis){const b=[f.x,f.gy];for(const tl of [MEL+1.3,CAR+.5,HOP1,LAND+.7])h+=dustFX(b[0],b[1],tl,t,4,22);
+  if(o.D.walk)for(let i=0;i<3;i++){const ph=((t*5+i/3)%1);h+=puffS(b[0]-(40+ph*90)*f.s,b[1]-ph*20,(10+ph*16)*f.s*1.4,.55*(1-ph))}}}
+ /* dökme: büyük yeşil sıçrama */
+ {const b=g(BED.X,BED.Z);for(let i=0;i<4;i++)h+=dropsFX(b[0],b[1]-10,POUR+.15+i*.18,t,7,520,40+i*9,'#3DD66B',.7,2400,.8)}
+ /* havuç fışkırır */
+ {const b=g(BED.X,BED.Z);h+=clodsFX(b[0],b[1]-10,CAR,t,18,61,1.1)+dustFX(b[0],b[1],CAR,t,9,60)+ringFX(b[0],b[1],CAR,t,320,.45);
+  if(inR(t,CAR,CARUP))for(let i=0;i<4;i++){const ph=((t*6+i/4)%1);h+=puffS(b[0]+(i%2?1:-1)*(110+ph*120),b[1]-ph*40,26+ph*30,.7*(1-ph))}}
+ /* Dino iner, kemirir */
+ {const b=g(-110,1520);h+=dustFX(b[0],b[1],CAR+1.1,t,5,28);
+  if(inR(t,DJ1,CH1)){const n=Math.floor((t-DJ1)*4);const t0=DJ1+n/4;const c0=g(BED.X-80,1540,110);h+=dropsFX(c0[0],c0[1],t0,t,5,320,n*13,'#FF8A2A',.6,2600,.7)}}
+ /* Pıtır yere iner */
+ {const b=g(SPOT.T[0],SPOT.T[1]);h+=dustFX(b[0],b[1]+14,LAND+.7,t,6,28)}
+ /* şişe Pofi'nin kafasına */
+ if(o.P.vis){const hd=headTop(o,'P');h+=burstFX(hd[0],hd[1]-20,BOT1,t,120,'#FFF36A')+ringFX(hd[0],hd[1]-20,BOT1,t,180)+sparkFX(hd[0],hd[1]-40,BOT1+.05,t,6,130,.7);
+  h+=sparkFX(hd[0],hd[1]-200*o.P.s,FLW+.55,t,8,170,.9,'#FFE14D')}
+ return h}
 /* ---------- ekran üstü ---------- */
 function overlay(t,o){let h='',w='';
  const bd=wp(BED.X,60,BED.Z);
@@ -292,7 +347,9 @@ function overlay(t,o){let h='',w='';
  if(inR(t,DJ1,CH1)){const n=Math.floor((t-DJ1)*3);if(n%2===0){const p=wp(BED.X-250,260,BED.Z-60);w+=word(p[0],p[1]-((t-DJ1)*3%1)*40,'KITIR!',((t-DJ1)*3%1),'#FFFFFF',-6,54)}}
  if(o.P.vis)w+=word(headTop(o,'P')[0],headTop(o,'P')[1]-60,'TONK!',(t-BOT1)/.6,'#FFFFFF',-6,66);
  if(t>=BOT1&&t<BOT1+1.1&&o.C.vis)w+=word(o.C.x+30,o.C.y-260*o.C.s,'MİYAV!',(t-BOT1)/1.1,'#FFFFFF',6,64);
- h+=`<g transform="${cam2(t)}">${w}</g>`;
+ h+=`<g transform="${cam2(t)}">${fxWorld(t,o)}${w}</g>`;
+ {const fa=inR(t,CAR,CARUP+.3)?Math.sin(ramp(t,CAR,CARUP+.3)*Math.PI):0;h+=focusFX(t,fa,540,760);
+  for(const [t0,a0] of [[CAR,.45],[BOT1,.3],[TOMHIT,.25]]){const k=(t-t0)/.12;if(k>0&&k<1)h+=`<rect width="1080" height="1920" fill="#FFFFFF" opacity="${a0*(1-k)}"/>`}}
  if(t>=OUTRO){const k=ramp(t,OUTRO,OUTRO+.3);const s2=back(ramp(t,OUTRO,OUTRO+.4));h+=`<rect width="1080" height="1920" fill="#10220E" opacity="${.8*k}"/><g transform="translate(540 650) scale(${s2})"><text y="0" font-size="90" text-anchor="middle" fill="#FFD23F" stroke="${INK}" stroke-width="16" paint-order="stroke">SEN HANGİ</text><text y="110" font-size="90" text-anchor="middle" fill="#FF8A2A" stroke="${INK}" stroke-width="16" paint-order="stroke">SEBZEYİ</text><text y="220" font-size="90" text-anchor="middle" fill="#5FE3CF" stroke="${INK}" stroke-width="16" paint-order="stroke">BÜYÜTÜRDÜN?</text><g transform="translate(0 360) scale(.9)">${tomatoSVG()}</g><g transform="translate(-150 370) scale(.5)">${melonSVG(0)}</g><g transform="translate(150 360) scale(.7)">${bottleSVG(true)}</g><g transform="translate(0 520)"><rect x="-230" y="-52" width="460" height="100" rx="50" fill="#E8413C" stroke="${INK}" stroke-width="8"/><text y="16" font-size="48" text-anchor="middle" fill="#FFF">ABONE OL</text></g></g>`}
  return h}
 /* ---------- kurulum ---------- */
