@@ -67,7 +67,7 @@ function overlay(t,o){let h=`<g transform="${cam2(t)}">${darkSVG(t,o)}${fxWorld(
  /* darbe flaşları */
  for(const [t0,a0] of [[EV.SPLAT,.3],[EV.ACHOO,.45],[EV.SQUEEZE+.3,.3],[EV.UG+.25,.25]]){const k=(t-t0)/.12;if(k>0&&k<1)h+=`<rect width="1920" height="1080" fill="#FFFFFF" opacity="${a0*(1-k)}"/>`}
  h+=transSVG(t);
- if(t>=EV.END-2.2){const k=ramp(t,EV.END-2.2,EV.END-1.8);const s2=back(ramp(t,EV.END-2.2,EV.END-1.6));h+=`<g transform="translate(1500 160) scale(${s2})" opacity="${k}"><rect x="-230" y="-56" width="460" height="104" rx="52" fill="#E8413C" stroke="${INK}" stroke-width="8"/><text y="18" font-size="52" text-anchor="middle" fill="#FFF">ABONE OL</text></g>`}
+
  return h}
 /* ---------- kurulum ---------- */
 function setupBackArms(){const bk=$('Tback');const mk=(id,src)=>{const e=$(src).cloneNode(false);e.id=id;e.setAttribute('d','');return e};
