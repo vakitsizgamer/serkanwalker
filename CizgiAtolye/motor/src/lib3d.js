@@ -14,47 +14,54 @@ function cub(X,Z,w,d,h,top,front,side,Y0=0){const x0=X-w/2,x1=X+w/2,z0=Z-d/2,z1=
  s+=poly([[x0,Y0,z0],[x1,Y0,z0],[x1,y1,z0],[x0,y1,z0]],front);return s}
 function seg(t,K){/* K=[[t,X,Z,Y],...] */if(t<=K[0][0])return K[0].slice(1);for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(t<b[0]){const k=easeIO((t-a[0])/(b[0]-a[0]));return [lerp(a[1],b[1],k),lerp(a[2],b[2],k),lerp(a[3]||0,b[3]||0,k)]}}return K[K.length-1].slice(1)}
 const hop=(t,a,b,h)=>t>a&&t<b?Math.sin((t-a)/(b-a)*Math.PI)*h:0;
-function bidikSVG(st){/* Bıdık v2 (karakterler_referans.png): lila yumurta, ince gözlük, küçük pervaneli şapka, arkadan çıkan ince kollar */
- const K=INK,bc='#B48CFF',bl='#D9C4FF',cap='#3F8FE0',capD='#2F6FC4';const o=st;
- const eyeY=-307,ex=63,er=60,lk=o.look;
- const pupil=(x)=>o.eyes==='blink'||o.eyes==='closed'?`<path d="M${x-26} ${eyeY+6} Q${x} ${eyeY+20} ${x+26} ${eyeY+6}" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`:
-  `<circle cx="${x+lk[0]*1.1}" cy="${eyeY+lk[1]}" r="${o.wide?13:19}" fill="#3A3A48"/><circle cx="${x+lk[0]*1.1+6}" cy="${eyeY+lk[1]-6}" r="${o.wide?4:6}" fill="#FFF"/>`;
- const by=o.brow||0;const brow=(x,sg)=>`<path d="M${x-40} ${eyeY-72+by+(o.worry?sg*10:0)} Q${x} ${eyeY-86+by} ${x+40} ${eyeY-72+by-(o.worry?sg*10:0)}" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`;
- const a=o.amp||0;const mouth=a>.1?`<ellipse cx="0" cy="${-208+a*6}" rx="${16+a*10}" ry="${7+a*22}" fill="#C0384A" stroke="${K}" stroke-width="6"/><ellipse cx="0" cy="${-206+a*18}" rx="${9+a*5}" ry="${3+a*6}" fill="#FF8FA3"/>`:
-  (o.mouth==='wavy'?`<path d="M-26 -208 q6.5 -8 13 0 t13 0 t13 0 t13 0" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`:(o.mouth==='flat'?`<path d="M-20 -210 H20" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`:`<path d="M-28 -216 Q0 -196 28 -216" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`));
- const bladeW=Math.abs(Math.cos(o.prop||0))*30+5;
- const H=(o.hands||[[-170,-120,-150],[170,-120,150]]).map(h=>{const sg=h[0]<0?-1:1;let x=h[0],y=h[1];if(y>-170&&Math.abs(x)<200){x=sg*193;y=-140}return [x,y,sg]});
- const arms=H.map(([x,y,sg])=>{const sx=sg*196,sy=-262;const d=`M${sx} ${sy} Q${(sx+x)/2+sg*14} ${(sy+y)/2} ${x} ${y}`;return `<path d="${d}" fill="none" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${bc}" stroke-width="7" stroke-linecap="round"/>`}).join('');
- const hands=H.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="27" fill="${bc}" stroke="${K}" stroke-width="7"/>`).join('');
- return `<g stroke-linejoin="round">
- <path d="M0 -565 C140 -565 205 -335 205 -190 C205 -60 115 0 0 0 C-115 0 -205 -60 -205 -190 C-205 -335 -140 -565 0 -565Z" fill="${bc}" stroke="${K}" stroke-width="9"/>
- <ellipse cx="-92" cy="-410" rx="34" ry="62" fill="#FFF" opacity=".25" transform="rotate(18 -92 -410)"/>${arms}
- <ellipse cx="0" cy="-128" rx="138" ry="110" fill="${bl}"/>
- <ellipse cx="-133" cy="-236" rx="28" ry="17" fill="#FF9BB5" opacity=".75"/><ellipse cx="133" cy="-236" rx="28" ry="17" fill="#FF9BB5" opacity=".75"/>
- <circle cx="${-ex}" cy="${eyeY}" r="${er}" fill="#E6E6EE" stroke="${K}" stroke-width="7"/><circle cx="${ex}" cy="${eyeY}" r="${er}" fill="#E6E6EE" stroke="${K}" stroke-width="7"/>
- <path d="M-4 ${eyeY-4} Q0 ${eyeY-10} 4 ${eyeY-4}" fill="none" stroke="${K}" stroke-width="6"/>
+function bidikSVG(st){/* Bıdık — "Sakın Açma Kutusu" videosundaki eski tasarım: lila yumurta, kalın çerçeveli gözlük (lila iç halka),
+   küçük mavi kubbe şapka + koyu bant, kırmızı/sarı pervane, yanlardan çıkan ince kollar, sarı papyon */
+ const K=INK,bc='#B48CFF',bl='#D9C4FF',cap='#4A90E2';const o=st;
+ const eyeY=-345,ex=66,er=50,lk=o.look||[0,0];
+ const lens=(x)=>`<circle cx="${x}" cy="${eyeY}" r="${er}" fill="#F4F6FB" stroke="${K}" stroke-width="10"/><path d="M${x-er+12} ${eyeY+14} A${er-12} ${er-12} 0 0 0 ${x+er-12} ${eyeY+14}" fill="none" stroke="#C9B5F5" stroke-width="10" stroke-linecap="round"/>`;
+ const pupil=(x)=>o.eyes==='blink'||o.eyes==='closed'?`<path d="M${x-28} ${eyeY+4} Q${x} ${eyeY+20} ${x+28} ${eyeY+4}" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/>`:
+  `<circle cx="${x+lk[0]*1.2}" cy="${eyeY-6+lk[1]}" r="${o.wide?15:21}" fill="#4A4F5C"/><circle cx="${x+lk[0]*1.2-6}" cy="${eyeY-13+lk[1]}" r="${o.wide?5:7}" fill="#FFF"/>`;
+ const by=o.brow||0;const brow=(x,sg)=>`<path d="M${x-42} ${eyeY-88+by+(o.worry?sg*14:0)} Q${x} ${eyeY-100+by} ${x+42} ${eyeY-88+by-(o.worry?sg*14:0)}" fill="none" stroke="${K}" stroke-width="10" stroke-linecap="round"/>`;
+ const a=o.amp||0;const mouth=a>.1?`<ellipse cx="0" cy="${-206+a*8}" rx="${20+a*10}" ry="${10+a*26}" fill="#7A1E2E" stroke="${K}" stroke-width="7"/><ellipse cx="0" cy="${-200+a*24}" rx="${11+a*5}" ry="${4+a*7}" fill="#FF8FA3"/>`:
+  (o.mouth==='wavy'?`<path d="M-30 -206 q7.5 -9 15 0 t15 0 t15 0 t15 0" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`:(o.mouth==='flat'?`<path d="M-22 -206 H22" stroke="${K}" stroke-width="8" stroke-linecap="round"/>`:`<path d="M-28 -214 Q0 -192 28 -214" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/>`));
+ const pr=o.prop||0;const bl1=Math.abs(Math.cos(pr))*.75+.25;
+ const H=(o.hands||[[-170,-120,-150],[170,-120,150]]).map(h=>{const sg=h[0]<0?-1:1;let x=h[0],y=h[1];if(y>-200&&Math.abs(x)<230){x=sg*232;y=-175}return [x,y,sg]});
+ const arms=H.map(([x,y,sg])=>{const sx=sg*212,sy=-300;const d=`M${sx} ${sy} Q${(sx+x)/2+sg*26} ${(sy+y)/2+10} ${x} ${y}`;return `<path d="${d}" fill="none" stroke="${K}" stroke-width="22" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${bc}" stroke-width="10" stroke-linecap="round"/>`}).join('');
+ const hands=H.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="28" fill="${bc}" stroke="${K}" stroke-width="8"/>`).join('');
+ return `<g stroke-linejoin="round">${arms}
+ <path d="M0 -610 C160 -610 228 -390 228 -210 C222 -70 125 0 0 0 C-125 0 -222 -70 -222 -210 C-228 -390 -160 -610 0 -610Z" fill="${bc}" stroke="${K}" stroke-width="11"/>
+ <path d="M-150 -500 Q-175 -430 -180 -370" fill="none" stroke="#FFF" stroke-width="12" stroke-linecap="round" opacity=".35"/>
+ <ellipse cx="0" cy="-122" rx="158" ry="118" fill="${bl}"/>
+ <ellipse cx="-150" cy="-262" rx="26" ry="18" fill="#FF8FB0" opacity=".7"/><ellipse cx="150" cy="-262" rx="26" ry="18" fill="#FF8FB0" opacity=".7"/>
+ ${lens(-ex)}${lens(ex)}<path d="M${-ex+er} ${eyeY-4} Q0 ${eyeY-16} ${ex-er} ${eyeY-4}" fill="none" stroke="${K}" stroke-width="8"/>
  ${pupil(-ex)}${pupil(ex)}${brow(-ex,1)}${brow(ex,-1)}${mouth}
- <path d="M-4 -118 L-48 -142 L-48 -94Z M4 -118 L48 -142 L48 -94Z" fill="#FFD23F" stroke="${K}" stroke-width="6"/><circle cx="0" cy="-118" r="10" fill="#E0A31E" stroke="${K}" stroke-width="5"/>
- <path d="M-152 -470 Q-150 -592 0 -594 Q150 -592 154 -470 Z" fill="${cap}" stroke="${K}" stroke-width="8"/>
- <path d="M68 -480 Q170 -490 238 -464 Q165 -446 76 -452 Z" fill="${capD}" stroke="${K}" stroke-width="7"/>
- <line x1="0" y1="-594" x2="0" y2="-628" stroke="${K}" stroke-width="7"/>
- <ellipse cx="0" cy="-636" rx="${bladeW}" ry="8" fill="#FFD23F" stroke="${K}" stroke-width="5"/><circle cx="0" cy="-636" r="7" fill="#E0566A" stroke="${K}" stroke-width="4"/>
- ${o.sweat?`<path d="M178 -380 q12 22 0 32 q-12 -10 0 -32Z" fill="#8FD3FF" stroke="${K}" stroke-width="4"/>`:''}${hands}</g>`}
-function dinoSVG(st){const K=INK,g='#8ED67A',gl='#CFEFB8',gs='#C6EFA6';
- const eye=(x)=>st.eyes==='happy'?`<path d="M${x-18} -226 Q${x} -246 ${x+18} -226" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`:`<circle cx="${x}" cy="-228" r="26" fill="#FFF" stroke="${K}" stroke-width="6"/><circle cx="${x+st.look[0]}" cy="${-226+st.look[1]}" r="15" fill="${K}"/><circle cx="${x+st.look[0]+5}" cy="${-232+st.look[1]}" r="6" fill="#FFF"/>`;
- const mouth=st.mouth==='open'?`<path d="M-22 -172 Q0 -140 22 -172 Z" fill="#C0384A" stroke="${K}" stroke-width="6"/>`:`<path d="M-18 -170 Q0 -156 18 -170" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`;
+ <path d="M-4 -100 L-42 -122 L-42 -78Z M4 -100 L42 -122 L42 -78Z" fill="#FFD23F" stroke="${K}" stroke-width="6"/><circle cx="0" cy="-100" r="10" fill="#E0A31E" stroke="${K}" stroke-width="5"/>
+ <path d="M-138 -585 Q-136 -712 0 -715 Q136 -712 138 -585 Z" fill="${cap}" stroke="${K}" stroke-width="10"/>
+ <path d="M-92 -668 Q-70 -694 -36 -700" fill="none" stroke="#BFE0FF" stroke-width="10" stroke-linecap="round"/>
+ <path d="M-148 -584 Q0 -598 148 -584" fill="none" stroke="${K}" stroke-width="16" stroke-linecap="round"/>
+ <line x1="0" y1="-715" x2="0" y2="-768" stroke="${K}" stroke-width="9"/>
+ <g transform="translate(0 -778) rotate(${-10+Math.sin(pr)*4})"><ellipse cx="${-80*bl1}" cy="0" rx="${80*bl1}" ry="9" fill="#E8413C" stroke="${K}" stroke-width="5"/><ellipse cx="${80*bl1}" cy="0" rx="${80*bl1}" ry="9" fill="#FFD23F" stroke="${K}" stroke-width="5"/></g>
+ <circle cx="0" cy="-778" r="16" fill="${K}"/><circle cx="0" cy="-778" r="8" fill="#FFD23F"/>
+ ${o.sweat?`<path d="M190 -430 q12 22 0 32 q-12 -10 0 -32Z" fill="#8FD3FF" stroke="${K}" stroke-width="4"/>`:''}${hands}</g>`}
+function dinoSVG(st){/* Dino — eski tasarım: büyük yuvarlak kafa, iri parlak gözler, açık yeşil burun, sağa kıvrık kuyruk */
+ const K=INK,g='#97DC85',gl='#DDF3CC',gm='#B8E8A4',gs='#C9EEB4';const lk=st.look||[0,0];
+ const eye=(x)=>st.eyes==='happy'?`<path d="M${x-22} -226 Q${x} -250 ${x+22} -226" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/>`:
+  `<circle cx="${x}" cy="-232" r="33" fill="#FFF" stroke="${K}" stroke-width="8"/><circle cx="${x+lk[0]*.9}" cy="${-226+lk[1]}" r="23" fill="${K}"/><circle cx="${x+lk[0]*.9-8}" cy="${-235+lk[1]}" r="9" fill="#FFF"/><circle cx="${x+lk[0]*.9+8}" cy="${-218+lk[1]}" r="4" fill="#FFF"/>`;
+ const mouth=st.mouth==='open'?`<path d="M-20 -170 Q0 -140 20 -170 Z" fill="#C0384A" stroke="${K}" stroke-width="6"/>`:`<path d="M-20 -168 Q0 -152 20 -168" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`;
  const fl=st.flash?`<g transform="translate(46 -120) rotate(-70)"><rect x="-14" y="-10" width="70" height="28" rx="6" fill="#5A6070" stroke="${K}" stroke-width="6"/><rect x="50" y="-16" width="16" height="40" rx="4" fill="#FFE97A" stroke="${K}" stroke-width="6"/></g>`:'';
- return `<g stroke-linejoin="round" transform="rotate(${st.rot} 0 -100)">
- <path d="M-50 -70 Q-120 -60 -170 -${110+st.tail} Q-130 -50 -40 -30Z" fill="${g}" stroke="${K}" stroke-width="7"/>
- <ellipse cx="-38" cy="-12" rx="32" ry="15" fill="${g}" stroke="${K}" stroke-width="7"/><ellipse cx="38" cy="-12" rx="32" ry="15" fill="${g}" stroke="${K}" stroke-width="7"/>
- <ellipse cx="0" cy="-95" rx="74" ry="84" fill="${g}" stroke="${K}" stroke-width="8"/>
- <ellipse cx="0" cy="-88" rx="46" ry="60" fill="${gl}"/><path d="M-34 -110 H34 M-40 -86 H40 M-34 -62 H34" stroke="#A9D98F" stroke-width="5"/>
- <ellipse cx="-70" cy="-112" rx="14" ry="26" fill="${g}" stroke="${K}" stroke-width="6" transform="rotate(${st.arm} -70 -112)"/><ellipse cx="70" cy="-112" rx="14" ry="26" fill="${g}" stroke="${K}" stroke-width="6" transform="rotate(${-st.arm} 70 -112)"/>
- <path d="M-36 -282 L-28 -312 L-14 -290Z M-10 -292 L0 -324 L12 -292Z M16 -290 L30 -312 L38 -282Z" fill="${gs}" stroke="${K}" stroke-width="6"/>
- <ellipse cx="0" cy="-215" rx="92" ry="80" fill="${g}" stroke="${K}" stroke-width="8"/>
- <ellipse cx="0" cy="-174" rx="54" ry="32" fill="#A5E08F"/><circle cx="-12" cy="-184" r="4" fill="${K}"/><circle cx="12" cy="-184" r="4" fill="${K}"/>
- <ellipse cx="-62" cy="-190" rx="15" ry="10" fill="#FF9BB5" opacity=".8"/><ellipse cx="62" cy="-190" rx="15" ry="10" fill="#FF9BB5" opacity=".8"/>
- ${eye(-36)}${eye(36)}${mouth}${fl}</g>`}
+ const tl=st.tail||0;
+ return `<g stroke-linejoin="round" transform="rotate(${st.rot||0} 0 -100)">
+ <path d="M50 -60 Q120 -58 150 -${105+tl} Q160 -125 140 -122 Q118 -80 40 -30Z" fill="${g}" stroke="${K}" stroke-width="7"/>
+ <ellipse cx="0" cy="-82" rx="80" ry="80" fill="${g}" stroke="${K}" stroke-width="8"/>
+ <ellipse cx="0" cy="-74" rx="52" ry="56" fill="${gl}"/><path d="M-30 -92 H30 M-36 -70 H36 M-30 -48 H30" stroke="#B7DFA3" stroke-width="5" stroke-linecap="round"/>
+ <ellipse cx="-74" cy="-100" rx="15" ry="26" fill="${g}" stroke="${K}" stroke-width="6" transform="rotate(${st.arm||0} -74 -118)"/><ellipse cx="74" cy="-100" rx="15" ry="26" fill="${g}" stroke="${K}" stroke-width="6" transform="rotate(${-(st.arm||0)} 74 -118)"/>
+ <ellipse cx="-42" cy="-10" rx="38" ry="17" fill="${g}" stroke="${K}" stroke-width="7"/><ellipse cx="42" cy="-10" rx="38" ry="17" fill="${g}" stroke="${K}" stroke-width="7"/>
+ <path d="M-56 -4 v-10 M-42 -2 v-10 M-28 -4 v-10 M28 -4 v-10 M42 -2 v-10 M56 -4 v-10" stroke="${K}" stroke-width="4" stroke-linecap="round"/>
+ <path d="M-58 -288 q8 -24 22 -4 M-14 -300 q14 -30 28 0 M36 -292 q14 -20 22 4" fill="${gs}" stroke="${K}" stroke-width="6"/>
+ <ellipse cx="0" cy="-212" rx="108" ry="92" fill="${g}" stroke="${K}" stroke-width="8"/>
+ <ellipse cx="0" cy="-172" rx="62" ry="38" fill="${gm}"/><circle cx="-12" cy="-186" r="5" fill="${K}"/><circle cx="12" cy="-186" r="5" fill="${K}"/>
+ <ellipse cx="-80" cy="-188" rx="18" ry="11" fill="#FF9BB5" opacity=".85"/><ellipse cx="80" cy="-188" rx="18" ry="11" fill="#FF9BB5" opacity=".85"/>
+ ${eye(-44)}${eye(44)}${mouth}${fl}</g>`}
 function mixC(a,b,k){if(k<=0)return a;if(k>=1)return b;const A=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),Bc=[1,3,5].map(i=>parseInt(b.substr(i,2),16));return '#'+A.map((v,i)=>Math.round(lerp(v,Bc[i],k)).toString(16).padStart(2,'0')).join('')}
 function word(x,y,txt,k,col,rot,fs){if(k<0||k>1)return '';const sc=k<.15?back(k/.15):1;const op=k>.8?(1-k)/.2:1;return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})" opacity="${op}"><text font-size="${fs}" text-anchor="middle" fill="${col}" stroke="${INK}" stroke-width="${fs*.18}" paint-order="stroke" stroke-linejoin="round">${txt}</text></g>`}
 function drawBidik(st){const g=$('slotB');if(!st){g.innerHTML='';return}g.innerHTML=`<g transform="translate(${st.x} ${st.y}) rotate(${st.rot}) scale(${st.s} ${st.s*st.sy})">${st.svg}</g>`}
