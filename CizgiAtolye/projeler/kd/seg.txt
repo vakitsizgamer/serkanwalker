@@ -1,0 +1,160 @@
+P   0.07-  1.92  1.85s 31 Kapadokya'ya hoş geldin, Pıtır.
+P   2.21-  5.17  2.96s 46 Bizimki şu çizgili olan. Saat yedide kalkıyor.
+P   5.48-  7.41  1.93s 30 Pilot gelmeden kimse binmiyor.
+P   7.66- 10.27  2.61s 40 Senin pervanen var Bıdık, balonun değil.
+P  10.63- 13.59  2.96s 33 Mırmır da içeride uyuyor. Harika.
+P  13.95- 16.43  2.48s 43 Pıtır, sakın hiçbir şeye dokunma, tamam mı?
+P  16.65- 18.12  1.47s 25 Pilot bağladı! Bırak onu!
+P  18.36- 20.00  1.64s 21 Pıtır! O ip bağlıydı!
+P  20.23- 21.89  1.66s 23 Bekle! Bensiz gitmeyin!
+P  22.10- 24.14  2.04s 28 Zaten geliyorum... aşağıdan!
+P  24.38- 26.24  1.86s 30 Pıtır, beni yukarı çek lütfen!
+P  26.54- 28.18  1.64s 25 Ağır değilim, yuvarlağım!
+P  28.46- 31.30  2.84s 47 Teşekkürler Fıstık. Sen gerçek bir kahramansın.
+P  31.65- 34.26  2.61s 43 Önce sakin olalım. Balonu indirmemiz lazım.
+P  34.51- 35.81  1.30s 14 Dur! O brülör!
+P  36.04- 37.89  1.85s 28 Çok yükseldik! Azalt, Pıtır!
+P  38.11- 40.69  2.58s 37 Ah! Peri bacası... çok sert bir baca.
+P  40.94- 43.70  2.76s 42 Perisi yok. Onları rüzgâr ve yağmur oymuş.
+P  43.96- 45.68  1.72s 27 Azaltmak bu değildi, Pıtır!
+P  45.94- 48.77  2.83s 37 Kolu bana ver. Yavaşça... işte böyle.
+P  49.12- 52.30  3.18s 44 Evet. Bazen kazalar güzel manzaralara çıkar.
+P  52.54- 55.53  2.99s 48 Kayalardaki küçük pencereler. Güvercinlik onlar.
+P  55.73- 57.91  2.18s 36 Herkes öbür tarafa! Dengeyi koruyun!
+P  58.20- 58.87  0.67s 9 O ses ne?
+P  59.15- 60.84  1.69s 23 Islık değil o! Delindi!
+P  61.06- 62.85  1.79s 24 Tutunun! Aşağı iniyoruz!
+P  63.08- 65.41  2.33s 25 Buradayım. Herkes iyi mi?
+P  65.71- 67.98  2.27s 33 Evet, benim üstüme. Kalkar mısın?
+P  68.30- 70.61  2.31s 35 Burası bir yeraltı şehri. Çok eski.
+P  70.91- 74.63  3.72s 53 Eskiden insanlar burada yaşarmış. Odalar, tüneller
+P  74.94- 76.18  1.24s 17 Korkma, Mırmır o.
+P  76.46- 78.76  2.30s 34 Harika! Mırmır, önden yürür müsün?
+P  79.03- 80.98  1.95s 34 Mırmır, gözlerini açık tut lütfen.
+P  81.24- 84.06  2.82s 36 Mırmır, lütfen uyuma... şimdi olmaz!
+P  84.30- 85.63  1.33s 19 Ah! Bu duvar mıydı?
+P  85.90- 87.96  2.06s 35 Aferin Fıstık. Mırmır'ı uyanık tut.
+P  88.20- 90.46  2.26s 29 Ocak bile duruyor. İnanılmaz.
+P  90.75- 92.79  2.04s 28 O yankı, Pıtır. Kendi sesin.
+P  93.04- 95.21  2.17s 32 O yankı değil! Bu Bıdık'ın sesi!
+P  95.50- 98.12  2.62s 33 Bıdık! Aşağıdayız! Tünellerdeyiz!
+P  98.40-101.48  3.08s 50 Taş kapı. Eskiden girişleri bununla kapatırlarmış.
+P 101.69-102.69  1.00s 13 Pıtır, hayır!
+P 102.89-104.82  1.93s 23 Koş! Sağa! Hayır, sola!
+P 105.02-106.14  1.12s 15 Hangisi açıksa!
+P 106.44-107.78  1.34s 15 Durdu. Sıkıştı.
+P 108.04-109.72  1.68s 31 Ama geri dönüş yolumuz kapandı.
+P 109.96-112.05  2.09s 38 Fıstık bir koku buldu. Onu takip edin!
+P 112.30-113.72  1.42s 18 Işık! Çıkış orada!
+P 113.98-116.75  2.77s 41 Burası bir çömlekçi köyü. Her yer çömlek.
+P 117.02-118.44  1.42s 24 Neyse ki hepimiz iyiyiz.
+P 118.65-121.41  2.76s 43 O çömlek tezgâhı. Üstünde çamur şekillenir.
+P 121.61-123.22  1.61s 22 Olur. Ama yavaş çevir!
+P 123.46-124.74  1.28s 15 Yavaş... dedim.
+P 124.97-126.44  1.47s 23 Şimdi hepimiz heykeliz.
+P 126.72-129.32  2.60s 43 Arkadaşlar, hava kararmadan eve dönmeliyiz.
+P 129.55-131.55  2.00s 33 Balonu yamarız ama sepetimiz yok.
+P 131.78-133.15  1.37s 24 Fena fikir değil, Pıtır.
+P 133.38-135.00  1.62s 29 Pervane hepimizi kaldırır mı?
+P 135.29-137.65  2.36s 28 Pervane bizi taşımaz, Bıdık.
+P 137.87-140.41  2.54s 44 Balonu çömlek fırınının sıcağıyla şişirelim.
+P 140.86-142.30  1.44s 19 Çamur yama tutmadı.
+P 142.65-145.24  2.59s 42 Dur... Dino'nun hapşırığı! Bir fikrim var.
+P 145.53-147.64  2.11s 31 Balon bizi taşır, Dino da iter!
+P 148.01-150.49  2.48s 44 Doğru yöne mi gidiyoruz? Balon alanı nerede?
+P 150.80-152.54  1.74s 24 Dino! Biraz sola hapşır!
+P 152.84-154.55  1.71s 20 Şimdi sağa... güzel!
+P 154.89-157.16  2.27s 38 Bir dahaki sefere... otobüsle gelelim.
+P 157.51-159.51  2.00s 31 Bir daha asla balon yok, Pıtır.
+P 159.74-160.38  0.64s 7 Söz mü?
+P 160.67-161.83  1.16s 15 Pıtır, hayır...
+P 162.16-163.17  1.01s 8 Pıtııır!
+T   0.07-  2.43  2.36s 24 Vay! Gökyüzü balon dolu!
+T   2.76-  5.19  2.43s 35 Hangisi bizim? Kırmızı mı? Sarı mı?
+T   5.50-  8.21  2.71s 41 Saat yedi mi? Ben şimdi binmek istiyorum!
+T   8.42- 10.03  1.61s 21 Fıstık! Sepete girme!
+T  10.19- 11.85  1.66s 26 Ben onları çıkarırım! Hop!
+T  12.06- 14.45  2.39s 36 Dokunmam! Sadece şu ipe bakıyorum...
+T  14.75- 17.19  2.44s 37 Bu düğüm çok sıkı. Kim bağlamış bunu?
+T  17.49- 18.11  0.62s 4 Ups.
+T  18.34- 20.13  1.79s 25 Pofi! Yerden ayrılıyoruz!
+T  20.33- 22.45  2.12s 27 Uçuyoruz! Pofi, sen de gel!
+T  22.67- 25.43  2.76s 40 Pofi, buradan her şey minicik görünüyor!
+T  25.71- 27.98  2.27s 29 Çekiyorum... ama çok ağırsın!
+T  28.22- 29.56  1.34s 26 Şimdi ne yapıyoruz kaptan?
+T  29.82- 31.35  1.53s 26 Bu kolu çekince ne oluyor?
+T  31.63- 33.88  2.25s 26 Vay! Bulutların içindeyiz!
+T  34.14- 35.70  1.56s 24 Pardon! Biraz azaltayım.
+T  35.95- 37.77  1.82s 30 Peri bacası mı? Perisi nerede?
+T  38.02- 39.82  1.80s 25 Rüzgâr çok yetenekliymiş!
+T  40.04- 42.29  2.25s 28 Bu kol ya çok fazla, ya hiç!
+T  42.57- 44.63  2.06s 25 Pofi... burası çok güzel.
+T  44.91- 46.14  1.23s 21 Fıstık neye havlıyor?
+T  46.42- 49.41  2.99s 40 Fıstık, dur! Onlar güvercin, mama değil!
+T  49.66- 52.00  2.34s 29 Mırmır hâlâ uyuyor mu? Nasıl?
+T  52.27- 53.92  1.65s 23 Balon... ıslık çalıyor.
+T  54.20- 56.42  2.22s 16 Pofi? Neredesin?
+T  56.70- 58.69  1.99s 32 Galiba bir şeyin üstüne oturdum.
+T  58.97- 61.01  2.04s 28 Pofi... burası çok karanlık.
+T  61.27- 62.82  1.55s 25 Yeraltında şehir mi olur?
+T  63.05- 64.40  1.35s 21 Peki ışıkları nerede?
+T  64.68- 66.31  1.63s 19 Ah! İki parlak göz!
+T  66.55- 68.46  1.91s 29 Mırmır'ın gözleri fener gibi!
+T  68.71- 69.47  0.76s 6 Söndü!
+T  69.73- 71.36  1.63s 11 Yine söndü!
+T  71.55- 72.81  1.26s 16 Hayır, o bendim.
+T  73.08- 75.08  2.00s 32 Bak, burada eski bir mutfak var!
+T  75.31- 77.03  1.72s 22 Merhaba! Kimse var mı?
+T  77.26- 78.85  1.59s 24 Burası bana cevap verdi!
+T  79.07- 81.09  2.02s 24 Yankı! Benim adım Pıtır!
+T  81.29- 83.02  1.73s 24 Yankı konuşmayı öğrendi!
+T  83.26- 85.01  1.75s 27 Bu kocaman taş tekerlek ne?
+T  85.24- 86.87  1.63s 29 Çok mu ağır? Bir ittireyim...
+T  87.13- 88.93  1.80s 25 Pofi! Taş kapı peşimizde!
+T  89.15- 90.94  1.79s 24 Hangisi? Sağ mı, sol mu?
+T  91.17- 91.81  0.64s 9 Durdu mu?
+T  92.01- 94.29  2.28s 23 Bu kapı bizi çok sevdi.
+T  94.53- 95.87  1.34s 24 Fıstık bir şey kokluyor.
+T  96.14- 98.26  2.12s 31 Mis gibi... ekmek kokusu mu bu?
+T  98.51-100.24  1.73s 19 Dışarıdayız! Güneş!
+T 100.46-101.88  1.42s 21 Aslında Fıstık buldu.
+T 102.09-103.58  1.49s 20 Bak! Dönen bir masa!
+T 103.79-105.42  1.63s 34 Ben de bir çömlek yapabilir miyim?
+T 105.61-108.93  3.32s 34 Pofi, çok yakışmış! Çamur maskesi!
+T 109.17-110.82  1.65s 21 Fıstık! Oraya atlama!
+T 111.02-113.22  2.20s 20 Fıstık heykel olmuş!
+T 113.43-116.38  2.95s 48 Mırmır'a hiçbir şey olmamış! Nasıl yapıyor bunu?
+T 116.59-118.44  1.85s 25 Bu dev çömlek sepet olur!
+T 118.63-121.42  2.79s 36 Yama hazır! Biraz çamur, biraz bant!
+T 121.58-123.38  1.80s 23 Kalkıyoruz! Kalkıyoruz!
+T 123.57-125.32  1.75s 24 Delik var! Hava kaçıyor!
+T 125.53-126.56  1.03s 14 Çok yaşa Dino!
+T 126.78-129.31  2.53s 34 Herkes çömleğe! Dino, biber kokla!
+T 129.56-131.09  1.53s 21 Geliyor... geliyor...
+T 131.29-133.27  1.98s 18 Yaşasın! Uçuyoruz!
+T 133.47-134.73  1.26s 18 O tarafta dağ var!
+T 134.94-137.20  2.26s 21 Dino direksiyon gibi!
+T 137.44-139.23  1.79s 23 Oradan kalktık! Geldik!
+T 139.46-141.44  1.98s 17 Tamam! Balon yok.
+T 141.73-142.63  0.90s 15 Söz! Balon yok.
+T 142.94-144.25  1.31s 16 Ama at turu var!
+B   0.03-  1.94  1.91s 33 Ben de bir çeşit pilot sayılırım.
+B   2.28-  5.37  3.09s 43 Pervane de bir çeşit balondur. Dönen balon.
+B   5.68-  9.12  3.44s 48 Dino, peşimden gel! Kurtarma ekibi yola çıkıyor!
+B   9.40- 12.56  3.16s 47 Az önce buradaydılar. Bir balon nasıl kaybolur?
+B  12.80- 16.65  3.85s 46 Bir delik mi? Bu iniş... pek inişe benzemiyor.
+B  16.87- 19.43  2.56s 42 Dino, aşağı inmenin bir yolunu bulmalıyız.
+B  19.67- 22.38  2.71s 37 Neredesiniz? Sesinizi takip ediyorum!
+B  22.59- 25.57  2.98s 36 Dino, sağdaki tünel. Hayır, soldaki.
+B  25.77- 29.04  3.27s 47 Teknik olarak kaybolmadık. Sadece keşfediyoruz.
+B  29.28- 31.78  2.50s 37 Çok yaşa Dino. Ama şapkama dikkat et.
+B  32.02- 34.50  2.48s 33 Sizi buldum! Tabii ki ben buldum.
+B  34.73- 36.43  1.70s 31 Fıstık'ı da ben buldum sayılır.
+B  36.64- 38.91  2.27s 31 Etkileyici. Müzeye koyabiliriz.
+B  39.12- 41.00  1.88s 31 Önce benim pervanemi deneyelim!
+B  41.20- 43.74  2.54s 31 Kaldırır. Herhalde. Muhtemelen.
+B  44.03- 46.16  2.13s 31 Bir dakika... biraz daha hızlı!
+B  46.33- 48.58  2.25s 31 Pervanem yoruldu. Mola veriyor.
+B  48.76- 51.11  2.35s 30 Bant da benimdi. Kalitesizmiş.
+B  51.34- 54.15  2.81s 45 Dino'nun hapşırığı tünelde şapkamı uçurmuştu.
+B  54.35- 56.45  2.10s 30 Pusulam diyor ki... şu tarafa!
