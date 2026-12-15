@@ -55,6 +55,18 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 - Seri bölümlerde aynı iskeleti kopyalama: mekân yerleşimi, final esprisi ve sahne sırası değişsin.
 - Düşünce balonundaki "yanlış" damgası ikonu kapatmaz (köşede küçük çarpı).
 
+## Shorts büyüme kuralları (15 Aralık 2026, kullanıcı: "bundan sonra videolarımı bu kurallara göre ver")
+Kanal analizi sonucu: viral dalga (Doktor 3M, Fıstık Eve Geldi 1,9M, Pıtır Uzayda 1M) sönüyor, yeni Shorts ilk testte kaybediyor. Her yeni Short:
+- **Süre 25–30 sn, asla 35 sn üstü** (dg 43 sn, hs 42 sn kuralı aşmıştı). Senaryo yazarken satır sayısını buna göre kıs.
+- **İlk saniye diyalogsuz görsel olay**; fikir tek cümlede anlaşılır (ör. "Doktor Pofi Fıstık'ı muayene ediyor"). Konuşmayla, kural anlatmayla açılma.
+- **Az diyalog, dil bağımsız gag**: hikâye sesi kapalı izleyen ve yabancı izleyicide de anlaşılsın; olay ekranda görünsün.
+- **Kazanan formatlara öncelik**: Doktor Pofi serisi, Fıstık'ın ilkleri (eve geldi, ilk banyo, ilk kar…), Pıtır uzayda. Yeni fikir önerirken önce bunların devamını öner, sonra aynı kalıpta yeni varyasyon.
+- **Başlık**: karakter adı + tek cümlelik durum + bir emoji (ör. "Doktor Pofi Fıstık'ı Muayene Etti 🩺").
+- **Sabit yorum**: izleyiciye sonraki bölüm için seçim sorusu ("Doktor Pofi sırada kimi muayene etsin?").
+- Abone çağrısı yalnız son 2 sn'de.
+- Teslimde kullanıcıya hatırlat: günde en fazla 1 Short; eski videoları silme; toplu ayar değişikliği yapma; bot/recovery paketi alma; "shadowban" sitelerine güvenme.
+- Kullanıcı Studio verisi (izlendi/kaydırıldı oranı, ortalama izlenme yüzdesi, elde tutma) paylaşırsa yeni videoyu ona göre ayarla: hangi metrik düşükse onu düzelt.
+
 ## Sahne yerleşimi (2.5D oda)
 - Seyirci karakterler oyuncunun (kameranın baktığı ana karakterin) ARKASINA dizilmez; kenarlara ve farklı yüksekliklere yay (ör. kedi TV'nin üstünde). Yerleşimi `qa3d.py` ile doğrula.
 - Telefonda okunurluk: Pofi/Pıtır ekranda en az ~230 px boyunda; geniş planda ekranın yarısı boş duvar kalmasın.
