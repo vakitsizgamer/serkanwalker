@@ -25,7 +25,7 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 ## Karakterler (birebir rig dosyalarındaki gibi; tasarımı değiştirme)
 - **Pofi**: turkuaz, iki gözlü yuvarlak; sakin "abi"; planı yapar, bedelini öder. Doktor bölümlerinde beyaz doktor önlüğü.
 - **Pıtır**: pembe, tek gözlü, antenli; enerjik, saftirik, aceleci; olayı başlatır. Döndüğünde arka görünüm aynı renk, eller kaybolmaz. Tek gözü olduğu için gözlük/vizör tek camlı olur.
-- **Bıdık**: mor, pervaneli şapka + gözlük, kısa gövde renginde kollar, ayak yok; ukala mucit. "Teknik olarak" sadece ara sıra, running gag olarak.
+- **Bıdık**: mor, pervaneli şapka + gözlük, kısa gövde renginde kollar, ayak yok; ukala mucit. Görünüş `karakterler_referans.png`'deki gibi (v2, `motor/src/lib3d.js` → `bidikSVG`, 15 Aralık 2026'da geri getirildi): lila yumurta gövde #B48CFF, açık göbek #D9C4FF, İNCE çerçeveli büyük yuvarlak gözlük, küçük pervaneli mavi şapka, yanlardan inen ince kollar, sarı papyon. Göz yüksekliği -307 (bakış hesabında bunu kullan). Eski projelerdeki kalın gözlüklü 'top' Bıdık'ı kullanma; yeni projede lib3d.js'i motordan kopyala. "Teknik olarak" sadece ara sıra, running gag olarak.
 - **Fıstık** (köpek), **Mırmır** (gri kedi), **Dino** (Fıstık boyunda sevimli simetrik bebek dinozor): konuşmaz, HER videoda görünür. Mırmır sadece miyav/mırlama; Dino kendine özgü sesler (kedi gibi miyavlamaz). Sesler kodla üretilir.
 - Kol sistemi onaylı (16 Kasım 2026): Pofi/Pıtır kollarına kullanıcı istemeden dokunma.
 
