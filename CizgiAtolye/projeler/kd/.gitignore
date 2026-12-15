@@ -12,3 +12,4 @@ storyboard_*.jpg
 oyun/*.png
 oyun/oyun.wav
 oyun_video.mp4
+oyun/game.log
