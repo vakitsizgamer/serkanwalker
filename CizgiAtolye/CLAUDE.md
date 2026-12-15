@@ -13,6 +13,10 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
     - `words.py` (faster_whisper kelime zamanları), `build_audio3.py` (satır eşleme → voice.wav + data.json), `lipsync.py` (Rhubarb)
     - `rmiss.py` (Playwright kare render), `sfx.py` + `mix.py` (müzik/efekt mix)
     - `grid.py` (kontrol kareleri), `smoke.py` (hata taraması), `ovl.py` (üst üste binme taraması)
+    - `render.py` (Shorts/uzun kare render; projeye kopyalanır): `python3 render.py frames <işçi> 4` (4 işçi paralel), `shot out.jpg t1 t2…` contact sheet. `SIZE=1920x1080` uzun video, `ARALIK=10-12` yalnız o saniyeler.
+      **Hareket bulanıklığı**: `MB=4` → her kare 1/120 sn deklanşör içinde alt karelerden ortalanır; piksel bazlı doğrusallık maskesi sayesinde yalnız düzgün hareket eden bölgeler bulanır, titreyen yazı/sarsıntı/flaş/kamera kesmesi net kalır. `GUC=.5` karışım oranı. Render ~2,5 kat uzar; final render'da kullan.
+    - `storyboard.py <proje>`: her satırın ortasından + her olaydan kare → `storyboard.jpg` (etiketli: no, sn, konuşan, altyazı) + `storyboard.md` tablo. Tam render'dan ÖNCE kullanıcıya gönder.
+    - `motion.js` ek: `MK.smear(t,fx,fy,cx,cy)` hızlı harekette yön boyunca esneme (hacim korunur, yavaşta etkisiz), `MK.speedLines(t,fx,fy,r)` hız çizgileri. Hızlı fırlama/kaçış/düşüşte kullan.
 - `projeler/` — önceki videoların kaynakları (pk Piknik, yb Yılbaşı, kb Son Kurabiye, fs Fişi Çekme, ss Sessiz Sinema, dk Doktor, kr, ts, yp, a3/at atmosfer testleri, eng motor testi). Örnek olarak kullan.
 - `.claude/skills/` (repo kökünde) — kanal skill'leri. Video işlerinde `cizgi-atolye-animator-v2`, `pofi-shorts-story`, `pofi-motion-kit`, `pofi-lipsync`, `pofi-cartoon-sfx` önce okunur.
 - Bulut oturumunda: Chromium hazır gelir; yeni bir konteynerde `kur.sh` yerine pip paketlerini kur, Rhubarb'ı `~/.rhubarb`'a indir, Poppins'i raw.githubusercontent.com'dan al. faster_whisper modeli huggingface.co kapalı olduğu için inemiyor; kelime zamanları gerekirse ağ izni ister.
@@ -82,5 +86,6 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
 ## Kalite kontrolü (teslimden önce)
 1. `smoke.py` ile JS hatası taraması.
 2. `ovl.py` ile 0.25 sn aralıkla karakter çakışması + kenar kesilmesi. 3D oda sahnelerinde `python3 motor/qa3d.py <proje> 0.25 "T-D:14-19,..."`: gerçek boyanmış pikselleri karşılaştırır (üst üste, kenardan kesik, telefonda küçük); bilinçli geçişler/saklanmalar izinli aralık olarak verilir.
-3. Tüm videodan 20 sn'de bir kare → tek contact sheet, insan gözüyle bak; hataları düzelt, sonra render.
-4. Her proje bitince yedekle (zip), hiçbir dosya kaybolmasın.
+3. Tüm videodan 20 sn'de bir kare → tek contact sheet, insan gözüyle bak; hataları düzelt, sonra render. Render öncesi `storyboard.py` çıktısı kullanıcıya gider.
+4. Final render `MB=4` ile; sonra `jumpcheck.py` ile donma/sıçrama taraması.
+5. Her proje bitince yedekle (zip), hiçbir dosya kaybolmasın.

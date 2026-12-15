@@ -32,3 +32,15 @@ MK.takeReact=(t,t0)=>{const k=t-t0;if(k<0||k>.6)return {sx:1,sy:1,dy:0,eye:1};co
 MK.beat=(t0,action,pause=.45)=>({act:t0,hold:t0+action,result:t0+action+pause});
 /* 12) Staging: aynı anda tek ana hareket — iki karakter aynı anda büyük hareket ediyorsa uyar (QA'da çağır) */
 MK.stagingWarn=(moves)=>moves.filter(m=>m>.5).length>1;
+/* 13) Smear (hız esnemesi): hızlı harekette gövde hareket yönünde uzar, dik yönde incelir; hacim korunur.
+   fx,fy: zamana göre konum fonksiyonları. Dönen değer SVG transform metni (pivot cx,cy etrafında).
+   Kullanım: g.setAttribute('transform', MK.smear(t,k=>xOf(k),k=>yOf(k),cx,cy)+' '+eski) */
+MK.smearK=(vx,vy,max=.28,v0=900)=>{const v=Math.hypot(vx,vy),s=Math.min(max,Math.max(0,v-v0)/6000);return {s,ang:Math.atan2(vy,vx)*180/Math.PI}};
+MK.smear=(t,fx,fy,cx,cy,max=.28)=>{const vx=MK.vel(fx,t),vy=MK.vel(fy,t),k=MK.smearK(vx,vy,max);if(k.s<.005)return '';
+ const a=k.ang.toFixed(1),sl=(1+k.s).toFixed(3),sw=(1/Math.sqrt(1+k.s)).toFixed(3);
+ return `translate(${cx} ${cy}) rotate(${a}) scale(${sl} ${sw}) rotate(${-a}) translate(${-cx} ${-cy})`};
+/* 14) Takip çizgileri (speed lines): hızlı hareketin arkasına 3 kısa çizgi; dönen SVG <g> metni */
+MK.speedLines=(t,fx,fy,r,col='#ffffff',v0=1400)=>{const vx=MK.vel(fx,t),vy=MK.vel(fy,t),v=Math.hypot(vx,vy);if(v<v0)return '';
+ const ux=-vx/v,uy=-vy/v,px=-uy,py=ux,x=fx(t),y=fy(t),L=Math.min(220,v/14),o=Math.min(.8,(v-v0)/2500);let s='';
+ for(const j of [-.55,0,.55]){const sx=x+ux*r*1.05+px*r*j,sy=y+uy*r*1.05+py*r*j;s+=`<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${(sx+ux*L*(1-Math.abs(j)*.4)).toFixed(1)}" y2="${(sy+uy*L*(1-Math.abs(j)*.4)).toFixed(1)}" stroke="${col}" stroke-width="7" stroke-linecap="round" opacity="${o.toFixed(2)}"/>`}
+ return `<g class="speedlines">${s}</g>`};
