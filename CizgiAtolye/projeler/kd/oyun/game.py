@@ -47,7 +47,7 @@ def bg():
     return im
 BG=bg()
 def txt(d,xy,s,size,fill,stroke=10,anchor='mm'):d.text(xy,s,font=F(size),fill=fill,stroke_width=stroke,stroke_fill=INK,anchor=anchor)
-def back(k):k=min(1,max(0,k));return 1+2.2*(k-1)**3+1.2*(k-1)**2
+def back(k):k=min(1,max(0,k));return max(0.0,1+2.2*(k-1)**3+1.2*(k-1)**2)
 def frame(t):
     im=BG.copy();d=ImageDraw.Draw(im)
     if t<INTRO:
