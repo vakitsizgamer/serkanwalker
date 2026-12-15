@@ -50,3 +50,13 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
   a face (`fmMudFace`), tractor with a hitch, seat and exhaust points and nose-dive (`fmTractor`, `fmTractorPts`),
   rope, watering can, straw bed and straw mound over a sitting character (`fmStrawBed`, `fmStraw`).
 - New sounds in `audio/synth.py`: `tractor`, `carrot_pop`, `mud_splat`.
+
+## Mystery Egg (episode 16)
+- New set `engine/attic.js` (prefix `ob`): starry indigo wall, sloped ceiling, string lights, round night window with
+  parallax and opening shutters, shelves, posters, telescope, armchair, plant, toy chest, Grim's gadget bench, support
+  post, perspective plank floor with scattered toys, ringed space rug (`obBack`, `obFloor`, `obRug`).
+- Props: glowing egg with cracks and shell halves (`obEgg`, `obShellBottom`, `obShellTop`), cradle in back/front
+  passes (`obCradle`), extending scissor grabber (`obGrabber`), vortex cannon with a mini black hole, flip, bulge,
+  lever, button and `inside` callback (`obCannon`, `obCannonMouth`), beanbag, loose items (`obItem`), planet mobile,
+  lamp, star baby creature (`obBaby`), sparkles and hearts.
+- New sounds in `audio/synth.py`: `egg_crack`, `vortex` (1 s chainable).

@@ -261,6 +261,43 @@
         "final toss in a wide shot made both characters tiny -> close on Pip, pan with the flying piece, close on Grim"
       ],
       "user_feedback": null
+    },
+    {
+      "episode": 16,
+      "slug": "mystery-egg",
+      "title": "Grim vs the Mystery Egg",
+      "length_s": 37.6,
+      "style": "2D characters on a 2.5D starry attic (perspective ceiling and plank floor, parallax night window). Genre inspiration requested by the user (escalating gadgets up to a black hole, a mystery kept to the end); story, set and props are our own.",
+      "qa": {
+        "critical": 0,
+        "major": 0,
+        "minor": 46
+      },
+      "report": {
+        "loudness_lufs": -14.1,
+        "true_peak_dbfs": -6.1,
+        "size_mb": 55.4,
+        "decode": "clean",
+        "frozen": "none",
+        "hook_energy": 1.66,
+        "ending_energy": 0.99,
+        "weakest": [
+          "19.0-21.0 s 0.25x (vortex starts: wide shot, items small)",
+          "16.0-18.0 s 0.57x (sheet reveal, pushing the cannon)",
+          "28.0-30.0 s 0.53x (cracks before the hatch: deliberate suspense)"
+        ]
+      },
+      "render": "2256 frames, 10 chunks, 4 parallel, about 9 min",
+      "problems": [
+        "rgrad takes a colour-stop array, not two colours: page error (non-finite) until fixed",
+        "vo('raspberry') is not a voice: used cue('raspberry')",
+        "Pip clinging to the post read as lying down: acting lean from the fast x jitter plus air stretch; fixed with noLean, air false, slow wobble, smaller rot",
+        "pile of blasted items covered Grim completely: settled items drawn behind him, only low items in front; flower pot upright on his head instead of upside down over his face",
+        "hook shot framed window + floor and was very wide: camera follows the falling egg",
+        "lower third of the attic floor was plain planks: added scattered toys in floor perspective",
+        "suck-into-jar end of path flagged as a teleport: Grim is drawn inside the jar from then on (QA ignore)"
+      ],
+      "user_feedback": null
     }
   ]
 }

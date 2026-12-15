@@ -18,6 +18,7 @@
 | 13 | lemonade-stand | Grim SABOTAGED Pip's Lemonade Stand (street set, chick customers, MEGA machine) | 40 s | 60 | videolar/Pip_ve_Grim_Lemonade_Stand.mp4 |
 | 14 | bubble-gum | Grim STOLE ALL the Bubble Gum (candy playroom, gumball machine, 3D ceiling fan) | 38.6 s | 60 | videolar/Pip_ve_Grim_Bubble_Gum.mp4 |
 | 15 | giant-carrot | Grim vs the GIANT Carrot (farm: carrot patch, tractor, mud pond, chicks) | 35.6 s | 60 | videolar/Pip_ve_Grim_Giant_Carrot.mp4 |
+| 16 | mystery-egg | Grim vs the Mystery Egg (starry attic, grabber arm, black-hole vortex cannon, star baby) | 37.6 s | 60 | videolar/Pip_ve_Grim_Mystery_Egg.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 
@@ -35,5 +36,7 @@ Each follows the series pattern: Grim strikes, Pip's first answer fails, both es
 8. **Pumpkin Night** (October): Grim keeps scaring Pip with masks. Scarier and scarier; Pip's glowing pumpkin carving scares Grim into a bucket.
 9. ~~**Bubble Gum**~~ (made: episode 14): Grim steals Pip's gum and blows a huge bubble. Pip pops it with a pin on a pole; the gum sticks Grim to the ceiling fan.
 10. **Snack Vending Machine**: Grim jams the machine so Pip's snack hangs on the edge. Shaking, tilting, a magnet; Grim ends up stuck inside behind the glass.
+
+Style note (episode 16, user request): escalating gadget/sci-fi episodes with a mystery kept until the end (genre inspiration only, own stories).
 
 Next suggested: **Snack Vending Machine** (indoor, works any season); **Kite Day** for spring.

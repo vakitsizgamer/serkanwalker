@@ -95,3 +95,14 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
   a wide shot makes everything tiny.
 - Calm windows this time: crunching the planted carrot (26–28 s, 0.24x) and Grim chewing (32–34 s): eating beats
   need a bigger body action (hops, dance) to keep energy.
+
+## Mystery Egg (episode 16)
+- A mystery object kept closed until the end (knocks at 2.4 s, cracks at 26–28 s, hatch at 28.8 s) gives a curiosity
+  line through the whole episode; the calm crack beats (0.53x) are fine as deliberate suspense.
+- A character held against a strong pull: animate with a slow wobble and `noLean: true`, `air: false`; fast x
+  jitter makes the acting lean tip the body over so it reads as lying down.
+- Objects that land "on" a character (pile, pot): draw them behind his body or on top of his head, never over the
+  face. Check: a still where the face is fully visible.
+- A wide shot for a big machine effect (vortex start, 19–21 s, 0.25x) is the calmest window: go closer and let the
+  flying items cross the frame near the camera.
+- `rgrad(x, y, r, [stops])` takes an array; a 2-colour call gives a non-finite error only when the stills render.

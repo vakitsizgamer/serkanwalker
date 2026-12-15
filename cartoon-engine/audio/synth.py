@@ -412,6 +412,16 @@ def sfx(name):
         d = 0.8; t = T(d); slap = fft_filter(noise(d), 100, 1800) * np.exp(-t * 9) * 1.1
         ph, _ = sweep(160, 60, 0.5); gl = np.sin(ph) * env(len(ph), 0.01, curve=4) * 0.6
         out = slap; out[int(0.08 * SR):int(0.08 * SR) + len(gl)] += gl; return out
+    if name == 'egg_crack':  # eggshell crack: dry brittle snap with tiny shell tinkles
+        d = 0.35; t = T(d); snap = fft_filter(noise(d), 1800, 9000) * np.exp(-t * 60) * 1.2
+        for k, f0 in enumerate([3200, 4100, 2700]):
+            i = int((0.03 + k * 0.05) * SR); tt = np.arange(int(0.06 * SR)) / SR; c = np.sin(2 * np.pi * f0 * tt) * np.exp(-tt * 70) * 0.3; snap[i:i + len(c)] += c[:len(snap) - i]
+        return snap
+    if name == 'vortex':  # mini black hole: swirling low roar with a rising whistle (1 s, chainable; pitch = power)
+        d = 1.0; t = T(d); x = noise(d)
+        y = tv_filter(x, lambda tt: 180 + 120 * np.sin(2 * np.pi * 3 * tt), lambda tt: 900 + 500 * np.sin(2 * np.pi * 3 * tt))
+        wh = np.sin(2 * np.pi * np.cumsum(700 + 200 * np.sin(2 * np.pi * 3 * t)) / SR) * 0.18
+        return (y * 1.3 + wh) * np.minimum(1, t / 0.08) * np.minimum(1, (d - t) / 0.08)
     if name == 'domino':  # hard wooden tile clacking onto the next
         d = 0.09; t = T(d); return (np.sin(2 * np.pi * 1350 * t) * 0.6 + np.sin(2 * np.pi * 2900 * t) * 0.3 + fft_filter(noise(d), 1500, 7000) * 0.9) * env(len(t), 0.0002, curve=45)
     if name == 'knock':  # knuckles on a wall
