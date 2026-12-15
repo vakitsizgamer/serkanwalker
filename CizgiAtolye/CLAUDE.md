@@ -67,6 +67,18 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 - TikTok: başlık + hashtag tek satır, tek kod bloğu.
 - Uzun videoya 1280x720 kapak: gerçek video karesi (altyazısız), büyük kalın Türkçe yazı, yazı yüzleri/önemli öğeleri kapatmaz. Shorts'a kapak yok.
 
+## Üretim sistemi (Serkan'ın "Professional Animation Production Master System" belgesi, 15 Aralık 2026)
+Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
+1. **Fikir analizi**: ana fikir, çatışma, uygun karakterler, görsel/komedi fırsatları, zayıf noktalar.
+2. **Hikâye**: kanca (ilk 1–3 sn olay, ilk 5 sn izleme sebebi; hook hikâyeyle bağlı, yanıltıcı değil) → sorun → ilk deneme ters teper → tırmanma → doruk → çözüm (önceki olaylara bağlı) → final esprisi. Kabaca 15–30 sn'de bir yeni gelişme; hikâyeye katkısı olmayan sahne çıkarılır.
+3. **Storyboard** (render'dan önce, kullanıcıya kısa tablo): sahne no, süre, mekân, karakterler, amaç, aksiyon, ifade, kamera açısı/hareketi, diyalog, ses/müzik, ışık, geçiş.
+4. **Karakter tutarlılığı**: renk, oran, yüz, kıyafet sahneden sahneye aynı; tepkiler karakterin kişiliğine göre farklı (herkes aynı tepkiyi vermez).
+5. **Animasyon/kamera**: Disney ilkeleri, rastgele kamera hareketi yok; komedide tepki planı ve vuruş öncesi kısa duraklama; seyirci mekânı hep anlar.
+6. **Ses**: efektler kareye senkron, aynı efekt tekrar tekrar kullanılmaz, diyaloğu bastırmaz; telifsiz/kodla üretilmiş ses.
+7. **QA**: hikâye akışı, tutarlılık, akıcılık, kadraj, ses senkronu, çözünürlük, gerçek 60 fps; "sıfır hata" denmez, analiz verisi uydurulmaz, viral vaadi verilmez.
+8. **YouTube paketi**: 3 başlık seçeneği, 2 kapak (thumbnail) fikri (Shorts'ta yalnızca fikir), açıklama, sabit yorum, hashtag + ayrı kod bloğunda etiketler.
+- Belge "her karaktere her videoda yer verme" diyor; kanal kuralı "Fıstık, Mırmır, Dino her videoda görünür". Kullanıcı aksini söyleyene kadar yan karakterler görünür kalır ama yalnızca hikâyeye katkı verdikleri bir gag'le.
+
 ## Kalite kontrolü (teslimden önce)
 1. `smoke.py` ile JS hatası taraması.
 2. `ovl.py` ile 0.25 sn aralıkla karakter çakışması + kenar kesilmesi. 3D oda sahnelerinde `python3 motor/qa3d.py <proje> 0.25 "T-D:14-19,..."`: gerçek boyanmış pikselleri karşılaştırır (üst üste, kenardan kesik, telefonda küçük); bilinçli geçişler/saklanmalar izinli aralık olarak verilir.
