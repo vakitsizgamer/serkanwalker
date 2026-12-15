@@ -10,15 +10,15 @@ const BTN={X:40,Z:1680,W:160,H:140};      /* kaide; düğme üstünde */
 const CAB={X:40,Z:2090,W:330,D:170,H:300};/* arkada makine dolabı; Dino üstünde, yeşil düğme sağında */
 const GB={X:150,Y:CAB.H,Z:CAB.Z-30};
 const SOFA={X:-330,Z:2160,W:820,D:280};
-const SHELF={X:-470,Y:640,Z:2300};
+const SHELF={X:-430,Y:640,Z:2300};
 const LAMP={X:-1100,Z:2000},RUG={X:-100,Z:1640};
 const SPOT={P:[-670,1600],T:[-210,1680],B:[430,1700],N:[CAB.X-50,CAB.Z-20],D:[-330,SOFA.Z+110]};
 const GOFF=(t)=>clamp(ramp(t,C2+.05,C2+1.0))*(t<C3?1:0);           /* yerçekimi kapalı oranı */
 function fall(t,h){/* C3 sonrası düşüş */const u=ramp(t,C3+.02,C3+.42);return u<1?h*(1-easeIn(u)):0}
-function floatY(k,t){const base={P:160,T:300,B:190,N:110,D:260,C:150}[k];const ph={P:0,T:1.3,B:2.1,N:.7,D:2.9,C:1.9}[k];
+function floatY(k,t){const base={P:160,T:300,B:190,N:110,D:260,C:70}[k];const ph={P:0,T:1.3,B:2.1,N:.7,D:2.9,C:1.9}[k];
  if(t<C2)return 0;if(t<C3)return GOFF(t)*(base+Math.sin(t*1.6+ph)*35);return fall(t,base+Math.sin(C3*1.6+ph)*35)}
 function track(k,t){let X,Z,Y=0,walk=0,vis=true;
- if(k==='P'){X=SPOT.P[0];Z=SPOT.P[1];Y=floatY('P',t);X-=floatY('P',t)*.1}
+ if(k==='P'){X=SPOT.P[0];Z=SPOT.P[1];Y=floatY('P',t);}
  if(k==='T'){X=SPOT.T[0];Z=SPOT.T[1];Y=floatY('T',t);X+=floatY('T',t)*.1;
   if(inR(t,C1+.4,C2-.2))Y=Math.abs(Math.sin((t-C1)*Math.PI*2.2))*28;          /* disko dansı */
   if(inR(t,C3-1.3,C3+.02)){const u=easeIO(ramp(t,C3-1.3,C3-.05));X=lerp(X,BTN.X,u);Y=lerp(floatY('T',C3-1.3),BTN.H+36,u)}  /* süzülüp düğmeye oturur */
@@ -45,6 +45,17 @@ const FL=fr(-365,1650,1220,1500),FR=fr(120,1690,1200,1500),FW=fr(-130,1650,1700,
 /* Kullanıcı isteği: kamera SABİT, kayma/pan/zoom yok (gerekmedikçe 3B kamera hareketi kullanma) */
 const CAMFIX=fr(-150,1650,1650,1470);
 function camAt3(t){return {x:CAMFIX.x,y:CAMFIX.y,z:CAMFIX.z,h:CAMFIX.h}}
+/* 2B kamera: sahne SABİT 3B kadrajda çizilir, sonra tüm görüntü birlikte yakınlaşır/uzaklaşır (paralaks yok, kimse kaymaz) */
+const SW=[0,1080,1255],SL=[0,780,1180],SR_=[338,1080,1180];
+const CAM2=[[0,SR_,0],[S('P1')-.3,SL,.5],[C1,SW,.3],[S('P2')-.3,SL,.5],[C2+.2,SW,.6],[S('P4')-.2,SL,.3],[S('B2')-.3,SR_,.5],[CATJ-.25,SW,.4],[S('B3')-.3,SR_,.5],[S('P5')-.3,SL,.5],[S('T5')-.3,SR_,.5]];
+function cam2(t){let i=0;for(let j=0;j<CAM2.length;j++)if(t>=CAM2[j][0])i=j;let v=CAM2[i][1];
+ if(i>0&&t<CAM2[i][0]+CAM2[i][2]){const u=easeIO((t-CAM2[i][0])/CAM2[i][2]);const p=CAM2[i-1][1];v=v.map((x,k)=>lerp(p[k],x,u))}
+ const t1=CAM2[i+1]?CAM2[i+1][0]:END;const push=0*easeIO(clamp((t-CAM2[i][0])/(t1-CAM2[i][0])));    /* yavaş itme */
+ let s=1080/(v[1]-v[0])*(1+push);let cx=(v[0]+v[1])/2,yc=v[2];
+ for(const a of [C1,C2,C3,GRN,CATP]){const k=clamp(1-Math.abs(t-a-.05)/.18);s*=1+.035*k}          /* basışta küçük vuruş */
+ const hw=540/s;cx=clamp(cx,hw,1080-hw);
+ let sh=0;if(inR(t,C3+.4,C3+.7))sh=8*(1-(t-C3-.4)/.3);if(inR(t,CATP,CATP+.25))sh=5*(1-(t-CATP)/.25);
+ return `translate(${540+Math.sin(t*83)*sh} ${yc+Math.cos(t*71)*sh*.8}) scale(${s}) translate(${-cx} -1255)`}
 function POS(t){CAM=camAt3(t);const o={_3:{}};
  for(const k of KEYS){const w=track(k,t);o._3[k]=w;let yb=w.Y;if(w.walk)yb+=Math.abs(Math.sin(t*10))*14;
   const p=P3(w.X,yb,w.Z),g=P3(w.X,(k==='N'?CAB.H:(k==='D'?480:(k==='C'?(t<CATJ?SHELF.Y:(t>=LAND?BTN.H+30:0)):0))),w.Z);o[k]={b:[p[0],p[1]],x:p[0],y:p[1],s:p[2],gy:g[1],vis:w.vis&&w.Z-CAM.z>200,air:w.Y>5,walk:w.walk}}
@@ -195,15 +206,16 @@ function discoFront(t){if(!DISCO(t))return '';const k=ramp(t,C1+.05,C1+.4);let h
  h+=`<g style="mix-blend-mode:screen">${beams}</g><line x1="${bx}" y1="-10" x2="${bx}" y2="${by-70}" stroke="${INK}" stroke-width="6"/><g transform="translate(${bx} ${by}) rotate(${t*90})"><circle r="70" fill="#C9D2E0" stroke="${INK}" stroke-width="7"/>${[...Array(10)].map((_,j)=>`<rect x="${-60+(j%4)*30}" y="${-50+Math.floor(j/4)*30}" width="24" height="24" fill="${cols[(j+Math.floor(t*6))%5]}" opacity=".85"/>`).join('')}</g>`;
  return h}
 /* ---------- ekran üstü ---------- */
-function overlay(t,o){let h=discoFront(t);
+function overlay(t,o){let h=discoFront(t);let w='';
  const b=BTOP();
- for(const [a,c] of [[C1,'#FFFFFF'],[C2,'#FFFFFF'],[C3,'#FFFFFF'],[CATP,'#FFFFFF']])h+=word(clamp(b[0]+120,220,860),clamp(b[1]-200,500,1500),'TIK!',(t-a)/.5,c,-8,70);
+ for(const [a,c] of [[C1,'#FFFFFF'],[C2,'#FFFFFF'],[C3,'#FFFFFF'],[CATP,'#FFFFFF']])w+=word(b[0]+110,b[1]-170,'TIK!',(t-a)/.5,c,-8,70);
  if(inR(t,C1+.1,C1+1.2))h+=word(540,560,'DİSKO!',(t-C1-.1)/1.1,'#FFE14D',-6,110);
  if(inR(t,C2+.2,C2+1.4))h+=word(540,560,'YERÇEKİMİ: KAPALI',(t-C2-.2)/1.2,'#8FD3FF',4,72);
  if(inR(t,C3+.05,C3+.6)){const k=1-ramp(t,C3+.05,C3+.6);h+=`<rect width="1080" height="1920" fill="#FFFFFF" opacity="${k*.7}"/>`}
  if(inR(t,GRN,GRN+.45)){const k=1-ramp(t,GRN,GRN+.45);h+=`<rect width="1080" height="1920" fill="#3DD66B" opacity="${k*.55}"/>`}
- if(inR(t,GRN+.05,GRN+1.1)){const g=faceOf(o,'GB');h+=word(clamp(g[0]+60,220,860),clamp(g[1]-150,500,1500),'ÇIT!',(t-GRN-.05)/1.0,'#3DD66B',6,64)}
- if(inR(t,FISH+.45,FISH+1.5)&&o.C.vis)h+=word(clamp(o.C.x+40,240,840),clamp(o.C.y-320*o.C.s,500,1400),'MİYAV!',(t-FISH-.45)/1.05,'#FFFFFF',-6,84);
+ if(inR(t,GRN+.05,GRN+1.1)){const g=faceOf(o,'GB');w+=word(g[0]+60,g[1]-130,'ÇIT!',(t-GRN-.05)/1.0,'#3DD66B',6,64)}
+ if(inR(t,FISH+.45,FISH+1.5)&&o.C.vis)w+=word(o.C.x+40,o.C.y-260*o.C.s,'MİYAV!',(t-FISH-.45)/1.05,'#FFFFFF',-6,84);
+ h+=`<g transform="${cam2(t)}">${w}</g>`;
  if(t>=OUTRO){const k=ramp(t,OUTRO,OUTRO+.3);const s2=back(ramp(t,OUTRO,OUTRO+.4));h+=`<rect width="1080" height="1920" fill="#1A0E10" opacity="${.8*k}"/><g transform="translate(540 700) scale(${s2})"><text y="0" font-size="104" text-anchor="middle" fill="#FFD23F" stroke="${INK}" stroke-width="18" paint-order="stroke">SEN</text><text y="120" font-size="104" text-anchor="middle" fill="#FF6B6B" stroke="${INK}" stroke-width="18" paint-order="stroke">BASAR</text><text y="240" font-size="104" text-anchor="middle" fill="#5FE3CF" stroke="${INK}" stroke-width="18" paint-order="stroke">MIYDIN?</text><g transform="translate(0 340)">${buttonSVG(Math.floor(t*3)%2?0:.6,false).replace('<g ','<g transform="scale(1.3)" ')}</g><g transform="translate(0 500)"><rect x="-230" y="-52" width="460" height="100" rx="50" fill="#E8413C" stroke="${INK}" stroke-width="8"/><text y="16" font-size="48" text-anchor="middle" fill="#FFF">ABONE OL</text></g></g>`}
  return h}
 /* ---------- kurulum ---------- */
@@ -212,7 +224,7 @@ function setupBackArms(){const bk=$('Tback');const mk=(id,src)=>{const e=$(src).
 function setupHue(){const d=document.querySelector('defs');d.insertAdjacentHTML('beforeend','<filter id="hueP" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="155"/></filter><filter id="hueT" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="-160"/></filter>')}
 /* ---------- çizim ---------- */
 function render(t){TNOW=t;TNOW_C=t;const o=POS(t);POSC=o;{const dd=1500-CAM.z;$('dofB').setAttribute('stdDeviation',clamp((1350-dd)/220,0,2.6).toFixed(2))}
- $('world').setAttribute('transform','');
+ const CT=cam2(t);$('world').setAttribute('transform',CT);$('LS').setAttribute('transform',CT);
  const lst=[];
  const p=PS(t,o);drawPofi(t,p,o);if(amp('P',t)>.1)applyVisPofi(t);
  ['PhandL','PhandR'].forEach(i=>{const e=$(i);const r=26*p.S/PS_;e.setAttribute('r',r);e.setAttribute('stroke-width',Math.min(9,r*.36))});

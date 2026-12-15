@@ -30,7 +30,7 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 - Kol sistemi onaylı (16 Kasım 2026): Pofi/Pıtır kollarına kullanıcı istemeden dokunma.
 
 ## Görsel kurallar
-- **Kamera SABİT (15 Aralık 2026, kullanıcı)**: gerekmedikçe 3B kamera hareketi (pan, kayma, zoom/itme, plan değişimi) kullanma; "her şey sağa sola kayıyor" şikâyeti. Tek sabit geniş kadraj, hareket karakterlerde olur. Kısa Shorts'ta `camAt3` sabit döner.
+- **Kamera (15 Aralık 2026, kullanıcı)**: 3B kamera hareketi (pan/kayma/dolly) YOK: paralaks yüzünden "her şey sağa sola kayıyor". Tamamen sabit kamera da "sıkıcı". Doğrusu **2B kamera**: sahne tek sabit 3B kadrajda çizilir, sonra tüm görüntü birlikte yakınlaşır/uzaklaşır (`dg.js` → `cam2`: geniş / sol ikili / sağ ikili kadraj, 0,3–0,6 sn yumuşak geçiş, basışta küçük zoom vuruşu, iniş/çarpmada sarsıntı). Kadraj sınırları karakter aralarına denk gelmeli (qa3d ile doğrula); kenara yaslı kadrajda yavaş itme kullanma (karakter keser). Sahneye bağlı yazılar (TIK!, MİYAV!) aynı dönüşümle çizilir.
 - **2.5D zorunlu**: zemin gerçek perspektifle ufka kaçar, bloklar/binalar/mobilya üst-yan yüzlü kutu, hiçbir şey havada durmaz, her şey zemine oturur. Ayrı 3D (Three.js) yok, Motion Canvas yok.
 - Atmosfer: uyumlu renk paleti, ışık hüzmeleri/glow, kenar ışığı, katmanlı parallax, detaylı mekân (sade/boş arka plan yok). Mekân konuya uygun.
 - **60 fps**. Shorts 1080x1920 (25–35 sn; 3D oda kütüphanesi `lib3d.js` motorda `CXS=960` (uzun video), Shorts projesinde `CXS=540` yap, en fazla 58 sn), uzun video 1920x1080.
