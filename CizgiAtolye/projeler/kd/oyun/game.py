@@ -46,7 +46,9 @@ def bg():
         x=(i*263)%W_;yy=(i*157)%H_;r=3+(i%4)*2;d.ellipse([x-r,yy-r,x+r,yy+r],fill=(90,70,160))
     return im
 BG=bg()
-def txt(d,xy,s,size,fill,stroke=10,anchor='mm'):d.text(xy,s,font=F(size),fill=fill,stroke_width=stroke,stroke_fill=INK,anchor=anchor)
+def txt(d,xy,s,size,fill,stroke=10,anchor='mm'):
+    if size<2:return
+    d.text(xy,s,font=F(size),fill=fill,stroke_width=stroke,stroke_fill=INK,anchor=anchor)
 def back(k):k=min(1,max(0,k));return max(0.0,1+2.2*(k-1)**3+1.2*(k-1)**2)
 def frame(t):
     im=BG.copy();d=ImageDraw.Draw(im)
@@ -88,7 +90,7 @@ def frame(t):
     if u>1.4:txt(d,(960,540),'Pofi ile Pıtır sırada nereye gitsin?',int(60*back((u-1.4)/.4)),(95,227,207),8)
     if u>OUT-2.8:
         k=back((u-OUT+2.8)/.4);w,h=520*k,120*k
-        d.rounded_rectangle([960-w/2,760-h/2,960+w/2,760+h/2],int(60*k)+1,fill=(232,65,60),outline=INK,width=8)
+        if w>2:d.rounded_rectangle([960-w/2,760-h/2,960+w/2,760+h/2],int(60*k)+1,fill=(232,65,60),outline=INK,width=8)
         if k>.3:txt(d,(960,760),'ABONE OL',int(64*k),(255,255,255),0)
     return im
 if __name__=='__main__':
