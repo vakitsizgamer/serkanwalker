@@ -1,0 +1,10 @@
+fr/
+index.html
+mix.wav
+*.mp4
+__pycache__/
+r*.log
+storyboard.jpg
+ses/*_f.wav
+ses/tr_*.wav
+onizleme.jpg
