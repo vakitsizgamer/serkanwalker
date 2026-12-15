@@ -15,18 +15,18 @@ const LAMP={X:-1100,Z:2000},RUG={X:-100,Z:1640};
 const SPOT={P:[-670,1600],T:[-210,1680],B:[430,1700],N:[CAB.X-50,CAB.Z-20],D:[-330,SOFA.Z+110]};
 const GOFF=(t)=>clamp(ramp(t,C2+.05,C2+1.0))*(t<C3?1:0);           /* yerçekimi kapalı oranı */
 function fall(t,h){/* C3 sonrası düşüş */const u=ramp(t,C3+.02,C3+.42);return u<1?h*(1-easeIn(u)):0}
-function floatY(k,t){const base={P:240,T:470,B:190,N:110,D:260,C:150}[k];const ph={P:0,T:1.3,B:2.1,N:.7,D:2.9,C:1.9}[k];
+function floatY(k,t){const base={P:160,T:300,B:190,N:110,D:260,C:150}[k];const ph={P:0,T:1.3,B:2.1,N:.7,D:2.9,C:1.9}[k];
  if(t<C2)return 0;if(t<C3)return GOFF(t)*(base+Math.sin(t*1.6+ph)*35);return fall(t,base+Math.sin(C3*1.6+ph)*35)}
 function track(k,t){let X,Z,Y=0,walk=0,vis=true;
- if(k==='P'){X=SPOT.P[0];Z=SPOT.P[1];Y=floatY('P',t);if(inR(t,C2,C3))X+=Math.sin(t*.9)*12}
- if(k==='T'){X=SPOT.T[0];Z=SPOT.T[1];Y=floatY('T',t);
+ if(k==='P'){X=SPOT.P[0];Z=SPOT.P[1];Y=floatY('P',t);X-=floatY('P',t)*.1}
+ if(k==='T'){X=SPOT.T[0];Z=SPOT.T[1];Y=floatY('T',t);X+=floatY('T',t)*.1;
   if(inR(t,C1+.4,C2-.2))Y=Math.abs(Math.sin((t-C1)*Math.PI*2.2))*28;          /* disko dansı */
   if(inR(t,C3-1.3,C3+.02)){const u=easeIO(ramp(t,C3-1.3,C3-.05));X=lerp(X,BTN.X,u);Y=lerp(floatY('T',C3-1.3),BTN.H+36,u)}  /* süzülüp düğmeye oturur */
   if(inR(t,C3+.02,C3+.5)){const u=ramp(t,C3+.02,C3+.5);X=lerp(BTN.X,SPOT.T[0],easeIO(u));Y=lerp(BTN.H+36,0,easeIn(u))+Math.sin(u*Math.PI)*60}
   if(iS(t,'T4',.05))Y=hop(t,S('T4')+.05,S('T4')+.45,30)}
  if(k==='B'){X=SPOT.B[0];Z=SPOT.B[1];const u=easeIO(ramp(t,.35,1.45));X=lerp(1250,SPOT.B[0],u);if(u>0&&u<1)walk=1;Y=Math.max(Y,floatY('B',t));
   if(inR(t,C1+.4,C2-.2))Y=Math.abs(Math.sin((t-C1)*Math.PI*2.2+1))*20}
- if(k==='N'){X=SPOT.N[0];Z=SPOT.N[1];Y=CAB.H+floatY('N',t);X+=floatY('N',t)*1.8;
+ if(k==='N'){X=SPOT.N[0];Z=SPOT.N[1];Y=CAB.H+floatY('N',t);X+=floatY('N',t)*2.6;
   if(inR(t,GRN-.55,GRN+.25)){X=lerp(SPOT.N[0],GB.X-70,easeIO(ramp(t,GRN-.55,GRN-.15)))}
   if(inR(t,GRN+.25,GRN+.8))X=lerp(GB.X-70,SPOT.N[0],easeIO(ramp(t,GRN+.25,GRN+.8)));
   if(inR(t,C1+.4,C2-.2))Y+=Math.abs(Math.sin((t-C1)*Math.PI*2.2+2))*24;
@@ -42,24 +42,9 @@ const KEYS=['P','T','B','D','N','C'];
 function fr(x,zf,W,fy=1560){const d=Math.max(W*.88,700);const z=zf-d;const sF=FOC/d;const y=760;return {x,y,z,h:fy-y*sF}}
 const FL=fr(-365,1650,1220,1500),FR=fr(120,1690,1200,1500),FW=fr(-130,1650,1700,1450),FWF=fr(-140,1650,1700,1560);
 /* [başlangıç, hedef kadraj, geçiş süresi, itme] */
-const CAMS=[
- [0,FR,0,45],
- [S('P1')-.35,FL,.7,30],
- [C1+.05,FW,.6,20],
- [S('P2')-.4,FL,.7,25],
- [C2+.15,FWF,.9,15],
- [S('P4')-.3,FL,.7,25],
- [S('B2')-.35,FR,.8,30],
- [CATJ-.2,FW,.7,10],
- [S('B3')-.3,FR,.7,25],
- [S('P5')-.35,FL,.7,25],
- [S('T5')-.35,FR,.7,35]];
-function camAt3(t){let i=0;for(let j=0;j<CAMS.length;j++)if(t>=CAMS[j][0])i=j;
- const seg=(j,tt)=>{const a=CAMS[j],t1=CAMS[j+1]?CAMS[j+1][0]:END;const u=easeIO(clamp((tt-a[0])/(t1-a[0])));return {x:a[1].x,y:a[1].y,z:a[1].z+a[3]*u,h:a[1].h}};
- let c=seg(i,t);const a=CAMS[i];
- if(i>0&&a[2]>0&&t<a[0]+a[2]){const p=seg(i-1,a[0]);const u=easeIO(clamp((t-a[0])/a[2]));c={x:lerp(p.x,c.x,u),y:c.y,z:lerp(p.z,c.z,u),h:lerp(p.h,c.h,u)}}
- let sh=0;if(inR(t,C1,C1+.3))sh=6*(1-(t-C1)/.3);if(inR(t,C3+.4,C3+.7))sh=9*(1-(t-C3-.4)/.3);if(inR(t,CATP,CATP+.3))sh=5*(1-(t-CATP)/.3);
- c.x+=Math.sin(t*83)*sh;c.h+=Math.cos(t*71)*sh*.8;return c}
+/* Kullanıcı isteği: kamera SABİT, kayma/pan/zoom yok (gerekmedikçe 3B kamera hareketi kullanma) */
+const CAMFIX=fr(-150,1650,1650,1470);
+function camAt3(t){return {x:CAMFIX.x,y:CAMFIX.y,z:CAMFIX.z,h:CAMFIX.h}}
 function POS(t){CAM=camAt3(t);const o={_3:{}};
  for(const k of KEYS){const w=track(k,t);o._3[k]=w;let yb=w.Y;if(w.walk)yb+=Math.abs(Math.sin(t*10))*14;
   const p=P3(w.X,yb,w.Z),g=P3(w.X,(k==='N'?CAB.H:(k==='D'?480:(k==='C'?(t<CATJ?SHELF.Y:(t>=LAND?BTN.H+30:0)):0))),w.Z);o[k]={b:[p[0],p[1]],x:p[0],y:p[1],s:p[2],gy:g[1],vis:w.vis&&w.Z-CAM.z>200,air:w.Y>5,walk:w.walk}}
@@ -91,7 +76,7 @@ function PS(t,o){const f=o.P;const c={S:PS_*f.s*BASE.P/.9,px:f.x,py:f.y+28*PS_*f
  if(iS(t,'T1')){H={m:'hips'};lid=.4;brow=-6}
  if(t>=C1&&t<C2){H={m:'hips'};lid=.45;brow=-8;closed='flat'}
  if(iS(t,'P2',0,.2)){H={m:'point',tg:'BTN',len:120};wide=true;lid=0;brow=8}
- if(t>=C2&&t<C3){H={m:'wave2'};wide=true;brow=8;c.rot=Math.sin(t*1.3)*14*GOFF(t)}
+ if(t>=C2&&t<C3){H={m:'wave2'};wide=true;brow=8;c.rot=Math.sin(t*1.3)*8*GOFF(t)}
  if(iS(t,'P3',0,0)){H={m:'point',tg:'T',len:120};wide=false;lid=.3;brow=-6}
  if(inR(t,C3,S('P4'))){wide=true;H={m:'rest'}}
  if(iS(t,'P4',0,.3)){H={m:'head'};wide=true;brow=10}
@@ -121,7 +106,7 @@ function TS(t,o){const f=o.T;const c={S:TS_*f.s*BASE.T/.74,px:f.x,py:f.y+28*TS_*
  if(iS(t,'T2')){H={m:'up'};wide=true;closed='smile'}
  if(iS(t,'P2')){H=hover(.9);closed='smile';lid=.1}
  if(inR(t,C2-.25,C2+.3)){H=hover(.9+.1*clamp(1-Math.abs(t-C2)/.2)+.05)}
- if(inR(t,C2+.3,C3-1.3)){H={m:iS(t,'T3',.3,-.6)?'head':'relax'};wide=true;closed='smile';c.rot=(iS(t,'T3',.3,-.6)?easeIO(ramp(t,S('T3')+.3,E('T3')-.6))*360:0)}
+ if(inR(t,C2+.3,C3-1.3)){H={m:iS(t,'T3',.3,-.6)?'head':'relax'};wide=true;closed='smile';c.rot=Math.sin((t-C2)*2.2)*22*GOFF(t)}
  if(iS(t,'P3')){H={m:'relax'};closed='smile';lid=.15}
  if(inR(t,C3-1.3,C3+.5)){H={m:'up'};wide=true;closed='smile'}
  if(inR(t,C3+.5,S('P4'))){wide=true;closed='flat'}
