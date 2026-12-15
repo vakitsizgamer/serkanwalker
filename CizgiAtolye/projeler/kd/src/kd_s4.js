@@ -109,7 +109,7 @@ function envState(t){/* 0 sönük yerde, 1 dolu */if(t<INFLATE)return 0;if(t<LEA
 const INK_={};
 const KSPOT={P:[235,KH-70,12],T:[-235,KH-70,12],N:[0,KH-40,24],D:[-420,KH-6,-14],B:[820,KH+380,0]};
 TRACK.VILB=function(k,t){const t0=DUSK;const L_=kupLift(t);
- const home={P:[-240,1720],T:[-740,1680],D:[-1090,1760],B:[760,1950],N:[980,1650]}[k];
+ const home={P:[-240,1720],T:[-740,1680],D:[-1090,1760],B:[560,1950],N:[980,1650]}[k];
  if(k==='C')return {X:KUP.X+420,Y:KH-6+L_.y,Z:KUP.Z-14,gY:KH-6+L_.y};
  if(!home)return {X:0,Y:0,Z:3000,vis:false};let [X,Z]=home;let Y=0,walk=0,dir=0,fly=0,noSh=0;
  if(t<t0+1.2){X-=300*(1-easeOut(ramp(t,t0,t0+1.2)))}

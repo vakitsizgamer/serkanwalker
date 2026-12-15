@@ -46,7 +46,7 @@ function lampW(X,Y,Z,t){const p=P3(X,Y,Z);return oilLamp(p[0],p[1],p[2]*1.2,t)}
 /* karanlık aralıkları */
 function DARK(t){return inR(t,BLINK1,E('P33')+.15)||inR(t,BLINK2,LICK+.3)}
 /* ---------- İNİŞ ODASI ---------- */
-const PILE={X:380,Z:2350};
+const PILE={X:760,Z:2350};
 TRACK.UG=function(k,t){const sq=t<STANDUP;
  if(k==='P'){let X=120,Z=1750,walk=0;if(t>WALK){const K=[[WALK,120,1750],[WALK+2.2,-1300,2100]];[X,Z]=kf(t,K);walk=moving(t,K)?1:0}return {X,Y:0,Z,walk,dir:-1}}
  if(k==='T'){let X=120,Z=1740,Y=sq?175:0;if(t>STANDUP){const u=ramp(t,STANDUP,STANDUP+.6);X=lerp(120,-330,easeIO(u));Y=Math.sin(u*Math.PI)*160+(1-u)*175;}
@@ -88,7 +88,7 @@ TRACK.UGK=function(k,t){const t0=UGK;
  if(k==='P'){const K=[[t0,1500,1800],[t0+2.0,350,1750],[S('P40')-.6,350,1750],[S('P40')-.1,120,1900]];const [X,Z]=kf(t,K);return {X,Y:0,Z,walk:moving(t,K)?1:0,dir:-1}}
  if(k==='T'){const K=[[t0+.2,1700,1700],[t0+2.2,-180,1680],[S('T36')-.4,-180,1680],[S('T36')-.1,-330,1720]];const [X,Z]=kf(t,K);let Y=arcY(t,S('T37'),S('T37')+.4,80)+arcY(t,S('T39'),S('T39')+.4,80);return {X,Y,Z,walk:moving(t,K)?1:0,dir:-1}}
  if(k==='D'){const K=[[t0+.4,1900,1650],[t0+2.4,-760,1600]];const [X,Z]=kf(t,K);return {X,Y:0,Z,walk:moving(t,K)?1:0,dir:-1}}
- if(k==='C'){const K=[[t0,1200,2100],[t0+1.8,-560,2200]];const [X,Z]=kf(t,K);return {X,Y:0,Z,walk:moving(t,K)?1:0,dir:-1}}
+ if(k==='C'){const K=[[t0,1200,2100],[t0+1.8,-840,2200]];const [X,Z]=kf(t,K);return {X,Y:0,Z,walk:moving(t,K)?1:0,dir:-1}}
  return {X:0,Y:0,Z:3000,vis:false}};
 TGT.KARCH=o=>wp(-900,380,3050);TGT.TANDIR=o=>wp(250,0,2500);
 LOOKS.UGK=(k,t,o)=>{if(inR(t,S('T36'),E('P40'))&&k!=='C'&&!(speaker(t)==='P'&&k==='T')&&!iS(t,'P38'))return 'KARCH';if(iS(t,'P37')&&k!=='C')return 'TANDIR';return null};
@@ -135,8 +135,8 @@ TRACK.UG2=function(k,t){const t0=UG2;
  const run=(x0,z0,x1,z1,d)=>{const K=[[t0+d,x0,z0],[t0+2.2+d,x1,z1]];let [X,Z]=kf(t,K);let w=moving(t,K)?1:0;let dir=1;if(t>ROLL+.15){const K2=[[ROLL+.15,x1,z1],[CHASE+.1,x1-1700,z1]];[X,Z]=kf(t,K2);w=1;dir=-1}return {X,Y:0,Z,walk:w,run:t>ROLL,dir}};
  if(k==='P')return run(-1700,1750,-420,1750,0);
  if(k==='T'){const r=run(-1800,1680,160,1700,.2);if(inR(t,PUSH-.4,ROLL)){r.X=lerp(160,DOOR.X-DOOR.R-170,ramp(t,PUSH-.4,PUSH))}if(t>ROLL+.15){r.X=lerp(DOOR.X-DOOR.R-170,-1900,easeIn(ramp(t,ROLL+.15,CHASE+.1)))}return r}
- if(k==='D')return run(-1900,1620,-850,1640,.4);
- if(k==='C')return run(-1500,2050,-1050,2100,.1);
+ if(k==='D')return run(-1900,1620,-760,1640,.4);
+ if(k==='C')return run(-1700,2050,-1350,2100,.1);
  return {X:0,Y:0,Z:3000,vis:false}};
 TGT.DOOR=o=>wp(doorPos(TNOW).X,DOOR.R,DOOR.Z);
 LOOKS.UG2=(k,t,o)=>{if(k!=='C'&&(iS(t,'T40')||iS(t,'P41')))return k==='P'&&iS(t,'P41')?'T':'DOOR';if(t>ROLL-.2&&k!=='C')return 'DOOR';return null};
@@ -151,7 +151,7 @@ function ug2Items(t,o){const d=doorPos(t);const p=P3(d.X,DOOR.R,DOOR.Z);return [
 BACKS.UG2=ug2Back;ITEMS.UG2=ug2Items;
 /* ---------- KOVALAMACA (kavşak) ---------- */
 function cdoor(t){const K=[[CHASE,2300],[CHASE+3.2,1250],[SQUEEZE-.9,500],[SQUEEZE+.35,0]];const X=kfl(t,K)[0];const Z=t<SQUEEZE-.9?2150:lerp(2150,2560,ramp(t,SQUEEZE-.9,SQUEEZE+.35));return {X,Z,rot:-(2300-X)/300*57.3}}
-TRACK.CHASE=function(k,t){const t0=CHASE;const off={P:0,T:-160,D:200,C:-300}[k];if(off===undefined)return {X:0,Y:0,Z:3000,vis:false};
+TRACK.CHASE=function(k,t){const t0=CHASE;const off={P:0,T:-310,D:290,C:-540}[k];if(off===undefined)return {X:0,Y:0,Z:3000,vis:false};
  const zz={P:1750,T:1700,D:1640,C:1950}[k];
  const K=[[t0,1700+off,zz],[t0+2.0,-700+off,zz],[t0+2.25,-700+off,zz],[t0+3.4,250+off,zz],[t0+3.6,250+off,zz],[SQUEEZE-.9,-250+off*.3,zz],[SQUEEZE-.05,0,2640]];
  const [X,Z]=kf(t,K);const a=kf(t-.05,K)[0];const dir=X<a?-1:1;return {X,Y:0,Z,walk:moving(t,K)?1:0,run:1,dir,vis:!(t>SQUEEZE-.15&&Z>2580)}};

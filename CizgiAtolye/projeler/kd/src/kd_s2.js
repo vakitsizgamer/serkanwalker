@@ -2,7 +2,7 @@
 const SKY=EV.SKY,PULLUP=EV.PULLUP,BURN=EV.BURN,DROP=EV.DROP,DROP2=EV.DROP2,CALM=EV.CALM,PIGEON=EV.PIGEON,TILT=EV.TILT,SNAG=EV.SNAG,FALL=EV.FALL;
 const SKS=.42;/* karakter ölçeği / balon ölçeği */
 const BOFF={P:[118,-28],T:[-80,-34],D:[22,-26],C:[-238,-52]};/* sepet içi yerel konumlar (balon birimi) */
-function ALT(t){/* + : yükseliyoruz (yer aşağı kayar) */let a=0;a+=ramp(t,BURN,BURN+1.6)*520;a-=easeIn(ramp(t,DROP,DROP+1.0))*640;a-=easeIn(ramp(t,DROP2,DROP2+.6))*240;a+=ramp(t,DROP2+1.5,CALM)*260;a-=easeIn(ramp(t,FALL,FALL+3.6))*2400;return a}
+function ALT(t){/* + : yükseliyoruz (yer aşağı kayar) */let a=0;a+=ramp(t,BURN,BURN+1.6)*520;a-=easeIn(ramp(t,DROP,DROP+1.0))*640;a-=easeIn(ramp(t,DROP2,DROP2+.6))*240;a+=ramp(t,DROP2+1.5,CALM)*260;a-=easeIn(ramp(t,FALL,FALL+4.4))*1000;return a}
 function BT(t){/* sepet tabanı ortası (ekran) + ölçek + dönüş */let x=960,y=620,k=1.55,rot=0;
  if(t<PULLUP+1.1){y=lerp(500,620,easeIO(ramp(t,PULLUP,PULLUP+1.1)))}
  const bumpA=t>DROP+1.0?Math.exp(-(t-DROP-1.0)*3)*Math.sin((t-DROP-1)*20)*5:0,bumpB=t>DROP2+.6?Math.exp(-(t-DROP2-.6)*3)*Math.sin((t-DROP2-.6)*22)*7:0;rot+=bumpA+bumpB;y+=bumpB*3;
@@ -61,7 +61,7 @@ function skyBack(t,mode){const sunset=mode==='sunset';let h='';const a=mode==='s
   for(let r=0;r<6;r++)for(let i=0;i<14;i++){const x=i*180+(r%2)*90,y=gy-10+r*70;g+=hsh(i*r+3)>.45?apricot(x,y+30,.5+r*.08):`<path d="M${x-60} ${y+20} h120" stroke="#6E9A3A" stroke-width="${6+r}" stroke-dasharray="14 10"/>`}
   for(let i=0;i<7;i++)g+=chimney(i*380+120,gy+260+hsh(i)*80,380+hsh(i*3)*220,200+hsh(i*7)*80,i+31);return g});
  /* uzak balonlar */
- for(const b of FARB){const x=((b.x+dx*.0+t*b.v*3)%2300+2300)%2300-200,y=b.y*1.6+a*.25+Math.sin(t*(.35+b.s*.3)+b.x*.013)*14+(sunset?220:0);h+=farBalloon(x,y,b.s*1.2,b.c[0],b.c[1],Math.sin(t+b.x)>.5?1:0,t)}
+ for(const b of FARB){const x=((b.x+dx*.0+t*b.v*3)%2300+2300)%2300-200,y=b.y*1.6+a*.75+Math.sin(t*(.35+b.s*.3)+b.x*.013)*14+(sunset?220:0);h+=farBalloon(x,y,b.s*1.2,b.c[0],b.c[1],Math.sin(t+b.x)>.5?1:0,t)}
  for(let i=0;i<5;i++){const x=((i*520-t*30)%2600+2600)%2600-300,y=150+i*90+a*.6-((t*8)%30);h+=cloud2(x,y,1.1+(i%2)*.5)}
  return h}
 function ALT2(t){/* dönüş uçuşu */return 300-ramp(t,EV.LAND-3,EV.LAND)*900}
