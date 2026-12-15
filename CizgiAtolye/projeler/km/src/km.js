@@ -66,7 +66,7 @@ function OBST(){return []}
 function curLine(){return null}
 function speaker(t){for(const l of L)if(t>=l.s-.05&&t<l.e+.15)return l.who;return null}
 /* dedektör kimi gösteriyor */
-function scanTarget(t){if(inR(t,SC1,SOCK+.2))return 'D';if(inR(t,SC2,BAN+.2))return 'N';if(t>=CRZ+.9&&t<S('P4'))return 'T';return null}
+function scanTarget(t){if(inR(t,SC1,SOCK))return 'D';if(inR(t,SC2,BAN))return 'N';if(t>=CRZ+.9&&t<S('P4'))return 'T';return null}
 function lookFor(k,t){const sp_=speaker(t);const st=scanTarget(t);
  if(t>=PAN-.3&&k!=='C')return 'SH';
  if(k==='P'){if(t<S('P1'))return 'T';if(st)return st;if(inR(t,CLK-.2,E('T6')))return 'TV';if(sp_&&sp_!=='P')return sp_;return 'T'}
@@ -218,7 +218,7 @@ function overlay(t,o){let h='';
  h+=word(clamp(o.T.x+150,200,880),clamp(o.T.y-470*o.T.s,600,1400),'FIRT!',(t-.95)/.7,'#5FE3CF',7,90);
  /* dedektör bip */
  const st=scanTarget(t);if(st&&o[st].vis&&!inR(t,CRZ,CRZ+.9)){const ht=headTop(o,st);h+=ring(o,st,'#FF4B4B');if(Math.floor(t*3)%2===0)h+=word(clamp(ht[0],200,880),clamp(ht[1]-90,640,1500),'BİP!',.3,'#FF4B4B',-6,72)}
- if(inR(t,CRZ,CRZ+.9)&&o.B.vis){const ht=headTop(o,'B');h+=word(clamp(ht[0]-40,200,880),clamp(ht[1]-40,640,1500),'BİP BİP BİP!',(t-CRZ)/.9,'#FF4B4B',Math.sin(t*30)*6,66)}
+ if(inR(t,CRZ,CRZ+.9)&&o.B.vis){const ht=headTop(o,'B');h+=word(clamp(ht[0]-40,260,640),clamp(ht[1]-40,640,1500),'BİP BİP BİP!',(t-CRZ)/.9,'#FF4B4B',Math.sin(t*30)*6,66)}
  /* çorap / muz */
  if(o.D.vis)h+=word(clamp(o.D.x+140*o.D.s,200,880),clamp(o.D.y-330*o.D.s,700,1500),'ÇORAP?!',(t-SOCK-.1)/1.4,'#FFFFFF',-5,76);
  if(o.N.vis)h+=word(clamp(o.N.x,200,880),clamp(o.N.y-380*o.N.s,700,1500),'MUZ?!',(t-BAN-.1)/1.1,'#FFE14D',5,84);
