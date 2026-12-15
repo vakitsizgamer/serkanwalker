@@ -26,7 +26,7 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 - **Pofi**: turkuaz, iki gözlü yuvarlak; sakin "abi"; planı yapar, bedelini öder. Doktor bölümlerinde beyaz doktor önlüğü.
 - **Pıtır**: pembe, tek gözlü, antenli; enerjik, saftirik, aceleci; olayı başlatır. Döndüğünde arka görünüm aynı renk, eller kaybolmaz. Tek gözü olduğu için gözlük/vizör tek camlı olur.
 - **Bıdık**: mor, pervaneli şapka + gözlük, kısa gövde renginde kollar, ayak yok; ukala mucit. Görünüş `motor/src/lib3d.js` → `bidikSVG` (orijinal hali; 15 Aralık 2026'da kullanıcı isteğiyle geri alındı, değiştirme): lila yumurta, küçük mavi şapka + kısa siper, küçük pervane, kalın çerçeveli gözlük, pembe yanak, açık göbek, sarı papyon, yanlarda yuvarlak eller. Göz yüksekliği -262. "Teknik olarak" sadece ara sıra, running gag olarak.
-- **Fıstık** (köpek), **Mırmır** (gri kedi), **Dino** (Fıstık boyunda sevimli bebek dinozor: gövdeden geniş yuvarlak kafa, iri parlak gözler, açık yeşil burun, tepede 3 küçük diken, sağa kıvrık kuyruk — eski videodaki gibi, `dinoSVG`): konuşmaz, HER videoda görünür. Mırmır sadece miyav/mırlama; Dino kendine özgü sesler (kedi gibi miyavlamaz). Sesler kodla üretilir.
+- **Fıstık** (köpek), **Mırmır** (gri kedi), **Dino** (Fıstık boyunda sevimli simetrik bebek dinozor; `dinoSVG` orijinal hali, değiştirme): konuşmaz, HER videoda görünür. Mırmır sadece miyav/mırlama; Dino kendine özgü sesler (kedi gibi miyavlamaz). Sesler kodla üretilir.
 - Kol sistemi onaylı (16 Kasım 2026): Pofi/Pıtır kollarına kullanıcı istemeden dokunma.
 
 ## Görsel kurallar
