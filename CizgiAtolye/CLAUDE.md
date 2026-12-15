@@ -31,6 +31,10 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 
 ## Görsel kurallar
 - **Kamera (15 Aralık 2026, kullanıcı)**: 3B kamera hareketi (pan/kayma/dolly) YOK: paralaks yüzünden "her şey sağa sola kayıyor". Tamamen sabit kamera da "sıkıcı". Doğrusu **2B kamera**: sahne tek sabit 3B kadrajda çizilir, sonra tüm görüntü birlikte yakınlaşır/uzaklaşır (`dg.js` → `cam2`: geniş / sol ikili / sağ ikili kadraj, 0,3–0,6 sn yumuşak geçiş, basışta küçük zoom vuruşu, iniş/çarpmada sarsıntı). Kadraj sınırları karakter aralarına denk gelmeli (qa3d ile doğrula); kenara yaslı kadrajda yavaş itme kullanma (karakter keser). Sahneye bağlı yazılar (TIK!, MİYAV!) aynı dönüşümle çizilir.
+- **Görsel kalite = Pip & Grim seviyesi (15 Aralık 2026, kullanıcı)**: kullanıcı `cartoon-engine/` (Pip & Grim) çizim ve animasyonunu "efsane" buluyor; her şeyde ondan ilham al. Örnek uygulama `projeler/hs/src/hs.js`:
+  - Nesneler degrade dolgulu + kalın kontur + parlama (havuç, balya, kasa, ahır, silo); bulut/ağaç tacı dış konturlu (`blob`); düz renkli basit kutu bırakma.
+  - Ekranın altı boş çimen kalmaz: ön planda konuya uygun dolu öğeler (sebze tarhları vb.), çimende çiçek/ot, arka planda ince hareket (kelebek, güneş ışınları, bulut).
+  - Efektler (`fxWorld`): darbede yıldız patlaması + kısa flaş, inişte toz, fışkırmada kesek/damla, kemirmede kırıntı, büyümede odak çizgileri, sihirde parıltı; karakterlere ezilip-esneme yayı (`sqz`).
 - **2.5D zorunlu**: zemin gerçek perspektifle ufka kaçar, bloklar/binalar/mobilya üst-yan yüzlü kutu, hiçbir şey havada durmaz, her şey zemine oturur. Ayrı 3D (Three.js) yok, Motion Canvas yok.
 - Atmosfer: uyumlu renk paleti, ışık hüzmeleri/glow, kenar ışığı, katmanlı parallax, detaylı mekân (sade/boş arka plan yok). Mekân konuya uygun.
 - **60 fps**. Shorts 1080x1920 (25–35 sn; 3D oda kütüphanesi `lib3d.js` motorda `CXS=960` (uzun video), Shorts projesinde `CXS=540` yap, en fazla 58 sn), uzun video 1920x1080.
