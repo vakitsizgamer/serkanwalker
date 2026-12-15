@@ -57,7 +57,7 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 
 ## Shorts büyüme kuralları (15 Aralık 2026, kullanıcı: "bundan sonra videolarımı bu kurallara göre ver")
 Kanal analizi sonucu: viral dalga (Doktor 3M, Fıstık Eve Geldi 1,9M, Pıtır Uzayda 1M) sönüyor, yeni Shorts ilk testte kaybediyor. Her yeni Short:
-- **Süre 25–30 sn, asla 35 sn üstü** (dg 43 sn, hs 42 sn kuralı aşmıştı). Senaryo yazarken satır sayısını buna göre kıs.
+- **Süre ~35 sn, en fazla 38 sn** (kullanıcı 15 Aralık 2026 güncelledi; dg 43 sn, hs 42 sn fazlaydı). Senaryo yazarken satır sayısını buna göre kıs.
 - **İlk saniye diyalogsuz görsel olay**; fikir tek cümlede anlaşılır (ör. "Doktor Pofi Fıstık'ı muayene ediyor"). Konuşmayla, kural anlatmayla açılma.
 - **Az diyalog, dil bağımsız gag**: hikâye sesi kapalı izleyen ve yabancı izleyicide de anlaşılsın; olay ekranda görünsün.
 - **Kazanan formatlara öncelik**: Doktor Pofi serisi, Fıstık'ın ilkleri (eve geldi, ilk banyo, ilk kar…), Pıtır uzayda. Yeni fikir önerirken önce bunların devamını öner, sonra aynı kalıpta yeni varyasyon.
