@@ -17,6 +17,7 @@
 | 12 | heat-wave | Grim STOLE Pip's Fan in a Heat Wave (2.5D set, 3D fan) | 38 s | 60 | videolar/Pip_ve_Grim_Heat_Wave.mp4 |
 | 13 | lemonade-stand | Grim SABOTAGED Pip's Lemonade Stand (street set, chick customers, MEGA machine) | 40 s | 60 | videolar/Pip_ve_Grim_Lemonade_Stand.mp4 |
 | 14 | bubble-gum | Grim STOLE ALL the Bubble Gum (candy playroom, gumball machine, 3D ceiling fan) | 38.6 s | 60 | videolar/Pip_ve_Grim_Bubble_Gum.mp4 |
+| 15 | giant-carrot | Grim vs the GIANT Carrot (farm: carrot patch, tractor, mud pond, chicks) | 35.6 s | 60 | videolar/Pip_ve_Grim_Giant_Carrot.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 

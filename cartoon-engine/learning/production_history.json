@@ -223,6 +223,44 @@
         "final wide shot was mostly empty wall: close on Pip, then a cut to a close on Grim for the last hiccup"
       ],
       "user_feedback": null
+    },
+    {
+      "episode": 15,
+      "slug": "giant-carrot",
+      "title": "Grim vs the GIANT Carrot",
+      "length_s": 35.6,
+      "style": "2D characters on a 2.5D farm (parallax far/near hills, perspective soil patch, pond and stone path). No foreground blur plane (user rule). User asked for a farm setting.",
+      "qa": {
+        "critical": 0,
+        "major": 3,
+        "minor": 44,
+        "major_note": "camera glides during a fast run (11.95 s) and the carrot-piece toss pan (31.2-32 s); left as deliberate fast pans"
+      },
+      "report": {
+        "loudness_lufs": -14.4,
+        "true_peak_dbfs": -5.5,
+        "size_mb": 51.2,
+        "decode": "clean",
+        "frozen": "none",
+        "hook_energy": 1.72,
+        "ending_energy": 0.62,
+        "weakest": [
+          "26.0-28.0 s 0.24x (Pip and chicks crunching the planted carrot)",
+          "32.0-34.0 s 0.46x (Grim chewing in the mud)"
+        ]
+      },
+      "render": "2136 frames, 9 chunks, 4 parallel, about 9 min",
+      "problems": [
+        "at() going back twice (a hand key after a hopTo, a run with its default anticipation): AT(track, t, fn) helper schedules looks/expressions/hands at t without moving the clock",
+        "function hoisting: hold callbacks defined as const after the tracks that use them -> moved above / function declarations",
+        "first stills: lower third of the frame was plain grass -> added a stone path, flower clumps, mushrooms, pebbles in floor perspective",
+        "tractor parked in the pond covered Grim in the mud -> pond widened, Grim moved 220 px right",
+        "Grim sunk too deep (y +55) hid his mouth for the chewing gag -> +28; his mud spots at full alpha hid the eyes -> 0.45",
+        "the giant carrot on Grim's head covered his face -> centred on him and raised 30 px",
+        "camera on a character who hides off-screen jumped -> shot framed on clamped points",
+        "final toss in a wide shot made both characters tiny -> close on Pip, pan with the flying piece, close on Grim"
+      ],
+      "user_feedback": null
     }
   ]
 }

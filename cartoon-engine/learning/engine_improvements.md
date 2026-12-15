@@ -41,3 +41,12 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
   front of the hub (`gmFan(..., { front })`, `gmBladeTip`), pushpin, broom, wall switch.
 - Fan angle precomputed by integrating the speed curve; the switch-off deceleration length is solved so the
   blade stops at a chosen angle (story.js `FAND`). Checked in stills (30.4 s, Grim stops left of the hub).
+
+## Giant Carrot (episode 15)
+- New set `engine/farm.js` (prefix `fm`): sky, sun, parallax hills with a windmill, barn, silo, coop, scarecrow,
+  fence, sunflowers, hay bales, milk cans (`fmBack`); grass floor with a winding stone path, flower clumps,
+  mushrooms and pebbles in floor perspective (`fmFloor`); perspective carrot patch with a wet patch (`fmPatch`);
+  carrots with leaves, bites and mud (`fmCarrot`, `fmLeaves`), basket, dirt burst, mud pond, mud splash, mud on
+  a face (`fmMudFace`), tractor with a hitch, seat and exhaust points and nose-dive (`fmTractor`, `fmTractorPts`),
+  rope, watering can, straw bed and straw mound over a sitting character (`fmStrawBed`, `fmStraw`).
+- New sounds in `audio/synth.py`: `tractor`, `carrot_pop`, `mud_splat`.

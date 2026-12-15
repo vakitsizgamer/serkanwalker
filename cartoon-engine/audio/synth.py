@@ -397,6 +397,21 @@ def sfx(name):
         d = 0.9; t = T(d); out = fft_filter(noise(d), 300, 2500) * 0.35 * np.sin(np.pi * t / d) ** 0.5; rs = np.random.RandomState(7)
         for k in range(16): f0 = 350 + 700 * k / 16 + rs.uniform(-60, 60); ph, _ = sweep(f0, f0 * 1.8, 0.035); c = np.sin(ph) * np.sin(np.linspace(0, np.pi, len(ph))) * 0.45; i = int(rs.uniform(0, d - 0.05) * SR); out[i:i + len(c)] += c
         return out
+    if name == 'tractor':  # small farm tractor engine: putt-putt chug (1 s, chain them; pitch = revs)
+        d = 1.0; t = T(d); out = np.zeros(len(t))
+        for k in range(9):
+            i = int(k / 9 * SR); n = int(0.09 * SR); tt = np.arange(n) / SR
+            b = (np.sin(2 * np.pi * 70 * tt) + 0.5 * np.sin(2 * np.pi * 140 * tt)) * np.exp(-tt * 40) + fft_filter(noise(0.09), 80, 900)[:n] * np.exp(-tt * 50) * 0.8
+            out[i:i + n] += b[:len(out) - i]
+        return out * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.05) * 0.9
+    if name == 'carrot_pop':  # vegetable ripping out of the soil: earthy tear + cork pop
+        d = 0.5; t = T(d); tear = fft_filter(noise(d), 200, 2500) * np.exp(-t * 14) * 0.9
+        ph, _ = sweep(300, 900, 0.06); pp = np.sin(ph) * env(len(ph), 0.001, curve=6)
+        out = tear.copy(); out[:len(pp)] += pp; return out
+    if name == 'mud_splat':  # heavy wet slap into mud with a glug
+        d = 0.8; t = T(d); slap = fft_filter(noise(d), 100, 1800) * np.exp(-t * 9) * 1.1
+        ph, _ = sweep(160, 60, 0.5); gl = np.sin(ph) * env(len(ph), 0.01, curve=4) * 0.6
+        out = slap; out[int(0.08 * SR):int(0.08 * SR) + len(gl)] += gl; return out
     if name == 'domino':  # hard wooden tile clacking onto the next
         d = 0.09; t = T(d); return (np.sin(2 * np.pi * 1350 * t) * 0.6 + np.sin(2 * np.pi * 2900 * t) * 0.3 + fft_filter(noise(d), 1500, 7000) * 0.9) * env(len(t), 0.0002, curve=45)
     if name == 'knock':  # knuckles on a wall

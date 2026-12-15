@@ -124,5 +124,6 @@ The template loads all of them; older episodes keep working without them.
 - Sets: kitchen + garden/pool (`engine/backgrounds.js`, lane 1600), snowy yard (`engine/winter.js`, lane 1470),
   sunny living room with 2.5D planes, 3D fan, ice, chest freezer (`engine/heatwave.js`, lane 1600),
   sunny shopping street with a lemonade stand, juice/MEGA machine and chick customers (`engine/lemonade.js`, lane 1600),
-  candy playroom with gumball machine, gum bubbles and a selective-3D ceiling fan (`engine/gum.js`, lane 1600).
+  candy playroom with gumball machine, gum bubbles and a selective-3D ceiling fan (`engine/gum.js`, lane 1600),
+  sunny farm with barn, parallax hills, carrot patch, tractor, mud pond, straw bed and a stone path (`engine/farm.js`, lane 1600).
 - Channel art: `node branding/render.js` (profile photo and banner, see README).

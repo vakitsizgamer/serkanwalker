@@ -82,3 +82,16 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
   framing on the character at the shot start leaves him cropped half a turn later.
 - A close chewing beat with one small bubble (2–4 s) was the calmest window (0.24x): make the first bubble
   bigger or cut it shorter.
+
+## Giant Carrot (episode 15)
+- Outdoor sets leave the lower third as plain ground: give the floor its own props in floor perspective
+  (path with stones, flower clumps, mushrooms, pebbles at several depths). Check: a medium still has props below the lane.
+- A character sunk in mud/water must keep the mouth above the rim when the gag uses the mouth (chewing): sink
+  him only to about 0.3 R and keep face dirt light (alpha ≤ 0.5) so the eyes read.
+- A small `AT(track, t, fn)` helper (set the clock to t, run fn, restore the later clock) removes most
+  "at() goes back" errors when expressions and hands are scheduled after moves.
+- Hold callbacks used in `set({ hold })` must be function declarations (or defined before the tracks).
+- A throw between two characters 1400 px apart: close on the thrower, pan with the object, close on the catcher;
+  a wide shot makes everything tiny.
+- Calm windows this time: crunching the planted carrot (26–28 s, 0.24x) and Grim chewing (32–34 s): eating beats
+  need a bigger body action (hops, dance) to keep energy.
