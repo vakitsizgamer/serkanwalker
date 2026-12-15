@@ -285,7 +285,7 @@ function setBack(t){let h='';
    h+=poly([[x0-60,2,Z-45],[x1+60,2,Z-45],[x1+60,2,Z+20],[x0-60,2,Z+20]],'#9E6A3A');
    for(let x=x0,j=0;x<=x1;x+=150,j++){const p=P3(x,0,Z);h+=(j+Math.round(Z/100))%3===1?pumpkin(p[0],p[1],p[2]*.85):cabbage(p[0],p[1],p[2]*.85)}}}
  return h}
-function lightsSVG(t){const p=P3(900,2600,9000);return `<circle cx="${p[0]}" cy="${p[1]}" r="320" fill="url(#sunHalo)" opacity=".5"/><rect x="-200" y="-200" width="1480" height="2400" fill="url(#warmG)" opacity=".18"/>`}
+function lightsSVG(t){return ''}
 /* ---------- Pip&Grim tarzı efektler (zamanın saf fonksiyonu) ---------- */
 function sqz(t,L){let q=0;for(const [t0,a] of L){const d=t-t0;if(d>0&&d<.9)q+=a*Math.exp(-d*7)*Math.cos(d*24)}return q}
 function hsh(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}

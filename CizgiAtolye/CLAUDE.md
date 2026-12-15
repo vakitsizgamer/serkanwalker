@@ -34,6 +34,7 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 - **Görsel kalite = Pip & Grim seviyesi (15 Aralık 2026, kullanıcı)**: kullanıcı `cartoon-engine/` (Pip & Grim) çizim ve animasyonunu "efsane" buluyor; her şeyde ondan ilham al. Örnek uygulama `projeler/hs/src/hs.js`:
   - Nesneler degrade dolgulu + kalın kontur + parlama (havuç, balya, kasa, ahır, silo); bulut/ağaç tacı dış konturlu (`blob`); düz renkli basit kutu bırakma.
   - Ekranın altı boş çimen kalmaz: ön planda konuya uygun dolu öğeler (sebze tarhları vb.), çimende çiçek/ot, arka planda ince hareket (kelebek, güneş ışınları, bulut).
+  - **Parlaklık/ışık katmanı YOK (15 Aralık 2026, kullanıcı)**: tüm ekranı kaplayan sıcak/beyaz ton katmanı, karakterlerin üstüne düşen büyük güneş halesi gibi şeyler renkleri soldurur, "rahatsız edici". Işık efekti yalnız gökyüzünde/arka planda kalır; karakterler ve ön plan tam doygun renkte görünür. `lightsSVG` boş döner.
   - Efektler (`fxWorld`): darbede yıldız patlaması + kısa flaş, inişte toz, fışkırmada kesek/damla, kemirmede kırıntı, büyümede odak çizgileri, sihirde parıltı; karakterlere ezilip-esneme yayı (`sqz`).
 - **2.5D zorunlu**: zemin gerçek perspektifle ufka kaçar, bloklar/binalar/mobilya üst-yan yüzlü kutu, hiçbir şey havada durmaz, her şey zemine oturur. Ayrı 3D (Three.js) yok, Motion Canvas yok.
 - Atmosfer: uyumlu renk paleti, ışık hüzmeleri/glow, kenar ışığı, katmanlı parallax, detaylı mekân (sade/boş arka plan yok). Mekân konuya uygun.
