@@ -86,9 +86,9 @@ function drawBall(id, t, s) {
     X.save(); X.beginPath(); X.ellipse(ex, ey, (e.r[0] - 5) * k * wide, (e.r[1] - 5) * k * wide, 0, 0, TAU); X.clip();
     const ly0 = L(0, e.lid0 + lid * e.lidF)[1]; if (lid > 0.02) { X.beginPath(); X.rect(-999, ly0 + 6 * k, 1998, 999); X.clip(); }
     const [px0, py0] = L(e.p[0], e.p[1]), ps = xo.wide ? 0.62 : 1;
-    // göz bebeği orijinal rig görünümünde; yönü asıl kafa dönüşü verir, göz bebeği yalnız hafifçe hedefe kayar (kenara yapışmaz, gözden çıkmaz)
-    const pr = e.pr * k * ps * wide; let dx = (s.lx || 0) * G.look * k, dy = (s.ly || 0) * G.look * 0.8 * k;
-    { const mx = Math.max(1, (e.r[0] * wide - 6) * k - pr), my = Math.max(1, (e.r[1] * wide - 6) * k - pr), m = Math.hypot(dx / mx, dy / my); if (m > 0.6) { dx *= 0.6 / m; dy *= 0.6 / m; } }
+    // göz bebeği gözün boş alanına göre hedefe açıkça kayar (yatay %72, dikey %55), kenara yapışmaz; kafa dönüşüyle birlikte okunur
+    const pr = e.pr * k * ps * wide; let dx, dy;
+    { const mx = Math.max(1, (e.r[0] * wide - 6) * k - pr), my = Math.max(1, (e.r[1] * wide - 6) * k - pr); dx = clamp(s.lx || 0, -1, 1) * 0.72 * mx; dy = clamp(s.ly || 0, -1, 1) * 0.55 * my; const m = Math.hypot(dx / mx, dy / my); if (m > 0.72) { dx *= 0.72 / m; dy *= 0.72 / m; } }
     const ox = px0 + (px0 - ex) * (wide - 1) + dx, oy = py0 + (py0 - ey) * (wide - 1) + dy;
     circ(ox, oy, pr, INKP, 0);
     for (const [gx, gy, gr] of e.g) circ(ox + (gx - e.p[0]) * k * ps, oy + (gy - e.p[1]) * k * ps, gr * k * ps, '#ffffff', 0);

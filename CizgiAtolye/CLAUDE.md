@@ -120,7 +120,7 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
 - Her videoda en az bir yeni görsel iyileştirme ekle (yeni set detayı, ışık, efekt, ifade) ve teslimde kullanıcıya kısaca söyle.
 - Teslimden önce 20+ karelik sık kare taraması: kadraj kesmesi, çakışma, havada duran nesne, kameraya bakan göz yok.
 - Gözler ve göz teması (16 Aralık, kullanıcı defalarca: "ekrana bakıyorlar, Pofi Pıtır'a eşzamanlı bakmıyor, kalıcı düzelt"):
-  göz bebeği görünümü orijinal rig (boyut, parıltı, kapak üstte). Kayma payı motorda Pofi 14, Pıtır 22 birim, en fazla göz alanının %60ı (yönü asıl kafa dönüşü verir; göz bebeği kenara yapışırsa robot gibi durur);
+  göz bebeği görünümü orijinal rig (boyut, parıltı, kapak üstte). Göz bebeği gözün boş alanının yatayda %72, dikeyde %55i kadar hedefe kayar (çok az kayarsa kafa dönük olsa da kameraya bakıyor gibi durur, kenara yapışırsa robot gibi durur);
   Bakış hedefi DAİMA karakterin gerçek o anki konumu (`headOf('T')` = pitirBase,
   `headOf('P')` = pofiPos); anten/pencere gibi sabit noktaya bakma. İki karakter aynı sahnedeyse ve konuşuyorlarsa ikisinin LOOK'u
   karşılıklı olmalı. Yukarı bakarken ağır kapaklı ifade motor tarafından kapaksız eşdeğerine çevrilir. Mikro kıpırtı ve ekstra kırpma yok.
