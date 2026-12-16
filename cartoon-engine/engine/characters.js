@@ -71,7 +71,7 @@ function evalChar(id, t) {
   if (RIG.breath && !b.air && !b.noBreath) { const br = 1 + 0.022 * Math.sin(t * 2.7 + (id === 'pip' ? 0 : 1.9)); b.sy = (b.sy || 1) * br; b.sx = (b.sx || 1) / Math.sqrt(br); }
   // impact squash (damped spring)
   let q = 0;
-  for (const [ti, amt] of C.impacts) { const a = t - ti; if (a >= 0 && a < 0.6) q += amt * Math.exp(-a * 9) * Math.cos(a * 24); }
+  for (const [ti, amt] of C.impacts) { const a = t - ti; if (a >= 0 && a < 0.6) q += amt * Math.min(1, a / 0.04) * Math.exp(-a * 9) * Math.cos(a * 24); }
   b.q = q;
   // velocity stretch when airborne
   const spd = Math.hypot(vx, vy);

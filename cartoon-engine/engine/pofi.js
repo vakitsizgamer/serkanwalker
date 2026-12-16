@@ -44,7 +44,7 @@ function drawBall(id, t, s) {
   if (!s || s.hidden) return;
   const G = RIGS[id], R = s.R, k = R / G.half;
   const L = (px, py) => [(px - G.cx) * k, (py - G.base) * k + R];   // görsel pikseli → gövde merkezli yerel
-  const tl = CHARS[id].exprTL; let nm = 'neutral'; for (const [ti, n] of tl) if (t >= ti) nm = n;
+  const tl = CHARS[id].exprTL; let nm = 'neutral'; const tq = Math.round(t * FPS) / FPS + 1e-6; for (const [ti, n] of tl) if (tq >= ti) nm = n;
   if (!G.X[nm]) nm = 'neutral'; const xo = G.X[nm];
   X.save(); X.translate(s.x, s.y);
   const sqx = (s.sx || 1) * (1 + s.q * 0.85), sqy = (s.sy || 1) * (1 - s.q);
@@ -69,8 +69,12 @@ function drawBall(id, t, s) {
     X.save(); X.beginPath(); X.ellipse(ex, ey, (e.r[0] - 5) * k * wide, (e.r[1] - 5) * k * wide, 0, 0, TAU); X.clip();
     const ly0 = L(0, e.lid0 + lid * e.lidF)[1]; if (lid > 0.02) { X.beginPath(); X.rect(-999, ly0 + 6 * k, 1998, 999); X.clip(); }
     const [px0, py0] = L(e.p[0], e.p[1]), ps = xo.wide ? 0.62 : 1;
-    const ox = px0 + (px0 - ex) * (wide - 1) + (s.lx || 0) * G.look * k, oy = py0 + (py0 - ey) * (wide - 1) + (s.ly || 0) * G.look * 0.8 * k;
-    circ(ox, oy, e.pr * k * ps * wide, INKP, 0);
+    // bakış: göz elipsi içinde kal (kenara yapışma yok), kapak varsa göz bebeği kapağın altına kaçmasın
+    let dx = (s.lx || 0) * G.look * k, dy = (s.ly || 0) * G.look * 0.8 * k; const pr = e.pr * k * ps * wide;
+    const mx = Math.max(1, (e.r[0] * wide - 5) * k - pr * 1.05), my = Math.max(1, (e.r[1] * wide - 5) * k - pr * 1.05), m = Math.hypot(dx / mx, dy / my); if (m > 0.85) { dx *= 0.85 / m; dy *= 0.85 / m; }
+    let ox = px0 + (px0 - ex) * (wide - 1) + dx, oy = py0 + (py0 - ey) * (wide - 1) + dy;
+    if (lid > 0.02) oy = Math.max(oy, ly0 + 6 * k + pr * 0.85);
+    circ(ox, oy, pr, INKP, 0);
     for (const [gx, gy, gr] of e.g) circ(ox + (gx - e.p[0]) * k * ps, oy + (gy - e.p[1]) * k * ps, gr * k * ps, '#ffffff', 0);
     X.restore();
   }

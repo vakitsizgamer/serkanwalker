@@ -26,7 +26,7 @@ const LINES = [
 for (const L of LINES) L.d = AMP[L.id].length / 60;
 window.VOICE = LINES.map(L => ({ t: L.t, f: `episodes/komsu/voice/${L.id}.wav`, g: 0.95 }));
 function ampOf(who, t) { for (const L of LINES) if (L.who === who && t >= L.t && t < L.t + L.d) return AMP[L.id][Math.floor((t - L.t) * 60)] || 0; return 0; }
-function talkLvl(who, t) { for (const L of LINES) if (L.who === who && t >= L.t - 0.02 && t < L.t + L.d + 0.02) { const a = ampOf(who, t); return a < 0.12 ? 0 : a < 0.4 ? 1 : a < 0.7 ? 2 : 3; } return null; }
+function talkLvl(who, t) { t = Math.round(t * 60) / 60 + 1e-6; for (const L of LINES) if (L.who === who && t >= L.t - 0.02 && t < L.t + L.d + 0.02) { const a = ampOf(who, t); return a < 0.12 ? 0 : a < 0.4 ? 1 : a < 0.7 ? 2 : 3; } return null; }
 // --------------------------------- zamanlar -----------------------------------
 const PILE0 = 0.3, BURST = 1.6, BLOW0 = 7.6, BLOW1 = 9.4, HOSE0 = 11.4, HOSE1 = 12.8, SHAKE0 = 13.0, BOARDS = [14.8, 15.2, 15.6, 16.0, 16.4];
 const TJ = [17.0, 17.75], LAUNCH = 18.55, HANG = 19.6, STORM0 = 20.6, STORM1 = 22.4, THUNDER = [22.3, 25.1], LADDER = 27.4, CLIMB0 = 27.9, CLIMB1 = 29.2, ROOM = 29.4, LEAF0 = 32.3, PLOP = 33.6, IRIS = 34.6;
@@ -84,7 +84,15 @@ const LOOK = {
   M: [[0, 'P'], [4.1, 'WIN'], [9.6, 'T'], [12.9, 'P'], [17.0, 'T'], [HANG, 'ANT'], [25.7, 'P'], [ROOM, 'P'], [LEAF0, 'LEAF'], [PLOP, 'P']],
   D: [[0, 'P'], [24.4, 'ANT'], [25.0, 'P'], [26.0, 'ANT']],
 };
-const lookAt = (w, t) => headOf(stepv(t, LOOK[w]), t);
+// bakış geçişi: hedef değişince göz 0.14 sn'de kayar (sakkad), anlık sıçrama yok
+function lookAt(w, t) { const m = microSac(w, t); const p = lookRaw(w, t); return [p[0] + m[0], p[1] + m[1]]; }
+// dururken küçük canlı göz kıpırtıları (adımlı, ~0.6 sn'de bir)
+function microSac(w, t) { const sd = w.charCodeAt(0), i = Math.floor(t * 1.7 + sd * 0.37); return [(hash(i * 3 + sd) - 0.5) * 36, (hash(i * 7 + sd) - 0.5) * 22]; }
+// büyük bakış değişiminde göz kırpma (0.16 sn)
+function gazeBlink(w, t) { const L = LOOK[w]; for (let j = 1; j < L.length; j++) { const a = t - L[j][0]; if (a < 0 || a > 0.16) continue; const p0 = headOf(L[j - 1][1], L[j][0]), p1 = headOf(L[j][1], L[j][0]); if (Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 250) return Math.sin(a / 0.16 * Math.PI); } return 0; }
+function lookRaw(w, t) { const L = LOOK[w]; let i = 0; for (let j = 0; j < L.length; j++) if (t >= L[j][0]) i = j;
+  const cur = headOf(L[i][1], t); if (i === 0) return cur; const k = E.io(seg(t, L[i][0], L[i][0] + 0.14)); if (k >= 1) return cur;
+  const prv = headOf(L[i - 1][1], t); return [lerp(prv[0], cur[0], k), lerp(prv[1], cur[1], k)]; }
 function lookDir(w, t, from) { const p = lookAt(w, t); const dx = p[0] - from[0], dy = p[1] - from[1], L = Math.max(1, Math.hypot(dx, dy)); return [dx / L, dy / L]; }
 // --------------------------------- POFİ ---------------------------------------
 function pofiBase(t) {
@@ -107,7 +115,7 @@ function pofiBase(t) {
   return b;
 }
 const POFI_EXPR = [[0, 'neutral'], [0.25, 'shock'], [BURST, 'determined'], [4.1, 'determined'], [6.3, 'happy'], [9.6, 'happy'], [HOSE0, 'shock'], [12.0, 'sad'], [SHAKE0, 'strain'], [14.0, 'determined'],
-  [17.0, 'confused'], [HANG, 'shock'], [20.1, 'bored'], [23.1, 'confused'], [25.7, 'determined'], [26.3, 'sad'], [27.0, 'neutral'], [ROOM, 'happy'], [31.2, 'happy'], [PLOP, 'strain'], [34.2, 'determined']];
+  [17.0, 'confused'], [HANG, 'shock'], [20.1, 'confused'], [23.1, 'confused'], [25.7, 'determined'], [26.3, 'sad'], [27.0, 'neutral'], [ROOM, 'happy'], [31.2, 'happy'], [PLOP, 'strain'], [34.2, 'determined']];
 const POFI_IMP = [[BURST + 0.5, 0.4], [HOSE0, 0.3], [SHAKE0, 0.25], ...BOARDS.map(a => [a, 0.12]), [PLOP, 0.3]];
 // --------------------------------- PITIR --------------------------------------
 function trampK(t) { let d = 0; for (const a of [...TJ, LAUNCH]) { const u = t - a; if (u > -0.12 && u < 0.12) d = Math.max(d, 1 - Math.abs(u) / 0.12); } return d; }
@@ -220,7 +228,7 @@ function drawOutside(t, c) {
   // pencere içleri
   nbWindowBack(NB.pwin, n); nbWindowBack(NB.twin, n);
   drawCatWin(t);
-  const q = evalChar('pitir', t);
+  const q = evalChar('pitir', t); q.blink = Math.max(q.blink || 0, gazeBlink('T', t));
   if (q.inWin) { X.save(); X.beginPath(); X.rect(NB.twin.x0, NB.twin.y0, NB.twin.x1 - NB.twin.x0, NB.twin.y1 - NB.twin.y0); X.clip(); drawBall('pitir', t, q); X.restore(); }
   winLeaves(t);
   nbWindowFront(NB.pwin, n); nbWindowFront(NB.twin, n, 1);
@@ -231,7 +239,7 @@ function drawOutside(t, c) {
   if (!q.inWin && t < 16.5) { const p = pitirBase(t); rr(p.x - 60, 1530, 120, 70, 12, '#3b7fe0', 6); }   // kova
   // merdiven
   if (t >= LADDER) { const k = E.o(seg(t, LADDER, LADDER + 0.35)); X.save(); X.translate(1880, FL); X.rotate(-0.12 * k - (1 - k) * 1.2); line(-50, 0, -50, -780, OL, 14); line(50, 0, 50, -780, OL, 14); line(-50, 0, -50, -780, '#e8c08a', 8); line(50, 0, 50, -780, '#e8c08a', 8); for (let y = -60; y > -780; y -= 90) { line(-50, y, 50, y, OL, 12); line(-50, y, 50, y, '#e8c08a', 6); } X.restore(); }
-  const p = evalChar('pofi', t);
+  const p = evalChar('pofi', t); p.blink = Math.max(p.blink || 0, gazeBlink('P', t));
   shadow(p.x, FL + 4, FL - p.y, 130); if (!q.inWin && q.y > 1300) shadow(q.x, FL + 4, FL - q.y, 110);
   const d = dogState(t); if (!d.hidden) shadow(d.x, FL + 4, FL - d.y, 95);
   if (!q.inWin) { drawBall('pitir', t, q); }
@@ -260,7 +268,7 @@ function drawRoom(t, c) {
   X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#f6c98a'; X.fillRect(0, 0, W, H); applyCam(c, t);
   roomBack(t);
   // Dino pencerenin dışında su birikintisinde
-  const p = evalChar('pofi', t), q = evalChar('pitir', t);
+  const p = evalChar('pofi', t), q = evalChar('pitir', t); p.blink = Math.max(p.blink || 0, gazeBlink('P', t)); q.blink = Math.max(q.blink || 0, gazeBlink('T', t));
   drawDog(t);
   // Mırmır koltuk kolunda
   { let pose = t >= 33.0 ? 'cat_sleep' : 'cat_open'; const dir = lookDir('M', t, [1000, 1380]); if (pose !== 'cat_sleep' && Math.abs(dir[0]) > 0.3) pose += dir[0] < 0 ? '_L' : '_R'; drawSprite(pose, 935, 1335, 120, {}); }
@@ -285,7 +293,7 @@ function drawAt(t) {
   subtitle(t);
   if (t > IRIS) { const [sx, sy] = toScreen(c, ROOMP, 1375); iris(sx, sy, lerp(1400, 0, E.io(seg(t, IRIS, T_END - 0.25)))); }
 }
-function renderFrame(f) { renderBlurred(drawAt, f / FPS, CUTS, 3); }
+function renderFrame(f) { const t = f / FPS, fast = (t > 16.4 && t < HANG + 0.15) || (t > BURST - 0.05 && t < BURST + 0.6); renderBlurred(drawAt, t, CUTS, fast ? 12 : 4); }
 window.renderFrame = renderFrame;
 const SPRN = ['dog_n', 'dog_sq', 'dog_o', 'dog_happy', 'dog_pant', 'dog_side', 'dog_n_L', 'dog_n_R', 'dog_o_L', 'dog_o_R', 'dog_pant_L', 'dog_pant_R',
   'cat_sleep', 'cat_open', 'cat_annoy', 'cat_meow', 'cat_paw', 'cat_wide', ...['open', 'annoy', 'wide', 'meow'].flatMap(n => ['cat_' + n + '_L', 'cat_' + n + '_R'])];

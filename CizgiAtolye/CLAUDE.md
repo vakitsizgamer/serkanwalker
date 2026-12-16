@@ -119,3 +119,9 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
 - Kamera Pip & Grim gibi yakın: tekli çekimlerde zoom ~1.4–1.6, ikili çekimlerde karakterler ekran genişliğinin ~1/5'inden küçük olmasın.
 - Her videoda en az bir yeni görsel iyileştirme ekle (yeni set detayı, ışık, efekt, ifade) ve teslimde kullanıcıya kısaca söyle.
 - Teslimden önce 20+ karelik sık kare taraması: kadraj kesmesi, çakışma, havada duran nesne, kameraya bakan göz yok.
+- Göz oyunculuğu (16 Aralık, kullanıcı: "göz temasına dikkat et, oyunculuk gerçekçi olsun"):
+  göz bebeği kapağın altına kaçmaz (kapak varsa aşağı itilir) ve göz kenarına yapışmaz; hedef değişince bakış 0.14 sn'de kayar,
+  büyük yön değişiminde göz kırpar, dururken küçük mikro sakkadlar olur (`komsu/story.js`: lookAt, microSac, gazeBlink).
+  Yukarı bakılan sahnelerde ağır kapaklı ifade (bored/sad) kullanma. Teslimden önce iki karakterin yüzünü konuşma anlarında
+  yakın kırpıp kontrol et.
+- Çift görüntü önlemi: ifade ve ağız seçimi kareye sabitlenir, ekran sarsıntısı ve darbe ezilmesi 0.03–0.04 sn'de yumuşak başlar.
