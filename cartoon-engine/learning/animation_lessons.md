@@ -106,3 +106,15 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - A wide shot for a big machine effect (vortex start, 19–21 s, 0.25x) is the calmest window: go closer and let the
   flying items cross the frame near the camera.
 - `rgrad(x, y, r, [stops])` takes an array; a 2-colour call gives a non-finite error only when the stills render.
+
+## Vending Machine (episode 17)
+- "Hook until the end": one yes/no question (will the donut fall?) re-raised by every beat. Each escalation shakes
+  the same object again (tap, pound, tilt, rebound, coin, kick, fall, tap) and it answers only at 27.6 s. Close shots
+  on the teetering object at each re-raise; the answer arrives with a bonk on the villain.
+- Characters shown small inside a prop (Grim at 0.6 scale behind the glass): draw the actor scaled about its feet
+  inside the prop's clip callback; the same callback in two clips (glass, delivery bin) lets him pass between them.
+- Camera on a scaled character: `on: ['grim']` frames him at full size, so the shot ends up too wide. Use fixed `pts`
+  with a numeric `size` (0.25) around the climb path.
+- Camera jumps came from eases between a fast follow shot and a fixed shot (10.6, 11.6, 20.1, 24.0 s): a hard cut
+  (no `ease`) or fixed `pts` fixed every one; `follow` on a hopping character in a close shot also jumps.
+- A tall machine (5.7 Pip heights) needs a numeric size (~0.095) for the tilt shot to keep both characters and its top.

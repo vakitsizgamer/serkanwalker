@@ -126,5 +126,6 @@ The template loads all of them; older episodes keep working without them.
   sunny shopping street with a lemonade stand, juice/MEGA machine and chick customers (`engine/lemonade.js`, lane 1600),
   candy playroom with gumball machine, gum bubbles and a selective-3D ceiling fan (`engine/gum.js`, lane 1600),
   sunny farm with barn, parallax hills, carrot patch, tractor, mud pond, straw bed and a stone path (`engine/farm.js`, lane 1600),
-  starry attic observatory with grabber arm, black-hole vortex cannon, cradle, egg and star baby (`engine/attic.js`, lane 1600).
+  starry attic observatory with grabber arm, black-hole vortex cannon, cradle, egg and star baby (`engine/attic.js`, lane 1600),
+  neon arcade with cabinets, claw machine, prize shelf and a tilting snack vending machine (coils, flap, coin slot/return) (`engine/arcade.js`, lane 1600).
 - Channel art: `node branding/render.js` (profile photo and banner, see README).

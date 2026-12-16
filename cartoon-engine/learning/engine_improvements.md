@@ -60,3 +60,13 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
   lever, button and `inside` callback (`obCannon`, `obCannonMouth`), beanbag, loose items (`obItem`), planet mobile,
   lamp, star baby creature (`obBaby`), sparkles and hearts.
 - New sounds in `audio/synth.py`: `egg_crack`, `vortex` (1 s chainable).
+
+## Vending Machine (episode 17)
+- New set `engine/arcade.js` (prefix `ac`): magenta wall with zigzag/star stencil, neon tubes and neon signs
+  (`acNeon`), checker wainscot, arcade cabinets with animated screens, claw machine, prize shelf, gumball machine,
+  posters, plants, perspective arcade carpet with tokens/tickets/popcorn/plush/soda cups, prize-wheel rug.
+- Props: snack vending machine with tilt around either bottom corner (`acMachine`, `acMachineXform`,
+  `acMachineToWorld`), coils (`acCoil`), glass/bin clip callbacks, flap, lit buttons, coin slot and return; snacks
+  (`acSnack`), donut with bite marks via an even-odd clip (`acDonut`), spinning coin (`acCoin`).
+- Fix: `render/patch.sh` re-rendered no chunks (the job list and the python heredoc both used stdin, so the list was
+  empty). It now passes the job file as an argument; checked: "re-rendering: c000" and "c007 c008 c009" on episode 17.
