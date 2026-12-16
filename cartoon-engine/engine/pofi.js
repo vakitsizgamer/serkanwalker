@@ -43,6 +43,36 @@ const RIGS = {
     closedPath: [[335, 485, 400, 528, 465, 485]],
     X: { excited: {}, determined: { lid: .35 }, happy: {}, scared: { wide: 1 }, shock: { wide: 1 }, confused: { lid: .18 }, laugh: {}, neutral: { lid: .1 } } },
 };
+// Göz kapağı tuvali: yüz sprite'ının göz beyazı pikselleri (göz merkezine yakın, açık renk) maske olur,
+// gövde renginde üstten ışıklı degrade ile boyanır. Sprite başına bir kez hesaplanır.
+const _LID = {};
+function lidCanvas(id, key) {
+  if (key in _LID) return _LID[key];
+  const G = RIGS[id], im = SPR[key]; if (!im || !im.width) return null;
+  let out = null;
+  try {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 800; const c = cv.getContext('2d'); c.drawImage(im, 0, 0, 800, 800);
+    const d = c.getImageData(0, 0, 800, 800), a = d.data, M = new Uint8Array(800 * 800), cen = [];
+    // her göz için: merkeze en yakın beyaz pikselden başlayıp sadece BAĞLI beyaz pikselleri doldur (ağız/diğer göz karışmaz)
+    const wh = i => { const o = i * 4; return a[o + 3] > 200 && a[o] > 200 && a[o + 1] > 200 && a[o + 2] > 190; };
+    for (const e of G.eyes) { let seed = -1;
+      for (let rr = 0; rr < 40 && seed < 0; rr += 2) for (let dy = -rr; dy <= rr && seed < 0; dy += 2) for (let dx = -rr; dx <= rr; dx += 2) { const i = (e.c[1] + dy) * 800 + e.c[0] + dx; if (wh(i)) { seed = i; break; } }
+      if (seed < 0) { cen.push(null); continue; }
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, n = 0; const st = [seed]; M[seed] = 1;
+      while (st.length) { const i = st.pop(), x = i % 800, y = (i / 800) | 0; n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        for (const j of [i - 1, i + 1, i - 800, i + 800]) if (j > 0 && j < 640000 && !M[j] && wh(j)) { M[j] = 1; st.push(j); } }
+      cen.push(n > 200 && x1 - x0 < 300 ? [(x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2] : null); }
+    // 2 px genişlet: kenar yumuşatma pikselleri de örtülsün (siyah çerçeve kalır)
+    const D = new Uint8Array(M); for (let it = 0; it < 2; it++) { const S = new Uint8Array(D); for (let y = 1; y < 799; y++) for (let x = 1; x < 799; x++) { const i = y * 800 + x; if (!S[i] && (S[i - 1] || S[i + 1] || S[i - 800] || S[i + 800])) { const o = i * 4; if (a[o] + a[o + 1] + a[o + 2] > 240) D[i] = 1; } } M.set(D); }
+    const sp = SPEC[id]; c.clearRect(0, 0, 800, 800); const id2 = c.createImageData(800, 800), b = id2.data;
+    for (let i = 0; i < M.length; i++) if (M[i]) b[i * 4 + 3] = 255; c.putImageData(id2, 0, 0);
+    // source-in TEK dolgu ile (ayrı dolgular birbirini siler): tüm gözleri kapsayan dikey degrade
+    let ya = 1e9, yb = -1e9; cen.forEach(m => { if (m) { ya = Math.min(ya, m[1] - m[3]); yb = Math.max(yb, m[1] + m[3]); } });
+    c.globalCompositeOperation = 'source-in'; if (ya < yb) { const g = c.createLinearGradient(0, ya, 0, yb); g.addColorStop(0, sp.lid); g.addColorStop(0.55, sp.body[1]); g.addColorStop(1, sp.body[2]); c.fillStyle = g; c.fillRect(0, 0, 800, 800); }
+    out = { cv, cen };
+  } catch (err) { out = null; }
+  return (_LID[key] = out);
+}
 function drawBall(id, t, s) {
   if (!s || s.hidden) return;
   const G = RIGS[id], R = s.R, k = R / G.half;
@@ -79,10 +109,14 @@ function drawBall(id, t, s) {
     const im = SPR[key]; if (im && im.width) X.drawImage(im, -G.cx * k, -G.base * k + R, 800 * k, 800 * k);
   // gözbebekleri (bakış yönü) + göz kırpma
   const wide = xo.wide ? G.wide : 1, lid = xo.lid || 0;
-  if (!xo.closed) for (const e of G.eyes) {
+  // göz geometrisi sprite'ın gerçek göz beyazından okunur (her ifadede göz bebeği tam göz çukurunun ortasında, kapak tam oturur)
+  const LC = lidCanvas(id, key), EE = G.eyes.map((e, i) => { const m = LC && LC.cen[i]; return m ? Object.assign({}, e, { c: [m[0], m[1]], p: [m[0] + e.p[0] - e.c[0], m[1] + e.p[1] - e.c[1]], r: [m[2] / wide, m[3] / wide] }) : e; });
+  if (!xo.closed) for (const e of EE) {
     const [ex, ey] = L(e.c[0], e.c[1]);
     if (s.blink > 0.5) {
-      X.save(); X.beginPath(); X.ellipse(ex, ey, (e.r[0] + 9) * k * wide, (e.r[1] + 9) * k * wide, 0, 0, TAU); X.fillStyle = G.arm; X.fill(); X.restore();
+      // göz kapağı: sprite'ın KENDİ göz beyazı maskesiyle boyanır → kapak tam göz çukuruna oturur, gövdeye bağlı görünür
+      const lc = lidCanvas(id, key); if (lc) { X.drawImage(lc.cv, -G.cx * k, -G.base * k + R, 800 * k, 800 * k); }
+      else { X.save(); X.beginPath(); X.ellipse(ex, ey, (e.r[0] * wide - 2) * k, (e.r[1] * wide - 2) * k, 0, 0, TAU); X.fillStyle = G.arm; X.fill(); X.restore(); }
       continue;
     }
     X.save(); X.beginPath(); X.ellipse(ex, ey, (e.r[0] - 5) * k * wide, (e.r[1] - 5) * k * wide, 0, 0, TAU); X.clip();
@@ -90,17 +124,18 @@ function drawBall(id, t, s) {
     const [px0, py0] = L(e.p[0], e.p[1]), ps = xo.wide && !G.noShrink ? 0.62 : 1;   // noShrink: göz bebeği boyutu hiçbir ifadede değişmez
     // göz bebeği: iki gözde AYNI kayma (paralel bakış, şaşı durmaz); en küçük gözün boş alanına göre yatay %60, dikey %40
     const pr = e.pr * (G.pupK || 1) * k * ps * wide; let dx, dy;
-    { let mx = 1e9, my = 1e9; for (const f of G.eyes) { const fr = f.pr * (G.pupK || 1) * k * ps * wide; mx = Math.min(mx, (f.r[0] * wide - 6) * k - fr); my = Math.min(my, (f.r[1] * wide - 6) * k - fr); } mx = Math.max(1, mx); my = Math.max(1, my);
+    { let mx = 1e9, my = 1e9; for (const f of EE) { const fr = f.pr * (G.pupK || 1) * k * ps * wide; mx = Math.min(mx, (f.r[0] * wide - 6) * k - fr); my = Math.min(my, (f.r[1] * wide - 6) * k - fr); } mx = Math.max(1, mx); my = Math.max(1, my);
       dx = clamp(s.lx || 0, -1, 1) * 0.6 * mx; dy = clamp(s.ly || 0, -1, 1) * 0.4 * my;
       // Pofi: iki gözde aynı, belirgin kayma (göz teması okunur), kenara yapışmaz
       if (G.eyeK) { const n = Math.hypot(s.lx || 0, s.ly || 0), f = n > 0.01 ? Math.min(1, n * 1.6) / n : 0; dx = (s.lx || 0) * f * G.eyeK * mx; dy = (s.ly || 0) * f * G.eyeK * 0.55 * my; } const m = Math.hypot(dx / mx, dy / my); if (!G.eyeK && m > 0.6) { dx *= 0.6 / m; dy *= 0.6 / m; } }
     const ox = px0 + (px0 - ex) * (wide - 1) + dx, oy = py0 + (py0 - ey) * (wide - 1) + dy;
-    if (e === G.eyes[0]) { const W_ = window.__eye || (window.__eye = {}); W_[id] = { t, nm, talkOK, travel: Math.hypot(dx / Math.max(1, (e.r[0] * wide - 6) * k - pr), dy / Math.max(1, (e.r[1] * wide - 6) * k - pr)), want: Math.hypot(s.lx || 0, s.ly || 0), lidHide: lid > 0.02 && oy - pr * 0.3 < ly0 + 6 * k, px: dx / Math.max(1, (e.r[0] * wide - 6) * k - pr), py: dy / Math.max(1, (e.r[1] * wide - 6) * k - pr) }; }
+    if (e === EE[0]) { const W_ = window.__eye || (window.__eye = {}); W_[id] = { t, nm, talkOK, travel: Math.hypot(dx / Math.max(1, (e.r[0] * wide - 6) * k - pr), dy / Math.max(1, (e.r[1] * wide - 6) * k - pr)), want: Math.hypot(s.lx || 0, s.ly || 0), lidHide: lid > 0.02 && oy - pr * 0.3 < ly0 + 6 * k, px: dx / Math.max(1, (e.r[0] * wide - 6) * k - pr), py: dy / Math.max(1, (e.r[1] * wide - 6) * k - pr) }; }
     circ(ox, oy, pr, INKP, 0);
     { const pk = G.pupK || 1; for (const [gx, gy, gr] of e.g) circ(ox + (gx - e.p[0]) * k * ps * pk, oy + (gy - e.p[1]) * k * ps * pk, gr * k * ps * pk, "#ffffff", 0); }
     X.restore();
   }
-  if (!xo.closed && s.blink > 0.5) for (const c of G.closedPath) { const [x0, y0] = L(c[0], c[1]), [x1, y1] = L(c[2], c[3]), [x2, y2] = L(c[4], c[5]); X.beginPath(); X.moveTo(x0, y0); X.quadraticCurveTo(x1, y1, x2, y2); sty(null, 12 * k, INKP); X.stroke(); }
+  if (!xo.closed && s.blink > 0.5) { const lc = lidCanvas(id, key); G.closedPath.forEach((c, ci) => { const m = lc && lc.cen[ci], e = G.eyes[ci], ox_ = m ? m[0] - e.c[0] : 0, oy_ = m ? m[1] - e.c[1] : 0, sc = m ? m[2] / e.r[0] : 1, cx_ = c[2], cy_ = e.c[1];
+    const P = (x, y) => L(e.c[0] + ox_ + (x - e.c[0]) * sc, e.c[1] + oy_ + (y - e.c[1]) * sc); const [x0, y0] = P(c[0], c[1]), [x1, y1] = P(c[2], c[3]), [x2, y2] = P(c[4], c[5]); X.beginPath(); X.moveTo(x0, y0); X.quadraticCurveTo(x1, y1, x2, y2); sty(null, 12 * k, INKP); X.stroke(); }); }
   X.restore(); }
   if (s.soot) { X.save(); X.beginPath(); X.arc(0, 0, R * 0.97, 0, TAU); X.clip(); withAlpha(s.soot * 0.8, () => { for (let i = 0; i < 6; i++) { const yy = Math.cos(i * 1.7) * R * 0.5; if (Math.abs(yy + R * 0.25) < R * 0.18 && i % 2) continue; ell(Math.sin(i * 2.3) * R * 0.62, yy + R * 0.35, R * 0.2, R * 0.12, '#2a2228', 0, i); } }); X.restore(); }
   if (s.hold) s.hold(hp, R);
