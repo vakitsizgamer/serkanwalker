@@ -124,7 +124,7 @@ const POFI_IMP = [[BURST + 0.5, 0.4], [HOSE0, 0.3], [SHAKE0, 0.25], ...BOARDS.ma
 function trampK(t) { let d = 0; for (const a of [...TJ, LAUNCH]) { const u = t - a; if (u > -0.12 && u < 0.12) d = Math.max(d, 1 - Math.abs(u) / 0.12); } return d; }
 function pitirBase(t) {
   let x = TWX, y = 1300, hands = null, hold = null, air = false, rot = 0;
-  if (t >= ROOM) { x = ROOMT; y = 1450; hands = [[-0.4, 0.5], [0.95, 0.6]]; hold = hp => mug(hp[1][0], hp[1][1], t, true); }
+  if (t >= ROOM) { x = ROOMT; y = 1450; hands = [[-1.0, 0.55], [0.45, 0.6]]; hold = hp => mug(hp[0][0], hp[0][1], t, true); }
   else if (t < 9.6) { if (t >= 4.3 && t < 6.2) hands = [[-0.5, -0.3], [1.05, 0.45]]; }
   else if (t < 16.5) { x = TFX; y = 1530; if (t >= 10.2) { hands = [[-1.2, 0.0], [-0.6, 0.2]]; hold = hp => hoseNozzle(hp[0][0], hp[0][1], t >= HOSE0 && t < HOSE1); } if (t >= 12.8 && t < 14.6) hands = [[-0.6, -0.9], [0.6, -0.9]]; }
   else if (t < TJ[0]) { const h = hops(t, { t0: 16.5, t1: TJ[0], x0: TFX, x1: TRX, n: 2, h: 60, y0: 1530, y1: 1415 }); x = h.x; y = h.y; air = h.air; }
@@ -134,6 +134,9 @@ function pitirBase(t) {
   const b = { x, y, rot, air, look: lookAt('T', t), talk: talkLvl('T', t) };
   if (hands) b.hands = hands; if (hold) b.hold = hold;
   if (t < 9.6) b.inWin = true;
+  // dönüş oyunculuğu: hortumu alırken sırtı dönük, sonra Pofi'ye döner; trambolin'e zıplarken gittiği yöne bakar
+  if (t >= 9.6 && t < 10.15) b.yaw = lerp(Math.PI, -0.55, E.io(seg(t, 9.9, 10.15)));
+  if (t >= 16.5 && t < TJ[0]) b.yaw = lerp(-0.4, 0.95, E.io(seg(t, 16.5, 16.7)));
   if (t >= HANG && t < ROOM) b.shiver = t >= STORM0;
   return b;
 }
@@ -300,8 +303,9 @@ function renderFrame(f) { const t = f / FPS, fast = (t > 16.4 && t < HANG + 0.15
 window.renderFrame = renderFrame;
 const SPRN = ['dog_n', 'dog_sq', 'dog_o', 'dog_happy', 'dog_pant', 'dog_side', 'dog_n_L', 'dog_n_R', 'dog_o_L', 'dog_o_R', 'dog_pant_L', 'dog_pant_R',
   'cat_sleep', 'cat_open', 'cat_annoy', 'cat_meow', 'cat_paw', 'cat_wide', ...['open', 'annoy', 'wide', 'meow'].flatMap(n => ['cat_' + n + '_L', 'cat_' + n + '_R'])];
-for (const n of ['neutral', 'shock', 'determined', 'confused', 'bored', 'happy', 'scared', 'strain', 'bite', 'sad', 'laugh', 'excited']) SPRN.push('P_' + n);
-for (const n of ['neutral', 'happy', 'scared', 'determined', 'strain']) for (let k = 0; k < 4; k++) SPRN.push(`P_${n}_o${k}`);
-for (const n of ['excited', 'determined', 'happy', 'scared', 'shock', 'confused', 'laugh', 'neutral']) SPRN.push('T_' + n);
-for (const n of ['excited', 'determined', 'shock', 'happy', 'scared', 'confused']) for (let k = 0; k < 4; k++) SPRN.push(`T_${n}_o${k}`);
+SPRN.push('P_body', 'T_body', 'T_back');
+for (const n of ['neutral', 'shock', 'determined', 'confused', 'bored', 'happy', 'scared', 'strain', 'bite', 'sad', 'laugh', 'excited']) SPRN.push('P_' + n + '_f');
+for (const n of ['neutral', 'happy', 'scared', 'determined', 'strain']) for (let k = 0; k < 4; k++) SPRN.push(`P_${n}_o${k}_f`);
+for (const n of ['excited', 'determined', 'happy', 'scared', 'shock', 'confused', 'laugh', 'neutral']) SPRN.push('T_' + n + '_f');
+for (const n of ['excited', 'determined', 'shock', 'happy', 'scared', 'confused']) for (let k = 0; k < 4; k++) SPRN.push(`T_${n}_o${k}_f`);
 loadSprites('sprites', SPRN, () => document.fonts.load('66px PoppinsB').then(() => { window.ready = true; }));
