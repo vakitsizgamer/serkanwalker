@@ -34,7 +34,7 @@ function drawSprite(n, x, y, h, o = {}) {
 //   π = arka): yüz küre üzerinde o tarafa kayar ve daralır, gövde çizgisinde kırpılır; göz bebekleri yüzle birlikte döner ve
 //   ayrıca hedefe bakar. s.yaw verilmezse karakter bakış yönüne (lx) doğru döner. Kollar/eller/göz bebeği/antenler kodla.
 const RIGS = {
-  pofi: { pre: 'P_', cx: 401, base: 729, half: 221.5, arm: '#3EC7B6', ow: 40, iw: 22, hr: 26, hs: 9, sh: [[232, 530], [572, 530]], look: 16, origEye: 1, body: [400, 500, 213, 222], faceR: 205,
+  pofi: { pre: 'P_', cx: 401, base: 729, half: 221.5, arm: '#3EC7B6', ow: 40, iw: 22, hr: 26, hs: 9, sh: [[232, 530], [572, 530]], look: 16, origEye: 1, front: 1, body: [400, 500, 213, 222], faceR: 205,
     eyes: [{ c: [340, 440], r: [48, 60], p: [340, 442], pr: 21, g: [[347, 434, 6]], lid0: 374, lidF: 130 }, { c: [460, 432], r: [52, 66], p: [460, 434], pr: 23, g: [[468, 425, 7]], lid0: 360, lidF: 144 }], wide: 1.12,
     closedPath: [[295, 448, 340, 472, 385, 448], [410, 440, 460, 466, 510, 440]],
     X: { neutral: { lid: .12 }, shock: { wide: 1 }, determined: { lid: .38 }, confused: { lid: .15 }, bored: { lid: .52 }, happy: {}, scared: { wide: 1 }, strain: { closed: 1 }, bite: { wide: 1 }, sad: { lid: .42 }, laugh: {}, excited: {} } },
@@ -59,7 +59,7 @@ function drawBall(id, t, s) {
   // kollar (gövdenin arkasında, rig'deki gibi: siyah kontur + renkli iç)
   const hands = s.hands || [[-1.05, 0.45], [1.05, 0.45]];
   const hp = hands.map(([hx, hy]) => [(hx + s.drag[0] * 0.6) * R, (hy + s.drag[1] * 0.6) * R]);
-  let th = s.yaw != null ? s.yaw : clamp((s.lx || 0) / 0.6, -1, 1) * 0.28; th = Math.atan2(Math.sin(th), Math.cos(th));
+  let th = s.yaw != null ? s.yaw : G.front ? 0 : clamp((s.lx || 0) / 0.6, -1, 1) * 0.28;   // Pofi: eski motordaki gibi yüz hep karşıda th = Math.atan2(Math.sin(th), Math.cos(th));
   const cth = Math.cos(th), back = cth < 0, Rb = G.body[2] * k;
   const yawX = x => { const ph = Math.asin(clamp(x / Rb, -1, 1)); return Rb * Math.sin(ph + th); };
   for (let i = 0; i < 2; i++) { let [ax, ay] = L(G.sh[i][0], G.sh[i][1]); ax = yawX(ax); const [bx, by] = hp[i]; const mx = (ax + bx) / 2 + (i ? 30 : -30) * k, my = (ay + by) / 2 + 30 * k;

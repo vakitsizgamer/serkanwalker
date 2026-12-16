@@ -130,3 +130,6 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
   motorda (`engine/pofi.js` drawBall): gövde `P_body/T_body`, yüz `<ifade>_f`, Pıtır arka `T_back` (üretici `CizgiAtolye/projeler/gf/sprites6.py`).
   `s.yaw` (rad; 0 kamera, ±π/2 profil, π arka) yoksa karakter bakış yönüne en fazla 0.28 rad döner, sağa ve sola aynı miktarda (fazla dönünce yüz kenara kayar, kötü durur). Yürürken/zıplarken gittiği yöne, bir şey
   alırken sırtı dönük gibi oyunculuk anları `yaw` ile verilir. Karakter asla düz önden kameraya bakarak konuşmaz; kafası konuştuğu kişiye dönük olur.
+- **Pofi'nin yüzü = eski motor (16 Aralık, kullanıcı Piknik videosunu referans verdi)**: Pofi'nin yüzü HEP karşıda (`front: 1`, otomatik kafa dönüşü yok;
+  gerekirse yalnız sahnede açıkça `yaw` verilir). Gözler tam açık: Pofi'ye kapaklı ifadeler (neutral, determined, confused, bored, sad) VERİLMEZ;
+  happy / excited / laugh / shock / scared kullan. Göz bebeği eski motordaki `pupil(eye,tgt,16)`; bakış hedefi karşısındaki karakter/olay.

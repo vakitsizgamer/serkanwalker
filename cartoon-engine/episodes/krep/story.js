@@ -168,7 +168,7 @@ function pofiBase(t) {
   b.hands = hands; if (!(t >= FACE && t < FACE + 0.9)) b.hold = hp => panHold(hp, t, 'P');
   return b;
 }
-const POFI_EXPR = [[0, 'determined'], [TOSS1, 'happy'], [4.5, 'neutral'], [THROW1, 'shock'], [LAND1, 'laugh'], [8.6, 'happy'], [THROW2, 'shock'], [LAND2, 'confused'], [ONCAT, 'laugh'], [BIN0, 'confused'], [FIRE0, 'shock'], [DUCK0, 'scared'], [21.7, 'confused'], [23.4, 'happy'], [LAMPDROP, 'shock'], [FACE, 'strain'], [TOPPLE, 'laugh'], [32.5, 'happy']];
+const POFI_EXPR = [[0, 'excited'], [TOSS1, 'happy'], [THROW1, 'shock'], [LAND1, 'laugh'], [8.6, 'happy'], [THROW2, 'shock'], [LAND2, 'excited'], [ONCAT, 'laugh'], [BIN0, 'excited'], [FIRE0, 'shock'], [DUCK0, 'scared'], [21.7, 'excited'], [23.4, 'happy'], [LAMPDROP, 'shock'], [FACE, 'strain'], [TOPPLE, 'laugh'], [32.5, 'happy']];
 const POFI_IMP = [[TOSS1, 0.12], [DUCK0, 0.25], [FACE, 0.35]];
 // --------------------------------- PITIR --------------------------------------
 function pitirBase(t) {
