@@ -164,7 +164,13 @@ function pofiBase(t) {
   if (t >= DUCK0 && t < DUCK1) { sy = 1 - 0.14 * E.o(seg(t, DUCK0, DUCK0 + 0.2)) * (1 - seg(t, DUCK1 - 0.2, DUCK1)); hands = [[-0.55, -1.05], [0.55, -1.05]]; }
   if (t >= FACE && t < FACE + 0.9) { const w = Math.sin((t - FACE) * 22) * 0.3; hands = [[-1.35, -0.5 + w], [1.35, -0.5 - w]]; }
   if (t >= TOPPLE) hands = [[-1.1, -0.75], [1.0, 0.3]];
-  const b = { x, y, rot, sy, look: lookAt('P', t), talk: talkLvl('P', t) };
+  // canlılık: nefes, baktığı yöne hafif eğilme, gülerken zıplama
+  const lk = lookAt('P', t), ldx = clamp((lk[0] - x) / 400, -1, 1);
+  rot += ldx * 0.06; sy *= 1 + 0.018 * Math.sin(t * 2.6);
+  y -= hopSum(t, [LAND1 + 0.1, LAND1 + 0.45, ONCAT + 0.1, ONCAT + 0.45, TOPPLE + 0.2, TOPPLE + 0.55, TOPPLE + 0.9], 0.3, 22);
+  if (t >= THROW1 && t < THROW1 + 0.5) rot -= 0.06 * Math.sin(seg(t, THROW1, THROW1 + 0.5) * Math.PI);
+  if (t >= THROW2 && t < THROW2 + 0.6) rot -= 0.08 * Math.sin(seg(t, THROW2, THROW2 + 0.6) * Math.PI);
+  const b = { x, y, rot, sy, look: lk, talk: talkLvl('P', t) };
   b.hands = hands; if (!(t >= FACE && t < FACE + 0.9)) b.hold = hp => panHold(hp, t, 'P');
   return b;
 }

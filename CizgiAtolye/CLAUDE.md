@@ -132,4 +132,4 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
   alırken sırtı dönük gibi oyunculuk anları `yaw` ile verilir. Karakter asla düz önden kameraya bakarak konuşmaz; kafası konuştuğu kişiye dönük olur.
 - **Pofi'nin yüzü = eski motor (16 Aralık, kullanıcı Piknik videosunu referans verdi)**: Pofi'nin yüzü HEP karşıda (`front: 1`, otomatik kafa dönüşü yok;
   gerekirse yalnız sahnede açıkça `yaw` verilir). Gözler tam açık: Pofi'ye kapaklı ifadeler (neutral, determined, confused, bored, sad) VERİLMEZ;
-  happy / excited / laugh / shock / scared kullan. Göz bebeği eski motordaki `pupil(eye,tgt,16)`; bakış hedefi karşısındaki karakter/olay.
+  happy / excited / laugh / shock / scared kullan. Göz bebeği orijinal boyutta, şok/korku ifadesinde de KÜÇÜLMEZ (`noShrink`); iki gözde aynı vektörle, en küçük gözün boş alanının yatay %80 / dikey %60'ı kadar hedefe kayar (`eyeK`) — eski motordaki 16 birim çok az kalıp 'olaya bakmıyor' göründü. Bakış hedefi DAİMA o anki eylem (uçan krep, konuşan). Gövde canlı: nefes, bakılan yöne hafif eğilme, gülerken zıplama, şaşırınca geri çekilme.
