@@ -1,9 +1,7 @@
 # Grim vs the Thin Ice
 
-## Title options
-- Where Will the Ice BREAK? 🧊😱 #shorts
-- He Tried to Break the Ice Under Me 😈🧊 #shorts
-- One Marshmallow Broke the Ice 😂🧊 #shorts
+## Title
+- Grim vs Thin Ice 🧊😂 #shorts
 
 ## Description
 ```
