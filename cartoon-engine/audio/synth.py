@@ -420,6 +420,17 @@ def main(cues_path, out_path):
         if m['style'] == 'none': continue
         place(M, music_section(m['style'], m['t1'] - m['t0']), m['t0'])
     M = M / (np.max(np.abs(M)) + 1e-9) * 0.42
+    V = np.zeros(N)
+    for v in d.get('voice', []):
+        import subprocess
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', v['f'], '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
+        x = np.frombuffer(raw, np.int16).astype(float) / 32768 * v.get('g', 1.0)
+        place(V, x, v['t'])
+    if np.any(V):
+        venv = np.convolve(np.abs(V), np.ones(int(0.12 * SR)) / int(0.12 * SR), mode='same')
+        vd = np.clip(venv / 0.04, 0, 1)
+        M *= 1 - 0.7 * vd; L *= 1 - 0.45 * vd; R *= 1 - 0.45 * vd
+        L += V * 0.95; R += V * 0.95
     # side-chain style ducking of music under loud SFX
     sfx_env = np.abs(L) + np.abs(R); win = int(0.08 * SR)
     sm = np.convolve(sfx_env, np.ones(win) / win, mode='same')

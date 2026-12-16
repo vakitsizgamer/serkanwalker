@@ -56,7 +56,8 @@ function drawBall(id, t, s) {
   for (let i = 0; i < 2; i++) { const [ax, ay] = L(G.sh[i][0], G.sh[i][1]), [bx, by] = hp[i]; const mx = (ax + bx) / 2 + (i ? 30 : -30) * k, my = (ay + by) / 2 + 30 * k;
     for (const [c, w] of [[INKP, G.ow * k], [G.arm, G.iw * k]]) { X.beginPath(); X.moveTo(ax, ay); X.quadraticCurveTo(mx, my, bx, by); X.strokeStyle = c; X.lineWidth = w; X.lineCap = 'round'; X.stroke(); } }
   // gövde + yüz (orijinal görsel)
-  const im = SPR[G.pre + nm]; if (im && im.width) X.drawImage(im, -G.cx * k, -G.base * k + R, 800 * k, 800 * k);
+  let key = G.pre + nm; if (s.talk != null && SPR[key + '_o' + s.talk]) key = key + '_o' + s.talk;
+  const im = SPR[key]; if (im && im.width) X.drawImage(im, -G.cx * k, -G.base * k + R, 800 * k, 800 * k);
   // gözbebekleri (bakış yönü) + göz kırpma
   const wide = xo.wide ? G.wide : 1, lid = xo.lid || 0;
   if (!xo.closed) for (const e of G.eyes) {
