@@ -82,6 +82,28 @@ def hz(name):
 
 # --------------------------------- sound effects -------------------------------
 def sfx(name):
+    # --- Çizgi Atölye ekleri: köpek, kedi, süpürge, yutma, sıvazlama
+    if name == 'bark':
+        d = 0.22; t = T(d); f = 520 * (1 + 0.5 * np.exp(-t * 18)) * (1 - 0.25 * t / d)
+        y = sum(a * np.sin(2 * np.pi * np.cumsum(f * h) / SR) for h, a in [(1, 1), (2, .5), (3, .3)])
+        return (y + fft_filter(noise(d), 500, 3000) * 0.4) * env(len(t), 0.004, curve=5)
+    if name == 'meow':
+        d = 0.6; t = T(d); f = 600 + 350 * np.sin(np.pi * t / d) ** 1.5
+        y = sum(a * np.sin(2 * np.pi * np.cumsum(f * h) / SR) for h, a in [(1, 1), (2, .45), (3, .2)])
+        return y * np.sin(np.pi * t / d) ** 0.8 * 0.8
+    if name == 'vacuum':
+        d = 2.0; t = T(d); y = fft_filter(noise(d), 400, 5000) * 0.6 + np.sign(np.sin(2 * np.pi * (150 + 30 * t) * t)) * 0.25
+        return y * np.minimum(1, t * 6) * np.minimum(1, (d - t) * 12)
+    if name == 'swell':
+        d = 1.3; t = T(d); f = 180 + 700 * (t / d) ** 2
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * (t / d) * 0.8 + fft_filter(noise(d), 2000, 6000) * (t / d) ** 3 * 0.3
+    if name == 'gulp':
+        d = 0.25; t = T(d); f = 320 - 200 * t / d
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d)
+    if name == 'pat':
+        d = 0.08; return fft_filter(noise(d), 150, 1400) * env(int(d * SR), 0.001, curve=25)
+    if name == 'hiccup':
+        d = 0.16; t = T(d); f = (1500 + 700 * np.sin(t * 44)); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d)
     if name == 'whoosh' or name == 'whoosh_big' or name == 'whoosh_down':
         d = 0.55 if name == 'whoosh_big' else 0.35
         x = noise(d); up = name != 'whoosh_down'
