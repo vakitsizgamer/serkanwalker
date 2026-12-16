@@ -128,5 +128,5 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
 - Çift görüntü önlemi: ifade ve ağız seçimi kareye sabitlenir, ekran sarsıntısı ve darbe ezilmesi 0.03–0.04 sn'de yumuşak başlar.
 - **Dönüş sistemi (16 Aralık, kullanıcı: "karakter sağa sola/arkaya dönsün, gözleri de o tarafa baksın")**: orijinal rigdeki 2.5D dönüş
   motorda (`engine/pofi.js` drawBall): gövde `P_body/T_body`, yüz `<ifade>_f`, Pıtır arka `T_back` (üretici `CizgiAtolye/projeler/gf/sprites6.py`).
-  `s.yaw` (rad; 0 kamera, ±π/2 profil, π arka) yoksa karakter bakış yönüne ~0.6 rad döner. Yürürken/zıplarken gittiği yöne, bir şey
+  `s.yaw` (rad; 0 kamera, ±π/2 profil, π arka) yoksa karakter bakış yönüne en fazla 0.28 rad döner, sağa ve sola aynı miktarda (fazla dönünce yüz kenara kayar, kötü durur). Yürürken/zıplarken gittiği yöne, bir şey
   alırken sırtı dönük gibi oyunculuk anları `yaw` ile verilir. Karakter asla düz önden kameraya bakarak konuşmaz; kafası konuştuğu kişiye dönük olur.
