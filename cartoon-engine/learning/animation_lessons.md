@@ -118,3 +118,13 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - Camera jumps came from eases between a fast follow shot and a fixed shot (10.6, 11.6, 20.1, 24.0 s): a hard cut
   (no `ease`) or fixed `pts` fixed every one; `follow` on a hopping character in a close shot also jumps.
 - A tall machine (5.7 Pip heights) needs a numeric size (~0.095) for the tilt shot to keep both characters and its top.
+
+## Thin Ice (episode 18)
+- A growing crack works as an open question that can be re-raised by every gadget (pick, snowballs, pogo, mallet,
+  heavy steps): each beat adds cracks, a creak and a short "hold your breath" pause, and the break comes from the
+  tiniest thing (a marshmallow), which is the joke. Keep a few line cracks thick (w 10) with a glint at the tip so they
+  read in a medium shot.
+- A character in water: draw him with a clip above the water line, then the hole's front lip over him; the same clip
+  serves the ice block forming in the hole.
+- Camera jumps again came from eased transitions between different subjects and from `follow` on a bouncing
+  character: hard cuts between subjects, `follow` ≤ 0.12 on a pogo/hop, fixed `pts` for the action spot.

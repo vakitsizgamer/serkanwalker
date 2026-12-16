@@ -20,6 +20,7 @@
 | 15 | giant-carrot | Grim vs the GIANT Carrot (farm: carrot patch, tractor, mud pond, chicks) | 35.6 s | 60 | videolar/Pip_ve_Grim_Giant_Carrot.mp4 |
 | 16 | mystery-egg | Grim vs the Mystery Egg (starry attic, grabber arm, black-hole vortex cannon, star baby) | 37.6 s | 60 | videolar/Pip_ve_Grim_Mystery_Egg.mp4 |
 | 17 | vending-machine | Grim vs the Vending Machine (neon arcade, teetering donut, tilting machine, Grim inside the glass) | 36.4 s | 60 | videolar/Pip_ve_Grim_Vending_Machine.mp4 |
+| 18 | thin-ice | Grim vs the Thin Ice (twilight frozen pond, growing cracks, pogo stick, giant mallet, ice block, snowman head) | 36.2 s | 60 | videolar/Pip_ve_Grim_Thin_Ice.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 
@@ -42,4 +43,4 @@ Style note (episode 16, user request): escalating gadget/sci-fi episodes with a 
 
 Style note (episode 17, user request "hook until the end"): one open question (will the donut fall?) re-raised by every beat and answered only near the end.
 
-Next suggested: **Kite Day** for spring; **Pumpkin Night** in October.
+Next suggested: **Kite Day** for spring; **Pumpkin Night** in October. (Episode 18 Thin Ice was a new winter idea.)

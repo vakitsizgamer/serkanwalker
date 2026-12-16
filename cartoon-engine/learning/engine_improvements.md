@@ -70,3 +70,11 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
   (`acSnack`), donut with bite marks via an even-odd clip (`acDonut`), spinning coin (`acCoin`).
 - Fix: `render/patch.sh` re-rendered no chunks (the job list and the python heredoc both used stdin, so the list was
   empty). It now passes the job file as an argument; checked: "re-rendering: c000" and "c007 c008 c009" on episode 17.
+
+## Thin Ice (episode 18)
+- New set `engine/icepond.js` (prefix `ip`): twilight sky with stars, aurora ribbons and moon (parallax), hills with a
+  village, pines, fence band with string lights and bunting, skate hut, lanterns, benches, sled, skis, lit pine tree,
+  cocoa stall; perspective ice with light reflections, a painted snowflake ring, scratches; front snowbank with a plaid
+  blanket and props (`ipBack`, `ipFloor`, `ipBank`).
+- Props: growing line and star cracks with seep (`ipCrack`, `ipStar`), hole with back/front passes (`ipHole`), ice
+  shards, splash, ice block, icicles, cocoa mug, marshmallow, ice pick, pogo stick (`ipPogo`, `ipPogoPegs`), mallet.

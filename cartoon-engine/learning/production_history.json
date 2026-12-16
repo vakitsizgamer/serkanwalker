@@ -334,6 +334,40 @@
         "render/patch.sh re-rendered nothing: its python read the job list from stdin while the heredoc also used stdin; fixed (python3 -c with the job file as an argument)"
       ],
       "user_feedback": null
+    },
+    {
+      "episode": 18,
+      "slug": "thin-ice",
+      "title": "Grim vs the Thin Ice",
+      "request": "Yeni video ne olacak -> user picked the new 'thin ice' idea (hook until the end, winter)",
+      "style": "2D characters on a 2.5D twilight frozen pond (parallax sky/hills/pines, perspective ice, front snowbank)",
+      "duration_s": 36.2,
+      "qa": {
+        "critical": 0,
+        "major": 0,
+        "minor": 33
+      },
+      "report": {
+        "loudness_lufs": -14.3,
+        "true_peak_dbfs": -5.8,
+        "size_mb": 67,
+        "decode": "clean",
+        "frozen": "none",
+        "hook_energy": 2.0,
+        "ending_energy": 0.87,
+        "weakest": [
+          "13.0-15.0 s 0.30x (after the pogo mega landing: hold-your-breath pause, Grim dizzy)",
+          "12.0-14.0 s 0.37x",
+          "27.0-29.0 s 0.37x (snowman head lands, Pip slides over)"
+        ]
+      },
+      "render": "2172 frames, 10 chunks, about 10 min; c000 re-rendered three times with patch.sh for the hook",
+      "problems": [
+        "11 camera jumps from eased transitions between subjects and follow on the pogo: hard cuts, follow 0.12, fixed pts",
+        "hook was a wide static shot with a thin crack (energy 0.25x): Pip now spins in, the camera whip-follows him (follow 0.75), crack drawn thicker with a glint and ice chips -> 2.0x",
+        "first hook framing with the crack tip in pts zoomed out to cover 650 px of ice: Pip small"
+      ],
+      "user_feedback": null
     }
   ]
 }
