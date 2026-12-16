@@ -66,7 +66,8 @@ Commit and push only to the session's development branch; no pull request unless
    no frozen runs, and look at frames pulled from the final file.
 6. Copy to `videolar/Pip_ve_Grim_<Name>.mp4`, fill in `episodes/<slug>/youtube.md` (ONE short title with
    `#shorts`: the user's rule: it must name Pip, Grim or both, and stay short enough to read in full on a
-   phone, about 30 characters before `#shorts`, e.g. "Grim vs Thin Ice 🧊😂 #shorts"), description ending with "Team Pip or Team Grim?" + subscribe line + hashtags, tags under 500
+   phone, about 30 characters before `#shorts`; built for the Shorts feed: character name + the episode's
+   searchable keyword + a curiosity hook that does not spoil the ending, e.g. "Grim vs Thin Ice… Wait for It 😱🧊 #shorts"), description ending with "Team Pip or Team Grim?" + subscribe line + hashtags, tags under 500
    characters), add the episode to `SERIES.md`, commit, push the code and text files, and send the video to the user.
    **Never commit or push video files to GitHub** (the user's choice: uploads take too long). `videolar/*.mp4` is in
    `.gitignore`; the video stays local and reaches the user only through the file send.

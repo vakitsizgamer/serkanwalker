@@ -1,7 +1,7 @@
 # Grim vs the Thin Ice
 
 ## Title
-- Grim vs Thin Ice 🧊😂 #shorts
+- Grim vs Thin Ice… Wait for It 😱🧊 #shorts
 
 ## Description
 ```
