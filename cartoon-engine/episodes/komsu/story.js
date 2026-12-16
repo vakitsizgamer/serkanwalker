@@ -34,7 +34,7 @@ const CUTS = [1.6, 4.1, 6.3, 9.6, 14.6, 17.0, 20.0, 23.1, 25.7, 27.0, ROOM];
 const nightK = t => t < ROOM ? E.sm(seg(t, STORM0, STORM1)) : 0;
 const rainK = t => t < ROOM ? E.sm(seg(t, 21.3, 22.6)) : 0;
 // --------------------------------- yerleşim -----------------------------------
-const PX = 1960, FDX = 1660, TWX = 2845, TFX = 2265, TRX = 2620, ROOMP = 700, ROOMT = 450;
+const PX = 1960, FDX = 1660, TWX = 2845, TFX = 2265, TRX = 2700, ROOMP = 700, ROOMT = 450;
 const DOGH = 150, CATH = 130, BS = 0.38, DS = 0.5;
 // --------------------------------- Fıstık -------------------------------------
 function dogState(t) {
@@ -60,14 +60,14 @@ function dinoState(t) { if (t < 23.0 || t >= ROOM) return null; const x = lerp(1
 function headOf(k, t) {
   switch (k) {
     case 'P': return t >= ROOM ? [ROOMP, 1375] : [PX, FL - PR];
-    case 'T': return t >= ROOM ? [ROOMT, 1340] : t < 9.6 ? [TWX, 1250] : t < 16.5 ? [TFX, 1430] : t < HANG ? [TRX, 1150] : [NB.antenna.x, 700];
+    case 'T': return t >= ROOM ? [ROOMT, 1340] : t < 9.6 ? [TWX, 1200] : t < 16.5 ? [TFX, 1430] : t < HANG ? [TRX, 1150] : [NB.antenna.x, 700];
     case 'F': { const d = dogState(t); return d.hidden ? [1740, 1500] : [d.x, d.y - 80]; }
     case 'B': { const b = bidikState(t); return b ? [b.x, b.y - 100] : [2300, 800]; }
     case 'M': return t >= ROOM ? [1000, 1400] : [1470, 1300];
     case 'D': { const d = dinoState(t); return d ? [d.x, d.y - 100] : [1500, 1500]; }
     case 'TREE': return [NB.tree.x, 950];
     case 'LEAVES': return [2400, 1250];
-    case 'WIN': return [TWX, 1250];
+    case 'WIN': return [TWX, 1200];
     case 'FENCE': return [NB.fence, 1200];
     case 'ANT': return [NB.antenna.x, 700];
     case 'SKY': return [2000, 500];
@@ -112,13 +112,13 @@ const POFI_IMP = [[BURST + 0.5, 0.4], [HOSE0, 0.3], [SHAKE0, 0.25], ...BOARDS.ma
 // --------------------------------- PITIR --------------------------------------
 function trampK(t) { let d = 0; for (const a of [...TJ, LAUNCH]) { const u = t - a; if (u > -0.12 && u < 0.12) d = Math.max(d, 1 - Math.abs(u) / 0.12); } return d; }
 function pitirBase(t) {
-  let x = TWX, y = 1350, hands = null, hold = null, air = false, rot = 0;
+  let x = TWX, y = 1300, hands = null, hold = null, air = false, rot = 0;
   if (t >= ROOM) { x = ROOMT; y = 1450; hands = [[-0.4, 0.5], [0.95, 0.6]]; hold = hp => mug(hp[1][0], hp[1][1], t, true); }
   else if (t < 9.6) { if (t >= 4.3 && t < 6.2) hands = [[-0.5, -0.3], [1.05, 0.45]]; }
   else if (t < 16.5) { x = TFX; y = 1530; if (t >= 10.2) { hands = [[-1.2, 0.0], [-0.6, 0.2]]; hold = hp => hoseNozzle(hp[0][0], hp[0][1], t >= HOSE0 && t < HOSE1); } if (t >= 12.8 && t < 14.6) hands = [[-0.6, -0.9], [0.6, -0.9]]; }
-  else if (t < TJ[0]) { const h = hops(t, { t0: 16.5, t1: TJ[0], x0: TFX, x1: TRX, n: 2, h: 60, y0: 1530, y1: 1390 }); x = h.x; y = h.y; air = h.air; }
-  else if (t < LAUNCH) { x = TRX; const a = t < TJ[1] ? TJ[0] : TJ[1], b = t < TJ[1] ? TJ[1] : LAUNCH, hh = t < TJ[1] ? 420 : 560; const u = seg(t, a, b); y = 1390 + trampK(t) * 40 - 4 * u * (1 - u) * hh; air = u > 0.05 && u < 0.95; if (t >= TJ[1]) hands = [[-0.75, -0.55], [0.75, -0.55]]; }
-  else if (t < HANG) { const a = arc(t, LAUNCH, HANG, TRX, 1390, NB.antenna.x, 800, 700); x = a.x; y = a.y; air = true; rot = -a.k * TAU; hands = [[-1.3, -0.7], [1.3, -0.7]]; }
+  else if (t < TJ[0]) { const h = hops(t, { t0: 16.5, t1: TJ[0], x0: TFX, x1: TRX, n: 2, h: 60, y0: 1530, y1: 1415 }); x = h.x; y = h.y; air = h.air; }
+  else if (t < LAUNCH) { x = TRX; const a = t < TJ[1] ? TJ[0] : TJ[1], b = t < TJ[1] ? TJ[1] : LAUNCH, hh = t < TJ[1] ? 420 : 560; const u = seg(t, a, b); y = 1415 + trampK(t) * 40 - 4 * u * (1 - u) * hh; air = u > 0.05 && u < 0.95; if (t >= TJ[1]) hands = [[-0.75, -0.55], [0.75, -0.55]]; }
+  else if (t < HANG) { const a = arc(t, LAUNCH, HANG, TRX, 1415, NB.antenna.x, 800, 700); x = a.x; y = a.y; air = true; rot = -a.k * TAU; hands = [[-1.3, -0.7], [1.3, -0.7]]; }
   else { x = NB.antenna.x + Math.sin((t - HANG) * 2.4) * 18 * Math.exp(-(t - HANG) * 0.3); y = 800; hands = [[-0.35, -1.55], [0.35, -1.55]]; if (t >= CLIMB1 - 0.3) { hands = [[-0.35, -1.55], [1.0, 0.4]]; } }
   const b = { x, y, rot, air, look: lookAt('T', t), talk: talkLvl('T', t) };
   if (hands) b.hands = hands; if (hold) b.hold = hold;
@@ -183,16 +183,16 @@ function subtitle(t) {
 // --------------------------------- kamera -------------------------------------
 function cam(t) {
   let c;
-  if (t < 1.6) c = kf(t, [[0, [1980, 1300, 1.15]], [1.6, [1975, 1330, 1.2]]]);
-  else if (t < 4.1) c = kf(t, [[1.6, [1900, 1380, 1.1]], [4.1, [1905, 1385, 1.14]]]);
-  else if (t < 6.3) c = kf(t, [[4.1, [2700, 1320, 1.1]], [6.3, [2710, 1320, 1.15]]]);
-  else if (t < 9.6) c = kf(t, [[6.3, [2330, 1300, 0.74]], [9.6, [2340, 1300, 0.77]]]);
-  else if (t < 14.6) c = kf(t, [[9.6, [2100, 1370, 1.05]], [14.6, [2080, 1375, 1.1]]]);
-  else if (t < 17.0) c = kf(t, [[14.6, [2110, 1250, 0.95]], [17.0, [2120, 1250, 0.97]]]);
-  else if (t < 20.0) c = kf(t, [[17.0, [2200, 1150, 0.85]], [LAUNCH, [2200, 1100, 0.84]], [HANG, [1950, 950, 0.82], 'io'], [20.0, [1950, 960, 0.84]]]);
-  else if (t < 23.1) c = kf(t, [[20.0, [2000, 1050, 0.85]], [23.1, [1990, 1050, 0.88]]]);
+  if (t < 1.6) c = kf(t, [[0, [1960, 1300, 1.42]], [1.6, [1960, 1330, 1.5]]]);
+  else if (t < 4.1) c = kf(t, [[1.6, [1890, 1390, 1.42]], [4.1, [1895, 1395, 1.48]]]);
+  else if (t < 6.3) c = kf(t, [[4.1, [2845, 1250, 1.55]], [6.3, [2845, 1250, 1.62]]]);
+  else if (t < 9.6) c = kf(t, [[6.3, [2400, 1290, 0.92]], [9.6, [2405, 1295, 0.95]]]);
+  else if (t < 14.6) c = kf(t, [[9.6, [2040, 1400, 1.16]], [14.6, [2040, 1405, 1.18]]]);
+  else if (t < 17.0) c = kf(t, [[14.6, [2080, 1250, 1.12]], [17.0, [2085, 1250, 1.16]]]);
+  else if (t < 20.0) c = kf(t, [[17.0, [2380, 1200, 0.88]], [LAUNCH, [2380, 1120, 0.86]], [HANG, [1950, 950, 0.84], 'io'], [20.0, [1950, 960, 0.86]]]);
+  else if (t < 23.1) c = kf(t, [[20.0, [2000, 1100, 1.0]], [23.1, [1990, 1100, 1.04]]]);
   else if (t < 25.7) c = kf(t, [[23.1, [1800, 650, 1.4]], [25.7, [1800, 640, 1.48]]]);
-  else if (t < 27.0) c = kf(t, [[25.7, [1650, 1380, 1.1]], [27.0, [1660, 1380, 1.14]]]);
+  else if (t < 27.0) c = kf(t, [[25.7, [1750, 1270, 1.18]], [27.0, [1755, 1270, 1.22]]]);
   else if (t < ROOM) c = kf(t, [[27.0, [1850, 1100, 0.8]], [ROOM, [1850, 1000, 0.85]]]);
   else c = kf(t, [[ROOM, [560, 1380, 1.05]], [31.5, [570, 1390, 1.12]], [LEAF0, [600, 1350, 1.12]], [PLOP, [640, 1380, 1.35], 'io'], [T_END, [640, 1380, 1.42]]]);
   return { x: c[0], y: c[1], z: c[2], r: 0 };
@@ -227,7 +227,7 @@ function drawOutside(t, c) {
   nbDark(n * 0.6);
   // çit, trambolin
   const tall = E.sm(seg(t, BOARDS[0], BOARDS[4] + 0.2));
-  trampoline(TRX, FL, trampK(t) * 40, 'back');
+  nbTrampoline(TRX, FL, trampK(t) * 40, 'back', n);
   if (!q.inWin && t < 16.5) { const p = pitirBase(t); rr(p.x - 60, 1530, 120, 70, 12, '#3b7fe0', 6); }   // kova
   // merdiven
   if (t >= LADDER) { const k = E.o(seg(t, LADDER, LADDER + 0.35)); X.save(); X.translate(1880, FL); X.rotate(-0.12 * k - (1 - k) * 1.2); line(-50, 0, -50, -780, OL, 14); line(50, 0, 50, -780, OL, 14); line(-50, 0, -50, -780, '#e8c08a', 8); line(50, 0, 50, -780, '#e8c08a', 8); for (let y = -60; y > -780; y -= 90) { line(-50, y, 50, y, OL, 12); line(-50, y, 50, y, '#e8c08a', 6); } X.restore(); }
@@ -236,7 +236,7 @@ function drawOutside(t, c) {
   const d = dogState(t); if (!d.hidden) shadow(d.x, FL + 4, FL - d.y, 95);
   if (!q.inWin) { drawBall('pitir', t, q); }
   nbFence(tall, n);
-  trampoline(TRX, FL, trampK(t) * 40, 'front');
+  nbTrampoline(TRX, FL, trampK(t) * 40, 'front', n);
   drawDog(t);
   drawBall('pofi', t, p);
   drawPile(t); burstLeaves(t);
