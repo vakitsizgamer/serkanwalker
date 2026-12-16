@@ -107,3 +107,15 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
 3. Tüm videodan 20 sn'de bir kare → tek contact sheet, insan gözüyle bak; hataları düzelt, sonra render. Render öncesi `storyboard.py` çıktısı kullanıcıya gider.
 4. Final render `MB=4` ile; sonra `jumpcheck.py` ile donma/sıçrama taraması.
 5. Her proje bitince yedekle (zip), hiçbir dosya kaybolmasın.
+
+## Pip & Grim motoru standardı (16 Aralık 2026, kullanıcı: "ortam görselliği iyi, bu şekilde yap; her yeni videoda kendini geliştir")
+- Yeni Pofi/Pıtır videoları `cartoon-engine/` motorunda yapılır; örnek bölüm `cartoon-engine/episodes/komsu`, set `engine/neighbors.js`.
+- Ortam çıtası bu set: güneş parıltılı gökyüzü, paralaks uzak tepeler + mahalle, tek dış konturlu gölgeli ağaç/çalı (`nbBlobs`),
+  kiremitli üçgen çatı, saçak gölgesi, tahta duvar, pervaz, çiçek kutusu, ön planda çim/çiçek/yaprak. Daha düşük kalite set yapma.
+- Her nesne bir yere bağlı olmalı (anten bacaya kelepçeli, merdiven yere ve çatıya dayalı, trambolin ayakları yerde); nesneler
+  ağaç/pencere/karakterle çakışmasın.
+- Bakış: her karakterin `look` hedefi konuştuğu kişi/olay; karakterler birbirine bakarken göz bebekleri açıkça karşıya dönük olmalı.
+  (16 Aralık hatası: `evalChar` bakışı 0..1'e kırpıyordu, sola/yukarı bakış kameraya gidiyordu; düzeltildi, -1..1.)
+- Kamera Pip & Grim gibi yakın: tekli çekimlerde zoom ~1.4–1.6, ikili çekimlerde karakterler ekran genişliğinin ~1/5'inden küçük olmasın.
+- Her videoda en az bir yeni görsel iyileştirme ekle (yeni set detayı, ışık, efekt, ifade) ve teslimde kullanıcıya kısaca söyle.
+- Teslimden önce 20+ karelik sık kare taraması: kadraj kesmesi, çakışma, havada duran nesne, kameraya bakan göz yok.

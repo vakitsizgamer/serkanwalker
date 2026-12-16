@@ -90,7 +90,7 @@ function evalChar(id, t) {
   if (b.look) {
     const ex = b.x + (b.faceX || 0) * R * 0.3, ey = b.y - R;
     const dx = b.look[0] - ex, dy = b.look[1] - ey, L = Math.max(1, Math.hypot(dx, dy));
-    b.lx = clamp(dx / L * Math.min(1, L / 120)); b.ly = clamp(dy / L * Math.min(1, L / 120));
+    b.lx = clamp(dx / L * Math.min(1, L / 120), -1, 1); b.ly = clamp(dy / L * Math.min(1, L / 120), -1, 1);
   }
   return b;
 }
