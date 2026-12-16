@@ -34,7 +34,7 @@ function drawSprite(n, x, y, h, o = {}) {
 //   π = arka): yüz küre üzerinde o tarafa kayar ve daralır, gövde çizgisinde kırpılır; göz bebekleri yüzle birlikte döner ve
 //   ayrıca hedefe bakar. s.yaw verilmezse karakter bakış yönüne (lx) doğru döner. Kollar/eller/göz bebeği/antenler kodla.
 const RIGS = {
-  pofi: { pre: 'P_', cx: 401, base: 729, half: 221.5, arm: '#3EC7B6', ow: 40, iw: 22, hr: 26, hs: 9, sh: [[232, 530], [572, 530]], look: 14, pupK: 1.2, body: [400, 500, 213, 222], faceR: 205,
+  pofi: { pre: 'P_', cx: 401, base: 729, half: 221.5, arm: '#3EC7B6', ow: 40, iw: 22, hr: 26, hs: 9, sh: [[232, 530], [572, 530]], look: 16, origEye: 1, body: [400, 500, 213, 222], faceR: 205,
     eyes: [{ c: [340, 440], r: [48, 60], p: [340, 442], pr: 21, g: [[347, 434, 6]], lid0: 374, lidF: 130 }, { c: [460, 432], r: [52, 66], p: [460, 434], pr: 23, g: [[468, 425, 7]], lid0: 360, lidF: 144 }], wide: 1.12,
     closedPath: [[295, 448, 340, 472, 385, 448], [410, 440, 460, 466, 510, 440]],
     X: { neutral: { lid: .12 }, shock: { wide: 1 }, determined: { lid: .38 }, confused: { lid: .15 }, bored: { lid: .52 }, happy: {}, scared: { wide: 1 }, strain: { closed: 1 }, bite: { wide: 1 }, sad: { lid: .42 }, laugh: {}, excited: {} } },
@@ -89,7 +89,9 @@ function drawBall(id, t, s) {
     // göz bebeği: iki gözde AYNI kayma (paralel bakış, şaşı durmaz); en küçük gözün boş alanına göre yatay %60, dikey %40
     const pr = e.pr * (G.pupK || 1) * k * ps * wide; let dx, dy;
     { let mx = 1e9, my = 1e9; for (const f of G.eyes) { const fr = f.pr * (G.pupK || 1) * k * ps * wide; mx = Math.min(mx, (f.r[0] * wide - 6) * k - fr); my = Math.min(my, (f.r[1] * wide - 6) * k - fr); } mx = Math.max(1, mx); my = Math.max(1, my);
-      dx = clamp(s.lx || 0, -1, 1) * 0.6 * mx; dy = clamp(s.ly || 0, -1, 1) * 0.4 * my; const m = Math.hypot(dx / mx, dy / my); if (m > 0.6) { dx *= 0.6 / m; dy *= 0.6 / m; } }
+      dx = clamp(s.lx || 0, -1, 1) * 0.6 * mx; dy = clamp(s.ly || 0, -1, 1) * 0.4 * my;
+      // orijinal motor: pupil(eye,tgt,16) — iki gözde aynı kayma, dikey %80
+      if (G.origEye) { dx = clamp(s.lx || 0, -1, 1) * G.look * k * ps * wide; dy = clamp(s.ly || 0, -1, 1) * G.look * 0.8 * k * ps * wide; } const m = Math.hypot(dx / mx, dy / my); if (!G.origEye && m > 0.6) { dx *= 0.6 / m; dy *= 0.6 / m; } }
     const ox = px0 + (px0 - ex) * (wide - 1) + dx, oy = py0 + (py0 - ey) * (wide - 1) + dy;
     circ(ox, oy, pr, INKP, 0);
     { const pk = G.pupK || 1; for (const [gx, gy, gr] of e.g) circ(ox + (gx - e.p[0]) * k * ps * pk, oy + (gy - e.p[1]) * k * ps * pk, gr * k * ps * pk, "#ffffff", 0); }
