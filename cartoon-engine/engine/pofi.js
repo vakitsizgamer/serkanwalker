@@ -31,11 +31,11 @@ function drawSprite(n, x, y, h, o = {}) {
 // ------------------------------ ball rig (Pofi / Pıtır) -----------------------
 // Pofi / Pıtır: ORİJİNAL rig görselleri (CizgiAtolye gf/sprites2.py). Gövde+yüz görsel, kollar/eller/gözbebeği/kırpma kodla.
 const RIGS = {
-  pofi: { pre: 'P_', cx: 401, base: 729, half: 221.5, arm: '#3EC7B6', ow: 40, iw: 22, hr: 26, hs: 9, sh: [[232, 530], [572, 530]], look: 16,
+  pofi: { pre: 'P_', cx: 401, base: 729, half: 221.5, arm: '#3EC7B6', ow: 40, iw: 22, hr: 26, hs: 9, sh: [[232, 530], [572, 530]], look: 26,
     eyes: [{ c: [340, 440], r: [48, 60], p: [340, 442], pr: 21, g: [[347, 434, 6]], lid0: 374, lidF: 130 }, { c: [460, 432], r: [52, 66], p: [460, 434], pr: 23, g: [[468, 425, 7]], lid0: 360, lidF: 144 }], wide: 1.12,
     closedPath: [[295, 448, 340, 472, 385, 448], [410, 440, 460, 466, 510, 440]],
     X: { neutral: { lid: .12 }, shock: { wide: 1 }, determined: { lid: .38 }, confused: { lid: .15 }, bored: { lid: .52 }, happy: {}, scared: { wide: 1 }, strain: { closed: 1 }, bite: { wide: 1 }, sad: { lid: .42 }, laugh: {}, excited: {} } },
-  pitir: { pre: 'T_', cx: 400, base: 727, half: 219, arm: '#FF9EC4', ow: 36, iw: 19, hr: 21, hs: 8, sh: [[212, 550], [588, 550]], look: 22,
+  pitir: { pre: 'T_', cx: 400, base: 727, half: 219, arm: '#FF9EC4', ow: 36, iw: 19, hr: 21, hs: 8, sh: [[212, 550], [588, 550]], look: 42,
     eyes: [{ c: [400, 475], r: [80, 88], p: [400, 480], pr: 36, g: [[412, 466, 11], [388, 494, 6]], lid0: 386, lidF: 176 }], wide: 1.1,
     closedPath: [[335, 485, 400, 528, 465, 485]],
     X: { excited: {}, determined: { lid: .35 }, happy: {}, scared: { wide: 1 }, shock: { wide: 1 }, confused: { lid: .18 }, laugh: {}, neutral: { lid: .1 } } },
@@ -45,7 +45,10 @@ function drawBall(id, t, s) {
   const G = RIGS[id], R = s.R, k = R / G.half;
   const L = (px, py) => [(px - G.cx) * k, (py - G.base) * k + R];   // görsel pikseli → gövde merkezli yerel
   const tl = CHARS[id].exprTL; let nm = 'neutral'; const tq = Math.round(t * FPS) / FPS + 1e-6; for (const [ti, n] of tl) if (tq >= ti) nm = n;
-  if (!G.X[nm]) nm = 'neutral'; const xo = G.X[nm];
+  if (!G.X[nm]) nm = 'neutral';
+  // yukarı bakarken ağır kapaklı ifade göz bebeğini örter → kapaksız eşdeğerine geç (göz teması kaybolmasın)
+  if ((G.X[nm].lid || 0) > 0.2 && (s.ly || 0) < -0.3) nm = G.pre === 'P_' ? 'neutral' : 'excited';
+  const xo = G.X[nm];
   X.save(); X.translate(s.x, s.y);
   const sqx = (s.sx || 1) * (1 + s.q * 0.85), sqy = (s.sy || 1) * (1 - s.q);
   X.scale(sqx, sqy); X.translate(0, -R); X.rotate(s.rot || 0);
@@ -69,8 +72,10 @@ function drawBall(id, t, s) {
     X.save(); X.beginPath(); X.ellipse(ex, ey, (e.r[0] - 5) * k * wide, (e.r[1] - 5) * k * wide, 0, 0, TAU); X.clip();
     const ly0 = L(0, e.lid0 + lid * e.lidF)[1]; if (lid > 0.02) { X.beginPath(); X.rect(-999, ly0 + 6 * k, 1998, 999); X.clip(); }
     const [px0, py0] = L(e.p[0], e.p[1]), ps = xo.wide ? 0.62 : 1;
-    // orijinal rig davranışı: göz bebeği bakış yönünde kayar (Pofi 16, Pıtır 22 birim), kapak üstüne iner
-    const pr = e.pr * k * ps * wide, ox = px0 + (px0 - ex) * (wide - 1) + (s.lx || 0) * G.look * k, oy = py0 + (py0 - ey) * (wide - 1) + (s.ly || 0) * G.look * 0.8 * k;
+    // göz bebeği orijinal rig görünümünde; bakılan yöne göz kenarına kadar net kayar (göz teması okunur), göz dışına taşmaz
+    const pr = e.pr * k * ps * wide; let dx = (s.lx || 0) * G.look * k, dy = (s.ly || 0) * G.look * 0.8 * k;
+    { const mx = Math.max(1, (e.r[0] * wide - 6) * k - pr), my = Math.max(1, (e.r[1] * wide - 6) * k - pr), m = Math.hypot(dx / mx, dy / my); if (m > 0.92) { dx *= 0.92 / m; dy *= 0.92 / m; } }
+    const ox = px0 + (px0 - ex) * (wide - 1) + dx, oy = py0 + (py0 - ey) * (wide - 1) + dy;
     circ(ox, oy, pr, INKP, 0);
     for (const [gx, gy, gr] of e.g) circ(ox + (gx - e.p[0]) * k * ps, oy + (gy - e.p[1]) * k * ps, gr * k * ps, '#ffffff', 0);
     X.restore();

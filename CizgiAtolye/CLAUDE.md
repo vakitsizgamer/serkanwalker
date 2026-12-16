@@ -119,8 +119,10 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
 - Kamera Pip & Grim gibi yakın: tekli çekimlerde zoom ~1.4–1.6, ikili çekimlerde karakterler ekran genişliğinin ~1/5'inden küçük olmasın.
 - Her videoda en az bir yeni görsel iyileştirme ekle (yeni set detayı, ışık, efekt, ifade) ve teslimde kullanıcıya kısaca söyle.
 - Teslimden önce 20+ karelik sık kare taraması: kadraj kesmesi, çakışma, havada duran nesne, kameraya bakan göz yok.
-- Gözler (16 Aralık, kullanıcı: "Pofi ile Pıtır'ın gözlerini Pip & Grim öncesindeki haline getir"): orijinal rig davranışı birebir.
-  Göz bebeği boyutu/parıltısı rigdeki gibi, bakış kayması Pofi 16, Pıtır 22 birim (y × 0.8), kapak göz bebeğinin üstüne iner.
-  Mikro kıpırtı, bakışta ekstra göz kırpma, göz bebeğini kapağın altından itme yok. Bakış hedefi her zaman konuşan kişi/olay;
-  hedef değişiminde 0.14 sn kayma kalabilir. Yukarı bakılan sahnelerde ağır kapaklı ifade (bored/sad) kullanma.
+- Gözler ve göz teması (16 Aralık, kullanıcı defalarca: "ekrana bakıyorlar, Pofi Pıtır'a eşzamanlı bakmıyor, kalıcı düzelt"):
+  göz bebeği görünümü orijinal rig (boyut, parıltı, kapak üstte). Kayma payı motorda Pofi 26, Pıtır 42 birim; göz elipsinin %92'sine
+  kadar kayar, ortada kalıp kameraya bakmaz. Bakış hedefi DAİMA karakterin gerçek o anki konumu (`headOf('T')` = pitirBase,
+  `headOf('P')` = pofiPos); anten/pencere gibi sabit noktaya bakma. İki karakter aynı sahnedeyse ve konuşuyorlarsa ikisinin LOOK'u
+  karşılıklı olmalı. Yukarı bakarken ağır kapaklı ifade motor tarafından kapaksız eşdeğerine çevrilir. Mikro kıpırtı ve ekstra kırpma yok.
+  Teslimden önce her replik anında iki yüzü yakın kırpıp göz bebeklerinin karşıya döndüğünü kontrol et.
 - Çift görüntü önlemi: ifade ve ağız seçimi kareye sabitlenir, ekran sarsıntısı ve darbe ezilmesi 0.03–0.04 sn'de yumuşak başlar.

@@ -57,10 +57,13 @@ function bidikState(t) {
 // --------------------------------- Dino (yağmurluk) ---------------------------
 function dinoState(t) { if (t < 23.0 || t >= ROOM) return null; const x = lerp(1150, 1540, E.sm(seg(t, 23.0, 24.2))); const jumps = [24.4, 25.0, 25.6, 26.2, 26.8]; return { x, y: FL - hopSum(t, jumps, 0.5, 70), jumps }; }
 // --------------------------------- bakış --------------------------------------
+// Pofi'nin gerçek kafa merkezi (pofiBase'i çağırmadan; özyineleme yok)
+function pofiPos(t) { if (t >= ROOM) return [ROOMP, 1485 - PR]; if (t >= CLIMB0) { const k = seg(t, CLIMB0, CLIMB1); return [lerp(PX, 1890, E.sm(seg(t, CLIMB0, CLIMB0 + 0.3))), lerp(FL, 1080, E.sm(k)) - Math.abs(Math.sin(k * 14)) * 12 - PR]; }
+  return [PX, FL - PR - (t >= BURST && t < BURST + 0.5 ? hopSum(t, [BURST], 0.5, 120) : 0)]; }
 function headOf(k, t) {
   switch (k) {
-    case 'P': return t >= ROOM ? [ROOMP, 1375] : [PX, FL - PR];
-    case 'T': return t >= ROOM ? [ROOMT, 1340] : t < 9.6 ? [TWX, 1200] : t < 16.5 ? [TFX, 1430] : t < HANG ? [TRX, 1150] : [NB.antenna.x, 700];
+    case 'P': return pofiPos(t);
+    case 'T': { const b = pitirBase(t); return [b.x, b.y - TR]; }   // gerçek konum: uçarken de takip
     case 'F': { const d = dogState(t); return d.hidden ? [1740, 1500] : [d.x, d.y - 80]; }
     case 'B': { const b = bidikState(t); return b ? [b.x, b.y - 100] : [2300, 800]; }
     case 'M': return t >= ROOM ? [1000, 1400] : [1470, 1300];
@@ -77,12 +80,12 @@ function headOf(k, t) {
   return [2000, 1400];
 }
 const LOOK = {
-  P: [[0, 'TREE'], [1.6, 'WIN'], [4.1, 'WIN'], [6.3, 'WIN'], [9.6, 'T'], [11.4, 'T'], [12.9, 'F'], [14.0, 'FENCE'], [17.0, 'T'], [HANG, 'ANT'], [20.1, 'B'], [23.1, 'ANT'], [25.7, 'M'], [26.4, 'D'], [26.8, 'ANT'], [ROOM, 'T'], [LEAF0, 'LEAF'], [PLOP, 'MUG']],
+  P: [[0, 'TREE'], [1.6, 'T'], [4.1, 'T'], [6.3, 'T'], [9.6, 'T'], [11.4, 'T'], [12.9, 'F'], [14.0, 'FENCE'], [17.0, 'T'], [HANG, 'T'], [20.1, 'B'], [23.1, 'T'], [25.7, 'M'], [26.4, 'D'], [26.8, 'T'], [ROOM, 'T'], [LEAF0, 'LEAF'], [PLOP, 'MUG']],
   T: [[0, 'P'], [4.1, 'P'], [7.6, 'LEAVES'], [9.6, 'P'], [14.6, 'FENCE'], [17.0, 'P'], [HANG, 'SKY'], [20.1, 'B'], [23.1, 'P'], [ROOM, 'P'], [LEAF0, 'LEAF'], [PLOP, 'P']],
   F: [[0, 'P'], [1.6, 'P'], [4.1, 'WIN'], [7.6, 'LEAVES'], [9.6, 'T'], [12.9, 'P'], [14.6, 'FENCE'], [17.0, 'T'], [20.1, 'B']],
   B: [[0, 'FENCE'], [20.2, 'P'], [21.6, 'T'], [23.1, 'SKY']],
-  M: [[0, 'P'], [4.1, 'WIN'], [9.6, 'T'], [12.9, 'P'], [17.0, 'T'], [HANG, 'ANT'], [25.7, 'P'], [ROOM, 'P'], [LEAF0, 'LEAF'], [PLOP, 'P']],
-  D: [[0, 'P'], [24.4, 'ANT'], [25.0, 'P'], [26.0, 'ANT']],
+  M: [[0, 'P'], [4.1, 'WIN'], [9.6, 'T'], [12.9, 'P'], [17.0, 'T'], [HANG, 'T'], [25.7, 'P'], [ROOM, 'P'], [LEAF0, 'LEAF'], [PLOP, 'P']],
+  D: [[0, 'P'], [24.4, 'T'], [25.0, 'P'], [26.0, 'T']],
 };
 // bakış geçişi: hedef değişince göz 0.14 sn'de kayar (sakkad), anlık sıçrama yok
 function lookAt(w, t) { return lookRaw(w, t); }
