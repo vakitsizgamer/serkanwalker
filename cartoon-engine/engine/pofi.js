@@ -59,7 +59,7 @@ function drawBall(id, t, s) {
   // kollar (gövdenin arkasında, rig'deki gibi: siyah kontur + renkli iç)
   const hands = s.hands || [[-1.05, 0.45], [1.05, 0.45]];
   const hp = hands.map(([hx, hy]) => [(hx + s.drag[0] * 0.6) * R, (hy + s.drag[1] * 0.6) * R]);
-  let th = s.yaw != null ? s.yaw : clamp(s.lx || 0, -1, 1) * 0.6; th = Math.atan2(Math.sin(th), Math.cos(th));
+  let th = s.yaw != null ? s.yaw : clamp((s.lx || 0) / 0.6, -1, 1) * 0.28; th = Math.atan2(Math.sin(th), Math.cos(th));
   const cth = Math.cos(th), back = cth < 0, Rb = G.body[2] * k;
   const yawX = x => { const ph = Math.asin(clamp(x / Rb, -1, 1)); return Rb * Math.sin(ph + th); };
   for (let i = 0; i < 2; i++) { let [ax, ay] = L(G.sh[i][0], G.sh[i][1]); ax = yawX(ax); const [bx, by] = hp[i]; const mx = (ax + bx) / 2 + (i ? 30 : -30) * k, my = (ay + by) / 2 + 30 * k;
