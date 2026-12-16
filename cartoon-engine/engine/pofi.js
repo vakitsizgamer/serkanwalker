@@ -31,11 +31,11 @@ function drawSprite(n, x, y, h, o = {}) {
 // ------------------------------ ball rig (Pofi / Pıtır) -----------------------
 // Pofi / Pıtır: ORİJİNAL rig görselleri (CizgiAtolye gf/sprites2.py). Gövde+yüz görsel, kollar/eller/gözbebeği/kırpma kodla.
 const RIGS = {
-  pofi: { pre: 'P_', cx: 401, base: 729, half: 221.5, arm: '#3EC7B6', ow: 40, iw: 22, hr: 26, hs: 9, sh: [[232, 530], [572, 530]], look: 22,
+  pofi: { pre: 'P_', cx: 401, base: 729, half: 221.5, arm: '#3EC7B6', ow: 40, iw: 22, hr: 26, hs: 9, sh: [[232, 530], [572, 530]], look: 16,
     eyes: [{ c: [340, 440], r: [48, 60], p: [340, 442], pr: 21, g: [[347, 434, 6]], lid0: 374, lidF: 130 }, { c: [460, 432], r: [52, 66], p: [460, 434], pr: 23, g: [[468, 425, 7]], lid0: 360, lidF: 144 }], wide: 1.12,
     closedPath: [[295, 448, 340, 472, 385, 448], [410, 440, 460, 466, 510, 440]],
     X: { neutral: { lid: .12 }, shock: { wide: 1 }, determined: { lid: .38 }, confused: { lid: .15 }, bored: { lid: .52 }, happy: {}, scared: { wide: 1 }, strain: { closed: 1 }, bite: { wide: 1 }, sad: { lid: .42 }, laugh: {}, excited: {} } },
-  pitir: { pre: 'T_', cx: 400, base: 727, half: 219, arm: '#FF9EC4', ow: 36, iw: 19, hr: 21, hs: 8, sh: [[212, 550], [588, 550]], look: 36,
+  pitir: { pre: 'T_', cx: 400, base: 727, half: 219, arm: '#FF9EC4', ow: 36, iw: 19, hr: 21, hs: 8, sh: [[212, 550], [588, 550]], look: 22,
     eyes: [{ c: [400, 475], r: [80, 88], p: [400, 480], pr: 36, g: [[412, 466, 11], [388, 494, 6]], lid0: 386, lidF: 176 }], wide: 1.1,
     closedPath: [[335, 485, 400, 528, 465, 485]],
     X: { excited: {}, determined: { lid: .35 }, happy: {}, scared: { wide: 1 }, shock: { wide: 1 }, confused: { lid: .18 }, laugh: {}, neutral: { lid: .1 } } },
@@ -69,11 +69,8 @@ function drawBall(id, t, s) {
     X.save(); X.beginPath(); X.ellipse(ex, ey, (e.r[0] - 5) * k * wide, (e.r[1] - 5) * k * wide, 0, 0, TAU); X.clip();
     const ly0 = L(0, e.lid0 + lid * e.lidF)[1]; if (lid > 0.02) { X.beginPath(); X.rect(-999, ly0 + 6 * k, 1998, 999); X.clip(); }
     const [px0, py0] = L(e.p[0], e.p[1]), ps = xo.wide ? 0.62 : 1;
-    // bakış: göz elipsi içinde kal (kenara yapışma yok), kapak varsa göz bebeği kapağın altına kaçmasın
-    let dx = (s.lx || 0) * G.look * k, dy = (s.ly || 0) * G.look * 0.8 * k; const pr = e.pr * k * ps * wide;
-    const mx = Math.max(1, (e.r[0] * wide - 5) * k - pr * 1.05), my = Math.max(1, (e.r[1] * wide - 5) * k - pr * 1.05), m = Math.hypot(dx / mx, dy / my); if (m > 0.85) { dx *= 0.85 / m; dy *= 0.85 / m; }
-    let ox = px0 + (px0 - ex) * (wide - 1) + dx, oy = py0 + (py0 - ey) * (wide - 1) + dy;
-    if (lid > 0.02) oy = Math.max(oy, ly0 + 6 * k + pr * 0.85);
+    // orijinal rig davranışı: göz bebeği bakış yönünde kayar (Pofi 16, Pıtır 22 birim), kapak üstüne iner
+    const pr = e.pr * k * ps * wide, ox = px0 + (px0 - ex) * (wide - 1) + (s.lx || 0) * G.look * k, oy = py0 + (py0 - ey) * (wide - 1) + (s.ly || 0) * G.look * 0.8 * k;
     circ(ox, oy, pr, INKP, 0);
     for (const [gx, gy, gr] of e.g) circ(ox + (gx - e.p[0]) * k * ps, oy + (gy - e.p[1]) * k * ps, gr * k * ps, '#ffffff', 0);
     X.restore();

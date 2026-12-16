@@ -85,7 +85,7 @@ const LOOK = {
   D: [[0, 'P'], [24.4, 'ANT'], [25.0, 'P'], [26.0, 'ANT']],
 };
 // bakış geçişi: hedef değişince göz 0.14 sn'de kayar (sakkad), anlık sıçrama yok
-function lookAt(w, t) { const m = microSac(w, t); const p = lookRaw(w, t); return [p[0] + m[0], p[1] + m[1]]; }
+function lookAt(w, t) { return lookRaw(w, t); }
 // dururken küçük canlı göz kıpırtıları (adımlı, ~0.6 sn'de bir)
 function microSac(w, t) { const sd = w.charCodeAt(0), i = Math.floor(t * 1.7 + sd * 0.37); return [(hash(i * 3 + sd) - 0.5) * 36, (hash(i * 7 + sd) - 0.5) * 22]; }
 // büyük bakış değişiminde göz kırpma (0.16 sn)
@@ -228,7 +228,7 @@ function drawOutside(t, c) {
   // pencere içleri
   nbWindowBack(NB.pwin, n); nbWindowBack(NB.twin, n);
   drawCatWin(t);
-  const q = evalChar('pitir', t); q.blink = Math.max(q.blink || 0, gazeBlink('T', t));
+  const q = evalChar('pitir', t);
   if (q.inWin) { X.save(); X.beginPath(); X.rect(NB.twin.x0, NB.twin.y0, NB.twin.x1 - NB.twin.x0, NB.twin.y1 - NB.twin.y0); X.clip(); drawBall('pitir', t, q); X.restore(); }
   winLeaves(t);
   nbWindowFront(NB.pwin, n); nbWindowFront(NB.twin, n, 1);
@@ -239,7 +239,7 @@ function drawOutside(t, c) {
   if (!q.inWin && t < 16.5) { const p = pitirBase(t); rr(p.x - 60, 1530, 120, 70, 12, '#3b7fe0', 6); }   // kova
   // merdiven
   if (t >= LADDER) { const k = E.o(seg(t, LADDER, LADDER + 0.35)); X.save(); X.translate(1880, FL); X.rotate(-0.12 * k - (1 - k) * 1.2); line(-50, 0, -50, -780, OL, 14); line(50, 0, 50, -780, OL, 14); line(-50, 0, -50, -780, '#e8c08a', 8); line(50, 0, 50, -780, '#e8c08a', 8); for (let y = -60; y > -780; y -= 90) { line(-50, y, 50, y, OL, 12); line(-50, y, 50, y, '#e8c08a', 6); } X.restore(); }
-  const p = evalChar('pofi', t); p.blink = Math.max(p.blink || 0, gazeBlink('P', t));
+  const p = evalChar('pofi', t);
   shadow(p.x, FL + 4, FL - p.y, 130); if (!q.inWin && q.y > 1300) shadow(q.x, FL + 4, FL - q.y, 110);
   const d = dogState(t); if (!d.hidden) shadow(d.x, FL + 4, FL - d.y, 95);
   if (!q.inWin) { drawBall('pitir', t, q); }
@@ -268,7 +268,7 @@ function drawRoom(t, c) {
   X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#f6c98a'; X.fillRect(0, 0, W, H); applyCam(c, t);
   roomBack(t);
   // Dino pencerenin dışında su birikintisinde
-  const p = evalChar('pofi', t), q = evalChar('pitir', t); p.blink = Math.max(p.blink || 0, gazeBlink('P', t)); q.blink = Math.max(q.blink || 0, gazeBlink('T', t));
+  const p = evalChar('pofi', t), q = evalChar('pitir', t);
   drawDog(t);
   // Mırmır koltuk kolunda
   { let pose = t >= 33.0 ? 'cat_sleep' : 'cat_open'; const dir = lookDir('M', t, [1000, 1380]); if (pose !== 'cat_sleep' && Math.abs(dir[0]) > 0.3) pose += dir[0] < 0 ? '_L' : '_R'; drawSprite(pose, 935, 1335, 120, {}); }
