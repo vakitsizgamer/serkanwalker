@@ -34,11 +34,11 @@ function drawSprite(n, x, y, h, o = {}) {
 //   π = arka): yüz küre üzerinde o tarafa kayar ve daralır, gövde çizgisinde kırpılır; göz bebekleri yüzle birlikte döner ve
 //   ayrıca hedefe bakar. s.yaw verilmezse karakter bakış yönüne (lx) doğru döner. Kollar/eller/göz bebeği/antenler kodla.
 const RIGS = {
-  pofi: { pre: 'P_', cx: 401, base: 729, half: 221.5, arm: '#3EC7B6', ow: 40, iw: 22, hr: 26, hs: 9, sh: [[232, 530], [572, 530]], look: 16, eyeK: 0.95, noShrink: 1, front: 1, body: [400, 500, 213, 222], faceR: 205,
+  pofi: { pre: 'P_', cx: 401, base: 729, half: 221.5, arm: '#3EC7B6', ow: 40, iw: 22, hr: 26, hs: 9, sh: [[232, 530], [572, 530]], look: 16, eyeK: 0.95, noShrink: 1, front: 1, talkMap: { excited: 'happy', laugh: 'happy', shock: 'scared', confused: 'neutral', bored: 'neutral', sad: 'scared', bite: 'scared' }, body: [400, 500, 213, 222], faceR: 205,
     eyes: [{ c: [340, 440], r: [48, 60], p: [340, 442], pr: 21, g: [[347, 434, 6]], lid0: 374, lidF: 130 }, { c: [460, 432], r: [52, 66], p: [460, 434], pr: 23, g: [[468, 425, 7]], lid0: 360, lidF: 144 }], wide: 1.12,
     closedPath: [[295, 448, 340, 472, 385, 448], [410, 440, 460, 466, 510, 440]],
     X: { neutral: { lid: .12 }, shock: { wide: 1 }, determined: { lid: .38 }, confused: { lid: .15 }, bored: { lid: .52 }, happy: {}, scared: { wide: 1 }, strain: { closed: 1 }, bite: { wide: 1 }, sad: { lid: .42 }, laugh: {}, excited: {} } },
-  pitir: { pre: 'T_', cx: 400, base: 727, half: 219, arm: '#FF9EC4', ow: 36, iw: 19, hr: 21, hs: 8, sh: [[212, 550], [588, 550]], look: 22, body: [400, 525, 212, 195], faceR: 205, ant: 1,
+  pitir: { pre: 'T_', cx: 400, base: 727, half: 219, arm: '#FF9EC4', ow: 36, iw: 19, hr: 21, hs: 8, sh: [[212, 550], [588, 550]], look: 22, noShrink: 1, talkMap: { laugh: 'happy', neutral: 'excited' }, body: [400, 525, 212, 195], faceR: 205, ant: 1,
     eyes: [{ c: [400, 475], r: [80, 88], p: [400, 480], pr: 36, g: [[412, 466, 11], [388, 494, 6]], lid0: 386, lidF: 176 }], wide: 1.1,
     closedPath: [[335, 485, 400, 528, 465, 485]],
     X: { excited: {}, determined: { lid: .35 }, happy: {}, scared: { wide: 1 }, shock: { wide: 1 }, confused: { lid: .18 }, laugh: {}, neutral: { lid: .1 } } },
@@ -51,7 +51,7 @@ function drawBall(id, t, s) {
   if (!G.X[nm]) nm = 'neutral';
   // yukarı bakarken ağır kapaklı ifade göz bebeğini örter → kapaksız eşdeğerine geç (göz teması kaybolmasın)
   if ((G.X[nm].lid || 0) > 0.2 && (s.ly || 0) < -0.3) nm = G.pre === 'P_' ? 'neutral' : 'excited';
-  const xo = G.X[nm];
+  let xo = G.X[nm];
   X.save(); X.translate(s.x, s.y);
   const sqx = (s.sx || 1) * (1 + s.q * 0.85), sqy = (s.sy || 1) * (1 - s.q);
   X.scale(sqx, sqy); X.translate(0, -R); X.rotate(s.rot || 0);
@@ -70,7 +70,9 @@ function drawBall(id, t, s) {
   // gövde (arkası dönükse Pıtır'ın arka görseli)
   const bim = SPR[back && G.ant ? 'T_back' : G.pre + 'body']; if (bim && bim.width) X.drawImage(bim, -G.cx * k, -G.base * k + R, 800 * k, 800 * k);
   // yüz: küre üzerinde dönüş yönüne kayar + daralır, gövde içinde kırpılır
-  let key = G.pre + nm; if (s.talk != null && SPR[key + '_o' + s.talk + '_f']) key = key + '_o' + s.talk; key += '_f';
+  if (s.talk != null && !SPR[G.pre + nm + '_o' + s.talk + '_f'] && G.talkMap && G.talkMap[nm]) nm = G.talkMap[nm];   // konuşurken ağız hep oynar
+  let key = G.pre + nm; const talkOK = s.talk == null || !!SPR[key + '_o' + s.talk + '_f']; if (s.talk != null && talkOK) key = key + '_o' + s.talk; key += '_f';
+  xo = G.X[nm] || xo;
   const faceOn = !back && cth > 0.04;
   if (faceOn) { X.save(); const [bcx, bcy] = L(G.body[0], G.body[1]); X.beginPath(); X.ellipse(bcx, bcy, G.body[2] * k * 0.97, G.body[3] * k * 0.97, 0, 0, TAU); X.clip();
     X.translate(G.faceR * k * Math.sin(th), 0); X.scale(Math.max(0.05, cth), 1);
@@ -85,7 +87,7 @@ function drawBall(id, t, s) {
     }
     X.save(); X.beginPath(); X.ellipse(ex, ey, (e.r[0] - 5) * k * wide, (e.r[1] - 5) * k * wide, 0, 0, TAU); X.clip();
     const ly0 = L(0, e.lid0 + lid * e.lidF)[1]; if (lid > 0.02) { X.beginPath(); X.rect(-999, ly0 + 6 * k, 1998, 999); X.clip(); }
-    const [px0, py0] = L(e.p[0], e.p[1]), ps = xo.wide && !G.noShrink ? 0.62 : 1;
+    const [px0, py0] = L(e.p[0], e.p[1]), ps = xo.wide && !G.noShrink ? 0.62 : 1;   // noShrink: göz bebeği boyutu hiçbir ifadede değişmez
     // göz bebeği: iki gözde AYNI kayma (paralel bakış, şaşı durmaz); en küçük gözün boş alanına göre yatay %60, dikey %40
     const pr = e.pr * (G.pupK || 1) * k * ps * wide; let dx, dy;
     { let mx = 1e9, my = 1e9; for (const f of G.eyes) { const fr = f.pr * (G.pupK || 1) * k * ps * wide; mx = Math.min(mx, (f.r[0] * wide - 6) * k - fr); my = Math.min(my, (f.r[1] * wide - 6) * k - fr); } mx = Math.max(1, mx); my = Math.max(1, my);
@@ -93,6 +95,7 @@ function drawBall(id, t, s) {
       // Pofi: iki gözde aynı, belirgin kayma (göz teması okunur), kenara yapışmaz
       if (G.eyeK) { const n = Math.hypot(s.lx || 0, s.ly || 0), f = n > 0.01 ? Math.min(1, n * 1.6) / n : 0; dx = (s.lx || 0) * f * G.eyeK * mx; dy = (s.ly || 0) * f * G.eyeK * 0.55 * my; } const m = Math.hypot(dx / mx, dy / my); if (!G.eyeK && m > 0.6) { dx *= 0.6 / m; dy *= 0.6 / m; } }
     const ox = px0 + (px0 - ex) * (wide - 1) + dx, oy = py0 + (py0 - ey) * (wide - 1) + dy;
+    if (e === G.eyes[0]) { const W_ = window.__eye || (window.__eye = {}); W_[id] = { t, nm, talkOK, travel: Math.hypot(dx / Math.max(1, (e.r[0] * wide - 6) * k - pr), dy / Math.max(1, (e.r[1] * wide - 6) * k - pr)), want: Math.hypot(s.lx || 0, s.ly || 0), lidHide: lid > 0.02 && oy - pr * 0.3 < ly0 + 6 * k, px: dx / Math.max(1, (e.r[0] * wide - 6) * k - pr), py: dy / Math.max(1, (e.r[1] * wide - 6) * k - pr) }; }
     circ(ox, oy, pr, INKP, 0);
     { const pk = G.pupK || 1; for (const [gx, gy, gr] of e.g) circ(ox + (gx - e.p[0]) * k * ps * pk, oy + (gy - e.p[1]) * k * ps * pk, gr * k * ps * pk, "#ffffff", 0); }
     X.restore();

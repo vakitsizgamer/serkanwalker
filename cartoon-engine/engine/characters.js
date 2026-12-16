@@ -86,6 +86,7 @@ function evalChar(id, t) {
   // blink (deterministic)
   const per = id === 'pip' ? 3.1 : 3.7, ph = (t + (id === 'pip' ? 0.4 : 1.7)) % per;
   b.blink = ph < 0.14 ? Math.sin(ph / 0.14 * Math.PI) : 0;
+  if (b.blinkAdd) b.blink = Math.max(b.blink, b.blinkAdd);   // büyük bakış değişiminde kırpma (gaze.js)
   // look direction
   if (b.look) {
     const ex = b.x + (b.faceX || 0) * R * 0.3, ey = b.y - R;

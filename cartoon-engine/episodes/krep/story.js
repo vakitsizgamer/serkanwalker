@@ -141,15 +141,13 @@ function headOf(k, t) {
 }
 const LOOK = {
   P: [[0, 'C0'], [1.45, 'T'], [THROW1 - 0.2, 'C1'], [7.3, 'F'], [8.6, 'T'], [THROW2 - 0.2, 'C2'], [11.65, 'LAMP'], [12.1, 'T'], [DRIP, 'C2'], [ONCAT, 'M'], [BIN0, 'B'], [FIRE0, 'UP'], [DUCK0, 'T'], [21.0, 'B'], [23.4, 'T'], [LAMPDROP, 'LAMPC'], [FACE, 'T'], [TOPPLE, 'F'], [32.5, 'T']],
-  T: [[0, 'P'], [THROW1 - 0.35, 'C1'], [7.3, 'F'], [8.2, 'P'], [10.35, 'P'], [THROW2 - 0.35, 'C2'], [11.65, 'LAMP'], [12.1, 'SEARCH'], [DRIP, 'C2'], [ONCAT, 'M'], [BIN0, 'B'], [FIRE0, 'UP'], [DUCK0, 'P'], [21.0, 'UP'], [23.4, 'NEXT'], [26.3, 'P'], [LAMPDROP, 'LAMPC'], [FACE, 'P'], [TOPPLE, 'F'], [32.75, 'CAM']],
+  T: [[0, 'P'], [THROW1 - 0.25, 'C1'], [7.3, 'F'], [8.2, 'P'], [10.35, 'P'], [THROW2 - 0.25, 'C2'], [11.65, 'LAMP'], [12.1, 'SEARCH'], [DRIP, 'C2'], [ONCAT, 'M'], [BIN0, 'B'], [FIRE0, 'UP'], [DUCK0, 'P'], [21.0, 'UP'], [23.4, 'NEXT'], [26.3, 'P'], [LAMPDROP, 'LAMPC'], [FACE, 'P'], [TOPPLE, 'F'], [32.75, 'CAM']],
   F: [[0, 'T'], [6.45, 'C1'], [8.2, 'T'], [11.0, 'C2'], [ONCAT, 'M'], [BIN0, 'B'], [19.0, 'UP'], [23.4, 'T'], [28.2, 'P'], [TOPPLE, 'T']],
   M: [[0, 'P'], [6.45, 'F'], [8.2, 'T'], [ONCAT, 'T'], [16.0, 'B'], [19.0, 'MACH'], [23.4, 'T'], [28.2, 'P'], [TOPPLE, 'F']],
   B: [[0, 'MACH'], [16.0, 'T'], [17.0, 'P'], [PRESS - 0.4, 'MACH'], [19.0, 'UP'], [21.75, 'P'], [23.0, 'T']],
   D: [[0, 'UP'], [20.5, 'UP'], [21.0, 'B']],
 };
-function lookAt(w, t) { const L = LOOK[w]; let i = 0; for (let j = 0; j < L.length; j++) if (t >= L[j][0]) i = j;
-  const cur = headOf(L[i][1], t); if (i === 0) return cur; const k = E.io(seg(t, L[i][0], L[i][0] + 0.14)); if (k >= 1) return cur;
-  const prv = headOf(L[i - 1][1], t); return [lerp(prv[0], cur[0], k), lerp(prv[1], cur[1], k)]; }
+const lookAt = makeLook(LOOK, headOf, 0.12, 0.26), gazeBlink = makeGazeBlink(LOOK, headOf, 0.12, 0.26);   // engine/gaze.js
 function lookDir(w, t, from) { const p = lookAt(w, t); const dx = p[0] - from[0], dy = p[1] - from[1], L = Math.max(1, Math.hypot(dx, dy)); return [dx / L, dy / L]; }
 // --------------------------------- POFİ ---------------------------------------
 function panHold(hp, t, who) {
@@ -170,7 +168,7 @@ function pofiBase(t) {
   y -= hopSum(t, [LAND1 + 0.1, LAND1 + 0.45, ONCAT + 0.1, ONCAT + 0.45, TOPPLE + 0.2, TOPPLE + 0.55, TOPPLE + 0.9], 0.3, 22);
   if (t >= THROW1 && t < THROW1 + 0.5) rot -= 0.06 * Math.sin(seg(t, THROW1, THROW1 + 0.5) * Math.PI);
   if (t >= THROW2 && t < THROW2 + 0.6) rot -= 0.08 * Math.sin(seg(t, THROW2, THROW2 + 0.6) * Math.PI);
-  const b = { x, y, rot, sy, look: lk, talk: talkLvl('P', t) };
+  const b = { x, y, rot, sy, look: lk, talk: talkLvl('P', t), blinkAdd: gazeBlink('P', t, pofiHead(t)) };
   b.hands = hands; if (!(t >= FACE && t < FACE + 0.9)) b.hold = hp => panHold(hp, t, 'P');
   return b;
 }
@@ -189,7 +187,7 @@ function pitirBase(t) {
   else if (t < TOPPLE) { hands = [[-1.35, -0.3], [1.35, -0.3]]; rot = Math.sin(t * 3) * 0.06; }
   else if (t < 32.6) { rot = 0.14 * Math.sin(seg(t, TOPPLE, TOPPLE + 0.4) * Math.PI * 0.5) * (1 - seg(t, 31.8, 32.4)); hands = [[-1.2, -0.6], [1.3, -0.9]]; }
   else { const w = Math.sin(t * 9) * 0.35; hands = [[-1.0, 0.45], [1.25, -0.9 + w]]; }
-  const b = { x, y, rot, sy, air, look: lookAt('T', t), talk: talkLvl('T', t), hands };
+  const b = { x, y, rot, sy, air, look: lookAt('T', t), talk: talkLvl('T', t), hands, blinkAdd: gazeBlink('T', t, pitirHead(t)) };
   if (hold) b.hold = hold;
   return b;
 }
