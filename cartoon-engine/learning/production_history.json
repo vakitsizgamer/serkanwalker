@@ -1,373 +1,416 @@
 {
-  "about": "One entry per produced video, newest last. Read before planning the next episode; append after the render report.",
-  "episodes": [
-    {
-      "n": 11,
-      "slug": "domino-trap",
-      "date": "2026-12",
-      "length_s": 34.0,
-      "fps": 60,
-      "dimensional_style": {
-        "choice": "2D",
-        "why": "garden set, side-on chain reaction reads best flat; parallax sky/hills already in the set"
-      },
-      "qa": {
-        "critical": 0,
-        "major": 0,
-        "minor": 20
-      },
-      "report": {
-        "lufs": -13.5,
-        "true_peak_dbfs": -3.4,
-        "size_mb": 43.5,
-        "frozen_runs": 0,
-        "black_runs": 0,
-        "weakest_scenes_s": [
-          [
-            19,
-            21,
-            0.31
-          ],
-          [
-            25,
-            27,
-            0.29
-          ],
-          [
-            30,
-            32,
-            0.45
-          ]
-        ],
-        "hook_energy": 0.51,
-        "ending_energy": 0.45
-      },
-      "problems": [
-        "hands snapped on hop landings (user complaint)",
-        "flick hidden behind Pip; fallen dominoes covered Pip",
-        "ball arcs too high, camera zoomed out too far",
-        "impact starburst too big; red back row too loud",
-        "track at() went backwards in loops"
-      ],
-      "solutions": [
-        "acting layer hand smoothing (filtered drag, ordered hand keys)",
-        "restaged Pip, lowered arcs, smaller starburst, quieter back row",
-        "global cue() for loops"
-      ],
-      "failed_attempts": [
-        "raw-acceleration drag with a lower clamp still snapped"
-      ],
-      "user_feedback": [
-        "El hareketleri çok saçma duruyor -> fixed and re-rendered"
-      ]
-    },
-    {
-      "n": 12,
-      "slug": "heat-wave",
-      "date": "2026-12",
-      "length_s": 38.0,
-      "fps": 60,
-      "reference": "user-supplied short about a stolen fan on a hot day; only the topic was taken (no giant fan, no window gag, no deck chair)",
-      "dimensional_style": {
-        "choice": "2D characters + 2.5D set + one selective-3D prop",
-        "why": "camera travels the length of a room (parallax window city, perspective floor, foreground plants give depth); the fan head must turn and swing over Grim's head, which a flat drawing cannot do convincingly, so only the fan head is projected 3D",
-        "rejected": "full 3D room: no visible gain, slower, and would break the 2D series look"
-      },
-      "qa": {
-        "critical": 0,
-        "major": 0,
-        "minor": 17
-      },
-      "problems": [
-        "track at() went backwards three times (expressions inside loops)",
-        "camera glides too fast at 2.8 s, 22.6 s, 24.5 s",
-        "foreground floor lamp crossed the middle of the frame",
-        "window city drifted out of the window (parallax without a reference position)",
-        "freezer lid opened downward (rotation sign)",
-        "wide shot at 5 s left both characters tiny",
-        "v1 set too pale and empty compared with the Christmas room; colour overlays washed it out"
-      ],
-      "solutions": [
-        "expr(name, dt) / set(o, t) inside loops",
-        "eases lengthened to 1.0–1.5 s",
-        "foreground plants only, below the lane",
-        "hwPar with a reference camera position",
-        "rotate(+a) for the lid",
-        "medium follow shot on the moving character",
-        "saturated set dressing like xmas.js; soft-light heat tint instead of a flat orange overlay"
-      ],
-      "report": {
-        "lufs": -14.4,
-        "true_peak_dbfs": -4.9,
-        "size_mb": 51.2,
-        "frozen_runs": 0,
-        "black_runs": 0,
-        "weakest_scenes_s": [
-          [
-            10,
-            12,
-            0.41
-          ],
-          [
-            11,
-            13,
-            0.44
-          ],
-          [
-            31,
-            33,
-            0.41
-          ]
-        ],
-        "hook_energy": 0.97,
-        "ending_energy": 0.16
-      },
-      "notes": "ending is a calm payoff (Pip relaxing next to the shaking freezer): energy 0.19x; next time end on a last small action (freezer hop, lid pop) right before the cut",
-      "user_feedback": [
-        "Yılbaşı bölümündeki renkler falan çevre daha canlıydı -> set redressed (teal patterned wall, wainscot, bunting, curtains, shelf, palms, DOF beach ball), overlays reduced; re-rendered"
-      ]
-    },
-    {
-      "episode": 13,
-      "slug": "lemonade-stand",
-      "title": "Grim SABOTAGED Pip's Lemonade Stand",
-      "date": "2026-12-10",
-      "duration_s": 40.4,
-      "fps": 60,
-      "style_choice": {
-        "default": "2D characters on a 2.5D street (parallax rooftops, perspective sidewalk tiles)",
-        "selective_3d": "none: the story is about props and liquid, not rotation",
-        "why": "the reference topic only (rival lemonade stand); the set follows the Heat Wave set-look rule"
-      },
-      "source": "user's reference video: only the topic was used; the scenario is original",
-      "qa": {
-        "critical": 0,
-        "major": 0,
-        "minor": 33
-      },
-      "problems": [
-        "pitcher covered Pip's face in the close hook",
-        "ducking Pip showed under the table",
-        "foreground blur made the render 5.3 s per frame",
-        "camera glides at 21.0, 24.7 and 25.3 s too fast"
-      ],
-      "fixes": [
-        "pitcher scale 0.85 -> 0.68, smaller lift",
-        "duck = step down + squash inside the counter's x range",
-        "offscreen canvas + one blur (0.3 s per frame)",
-        "longer ease or a hard cut at the blast"
-      ],
-      "failed_attempts": [
-        "first full render stopped after ~20 min because of the blur cost"
-      ],
-      "report": {
-        "lufs": -14.1,
-        "true_peak_dbfs": -5.0,
-        "size_mb": 61.7,
-        "frozen_runs": 0,
-        "black_runs": 0,
-        "weakest_scenes_s": [
-          [
-            14,
-            16,
-            0.33
-          ],
-          [
-            15,
-            17,
-            0.43
-          ],
-          [
-            31,
-            33,
-            0.34
-          ]
-        ],
-        "hook_energy": 0.56,
-        "ending_energy": 0.96
-      },
-      "notes": "ending fixed with a last action (valve blast + Pip jump): 0.96x vs 0.16x in heat-wave. Hook dropped to 0.56x (a close shot of squeezing is small motion). Weak 14-16 s = Grim's tap serving the chick, 31-33 s = squirts while the camera holds still.",
-      "user_feedback": []
-    },
-    {
-      "episode": 14,
-      "slug": "bubble-gum",
-      "title": "Grim STOLE ALL the Bubble Gum",
-      "length_s": 38.6,
-      "style": "2D characters on a 2.5D candy playroom (perspective ceiling and checker floor, parallax round window); selective 3D ceiling fan (blades projected from a real angle so Grim circles in front of and behind the hub). No blurred foreground plane (user rule).",
-      "qa": {
-        "critical": 0,
-        "major": 0,
-        "minor": 35
-      },
-      "report": {
-        "loudness_lufs": -13.6,
-        "true_peak_dbfs": -3.7,
-        "size_mb": 50.6,
-        "decode": "clean",
-        "frozen": "none",
-        "hook_energy": 1.06,
-        "ending_energy": 0.67,
-        "weakest": [
-          "2.0-4.0 s 0.24x (Pip chewing, first small bubble)",
-          "32.0-34.0 s 0.58x (bubble in Grim's face, steam)"
-        ]
-      },
-      "render": "~0.2 s per frame (c000.log), about 4 min for 2316 frames, 4 parallel",
-      "problems": [
-        "track at() going back after path()/jumpTo() (8 times): scheduled expressions before the move or used dt offsets",
-        "Grim's mega bubble hid Grim completely when drawn in front: moved it to the 'behind' layer with a gum knob/tube at the mouth in front",
-        "Grim's stuffed cheeks (sx 1.32) read as a lying blob: 1.22",
-        "spin shot too wide (Grim ~90 px): framed the whole orbit with z 1.2",
-        "impactFrame r 230 too big: 140",
-        "final wide shot was mostly empty wall: close on Pip, then a cut to a close on Grim for the last hiccup"
-      ],
-      "user_feedback": null
-    },
-    {
-      "episode": 15,
-      "slug": "giant-carrot",
-      "title": "Grim vs the GIANT Carrot",
-      "length_s": 35.6,
-      "style": "2D characters on a 2.5D farm (parallax far/near hills, perspective soil patch, pond and stone path). No foreground blur plane (user rule). User asked for a farm setting.",
-      "qa": {
-        "critical": 0,
-        "major": 3,
-        "minor": 44,
-        "major_note": "camera glides during a fast run (11.95 s) and the carrot-piece toss pan (31.2-32 s); left as deliberate fast pans"
-      },
-      "report": {
-        "loudness_lufs": -14.4,
-        "true_peak_dbfs": -5.5,
-        "size_mb": 51.2,
-        "decode": "clean",
-        "frozen": "none",
-        "hook_energy": 1.72,
-        "ending_energy": 0.62,
-        "weakest": [
-          "26.0-28.0 s 0.24x (Pip and chicks crunching the planted carrot)",
-          "32.0-34.0 s 0.46x (Grim chewing in the mud)"
-        ]
-      },
-      "render": "2136 frames, 9 chunks, 4 parallel, about 9 min",
-      "problems": [
-        "at() going back twice (a hand key after a hopTo, a run with its default anticipation): AT(track, t, fn) helper schedules looks/expressions/hands at t without moving the clock",
-        "function hoisting: hold callbacks defined as const after the tracks that use them -> moved above / function declarations",
-        "first stills: lower third of the frame was plain grass -> added a stone path, flower clumps, mushrooms, pebbles in floor perspective",
-        "tractor parked in the pond covered Grim in the mud -> pond widened, Grim moved 220 px right",
-        "Grim sunk too deep (y +55) hid his mouth for the chewing gag -> +28; his mud spots at full alpha hid the eyes -> 0.45",
-        "the giant carrot on Grim's head covered his face -> centred on him and raised 30 px",
-        "camera on a character who hides off-screen jumped -> shot framed on clamped points",
-        "final toss in a wide shot made both characters tiny -> close on Pip, pan with the flying piece, close on Grim"
-      ],
-      "user_feedback": null
-    },
-    {
-      "episode": 16,
-      "slug": "mystery-egg",
-      "title": "Grim vs the Mystery Egg",
-      "length_s": 37.6,
-      "style": "2D characters on a 2.5D starry attic (perspective ceiling and plank floor, parallax night window). Genre inspiration requested by the user (escalating gadgets up to a black hole, a mystery kept to the end); story, set and props are our own.",
-      "qa": {
-        "critical": 0,
-        "major": 0,
-        "minor": 46
-      },
-      "report": {
-        "loudness_lufs": -14.1,
-        "true_peak_dbfs": -6.1,
-        "size_mb": 55.4,
-        "decode": "clean",
-        "frozen": "none",
-        "hook_energy": 1.66,
-        "ending_energy": 0.99,
-        "weakest": [
-          "19.0-21.0 s 0.25x (vortex starts: wide shot, items small)",
-          "16.0-18.0 s 0.57x (sheet reveal, pushing the cannon)",
-          "28.0-30.0 s 0.53x (cracks before the hatch: deliberate suspense)"
-        ]
-      },
-      "render": "2256 frames, 10 chunks, 4 parallel, about 9 min",
-      "problems": [
-        "rgrad takes a colour-stop array, not two colours: page error (non-finite) until fixed",
-        "vo('raspberry') is not a voice: used cue('raspberry')",
-        "Pip clinging to the post read as lying down: acting lean from the fast x jitter plus air stretch; fixed with noLean, air false, slow wobble, smaller rot",
-        "pile of blasted items covered Grim completely: settled items drawn behind him, only low items in front; flower pot upright on his head instead of upside down over his face",
-        "hook shot framed window + floor and was very wide: camera follows the falling egg",
-        "lower third of the attic floor was plain planks: added scattered toys in floor perspective",
-        "suck-into-jar end of path flagged as a teleport: Grim is drawn inside the jar from then on (QA ignore)"
-      ],
-      "user_feedback": null
-    },
-    {
-      "episode": 17,
-      "slug": "vending-machine",
-      "title": "Grim vs the Vending Machine",
-      "request": "Yeni içerik yapalım sonuna kadar hook (hooks until the very end)",
-      "style": "2D characters on a 2.5D neon arcade (perspective ceiling/carpet, machine with a side depth face); Grim drawn scaled inside the machine glass",
-      "duration_s": 36.4,
-      "qa": {
-        "critical": 0,
-        "major": 0,
-        "minor": 29
-      },
-      "report": {
-        "loudness_lufs": -13.4,
-        "true_peak_dbfs": -5.0,
-        "size_mb": 52,
-        "decode": "clean",
-        "frozen": "none",
-        "hook_energy": 1.29,
-        "ending_energy": 0.46,
-        "weakest": [
-          "18.0-20.0 s 0.33x (Grim climbing the shelves inside the glass)",
-          "11.0-13.0 s 0.46x (coin race)",
-          "33.0-35.0 s 0.42x (spray + Pip dance)"
-        ]
-      },
-      "render": "2184 frames, 10 chunks, about 9 min; chunks c000, c007-c009 re-rendered with patch.sh",
-      "problems": [
-        "camera jumps at 10.6, 11.6, 19.6, 20.7, 24.0, 31.0, 32.3 s: eases between follow shots and fixed shots; fixed with hard cuts and fixed pts",
-        "shots on Grim inside the machine were far too wide (framing assumes full-size characters): fixed pts with numeric size 0.25",
-        "donut on the right column was half clipped by the glass edge: shifted the landing slot inward",
-        "first render: ending energy 0.37x and hook 0.87x; added Pip's dance hops, a spin jump, a second soda burst and a hook push/punch -> 0.46x and 1.29x",
-        "render/patch.sh re-rendered nothing: its python read the job list from stdin while the heredoc also used stdin; fixed (python3 -c with the job file as an argument)"
-      ],
-      "user_feedback": null
-    },
-    {
-      "episode": 18,
-      "slug": "thin-ice",
-      "title": "Grim vs the Thin Ice",
-      "request": "Yeni video ne olacak -> user picked the new 'thin ice' idea (hook until the end, winter)",
-      "style": "2D characters on a 2.5D twilight frozen pond (parallax sky/hills/pines, perspective ice, front snowbank)",
-      "duration_s": 36.2,
-      "qa": {
-        "critical": 0,
-        "major": 0,
-        "minor": 33
-      },
-      "report": {
-        "loudness_lufs": -14.3,
-        "true_peak_dbfs": -5.8,
-        "size_mb": 67,
-        "decode": "clean",
-        "frozen": "none",
-        "hook_energy": 2.0,
-        "ending_energy": 0.87,
-        "weakest": [
-          "13.0-15.0 s 0.30x (after the pogo mega landing: hold-your-breath pause, Grim dizzy)",
-          "12.0-14.0 s 0.37x",
-          "27.0-29.0 s 0.37x (snowman head lands, Pip slides over)"
-        ]
-      },
-      "render": "2172 frames, 10 chunks, about 10 min; c000 re-rendered three times with patch.sh for the hook",
-      "problems": [
-        "11 camera jumps from eased transitions between subjects and follow on the pogo: hard cuts, follow 0.12, fixed pts",
-        "hook was a wide static shot with a thin crack (energy 0.25x): Pip now spins in, the camera whip-follows him (follow 0.75), crack drawn thicker with a glint and ice chips -> 2.0x",
-        "first hook framing with the crack tip in pts zoomed out to cover 650 px of ice: Pip small"
-      ],
-      "user_feedback": null
-    }
-  ]
+ "about": "One entry per produced video, newest last. Read before planning the next episode; append after the render report.",
+ "episodes": [
+  {
+   "n": 11,
+   "slug": "domino-trap",
+   "date": "2026-12",
+   "length_s": 34.0,
+   "fps": 60,
+   "dimensional_style": {
+    "choice": "2D",
+    "why": "garden set, side-on chain reaction reads best flat; parallax sky/hills already in the set"
+   },
+   "qa": {
+    "critical": 0,
+    "major": 0,
+    "minor": 20
+   },
+   "report": {
+    "lufs": -13.5,
+    "true_peak_dbfs": -3.4,
+    "size_mb": 43.5,
+    "frozen_runs": 0,
+    "black_runs": 0,
+    "weakest_scenes_s": [
+     [
+      19,
+      21,
+      0.31
+     ],
+     [
+      25,
+      27,
+      0.29
+     ],
+     [
+      30,
+      32,
+      0.45
+     ]
+    ],
+    "hook_energy": 0.51,
+    "ending_energy": 0.45
+   },
+   "problems": [
+    "hands snapped on hop landings (user complaint)",
+    "flick hidden behind Pip; fallen dominoes covered Pip",
+    "ball arcs too high, camera zoomed out too far",
+    "impact starburst too big; red back row too loud",
+    "track at() went backwards in loops"
+   ],
+   "solutions": [
+    "acting layer hand smoothing (filtered drag, ordered hand keys)",
+    "restaged Pip, lowered arcs, smaller starburst, quieter back row",
+    "global cue() for loops"
+   ],
+   "failed_attempts": [
+    "raw-acceleration drag with a lower clamp still snapped"
+   ],
+   "user_feedback": [
+    "El hareketleri çok saçma duruyor -> fixed and re-rendered"
+   ]
+  },
+  {
+   "n": 12,
+   "slug": "heat-wave",
+   "date": "2026-12",
+   "length_s": 38.0,
+   "fps": 60,
+   "reference": "user-supplied short about a stolen fan on a hot day; only the topic was taken (no giant fan, no window gag, no deck chair)",
+   "dimensional_style": {
+    "choice": "2D characters + 2.5D set + one selective-3D prop",
+    "why": "camera travels the length of a room (parallax window city, perspective floor, foreground plants give depth); the fan head must turn and swing over Grim's head, which a flat drawing cannot do convincingly, so only the fan head is projected 3D",
+    "rejected": "full 3D room: no visible gain, slower, and would break the 2D series look"
+   },
+   "qa": {
+    "critical": 0,
+    "major": 0,
+    "minor": 17
+   },
+   "problems": [
+    "track at() went backwards three times (expressions inside loops)",
+    "camera glides too fast at 2.8 s, 22.6 s, 24.5 s",
+    "foreground floor lamp crossed the middle of the frame",
+    "window city drifted out of the window (parallax without a reference position)",
+    "freezer lid opened downward (rotation sign)",
+    "wide shot at 5 s left both characters tiny",
+    "v1 set too pale and empty compared with the Christmas room; colour overlays washed it out"
+   ],
+   "solutions": [
+    "expr(name, dt) / set(o, t) inside loops",
+    "eases lengthened to 1.0–1.5 s",
+    "foreground plants only, below the lane",
+    "hwPar with a reference camera position",
+    "rotate(+a) for the lid",
+    "medium follow shot on the moving character",
+    "saturated set dressing like xmas.js; soft-light heat tint instead of a flat orange overlay"
+   ],
+   "report": {
+    "lufs": -14.4,
+    "true_peak_dbfs": -4.9,
+    "size_mb": 51.2,
+    "frozen_runs": 0,
+    "black_runs": 0,
+    "weakest_scenes_s": [
+     [
+      10,
+      12,
+      0.41
+     ],
+     [
+      11,
+      13,
+      0.44
+     ],
+     [
+      31,
+      33,
+      0.41
+     ]
+    ],
+    "hook_energy": 0.97,
+    "ending_energy": 0.16
+   },
+   "notes": "ending is a calm payoff (Pip relaxing next to the shaking freezer): energy 0.19x; next time end on a last small action (freezer hop, lid pop) right before the cut",
+   "user_feedback": [
+    "Yılbaşı bölümündeki renkler falan çevre daha canlıydı -> set redressed (teal patterned wall, wainscot, bunting, curtains, shelf, palms, DOF beach ball), overlays reduced; re-rendered"
+   ]
+  },
+  {
+   "episode": 13,
+   "slug": "lemonade-stand",
+   "title": "Grim SABOTAGED Pip's Lemonade Stand",
+   "date": "2026-12-10",
+   "duration_s": 40.4,
+   "fps": 60,
+   "style_choice": {
+    "default": "2D characters on a 2.5D street (parallax rooftops, perspective sidewalk tiles)",
+    "selective_3d": "none: the story is about props and liquid, not rotation",
+    "why": "the reference topic only (rival lemonade stand); the set follows the Heat Wave set-look rule"
+   },
+   "source": "user's reference video: only the topic was used; the scenario is original",
+   "qa": {
+    "critical": 0,
+    "major": 0,
+    "minor": 33
+   },
+   "problems": [
+    "pitcher covered Pip's face in the close hook",
+    "ducking Pip showed under the table",
+    "foreground blur made the render 5.3 s per frame",
+    "camera glides at 21.0, 24.7 and 25.3 s too fast"
+   ],
+   "fixes": [
+    "pitcher scale 0.85 -> 0.68, smaller lift",
+    "duck = step down + squash inside the counter's x range",
+    "offscreen canvas + one blur (0.3 s per frame)",
+    "longer ease or a hard cut at the blast"
+   ],
+   "failed_attempts": [
+    "first full render stopped after ~20 min because of the blur cost"
+   ],
+   "report": {
+    "lufs": -14.1,
+    "true_peak_dbfs": -5.0,
+    "size_mb": 61.7,
+    "frozen_runs": 0,
+    "black_runs": 0,
+    "weakest_scenes_s": [
+     [
+      14,
+      16,
+      0.33
+     ],
+     [
+      15,
+      17,
+      0.43
+     ],
+     [
+      31,
+      33,
+      0.34
+     ]
+    ],
+    "hook_energy": 0.56,
+    "ending_energy": 0.96
+   },
+   "notes": "ending fixed with a last action (valve blast + Pip jump): 0.96x vs 0.16x in heat-wave. Hook dropped to 0.56x (a close shot of squeezing is small motion). Weak 14-16 s = Grim's tap serving the chick, 31-33 s = squirts while the camera holds still.",
+   "user_feedback": []
+  },
+  {
+   "episode": 14,
+   "slug": "bubble-gum",
+   "title": "Grim STOLE ALL the Bubble Gum",
+   "length_s": 38.6,
+   "style": "2D characters on a 2.5D candy playroom (perspective ceiling and checker floor, parallax round window); selective 3D ceiling fan (blades projected from a real angle so Grim circles in front of and behind the hub). No blurred foreground plane (user rule).",
+   "qa": {
+    "critical": 0,
+    "major": 0,
+    "minor": 35
+   },
+   "report": {
+    "loudness_lufs": -13.6,
+    "true_peak_dbfs": -3.7,
+    "size_mb": 50.6,
+    "decode": "clean",
+    "frozen": "none",
+    "hook_energy": 1.06,
+    "ending_energy": 0.67,
+    "weakest": [
+     "2.0-4.0 s 0.24x (Pip chewing, first small bubble)",
+     "32.0-34.0 s 0.58x (bubble in Grim's face, steam)"
+    ]
+   },
+   "render": "~0.2 s per frame (c000.log), about 4 min for 2316 frames, 4 parallel",
+   "problems": [
+    "track at() going back after path()/jumpTo() (8 times): scheduled expressions before the move or used dt offsets",
+    "Grim's mega bubble hid Grim completely when drawn in front: moved it to the 'behind' layer with a gum knob/tube at the mouth in front",
+    "Grim's stuffed cheeks (sx 1.32) read as a lying blob: 1.22",
+    "spin shot too wide (Grim ~90 px): framed the whole orbit with z 1.2",
+    "impactFrame r 230 too big: 140",
+    "final wide shot was mostly empty wall: close on Pip, then a cut to a close on Grim for the last hiccup"
+   ],
+   "user_feedback": null
+  },
+  {
+   "episode": 15,
+   "slug": "giant-carrot",
+   "title": "Grim vs the GIANT Carrot",
+   "length_s": 35.6,
+   "style": "2D characters on a 2.5D farm (parallax far/near hills, perspective soil patch, pond and stone path). No foreground blur plane (user rule). User asked for a farm setting.",
+   "qa": {
+    "critical": 0,
+    "major": 3,
+    "minor": 44,
+    "major_note": "camera glides during a fast run (11.95 s) and the carrot-piece toss pan (31.2-32 s); left as deliberate fast pans"
+   },
+   "report": {
+    "loudness_lufs": -14.4,
+    "true_peak_dbfs": -5.5,
+    "size_mb": 51.2,
+    "decode": "clean",
+    "frozen": "none",
+    "hook_energy": 1.72,
+    "ending_energy": 0.62,
+    "weakest": [
+     "26.0-28.0 s 0.24x (Pip and chicks crunching the planted carrot)",
+     "32.0-34.0 s 0.46x (Grim chewing in the mud)"
+    ]
+   },
+   "render": "2136 frames, 9 chunks, 4 parallel, about 9 min",
+   "problems": [
+    "at() going back twice (a hand key after a hopTo, a run with its default anticipation): AT(track, t, fn) helper schedules looks/expressions/hands at t without moving the clock",
+    "function hoisting: hold callbacks defined as const after the tracks that use them -> moved above / function declarations",
+    "first stills: lower third of the frame was plain grass -> added a stone path, flower clumps, mushrooms, pebbles in floor perspective",
+    "tractor parked in the pond covered Grim in the mud -> pond widened, Grim moved 220 px right",
+    "Grim sunk too deep (y +55) hid his mouth for the chewing gag -> +28; his mud spots at full alpha hid the eyes -> 0.45",
+    "the giant carrot on Grim's head covered his face -> centred on him and raised 30 px",
+    "camera on a character who hides off-screen jumped -> shot framed on clamped points",
+    "final toss in a wide shot made both characters tiny -> close on Pip, pan with the flying piece, close on Grim"
+   ],
+   "user_feedback": null
+  },
+  {
+   "episode": 16,
+   "slug": "mystery-egg",
+   "title": "Grim vs the Mystery Egg",
+   "length_s": 37.6,
+   "style": "2D characters on a 2.5D starry attic (perspective ceiling and plank floor, parallax night window). Genre inspiration requested by the user (escalating gadgets up to a black hole, a mystery kept to the end); story, set and props are our own.",
+   "qa": {
+    "critical": 0,
+    "major": 0,
+    "minor": 46
+   },
+   "report": {
+    "loudness_lufs": -14.1,
+    "true_peak_dbfs": -6.1,
+    "size_mb": 55.4,
+    "decode": "clean",
+    "frozen": "none",
+    "hook_energy": 1.66,
+    "ending_energy": 0.99,
+    "weakest": [
+     "19.0-21.0 s 0.25x (vortex starts: wide shot, items small)",
+     "16.0-18.0 s 0.57x (sheet reveal, pushing the cannon)",
+     "28.0-30.0 s 0.53x (cracks before the hatch: deliberate suspense)"
+    ]
+   },
+   "render": "2256 frames, 10 chunks, 4 parallel, about 9 min",
+   "problems": [
+    "rgrad takes a colour-stop array, not two colours: page error (non-finite) until fixed",
+    "vo('raspberry') is not a voice: used cue('raspberry')",
+    "Pip clinging to the post read as lying down: acting lean from the fast x jitter plus air stretch; fixed with noLean, air false, slow wobble, smaller rot",
+    "pile of blasted items covered Grim completely: settled items drawn behind him, only low items in front; flower pot upright on his head instead of upside down over his face",
+    "hook shot framed window + floor and was very wide: camera follows the falling egg",
+    "lower third of the attic floor was plain planks: added scattered toys in floor perspective",
+    "suck-into-jar end of path flagged as a teleport: Grim is drawn inside the jar from then on (QA ignore)"
+   ],
+   "user_feedback": null
+  },
+  {
+   "episode": 17,
+   "slug": "vending-machine",
+   "title": "Grim vs the Vending Machine",
+   "request": "Yeni içerik yapalım sonuna kadar hook (hooks until the very end)",
+   "style": "2D characters on a 2.5D neon arcade (perspective ceiling/carpet, machine with a side depth face); Grim drawn scaled inside the machine glass",
+   "duration_s": 36.4,
+   "qa": {
+    "critical": 0,
+    "major": 0,
+    "minor": 29
+   },
+   "report": {
+    "loudness_lufs": -13.4,
+    "true_peak_dbfs": -5.0,
+    "size_mb": 52,
+    "decode": "clean",
+    "frozen": "none",
+    "hook_energy": 1.29,
+    "ending_energy": 0.46,
+    "weakest": [
+     "18.0-20.0 s 0.33x (Grim climbing the shelves inside the glass)",
+     "11.0-13.0 s 0.46x (coin race)",
+     "33.0-35.0 s 0.42x (spray + Pip dance)"
+    ]
+   },
+   "render": "2184 frames, 10 chunks, about 9 min; chunks c000, c007-c009 re-rendered with patch.sh",
+   "problems": [
+    "camera jumps at 10.6, 11.6, 19.6, 20.7, 24.0, 31.0, 32.3 s: eases between follow shots and fixed shots; fixed with hard cuts and fixed pts",
+    "shots on Grim inside the machine were far too wide (framing assumes full-size characters): fixed pts with numeric size 0.25",
+    "donut on the right column was half clipped by the glass edge: shifted the landing slot inward",
+    "first render: ending energy 0.37x and hook 0.87x; added Pip's dance hops, a spin jump, a second soda burst and a hook push/punch -> 0.46x and 1.29x",
+    "render/patch.sh re-rendered nothing: its python read the job list from stdin while the heredoc also used stdin; fixed (python3 -c with the job file as an argument)"
+   ],
+   "user_feedback": null
+  },
+  {
+   "episode": 18,
+   "slug": "thin-ice",
+   "title": "Grim vs the Thin Ice",
+   "request": "Yeni video ne olacak -> user picked the new 'thin ice' idea (hook until the end, winter)",
+   "style": "2D characters on a 2.5D twilight frozen pond (parallax sky/hills/pines, perspective ice, front snowbank)",
+   "duration_s": 36.2,
+   "qa": {
+    "critical": 0,
+    "major": 0,
+    "minor": 33
+   },
+   "report": {
+    "loudness_lufs": -14.3,
+    "true_peak_dbfs": -5.8,
+    "size_mb": 67,
+    "decode": "clean",
+    "frozen": "none",
+    "hook_energy": 2.0,
+    "ending_energy": 0.87,
+    "weakest": [
+     "13.0-15.0 s 0.30x (after the pogo mega landing: hold-your-breath pause, Grim dizzy)",
+     "12.0-14.0 s 0.37x",
+     "27.0-29.0 s 0.37x (snowman head lands, Pip slides over)"
+    ]
+   },
+   "render": "2172 frames, 10 chunks, about 10 min; c000 re-rendered three times with patch.sh for the hook",
+   "problems": [
+    "11 camera jumps from eased transitions between subjects and follow on the pogo: hard cuts, follow 0.12, fixed pts",
+    "hook was a wide static shot with a thin crack (energy 0.25x): Pip now spins in, the camera whip-follows him (follow 0.75), crack drawn thicker with a glint and ice chips -> 2.0x",
+    "first hook framing with the crack tip in pts zoomed out to cover 650 px of ice: Pip small"
+   ],
+   "user_feedback": null
+  },
+  {
+   "episode": 19,
+   "slug": "journey-to-core",
+   "title": "Pip & Grim Dig to Earth's Core",
+   "request": "Uzun yatay video 8.5-9 dk, dünyanın merkezine kadar, her katmanda farklı olay, katman bilgi ekranı, yeni karakterler (köstebek, dev solucan...)",
+   "style": "2D characters, 16:9 cut-away chambers per layer (2D default), intro globe with quarter-wedge layers, depth gauge HUD, English layer cards, recap montage",
+   "duration_s": 511.8,
+   "qa": {
+    "critical": 0,
+    "major": 1,
+    "minor": 361,
+    "note": "remaining major is weak-ending on the recap end card (QA mixes video and story time)"
+   },
+   "report": {
+    "loudness_lufs": -13.8,
+    "true_peak_dbfs": -1.5,
+    "size_mb_master": 581.7,
+    "size_mb_sent": 204,
+    "decode": "clean",
+    "frozen": "none",
+    "hook_energy": 0.29,
+    "ending_energy": 0.24,
+    "weakest": [
+     "1-14 s 0.03-0.04x (intro globe: labels slide in, slow zoom)",
+     "507-511 s 0.01x (THE END card)"
+    ]
+   },
+   "render": "30709 frames, 128 chunks, 4 jobs, about 36 min; re-encode crf 23 about 5 min",
+   "problems": [
+    "5 teleports: cart-ride to flight offset (rotated vs unrotated), worm yank start 862 px, heap whirl rot offset, intro burst (ignored)",
+    "19 camera jumps from follow lag sampling the worm before its new emerge hole and from glides between subjects",
+    "Kt.get broke with out-of-order AT sets; worm body bunched into a ball; drawActor crashed on a hidden state inside a clip"
+   ],
+   "fixes": [
+    "flight path starts at the ride's rotated offset and blends to the landing",
+    "yank blends from Grim's position over 0.45 s",
+    "worm-follow shots clamp wormPt time to after the emerge",
+    "rate-limited camera table in s9 (45 px per 1/120 s, snaps at CUTS): all camera-jump warnings cleared",
+    "arc-length worm body",
+    "buried flag instead of hidden for the peep-hole"
+   ],
+   "user_feedback": null
+  }
+ ]
 }

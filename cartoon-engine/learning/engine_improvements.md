@@ -78,3 +78,9 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
   blanket and props (`ipBack`, `ipFloor`, `ipBank`).
 - Props: growing line and star cracks with seep (`ipCrack`, `ipStar`), hole with back/front passes (`ipHole`), ice
   shards, splash, ice block, icicles, cocoa mug, marshmallow, ice pick, pogo stick (`ipPogo`, `ipPogoPegs`), mallet.
+
+## Episode 19 (journey-to-core)
+- `engine/depths.js` + `engine/depths_chars.js`: layered chambers, tunnels, pod, depth gauge, layer cards; mole, giant
+  worm, salamanders, bats.
+- s9 camera: precomputed rate-limited camera (≤ 90 screen px per frame, snaps at CUTS). Checked: QA camera-jump 19 → 0.
+- Kt.get picks the latest key with time ≤ t, so out-of-order sets work (checked: s3 runs with AT reactions).

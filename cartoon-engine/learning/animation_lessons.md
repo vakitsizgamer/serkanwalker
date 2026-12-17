@@ -128,3 +128,12 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
   serves the ice block forming in the hole.
 - Camera jumps again came from eased transitions between different subjects and from `follow` on a bouncing
   character: hard cuts between subjects, `follow` ≤ 0.12 on a pogo/hop, fixed `pts` for the action spot.
+
+## Journey to the Core (episode 19, long 16:9)
+- A long trip needs a fixed rhythm per layer: info card on arrival, one new gag that uses the layer itself (lava tub,
+  diamond sack, moving plates, iron sea, floating centre), Grim's grab backfires, Pip moves on. 12 layers held 8.5 min.
+- A depth gauge on screen plus a card per layer gave the "where are we" read without dialogue; cards match chapters.
+- Follow lag samples the subject in the past: a worm that re-emerges elsewhere makes the camera fly across the set.
+  Clamp the sampled time to after the jump.
+- Rider offsets must be rotated the same way in every segment (ride with rot vs a free path), or the rider jumps.
+- Weakest part: the 14 s intro globe is calm (0.03x); next long video should open on action and show the globe later.
