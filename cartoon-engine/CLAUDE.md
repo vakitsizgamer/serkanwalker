@@ -131,4 +131,10 @@ The template loads all of them; older episodes keep working without them.
   starry attic observatory with grabber arm, black-hole vortex cannon, cradle, egg and star baby (`engine/attic.js`, lane 1600),
   neon arcade with cabinets, claw machine, prize shelf and a tilting snack vending machine (coils, flap, coin slot/return) (`engine/arcade.js`, lane 1600),
   twilight frozen pond with aurora, skate hut, cocoa stall, lit pine, growing ice cracks, hole, ice block, pogo stick and giant mallet (`engine/icepond.js`, lane 1600).
+- Long 16:9 trip episode (`episodes/journey-to-core`, 8.5 min): cut-away Earth layers with a depth gauge and English
+  layer info cards (`engine/depths.js`: `DP_LAYERS`, `dpCard`, `dpGauge`, pod, tunnels) and the extra cast: mole,
+  giant worm, salamanders, bats (`engine/depths_chars.js`). Layer cards, the intro globe and the recap badge are the one
+  allowed exception to the no-text rule (the user asked for them). `s9_render.js` wraps the story with a 22 s intro and
+  a recap; cue/QA times inside s0–s6 are story times (video time = story + 22 s). The camera is rate-limited in s9
+  (≤ ~90 screen px per frame except at CUTS), which cleared all camera-jump warnings.
 - Channel art: `node branding/render.js` (profile photo and banner, see README).

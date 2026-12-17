@@ -21,6 +21,7 @@
 | 16 | mystery-egg | Grim vs the Mystery Egg (starry attic, grabber arm, black-hole vortex cannon, star baby) | 37.6 s | 60 | videolar/Pip_ve_Grim_Mystery_Egg.mp4 |
 | 17 | vending-machine | Grim vs the Vending Machine (neon arcade, teetering donut, tilting machine, Grim inside the glass) | 36.4 s | 60 | videolar/Pip_ve_Grim_Vending_Machine.mp4 |
 | 18 | thin-ice | Grim vs the Thin Ice (twilight frozen pond, growing cracks, pogo stick, giant mallet, ice block, snowman head) | 36.2 s | 60 | videolar/Pip_ve_Grim_Thin_Ice.mp4 |
+| 19 | journey-to-core | Pip & Grim Dig to Earth's Core (long 16:9, 8.5 min: 10 layers with info cards, mole, giant worm, salamanders, bats, geyser ride home) | 8:32 | 60 | videolar/Pip_ve_Grim_Journey_to_the_Core.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 
