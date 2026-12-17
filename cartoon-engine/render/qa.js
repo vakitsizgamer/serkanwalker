@@ -24,10 +24,16 @@ const HINT = {
   'prop-teleport': 'Prop jumps between frames. Use grab/throw/place so it travels, or hide it during the jump.',
   frozen: 'A visible character holds the same spot and expression for over 2.5 s. Give it a reaction (look, expression, small hop) or enable RIG.acting for idle life.',
   repetitive: 'Four or more identical moves in a row look mechanical. Vary distance, timing or the verb (run / slide / jumpTo).',
+  'gaze-none': 'A reaction (shock, laugh, anger…) with no look target: .look(trackId | [x, y] | "prop:id") 0.15 s before the expression.',
+  'gaze-away': 'Face turned one way, eyes the other: set({ faceLook: true }) so the face turns with the gaze, or .face(dir) toward the target.',
+  'gaze-offframe': 'Looking at a point outside the frame for > 0.5 s: re-aim at the real cause or show it in the shot.',
+  'gaze-snap': 'Pupils jump in one frame: change the target before a blink or a cut, or ease it.',
+  'hand-jitter': 'A hand moves > 35 px relative to the body in one frame: RIG.acting = true, longer hand ramp, or fewer hand keys.',
+  'body-jitter': 'The body vibrates back and forth: two overlapping moves or a noisy path; remove the extra motion.',
   'weak-hook': 'Nothing much happens in the first 1.5 s. Open on motion, a hit or a strong expression.',
   'weak-ending': 'The last 2.5 s have no impact or sound. End on a gag (hit, pop, laugh) rather than a fade.',
 };
-const SEV = { 'page-error': 'critical', teleport: 'critical', 'camera-jump': 'major', floating: 'major', sunk: 'major', 'prop-floating': 'major', 'prop-teleport': 'major', 'grab-reach': 'major',
+const SEV = { 'gaze-none': 'major', 'hand-jitter': 'major', 'gaze-away': 'minor', 'gaze-offframe': 'minor', 'gaze-snap': 'minor', 'body-jitter': 'minor', 'page-error': 'critical', teleport: 'critical', 'camera-jump': 'major', floating: 'major', sunk: 'major', 'prop-floating': 'major', 'prop-teleport': 'major', 'grab-reach': 'major',
   offscreen: 'minor', cropped: 'minor', frozen: 'minor', repetitive: 'minor', 'weak-hook': 'major', 'weak-ending': 'major', overlap: 'minor', static: 'minor', 'sfx-no-impact': 'minor', 'silent-impact': 'minor' };
 
 (async () => {
@@ -117,6 +123,14 @@ const SEV = { 'page-error': 'critical', teleport: 'critical', 'camera-jump': 'ma
     const k = r.check + '|' + r.who, o = open[k];
     if (o && r.t - o.t1 <= gap) { o.t1 = r.t; o.n++; if (r.detail && o.detail.length < 60 && r.check === 'teleport') o.detail += '; ' + r.detail; continue; }
     const n = { check: r.check, who: r.who, t0: r.t, t1: r.t, detail: r.detail || '', n: 1 }; open[k] = n; issues.push(n);
+  }
+  // trial E: acting + motion audit (render/audit.js) merged in; skip with --no-acting
+  if (!args.includes('--no-acting') && !errors.length) {
+    try { const tmp = path.join(require('os').tmpdir(), `qa_audit_${process.pid}.json`);
+      require('child_process').execFileSync('node', [path.join(__dirname, 'audit.js'), epDir, '--fps', String(fps), '--json', tmp], { stdio: 'ignore' });
+      for (const a of JSON.parse(fs.readFileSync(tmp, 'utf8'))) issues.push({ check: a.check, who: a.who, t0: a.t0, t1: a.t1, detail: a.detail || '', n: a.n });
+      fs.unlinkSync(tmp);
+    } catch (e) { issues.push({ check: 'page-error', who: 'audit', t0: 0, t1: 0, detail: 'audit.js failed: ' + String(e.message).split('\n')[0], n: 1 }); }
   }
   for (const i of issues) { i.severity = SEV[i.check] || 'minor'; i.fix = HINT[i.check]; }
   // static ranges start 1.5 s earlier than detected

@@ -66,3 +66,20 @@ function shots(list, o = {}) {
   function idx(t) { let i = 0; for (let j = 0; j < list.length; j++) if (t >= list[j].t) i = j; return i; }
   return { list, cuts: list.slice(1).filter(s => !s.ease).map(s => s.t), cam: t => blended(idx(t), t), index: idx };
 }
+
+// trial D: rate-limited camera. Wraps a cam(t) so no glide moves more than maxPx screen px per frame (hard cuts in
+// `cuts` still snap). Precomputed once at 1/120 s, so it stays a pure function of t.
+//   const cam = smoothCam(SHOT.cam, CUTS, { end: T_END, maxPx: 90 });
+function smoothCam(camf, cuts, o = {}) {
+  const dt = 1 / 120, end = o.end || 60, lim = (o.maxPx || 90) / 2, n = Math.ceil(end / dt) + 2, A = new Float64Array(n * 3), cs = cuts.slice().sort((a, b) => a - b);
+  let p = null, ci = 0;
+  for (let i = 0; i < n; i++) { const t = i * dt, c = camf(t);
+    let cut = false; while (ci < cs.length && cs[ci] <= t) { if (cs[ci] > t - dt) cut = true; ci++; }
+    if (!p || cut) p = { x: c.x, y: c.y, z: c.z };
+    else { const d = Math.hypot((c.x - p.x) * c.z, (c.y - p.y) * c.z) + Math.abs(c.z - p.z) * 1000;
+      if (d <= lim) p = { x: c.x, y: c.y, z: c.z }; else { const k = lim / d; p = { x: lerp(p.x, c.x, k), y: lerp(p.y, c.y, k), z: lerp(p.z, c.z, k) }; } }
+    A[i * 3] = p.x; A[i * 3 + 1] = p.y; A[i * 3 + 2] = p.z; }
+  return t => { const f = clamp(t / dt, 0, n - 1.001), i = Math.floor(f), j = i + 1, c = cs.find(x => x > i * dt && x <= j * dt);
+    const k = c != null ? (t >= c ? 1 : 0) : f - i;
+    return Object.assign({}, camf(t), { x: lerp(A[i * 3], A[j * 3], k), y: lerp(A[i * 3 + 1], A[j * 3 + 1], k), z: lerp(A[i * 3 + 2], A[j * 3 + 2], k) }); };
+}
