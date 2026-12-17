@@ -28,12 +28,19 @@ Profiles (`PROFILES` in actions.js): Pip is lighter and quicker (hopH 1.1, speed
 crouch 0.17, land 0.3, `heavy` → thud). Keep that difference: Grim lands harder and starts slower.
 
 ## Gravity: keep it consistent
-- A parabola of height h over duration d implies g = 8h / d². `fall()` uses 2800. `jumpTo`'s default duration
-  (`0.42 + √h·0.018`) gives g ≈ 3200 for h 176 but ≈ 5500 for h 440, so tall jumps fall noticeably faster than
-  short ones and faster than `fall()`. For a jump over ~300 px, pass `d` yourself: `d = Math.sqrt(8 * h / 3000)`.
+- A parabola of height h over duration d implies g = 8h / d².
+- **Set `PHYS.g = 3000` at the top of every new episode** (the template does; engine upgrade C, kept after episode 20):
+  `jumpTo`, `knockback` legs and `fall` then all use one gravity (d = √(8h/g)). Without it (old episodes) `jumpTo`'s
+  default `0.42 + √h·0.018` gives g ≈ 3200 for h 176 but ≈ 5500 for h 440, and `fall()` uses 2800.
+- Remember `jumpTo` multiplies h by the character's `hopH` (Pip 1.1, Grim 0.85): to get a real apex height H pass
+  `h: H / hopH`. Plan timing with `jd(H) = √(8H/g)`; the apex is at the middle of the air time (after the antic).
 - Small hops (`hopTo`) are snappy skips by design (very high implied g); don't use them for real airtime.
 - Anything thrown, falling or bouncing in one shot uses the same g. A prop in a `propPath` should use
-  `y = y0 + v0·t + ½·g·t²`, not an ease curve.
+  `y = y0 + v0·t + ½·g·t²`, not an ease curve. `episodes/hoop-shot/story.js` has reusable helpers: `lob(p0, p1, h)`,
+  `lobD(p0, p1, d)` (solve the arc for a duration), `chain(t0, from, legs)` + `regChain` (lob / line / fall / roll /
+  hold / fn legs, bounce cues, blended from the real hand), `handEst` (plan a hand point before the tracks are built).
+- Blocks, catches and swats are planned backwards: take the ball point at the contact time, then place the other
+  character's apex (hand pose included) exactly there.
 
 ## The four beats of every physical action
 1. **Anticipation**: crouch opposite to the move (built into hop/jump; add `.wait(0.1)` + `expr` before big ones; for a

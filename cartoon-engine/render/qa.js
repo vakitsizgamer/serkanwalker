@@ -124,7 +124,7 @@ const SEV = { 'gaze-none': 'major', 'hand-jitter': 'major', 'gaze-away': 'minor'
     if (o && r.t - o.t1 <= gap) { o.t1 = r.t; o.n++; if (r.detail && o.detail.length < 60 && r.check === 'teleport') o.detail += '; ' + r.detail; continue; }
     const n = { check: r.check, who: r.who, t0: r.t, t1: r.t, detail: r.detail || '', n: 1 }; open[k] = n; issues.push(n);
   }
-  // trial E: acting + motion audit (render/audit.js) merged in; skip with --no-acting
+  // engine upgrade E: acting + motion audit (render/audit.js) merged in; skip with --no-acting
   if (!args.includes('--no-acting') && !errors.length) {
     try { const tmp = path.join(require('os').tmpdir(), `qa_audit_${process.pid}.json`);
       require('child_process').execFileSync('node', [path.join(__dirname, 'audit.js'), epDir, '--fps', String(fps), '--json', tmp], { stdio: 'ignore' });

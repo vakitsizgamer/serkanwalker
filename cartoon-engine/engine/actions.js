@@ -44,7 +44,7 @@ const VOICES = {
   aww: [[0, 0.6, 'a', 1.2, 0.85, 0.8]],
 };
 
-// trial A: where to look at a prop. A held prop is aimed at the holder's front hand from the holder's raw position
+// prop gaze (engine upgrade A): where to look at a prop. A held prop is aimed at the holder's front hand from the holder's raw position
 // (never evalChar: two characters looking at each other's props would recurse forever).
 function propGaze(id, t) {
   if (typeof PROPS === 'undefined' || !PROPS[id]) return null;
@@ -53,7 +53,7 @@ function propGaze(id, t) {
   if (m.mode === 'held') { const tr = TRACKS[m.by]; if (!tr) return null; const p = tr.posAt(t), st = tr.stateAt(t), d = (st.faceX || 0) < 0 ? -1 : 1; return [p.x + d * tr.R * 1.2, p.y - tr.R * 0.7]; }
   const q = propState(id, t); return [q.x, q.y];
 }
-// trial C: one gravity for jumps, knockbacks and falls when an episode sets PHYS.g (px/s²); null = old timing
+// PHYS.g (engine upgrade C): one gravity for jumps, knockbacks and falls when an episode sets PHYS.g (px/s²); null = old timing
 const PHYS = { g: null };
 function track(id, x, y, opts = {}) { return new Track(id, x, y, opts); }
 
@@ -139,7 +139,7 @@ class Track {
     const x0 = this.x, y0 = this.y; this._facing(x1 - x0, o);
     if (o.antic !== false) this._antic(this.prof.crouch * (o.big ? 1.4 : 1), this.prof.antic * (o.big ? 1.6 : 1));
     const h = (o.h != null ? o.h : Math.max(160, y0 - y1 + 140)) * this.prof.hopH;
-    const d = o.d || (PHYS.g ? Math.sqrt(8 * h / PHYS.g) : 0.42 + Math.sqrt(h) * 0.018 + Math.abs(x1 - x0) / 4000);   // trial C: PHYS.g → same gravity for every jump
+    const d = o.d || (PHYS.g ? Math.sqrt(8 * h / PHYS.g) : 0.42 + Math.sqrt(h) * 0.018 + Math.abs(x1 - x0) / 4000);   // PHYS.g → same gravity for every jump
     const t0 = this.t, t1 = t0 + d;
     this._cue(t0, 'jump', 0.6);
     this._seg(t0, t1, t => { const a = arc(t, t0, t1, x0, y0, x1, y1, h); return { x: a.x, y: a.y, air: t < t1 }; }, x1, y1);
@@ -152,7 +152,7 @@ class Track {
     const x0 = this.x, y0 = this.y, s = Math.sign(dx) || 1, y1 = o.y != null ? o.y : this.lane;
     const h = o.h != null ? o.h : 170, d = o.d || 0.62, b = o.bounces != null ? o.bounces : 2;
     const legs = [{ f: 0.72, h, d }]; if (b > 0) legs.push({ f: 0.2, h: h * 0.28, d: d * 0.42 }); if (b > 1) legs.push({ f: 0.08, h: h * 0.09, d: d * 0.26 });
-    if (PHYS.g && o.d == null) for (const l of legs) l.d = Math.sqrt(8 * l.h / PHYS.g);   // trial C
+    if (PHYS.g && o.d == null) for (const l of legs) l.d = Math.sqrt(8 * l.h / PHYS.g);   // PHYS.g
     const tot = legs.reduce((a, l) => a + l.f, 0); legs.forEach(l => (l.f /= tot));
     const turns = o.spin != null ? o.spin : Math.max(1, Math.round(Math.abs(dx) / (this.R * TAU)));
     const T0 = this.t, T1 = T0 + legs.reduce((a, l) => a + l.d, 0);
@@ -303,7 +303,7 @@ class Track {
     if (k >= 1 && !h1) return null;
     return a.map((p, j) => [lerp(p[0], b[j][0], k), lerp(p[1], b[j][1], k)]);
   }
-  // trial B: face direction from the look target, averaged over the last 0.2 s so turns ease instead of flipping
+  // faceLook (engine upgrade B): face direction from the look target, averaged over the last 0.2 s so turns ease instead of flipping
   _lookX(u) { const st = this.stateAt(u), L = st.lookAt; if (typeof L === 'string' && TRACKS[L]) return TRACKS[L].posAt(u).x;
     if (Array.isArray(L)) return L[0]; if (typeof L === 'string' && L.startsWith('prop:')) { const q = propGaze(L.slice(5), u); return q ? q[0] : null; } return null; }
   _faceFromLook(t) { let a = 0, n = 0; for (let i = 0; i < 6; i++) { const u = t - i * 0.04, lx = this._lookX(u); if (lx == null) continue; const px = this.posAt(u).x; a += clamp((lx - px) / 140, -1, 1); n++; }
@@ -322,8 +322,8 @@ class Track {
       const L = st.lookAt;
       if (typeof L === 'string' && TRACKS[L]) { const q = TRACKS[L].posAt(t); b.look = [q.x, q.y - TRACKS[L].R]; }
       else if (Array.isArray(L)) b.look = L;
-      else if (typeof L === 'string' && L.startsWith('prop:')) { const q = propGaze(L.slice(5), t); if (q) b.look = q; }   // trial A: eyes follow a moving prop
-      if (st.faceLook && b.look) b.faceX = self._faceFromLook(t);   // trial B: the face turns with the eyes (smoothed)
+      else if (typeof L === 'string' && L.startsWith('prop:')) { const q = propGaze(L.slice(5), t); if (q) b.look = q; }   // prop gaze: eyes follow a moving prop
+      if (st.faceLook && b.look) b.faceX = self._faceFromLook(t);   // faceLook: the face turns with the eyes (smoothed)
       delete b.lookAt;
       b.track = self.id;
       return b;

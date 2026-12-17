@@ -96,6 +96,16 @@ The template loads all of them; older episodes keep working without them.
 - Camera: shots take `lead` (look-ahead seconds) and `curve` (ease name for the glide); `camPunch(t, 0.08)` zoom kick;
   `addShake(t, amp, dur, angle)` directional shake (old 3-argument calls unchanged).
 - `engine/lighting.js`: `softShadow`, `lightPass`, `rimGlow`, `vignette`.
+- Engine upgrades A–E (kept permanently after episode 20 "Hoop Shot", the user liked them; the template turns them on,
+  old episodes never set them so they render unchanged):
+  A `.look('prop:<id>')`: the eyes follow a moving prop (held props are aimed at the holder's hand).
+  B `set({ faceLook: true })`: the face turns with the eyes (smoothed over 0.2 s), so face and gaze always agree.
+  C `PHYS.g = 3000`: one gravity for `jumpTo`, `knockback` and `fall` (d = √(8h/g)); plan prop flights with the same g
+    (helpers `lob`, `lobD`, `chain` in `episodes/hoop-shot/story.js`).
+  D `const cam = smoothCam(SHOT.cam, CUTS, { end: T_END, maxPx: 90 })`: glides limited to ~90 screen px per frame.
+  E `render/qa.js` also runs the acting/motion audit (`render/audit.js`: gaze-none, gaze-away, gaze-offframe,
+    gaze-snap, hand-jitter, body-jitter); `--no-acting` skips it.
+  Watch out: `AT(track, t, …)` moves the track cursor forward to t, so build a later `path()` before such AT calls.
 - QA (`render/qa.js`) also flags frozen characters (> 2.5 s), 4+ identical moves in a row, a weak hook
   (first 1.5 s) and a weak ending (last 2.5 s).
 - Render: `render_all.sh` now renders ~4 s chunks into `out/chunks/<slug>/` (JOBS in parallel);
@@ -131,6 +141,8 @@ The template loads all of them; older episodes keep working without them.
   starry attic observatory with grabber arm, black-hole vortex cannon, cradle, egg and star baby (`engine/attic.js`, lane 1600),
   neon arcade with cabinets, claw machine, prize shelf and a tilting snack vending machine (coils, flap, coin slot/return) (`engine/arcade.js`, lane 1600),
   twilight frozen pond with aurora, skate hut, cocoa stall, lit pine, growing ice cracks, hole, ice block, pogo stick and giant mallet (`engine/icepond.js`, lane 1600).
+- Basketball props for the candy playroom (`engine/hoops.js`): sliding wall hoop with a pull cord, two-part rim + net
+  (a ball or a character passes through or gets wedged), toy trampoline, tilting floor fan with an air stream, basketball.
 - Long 16:9 trip episode (`episodes/journey-to-core`, 8.5 min): cut-away Earth layers with a depth gauge and English
   layer info cards (`engine/depths.js`: `DP_LAYERS`, `dpCard`, `dpGauge`, pod, tunnels) and the extra cast: mole,
   giant worm, salamanders, bats (`engine/depths_chars.js`). Layer cards, the intro globe and the recap badge are the one

@@ -92,3 +92,7 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
 - New sfx `swish` (ball through the net) in `audio/synth.py`.
 - Trial A `look('prop:ball')`, B `faceLook`, C `PHYS.g = 3000`, D `smoothCam(..., { maxPx: 90 })`, E acting audit
   inside `qa.js`: all used. Checked: QA 0 critical / 0 major; 0 camera-jump; gaze audit only minor items.
+- User feedback on episode 20: liked → upgrades A–E kept permanently (no revert of b1ba46d). Template
+  (`episodes/_template/story.js`) now sets `PHYS.g = 3000`, `faceLook: true` on both tracks and wraps the camera in
+  `smoothCam`. Checked: a fresh template episode loads and passes QA (only the placeholder's weak-ending), Thin Ice
+  0 critical / 0 major, Hoop Shot 0 critical / 0 major. "trial" labels removed from engine comments.

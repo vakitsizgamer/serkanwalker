@@ -6,6 +6,7 @@
 // ===========================================================================
 RIG.aura = true; RIG.breath = true;            // Grim's red glow + idle breathing (series look)
 RIG.acting = true;                              // engine/acting.js: irregular blinks, eye darts, takes, lean, idle weight shift
+PHYS.g = 3000;                                  // one gravity for jumpTo, knockback and fall (prop flights: plan with the same g)
 const T_END = 45.0; window.T_TOTAL = T_END;     // 35–50 s
 const LANE = GAR.lane;                          // ground line of the set (garden set: 1600)
 const CUES = []; const cue = (t, n, g = 1, p = 1) => CUES.push({ t: +t.toFixed(3), n, g, p });
@@ -17,8 +18,8 @@ const B = { hook: 0, conflict: 2, escalation: 8, twist: 20, payoff: 35 };
 // ------------------------------- characters ---------------------------------
 // Chained action tracks (engine/actions.js): every move starts where the last one ended,
 // with anticipation, landing squash and default sound cues. Props: engine/objects.js.
-const P = track('pip', 1250, LANE, { expr: 'happy', set: { faceX: 0.3 } }).look('grim');
-const G = track('grim', 1650, LANE, { expr: 'evil', set: { faceX: -0.3 } }).look('pip');
+const P = track('pip', 1250, LANE, { expr: 'happy', set: { faceX: 0.3, faceLook: true } }).look('grim');   // faceLook: face turns with the eyes; look('prop:<id>') follows a prop
+const G = track('grim', 1650, LANE, { expr: 'evil', set: { faceX: -0.3, faceLook: true } }).look('pip');
 P.wait(0.2).jumpTo(1250, LANE, { h: 160 }).at(B.conflict).expr('confused');
 P.build(); G.build(); linkProps();
 window.QA = { surfaces: [] };                    // run: node render/qa.js episodes/<slug>
@@ -26,12 +27,13 @@ window.QA = { surfaces: [] };                    // run: node render/qa.js episo
 // ------------------------------- camera -------------------------------------
 const WIDE = [1450, 1380, 1.2];
 const CUTS = [2.0];                              // hard cuts: motion blur is skipped across them
-function cam(t) {
+function camRaw(t) {
   let c;
   if (t < 2.0) c = kf(t, [[0, [1250, 1450, 2.0]], [2.0, [1250, 1450, 2.1]]]);
   else c = kf(t, [[2.0, WIDE], [T_END, [1450, 1380, 1.25]]]);
   return { x: c[0], y: c[1], z: c[2], r: 0 };
 }
+const cam = smoothCam(camRaw, CUTS, { end: T_END, maxPx: 90 });   // rate-limited glides (≤ 90 screen px/frame), snaps at CUTS
 
 // ------------------------------- shakes / sound / music ---------------------
 cue(2.0, 'whoosh', 0.5);

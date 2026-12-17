@@ -11,7 +11,7 @@ description: Use before and after every Pip & Grim render in cartoon-engine - au
 | Step | Command | Finds |
 |---|---|---|
 | State QA | `node cartoon-engine/render/qa.js cartoon-engine/episodes/<slug>` | teleport, floating/sunk, camera-jump, grab-reach, prop-floating, cropped/offscreen, overlap, dead air, frozen, repetitive, sound/impact sync, weak hook/ending |
-| Acting + motion audit | `node .claude/skills/animation-quality-assurance-and-self-correction/scripts/audit.js cartoon-engine/episodes/<slug>` | gaze-none (reaction without target), gaze-away (face vs eyes), gaze-offframe, gaze-snap, hand-jitter (> 35 px/frame), body-jitter |
+| Acting + motion audit | runs inside `qa.js` (engine upgrade E; skip with `--no-acting`), or alone: `node cartoon-engine/render/audit.js cartoon-engine/episodes/<slug>` (the skill's `scripts/audit.js` wraps it) | gaze-none and hand-jitter (> 35 px/frame) = major; gaze-away, gaze-offframe, gaze-snap, body-jitter = minor |
 | Stills from state | `node cartoon-engine/render/render.js cartoon-engine/episodes/<slug> stills out/<dir> t1 t2 …` + `python3 cartoon-engine/render/contact.py out/<dir> out/<sheet>.jpg 6` | look before rendering |
 | Full render | `cartoon-engine/render/render_all.sh episodes/<slug> out/<slug>.mp4` (run from `cartoon-engine/`) | ~4 s chunks in `out/chunks/<slug>/` |
 | Report | `python3 cartoon-engine/render/report.py out/<slug>.mp4 episodes/<slug>` | format, decode, loudness, frozen/black runs, pacing graph, weakest windows, QA |

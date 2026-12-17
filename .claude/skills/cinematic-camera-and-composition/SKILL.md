@@ -23,9 +23,13 @@ const cam = SHOT.cam, CUTS = SHOT.cuts;
   `curve` = glide easing; `push` = slow zoom-in; `at: [fx, fy]` = where the subjects sit (default [0.5, 0.56]).
 - A shot without `ease` is a hard cut and is added to `CUTS` (motion blur and QA respect it).
 - Accents: `addShake(t, amp, dur, angle)`, `camPunch(t, 0.08)`.
-- Rate limiting: `episodes/journey-to-core/s9_render.js` wraps `SHOT.cam` in a table that limits motion to ~90
-  screen px per frame except at CUTS. That cleared all 19 camera-jump warnings there. Copy it into a new episode
-  when glides between distant subjects are unavoidable.
+- Rate limiting (engine upgrade D, kept after episode 20): `const cam = smoothCam(SHOT.cam, CUTS, { end: T_END, maxPx: 90 })`
+  (engine/framing.js) limits any glide to ~90 screen px per frame and snaps at CUTS. Use it in every new episode (the
+  template does). Hoop Shot: 0 camera-jump. (Journey to the Core had the same idea hand-written in s9_render.js.)
+- A shot that lists a moving prop (`props: ['ball']`) frames wherever the prop is at that moment: at a throw it frames
+  thrower AND target (too wide). To show the target receiving a throw, frame the target by `pts` and let the prop fly in.
+- In 9:16, a shot holding the wall hoop/high props plus both characters on the floor makes them tiny: follow one
+  subject at medium/close and cut between them.
 
 ## Shot choice
 | Beat | Shot |

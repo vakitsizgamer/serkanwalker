@@ -2,7 +2,7 @@
 // ===========================================================================
 //  Episode 20 — GRIM VS THE HOOP SHOT (candy playroom, toy hoop on a sliding wall rail).
 //  Open question through the whole episode: "will Pip ever score?"
-//  Also the first episode on the TRIAL engine features (commit b1ba46d): PHYS.g (one gravity for every jump),
+//  Also the first episode on the engine upgrades A–E (kept permanently after this episode): PHYS.g (one gravity for every jump),
 //  faceLook (the face turns with the eyes), look('prop:ball') (eyes follow the ball), smoothCam, acting audit in QA.
 //
 //  t      beat
@@ -22,7 +22,7 @@
 //  end    Pip spins the ball on a finger, then throws it over his shoulder without looking: CLONK on Grim, swish.
 // ===========================================================================
 RIG.aura = true; RIG.breath = true; RIG.acting = true;
-PHYS.g = 3000;                                        // trial C: one gravity for jumps, knockbacks, falls
+PHYS.g = 3000;                                        // PHYS.g: one gravity for jumps, knockbacks, falls
 const GB = PHYS.g;                                    // the ball uses the same gravity
 const LANE = GM.lane;
 const CUES = []; const cue = (t, n, g = 1, p = 1) => CUES.push({ t: +t.toFixed(3), n, g, p });
@@ -429,7 +429,7 @@ const SH = shots([
   { t: NOLOOK + 0.3, pts: () => [[HX0, WEDGE_FEET - GR, 170]], size: 'close', at: [0.5, 0.55] },
 ], { end: T_END });
 const CUTS = SH.cuts;
-const cam = smoothCam(SH.cam, CUTS, { end: T_END, maxPx: 90 });   // trial D: rate-limited camera
+const cam = smoothCam(SH.cam, CUTS, { end: T_END, maxPx: 90 });   // smoothCam: rate-limited camera
 
 // ------------------------------- music / QA -------------------------------------------------------
 const MUSIC = [

@@ -12,12 +12,17 @@ The characters are drawn only by the rig in `cartoon-engine/engine/characters.js
 ## How the eyes really work in this engine
 - A character's state comes from its track (`engine/actions.js`). `.look(target)` sets `lookAt`:
   - a track id string (`'grim'`, `'pip'`) → the eyes follow that character's head (`posAt(t).y - R`) every frame;
-  - an array `[wx, wy]` in **world** coordinates → a fixed point. Props are NOT followed automatically: for a moving
-    prop, use `path`-style sets or give the prop's landing point (`predictRest`) and re-aim at each beat.
+  - an array `[wx, wy]` in **world** coordinates → a fixed point;
+  - `'prop:<id>'` (e.g. `.look('prop:ball')`) → the eyes follow a moving prop every frame (a held prop is aimed at the
+    holder's front hand from the holder's raw position, so two characters can watch each other's ball without
+    recursion). Use it for anything flying, rolling or carried.  (Engine upgrade A, kept after episode 20.)
   - `.look(null)` clears it → pupils centre on the camera (a stare). Use that only for a deliberate "look at camera".
 - `evalChar` turns the target into `lx, ly` ∈ [-1, 1] from an eye origin `(x + faceX·R·0.3, y − R)`. Both pupils get
   the same offset (no vergence), so the rig can't cross eyes: "crossed" or "unfocused" in a render always means a
   wrong target, a target too close (inside ~120 px the offset shrinks toward centre), or pupils fighting `faceX`.
+- `set({ faceLook: true })` (on in the template; engine upgrade B): the face turns toward the look target, averaged
+  over the last 0.2 s so it eases instead of flipping. With it, face and eyes agree automatically; turn it off with
+  `set({ faceLook: undefined })` for a deliberate side-eye.
 - `faceX` (±0.35 from `.face(dir)`) turns the whole face; `faceY` tilts it up/down. **Face and eyes must agree**:
   if `lx` points left, `faceX` must be ≤ 0, unless a side-eye is intended (then keep it short, ≤ 0.6 s, and say so in
   a comment).

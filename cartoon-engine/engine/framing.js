@@ -67,7 +67,7 @@ function shots(list, o = {}) {
   return { list, cuts: list.slice(1).filter(s => !s.ease).map(s => s.t), cam: t => blended(idx(t), t), index: idx };
 }
 
-// trial D: rate-limited camera. Wraps a cam(t) so no glide moves more than maxPx screen px per frame (hard cuts in
+// smoothCam (engine upgrade D): rate-limited camera. Wraps a cam(t) so no glide moves more than maxPx screen px per frame (hard cuts in
 // `cuts` still snap). Precomputed once at 1/120 s, so it stays a pure function of t.
 //   const cam = smoothCam(SHOT.cam, CUTS, { end: T_END, maxPx: 90 });
 function smoothCam(camf, cuts, o = {}) {
