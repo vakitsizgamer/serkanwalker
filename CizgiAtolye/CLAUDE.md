@@ -31,7 +31,7 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 
 ## Görsel kurallar
 - **Kamera (15 Aralık 2026, kullanıcı)**: 3B kamera hareketi (pan/kayma/dolly) YOK: paralaks yüzünden "her şey sağa sola kayıyor". Tamamen sabit kamera da "sıkıcı". Doğrusu **2B kamera**: sahne tek sabit 3B kadrajda çizilir, sonra tüm görüntü birlikte yakınlaşır/uzaklaşır (`dg.js` → `cam2`: geniş / sol ikili / sağ ikili kadraj, 0,3–0,6 sn yumuşak geçiş, basışta küçük zoom vuruşu, iniş/çarpmada sarsıntı). Kadraj sınırları karakter aralarına denk gelmeli (qa3d ile doğrula); kenara yaslı kadrajda yavaş itme kullanma (karakter keser). Sahneye bağlı yazılar (TIK!, MİYAV!) aynı dönüşümle çizilir.
-- **Görsel kalite = Pip & Grim seviyesi (15 Aralık 2026, kullanıcı)**: kullanıcı `cartoon-engine/` (Pip & Grim) çizim ve animasyonunu "efsane" buluyor; her şeyde ondan ilham al. Örnek uygulama `projeler/hs/src/hs.js`:
+- **Görsel kalite (15 Aralık 2026, kullanıcı)**: Örnek uygulama `projeler/hs/src/hs.js`:
   - Nesneler degrade dolgulu + kalın kontur + parlama (havuç, balya, kasa, ahır, silo); bulut/ağaç tacı dış konturlu (`blob`); düz renkli basit kutu bırakma.
   - Ekranın altı boş çimen kalmaz: ön planda konuya uygun dolu öğeler (sebze tarhları vb.), çimende çiçek/ot, arka planda ince hareket (kelebek, güneş ışınları, bulut).
   - **Parlaklık/ışık katmanı YOK (15 Aralık 2026, kullanıcı)**: tüm ekranı kaplayan sıcak/beyaz ton katmanı, karakterlerin üstüne düşen büyük güneş halesi gibi şeyler renkleri soldurur, "rahatsız edici". Işık efekti yalnız gökyüzünde/arka planda kalır; karakterler ve ön plan tam doygun renkte görünür. `lightsSVG` boş döner.
@@ -107,33 +107,3 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
 3. Tüm videodan 20 sn'de bir kare → tek contact sheet, insan gözüyle bak; hataları düzelt, sonra render. Render öncesi `storyboard.py` çıktısı kullanıcıya gider.
 4. Final render `MB=4` ile; sonra `jumpcheck.py` ile donma/sıçrama taraması.
 5. Her proje bitince yedekle (zip), hiçbir dosya kaybolmasın.
-
-## Pip & Grim motoru standardı (16 Aralık 2026, kullanıcı: "ortam görselliği iyi, bu şekilde yap; her yeni videoda kendini geliştir")
-- Yeni Pofi/Pıtır videoları `cartoon-engine/` motorunda yapılır; örnek bölüm `cartoon-engine/episodes/komsu`, set `engine/neighbors.js`.
-- Ortam çıtası bu set: güneş parıltılı gökyüzü, paralaks uzak tepeler + mahalle, tek dış konturlu gölgeli ağaç/çalı (`nbBlobs`),
-  kiremitli üçgen çatı, saçak gölgesi, tahta duvar, pervaz, çiçek kutusu, ön planda çim/çiçek/yaprak. Daha düşük kalite set yapma.
-- Her nesne bir yere bağlı olmalı (anten bacaya kelepçeli, merdiven yere ve çatıya dayalı, trambolin ayakları yerde); nesneler
-  ağaç/pencere/karakterle çakışmasın.
-- Bakış: her karakterin `look` hedefi konuştuğu kişi/olay; karakterler birbirine bakarken göz bebekleri açıkça karşıya dönük olmalı.
-  (16 Aralık hatası: `evalChar` bakışı 0..1'e kırpıyordu, sola/yukarı bakış kameraya gidiyordu; düzeltildi, -1..1.)
-- Kamera Pip & Grim gibi yakın: tekli çekimlerde zoom ~1.4–1.6, ikili çekimlerde karakterler ekran genişliğinin ~1/5'inden küçük olmasın.
-- Her videoda en az bir yeni görsel iyileştirme ekle (yeni set detayı, ışık, efekt, ifade) ve teslimde kullanıcıya kısaca söyle.
-- Teslimden önce 20+ karelik sık kare taraması: kadraj kesmesi, çakışma, havada duran nesne, kameraya bakan göz yok.
-- Gözler ve göz teması (16 Aralık, kullanıcı defalarca: "ekrana bakıyorlar, Pofi Pıtır'a eşzamanlı bakmıyor, kalıcı düzelt"):
-  göz bebeği görünümü orijinal rig (boyut, parıltı, kapak üstte). Pofi'nin göz bebekleri ÖNCEKİ MOTORDAKİ GİBİ (kullanıcı 16 Aralık): orijinal boyut, `pupil(eye,tgt,16)` = bakış yönünde 16 birim, dikey %80, iki gözde aynı kayma (`origEye`). Pıtır: gözün boş alanının %60'ı;
-  Bakış hedefi DAİMA karakterin gerçek o anki konumu (`headOf('T')` = pitirBase,
-  `headOf('P')` = pofiPos); anten/pencere gibi sabit noktaya bakma. İki karakter aynı sahnedeyse ve konuşuyorlarsa ikisinin LOOK'u
-  karşılıklı olmalı. Yukarı bakarken ağır kapaklı ifade motor tarafından kapaksız eşdeğerine çevrilir. Mikro kıpırtı ve ekstra kırpma yok.
-  Teslimden önce her replik anında iki yüzü yakın kırpıp göz bebeklerinin karşıya döndüğünü kontrol et.
-- Çift görüntü önlemi: ifade ve ağız seçimi kareye sabitlenir, ekran sarsıntısı ve darbe ezilmesi 0.03–0.04 sn'de yumuşak başlar.
-- **Dönüş sistemi (16 Aralık, kullanıcı: "karakter sağa sola/arkaya dönsün, gözleri de o tarafa baksın")**: orijinal rigdeki 2.5D dönüş
-  motorda (`engine/pofi.js` drawBall): gövde `P_body/T_body`, yüz `<ifade>_f`, Pıtır arka `T_back` (üretici `CizgiAtolye/projeler/gf/sprites6.py`).
-  `s.yaw` (rad; 0 kamera, ±π/2 profil, π arka) yoksa karakter bakış yönüne en fazla 0.28 rad döner, sağa ve sola aynı miktarda (fazla dönünce yüz kenara kayar, kötü durur). Yürürken/zıplarken gittiği yöne, bir şey
-  alırken sırtı dönük gibi oyunculuk anları `yaw` ile verilir. Karakter asla düz önden kameraya bakarak konuşmaz; kafası konuştuğu kişiye dönük olur.
-- **Pofi'nin yüzü = eski motor (16 Aralık, kullanıcı Piknik videosunu referans verdi)**: Pofi'nin yüzü HEP karşıda (`front: 1`, otomatik kafa dönüşü yok;
-  gerekirse yalnız sahnede açıkça `yaw` verilir). Gözler tam açık: Pofi'ye kapaklı ifadeler (neutral, determined, confused, bored, sad) VERİLMEZ;
-  happy / excited / laugh / shock / scared kullan. Göz bebeği orijinal boyutta, şok/korku ifadesinde de KÜÇÜLMEZ (`noShrink`); iki gözde aynı vektörle, yön birim vektörle (uzak hedefe tam), en küçük gözün boş alanının yatay %95 / dikey %52'si kadar hedefe kayar (`eyeK`; dikey baskın olursa 'tavana bakıyor' görünür) — eski motordaki 16 birim çok az kalıp 'olaya bakmıyor' göründü. Bakış hedefi DAİMA o anki eylem (uçan krep, konuşan). Gövde canlı: nefes, bakılan yöne hafif eğilme, gülerken zıplama, şaşırınca geri çekilme.
-- Bakış zamanlaması: bir nesne atılmadan/fırlamadan 0.2–0.35 sn ÖNCE bakış ona geçer (LOOK'ta `THROW - 0.35`); geç geçerse atış anında karakter ters tarafa bakıyor görünür.
-- Bakış sistemi (kalıcı): `cartoon-engine/engine/gaze.js` → `makeLook(LOOK, headOf, 0.12, 0.26)` (0.12 sn öne alma + 0.26 sn yumuşak geçiş) ve `makeGazeBlink` (büyük bakış değişiminde göz kırpma, `blinkAdd`). Duygu adları için `EMO` haritası; konuşan yüzün ağız sprite'ı yoksa `talkMap` en yakın konuşan yüze düşer (ağız donmaz).
-- Göz geometrisi rig sayılarından DEĞİL, yüz sprite'ının gerçek göz beyazından okunur (`lidCanvas` in pofi.js: bağlı beyaz piksel doldurma). Rig'deki eski merkezler 20 px kayıktı (göz bebeği ve kapak gözün ortasına oturmuyordu). Göz kırpma = aynı maske gövde rengiyle boyanır + kapanık çizgi; düz renk yama ASLA kullanılmaz.
-- Teslimden önce ZORUNLU: `node render/eyeqa.js episodes/<ep> 0.05` → "GÖZ QA: sorun bulunmadı" çıkmadan render alma. Ardından konuşma/şaşkın/mutlu anlarından yüz kırpımı alıp bak.

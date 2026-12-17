@@ -16,7 +16,7 @@ const fs = require('fs'), path = require('path');
   const grab = f => page.evaluate(f => { renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', 0.95); }, f);
   const dec = d => Buffer.from(d.slice(d.indexOf(',') + 1), 'base64');
   if (mode === 'cues') {
-    const data = await page.evaluate(() => ({ fps: FPS, duration: T_TOTAL, cues: CUES, music: MUSIC, voice: window.VOICE || [] }));
+    const data = await page.evaluate(() => ({ fps: FPS, duration: T_TOTAL, cues: CUES, music: MUSIC }));
     fs.writeFileSync(rest[0], JSON.stringify(data, null, 1));
   } else if (mode === 'stills') {
     const out = rest[0]; fs.mkdirSync(out, { recursive: true });

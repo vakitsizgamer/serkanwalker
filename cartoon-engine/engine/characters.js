@@ -71,7 +71,7 @@ function evalChar(id, t) {
   if (RIG.breath && !b.air && !b.noBreath) { const br = 1 + 0.022 * Math.sin(t * 2.7 + (id === 'pip' ? 0 : 1.9)); b.sy = (b.sy || 1) * br; b.sx = (b.sx || 1) / Math.sqrt(br); }
   // impact squash (damped spring)
   let q = 0;
-  for (const [ti, amt] of C.impacts) { const a = t - ti; if (a >= 0 && a < 0.6) q += amt * Math.min(1, a / 0.04) * Math.exp(-a * 9) * Math.cos(a * 24); }
+  for (const [ti, amt] of C.impacts) { const a = t - ti; if (a >= 0 && a < 0.6) q += amt * Math.exp(-a * 9) * Math.cos(a * 24); }
   b.q = q;
   // velocity stretch when airborne
   const spd = Math.hypot(vx, vy);
@@ -86,12 +86,11 @@ function evalChar(id, t) {
   // blink (deterministic)
   const per = id === 'pip' ? 3.1 : 3.7, ph = (t + (id === 'pip' ? 0.4 : 1.7)) % per;
   b.blink = ph < 0.14 ? Math.sin(ph / 0.14 * Math.PI) : 0;
-  if (b.blinkAdd) b.blink = Math.max(b.blink, b.blinkAdd);   // büyük bakış değişiminde kırpma (gaze.js)
   // look direction
   if (b.look) {
     const ex = b.x + (b.faceX || 0) * R * 0.3, ey = b.y - R;
     const dx = b.look[0] - ex, dy = b.look[1] - ey, L = Math.max(1, Math.hypot(dx, dy));
-    b.lx = clamp(dx / L * Math.min(1, L / 120), -1, 1); b.ly = clamp(dy / L * Math.min(1, L / 120), -1, 1);
+    b.lx = clamp(dx / L * Math.min(1, L / 120)); b.ly = clamp(dy / L * Math.min(1, L / 120));
   }
   return b;
 }

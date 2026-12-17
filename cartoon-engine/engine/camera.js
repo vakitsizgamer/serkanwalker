@@ -7,7 +7,7 @@ const SHAKES = []; // [t, amp(px), dur]
 function addShake(t, amp, dur = 0.45) { SHAKES.push([t, amp, dur]); }
 function shakeAt(t) {
   let dx = 0, dy = 0, dr = 0;
-  for (const [t0, amp, dur] of SHAKES) { const a = t - t0; if (a > 0 && a < dur) { const k = Math.pow(1 - a / dur, 2) * amp * Math.min(1, a / 0.03); dx += Math.sin(a * 83) * k; dy += Math.cos(a * 67) * k; dr += Math.sin(a * 51) * k * 0.0006; } }
+  for (const [t0, amp, dur] of SHAKES) { const a = t - t0; if (a > 0 && a < dur) { const k = Math.pow(1 - a / dur, 2) * amp; dx += Math.sin(a * 83) * k; dy += Math.cos(a * 67) * k; dr += Math.sin(a * 51) * k * 0.0006; } }
   // gentle handheld drift
   dx += noise1(t * 0.6) * 5; dy += noise1(t * 0.5 + 40) * 5;
   return { dx, dy, dr };
