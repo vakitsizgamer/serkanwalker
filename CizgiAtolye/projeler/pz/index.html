@@ -299,7 +299,7 @@ function drawPofi(t,p,o){$('Ppofi').setAttribute('transform',tf(p));
  const lh=(id,v,top,full)=>{const h=v*full;$(id).setAttribute('height',h);$(id+'l').setAttribute('y1',top+h);$(id+'l').setAttribute('y2',top+h);$(id+'l').style.display=v>.02?'':'none'};
  lh('PlidL',p.lid,294,130);lh('PlidR',p.lid,280,144);
  $('PbrowL').setAttribute('transform',`translate(0 ${p.brow}) rotate(${p.tilt} 332 268)`);$('PbrowR').setAttribute('transform',`translate(0 ${p.brow}) rotate(${-p.tilt} 466 246)`);
- const ap=amp('P',t),po=ap>.1;show('PmOpen',po);show('PmSmile',!po&&p.closed==='smile');show('PmFlat',!po&&p.closed==='flat');
+ const ap=amp('P',t),po=ap>.1;show('PmOpen',po);show('PmSmile',!po&&p.closed!=='flat');show('PmFlat',!po&&p.closed==='flat');$('PmSmile').setAttribute('transform',p.closed==='sad'?'translate(405 508) scale(.8 -.8) translate(-405 -500)':'');
  if(po){const ry=8+44*ap,rx=34+12*ap;$('PmoE').setAttribute('rx',rx);$('PmoE').setAttribute('ry',ry);$('PmoE').setAttribute('cy',500+ry*.25);$('PmoT').setAttribute('rx',rx*.55);$('PmoT').setAttribute('ry',Math.max(3,ry*.35));$('PmoT').setAttribute('cy',500+ry*.8)}
  if(po&&typeof applyVisPofi==='function')applyVisPofi(t);
  show('Psweat',!!p.sweat);show('Pdrool',false);
