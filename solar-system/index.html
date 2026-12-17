@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.5D Güneş Sistemi</title>
+<meta name="claude:search" content="Eğik bir yörünge düzleminde dönen gezegenlerle 2.5D güneş sistemi animasyonu. Sürükleyerek açıyı değiştirir, tekerlekle yakınlaştırır, hızı ayarlar ve gezegenlere tıklayarak bilgi kartını açarsınız. Koyu uzay zemininde parlayan Güneş, gölgeli küre gezegenler, Satürn halkası ve asteroit kuşağı. Orrery, planetaryum, solar system animation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04050c;--ink:#eef0ff;--dim:#9aa0c8;--acc:#ffb347;--panel:rgba(14,16,34,.82)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;cursor:grab;touch-action:none}
+canvas.drag{cursor:grabbing}
+header{position:fixed;top:16px;left:20px;pointer-events:none}
+h1{font:600 clamp(26px,4vw,44px)/1.05 "Space Grotesk",sans-serif;margin:0}
+header p{margin:6px 0 0;color:var(--dim);font-size:14px}
+.hint{max-width:46ch}
+.bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:var(--panel);border:1px solid #262a4d;border-radius:14px;padding:8px 12px;backdrop-filter:blur(8px);max-width:calc(100vw - 24px)}
+button{font:500 14px Inter,sans-serif;color:var(--ink);background:#1c2044;border:1px solid #333a72;border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:#262b5c}
+button[aria-pressed=true]{background:var(--acc);color:#1a1000;border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--dim)}
+input[type=range]{accent-color:var(--acc);width:120px;height:44px}
+#spd{min-width:4.5em;color:var(--ink);font-variant-numeric:tabular-nums}
+.card{position:fixed;top:16px;right:16px;width:min(300px,calc(100vw - 32px));background:var(--panel);border:1px solid #262a4d;border-radius:14px;padding:16px 18px;backdrop-filter:blur(8px);display:none}
+.card.on{display:block}
+.card h2{font:600 26px/1.1 "Space Grotesk",sans-serif;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.card h2 i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.card p{margin:0 0 12px;color:var(--dim);font-size:14px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px}
+.card dt{color:var(--dim)}.card dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.card button{margin-top:12px;width:100%}
+.hint{position:fixed;left:20px;top:108px;color:var(--dim);font-size:13px;pointer-events:none}
+@media(max-width:640px){.hint{display:none}input[type=range]{width:90px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Güneş sistemi animasyonu"></canvas>
+<header>
+  <h1>Güneş Sistemi</h1>
+  <p>Mesafeler ve boyutlar görünürlük için ölçeklendi</p>
+</header>
+<aside class="card" id="card" aria-live="polite"></aside>
+<div class="hint">Sürükle: açı · Tekerlek / iki parmak: yakınlaştır · Gezegene dokun: bilgi</div>
+<div class="bar">
+  <button id="play" aria-pressed="false">Duraklat</button>
+  <label for="speed">Hız <input id="speed" type="range" min="0" max="100" value="45"><span id="spd"></span></label>
+  <button id="lbl" aria-pressed="true">Etiketler</button>
+  <button id="orb" aria-pressed="true">Yörüngeler</button>
+  <button id="reset">Sıfırla</button>
+</div>
+<script>
+{
+const cv = document.getElementById('c'), cx = cv.getContext('2d');
+const card = document.getElementById('card');
+let W = 0, H = 0, DPR = 1;
+
+// a: çizim yarıçapı birimi, r: boyut, p: yörünge süresi (Dünya yılı), real: gerçek veriler
+const P = [
+  {n:'Merkür', a:62,  r:3.2, p:0.241, c:['#d8cfc4','#8a7f74','#3a342f'], d:'0,39 AU', t:'88 gün',   km:'4.879 km',   note:'Güneş\'e en yakın ve en küçük gezegen.'},
+  {n:'Venüs',  a:88,  r:6,   p:0.615, c:['#fff1c9','#d9a85a','#5a3d18'], d:'0,72 AU', t:'225 gün',  km:'12.104 km',  note:'Kalın bulutlarıyla en sıcak gezegen.'},
+  {n:'Dünya',  a:120, r:6.4, p:1,     c:['#bfe6ff','#2f7fd6','#0b2350'], d:'1,00 AU', t:'365 gün',  km:'12.742 km',  note:'Bildiğimiz tek yaşamlı gezegen.', moon:true},
+  {n:'Mars',   a:156, r:4.4, p:1.881, c:['#ffb08a','#d0532b','#4a160a'], d:'1,52 AU', t:'687 gün',  km:'6.779 km',   note:'Demir oksit tozuyla kızıl gezegen.'},
+  {n:'Jüpiter',a:250, r:17,  p:11.86, c:['#f8e3c4','#c9925f','#4f3220'], d:'5,20 AU', t:'11,9 yıl', km:'139.820 km', note:'En büyük gezegen; Büyük Kırmızı Leke\'nin evi.', bands:true},
+  {n:'Satürn', a:330, r:14,  p:29.45, c:['#fff2c8','#d8b673','#56401c'], d:'9,58 AU', t:'29,4 yıl', km:'116.460 km', note:'Buz ve kaya parçalarından görkemli halkalar.', ring:true, bands:true},
+  {n:'Uranüs', a:400, r:9,   p:84.0,  c:['#e3fbff','#7fd3df','#1d4f5a'], d:'19,2 AU', t:'84 yıl',   km:'50.724 km',  note:'Yan yatmış ekseniyle yuvarlanarak döner.'},
+  {n:'Neptün', a:462, r:8.6, p:164.8, c:['#c9d8ff','#3c62e0','#0d1a55'], d:'30,1 AU', t:'165 yıl',  km:'49.244 km',  note:'Güneş Sistemi\'nin en rüzgârlı dünyası.'},
+];
+P.forEach((p,i)=>p.ang = i*1.7 + 0.4);
+
+const rnd = (s => () => (s = (s*16807) % 2147483647) / 2147483647)(7);
+const stars = Array.from({length:520}, () => ({x:rnd(), y:rnd(), s:rnd()**3*1.6+0.3, tw:rnd()*6.28, h:rnd()}));
+const belt = Array.from({length:700}, () => ({a:192+rnd()*36, ang:rnd()*6.283, y:(rnd()-.5)*5, s:rnd()*1.2+0.4}));
+const kuiper = Array.from({length:500}, () => ({a:490+rnd()*70, ang:rnd()*6.283, y:(rnd()-.5)*12, s:rnd()*1+0.3}));
+
+const def = {tilt:0.72, yaw:0.3, zoom:1.15};
+let cam = {...def}, target = {...def};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing = !reduce, showLbl = true, showOrb = true, sel = null, hover = null;
+let time = 0, last = performance.now();
+
+const speedEl = document.getElementById('speed'), spdEl = document.getElementById('spd');
+const speedVal = () => { const v = +speedEl.value; return v === 0 ? 0 : 0.01 * Math.pow(1.07, v); };
+const showSpd = () => { const yrPerS = speedVal(); spdEl.textContent = yrPerS < 1 ? Math.round(yrPerS*365) + ' gün/sn' : yrPerS.toFixed(1) + ' yıl/sn'; };
+showSpd();
+
+function resize(){
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W*DPR; cv.height = H*DPR;
+}
+addEventListener('resize', resize); resize();
+
+// 3D → ekran: düzlem (x,z), y yukarı
+function proj(x, y, z){
+  const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+  const xr = x*cy - z*sy, zr = x*sy + z*cy;
+  const ct = Math.cos(cam.tilt), st = Math.sin(cam.tilt);
+  const sy2 = zr*st - y*ct;        // ekranda aşağı
+  const near = zr*ct + y*st;       // izleyiciye yakınlık
+  const base = Math.min(W, H) / 1100 * cam.zoom;
+  const D = 1400;
+  const k = D / (D - near) * base;
+  return {x: W/2 + xr*k, y: H/2 + 30*base + sy2*k, k, near};
+}
+
+function drawStars(t){
+  for (const s of stars){
+    const a = 0.35 + 0.65*Math.abs(Math.sin(t*0.6 + s.tw));
+    cx.fillStyle = s.h > .85 ? `rgba(255,214,170,${a})` : s.h > .7 ? `rgba(170,200,255,${a})` : `rgba(255,255,255,${a*0.85})`;
+    cx.fillRect(s.x*W, s.y*H, s.s, s.s);
+  }
+}
+
+function orbit(a, col){
+  cx.beginPath();
+  for (let i = 0; i <= 96; i++){
+    const t = i/96*6.2832, q = proj(Math.cos(t)*a, 0, Math.sin(t)*a);
+    i ? cx.lineTo(q.x, q.y) : cx.moveTo(q.x, q.y);
+  }
+  cx.strokeStyle = col; cx.lineWidth = 1; cx.stroke();
+}
+
+function sun(t){
+  const s = proj(0,0,0), R = 34*s.k;
+  const pulse = 1 + 0.03*Math.sin(t*2);
+  let g = cx.createRadialGradient(s.x, s.y, R*0.4, s.x, s.y, R*5*pulse);
+  g.addColorStop(0,'rgba(255,190,90,.55)'); g.addColorStop(.3,'rgba(255,120,40,.16)'); g.addColorStop(1,'rgba(255,90,20,0)');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(s.x, s.y, R*5*pulse, 0, 6.283); cx.fill();
+  // ışınlar
+  cx.save(); cx.translate(s.x, s.y); cx.rotate(t*0.05); cx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 12; i++){
+    cx.rotate(6.283/12);
+    const L = R*(2.2 + 0.5*Math.sin(t*1.3 + i*1.9));
+    const gr = cx.createLinearGradient(0,0,L,0);
+    gr.addColorStop(0,'rgba(255,200,110,.22)'); gr.addColorStop(1,'rgba(255,200,110,0)');
+    cx.fillStyle = gr; cx.beginPath(); cx.moveTo(0,-R*.18); cx.lineTo(L,0); cx.lineTo(0,R*.18); cx.fill();
+  }
+  cx.restore();
+  g = cx.createRadialGradient(s.x - R*.3, s.y - R*.3, R*.1, s.x, s.y, R);
+  g.addColorStop(0,'#fffbe6'); g.addColorStop(.45,'#ffd65a'); g.addColorStop(.85,'#ff9a1f'); g.addColorStop(1,'#e8600c');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(s.x, s.y, R, 0, 6.283); cx.fill();
+  return {x:s.x, y:s.y, near:s.near, R};
+}
+
+function ringHalf(q, R, front){
+  // halka düzlemde: dairenin izdüşümü, arka yarı / ön yarı
+  const ry = Math.sin(cam.tilt);
+  const bands = [[1.35,1.55,'rgba(200,170,120,.55)'],[1.58,1.95,'rgba(235,210,160,.75)'],[2.0,2.25,'rgba(190,160,115,.5)']];
+  cx.save(); cx.translate(q.x, q.y); cx.scale(1, ry);
+  for (const [i0,i1,c] of bands){
+    cx.beginPath();
+    cx.arc(0,0,R*i1, front?0:Math.PI, front?Math.PI:6.2832);
+    cx.arc(0,0,R*i0, front?Math.PI:6.2832, front?0:Math.PI, true);
+    cx.closePath(); cx.fillStyle = c; cx.fill();
+  }
+  cx.restore();
+}
+
+function planet(p, q, sunPos, t){
+  const R = p.r*q.k*1.6;
+  if (p.ring) ringHalf(q, R, false);
+  // ışık yönü güneşe doğru
+  let dx = sunPos.x - q.x, dy = sunPos.y - q.y; const L = Math.hypot(dx,dy) || 1; dx/=L; dy/=L;
+  const g = cx.createRadialGradient(q.x + dx*R*.45, q.y + dy*R*.45, R*.08, q.x, q.y, R*1.05);
+  g.addColorStop(0, p.c[0]); g.addColorStop(.5, p.c[1]); g.addColorStop(1, p.c[2]);
+  cx.save(); cx.beginPath(); cx.arc(q.x, q.y, R, 0, 6.283); cx.fillStyle = g; cx.fill();
+  cx.clip();
+  if (p.bands){
+    cx.globalAlpha = .22;
+    for (let i = -3; i <= 3; i++){
+      cx.fillStyle = i%2 ? '#5a3a20' : '#fff4dc';
+      cx.fillRect(q.x - R, q.y + i*R*.27 - R*.06, R*2, R*.12);
+    }
+    if (p.n === 'Jüpiter'){ cx.globalAlpha=.7; cx.fillStyle='#c0532c'; cx.beginPath(); cx.ellipse(q.x + R*.3*Math.cos(t*.8), q.y + R*.32, R*.2, R*.11, 0, 0, 6.283); cx.fill(); }
+    cx.globalAlpha = 1;
+  }
+  if (p.n === 'Dünya'){
+    cx.globalAlpha = .55; cx.fillStyle = '#3f9a4a';
+    for (let i = 0; i < 3; i++){ const ox = ((t*.6 + i*.7) % 2.4 - 1.2)*R; cx.beginPath(); cx.ellipse(q.x + ox, q.y + (i-1)*R*.4, R*.32, R*.2, i, 0, 6.283); cx.fill(); }
+    cx.globalAlpha = 1;
+  }
+  // gece tarafı
+  const sh = cx.createLinearGradient(q.x + dx*R, q.y + dy*R, q.x - dx*R, q.y - dy*R);
+  sh.addColorStop(0,'rgba(0,0,10,0)'); sh.addColorStop(.55,'rgba(0,0,10,.15)'); sh.addColorStop(1,'rgba(0,0,10,.82)');
+  cx.fillStyle = sh; cx.fillRect(q.x - R, q.y - R, R*2, R*2);
+  cx.restore();
+  if (p.n === 'Dünya' || p.n === 'Neptün' || p.n === 'Uranüs'){
+    cx.beginPath(); cx.arc(q.x, q.y, R*1.12, 0, 6.283); cx.strokeStyle = p.n==='Dünya'?'rgba(140,200,255,.35)':'rgba(150,220,255,.18)'; cx.lineWidth = R*.12; cx.stroke();
+  }
+  if (p.ring) ringHalf(q, R, true);
+  if (p === sel || p === hover){
+    cx.beginPath(); cx.arc(q.x, q.y, R + 7, 0, 6.283); cx.strokeStyle = p === sel ? '#ffb347' : 'rgba(255,255,255,.5)'; cx.lineWidth = 1.5; cx.stroke();
+  }
+  p.sx = q.x; p.sy = q.y; p.sr = Math.max(R, 10);
+}
+
+function moonOf(p, q, t){
+  const ang = t * 13.4;
+  const m = proj(p.wx + Math.cos(ang)*16, 0, p.wz + Math.sin(ang)*16);
+  return {near:m.near, draw(){ const r = 1.8*m.k*1.6; cx.fillStyle='#d6d6dc'; cx.beginPath(); cx.arc(m.x, m.y, r, 0, 6.283); cx.fill(); }};
+}
+
+function frame(now){
+  const dt = Math.min((now - last)/1000, 0.05); last = now;
+  if (playing) time += dt * speedVal();
+  for (const k of ['tilt','yaw','zoom']) cam[k] += (target[k] - cam[k]) * Math.min(1, dt*8);
+
+  cx.setTransform(DPR,0,0,DPR,0,0);
+  const bg = cx.createRadialGradient(W*.5, H*.55, 0, W*.5, H*.55, Math.max(W,H)*.8);
+  bg.addColorStop(0,'#0d1030'); bg.addColorStop(.6,'#060818'); bg.addColorStop(1,'#020308');
+  cx.fillStyle = bg; cx.fillRect(0,0,W,H);
+  const tw = now/1000;
+  drawStars(tw);
+
+  if (showOrb) for (const p of P) orbit(p.a, p === sel ? 'rgba(255,179,71,.55)' : 'rgba(150,165,255,.16)');
+
+  // asteroit ve Kuiper kuşağı
+  for (const [arr, col, spd] of [[belt,'rgba(200,185,160,.7)',1],[kuiper,'rgba(160,190,230,.45)',.25]]){
+    cx.fillStyle = col;
+    for (const b of arr){
+      const a = b.ang + time * spd * 6.283 / Math.pow(b.a/120, 1.5);
+      const q = proj(Math.cos(a)*b.a, b.y, Math.sin(a)*b.a);
+      const s = b.s * q.k * 1.4; cx.fillRect(q.x, q.y, s, s);
+    }
+  }
+
+  // derinliğe göre sırala
+  const items = [];
+  const sunPos = proj(0,0,0);
+  items.push({near:sunPos.near, draw:()=>{ const s = sun(tw); Object.assign(sunPos, s); }});
+  for (const p of P){
+    const a = p.ang + time * 6.283 / p.p;
+    p.wx = Math.cos(a)*p.a; p.wz = -Math.sin(a)*p.a;
+    const q = proj(p.wx, 0, p.wz);
+    items.push({near:q.near, draw:()=>planet(p, q, sunPos, tw)});
+    if (p.moon) items.push(moonOf(p, q, time));
+  }
+  items.sort((a,b)=>a.near - b.near).forEach(i=>i.draw());
+
+  if (showLbl){
+    cx.font = '500 13px Inter, sans-serif'; cx.textAlign = 'center';
+    for (const p of P){
+      const y = p.sy - p.sr - (p.ring ? 4 : 0) - 9;
+      cx.fillStyle = 'rgba(4,5,12,.6)'; const w = cx.measureText(p.n).width + 10;
+      cx.fillRect(p.sx - w/2, y - 13, w, 18);
+      cx.fillStyle = p === sel ? '#ffb347' : '#e6e8ff'; cx.fillText(p.n, p.sx, y);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// etkileşim
+let drag = null, moved = false; const pts = new Map(); let pinch = 0;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, e); drag = {x:e.clientX, y:e.clientY}; moved = false; cv.classList.add('drag'); });
+cv.addEventListener('pointermove', e => {
+  if (!drag){ hover = pick(e.clientX, e.clientY); cv.style.cursor = hover ? 'pointer' : ''; return; }
+  if (pts.size === 2){
+    pts.set(e.pointerId, e); const [a,b] = [...pts.values()]; const d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
+    if (pinch) target.zoom = clampZ(target.zoom * d / pinch); pinch = d; moved = true; return;
+  }
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+  target.yaw += dx * 0.006;
+  target.tilt = Math.max(0.12, Math.min(1.5, target.tilt + dy * 0.005));
+  drag = {x:e.clientX, y:e.clientY};
+});
+const end = e => { pts.delete(e.pointerId); pinch = 0; if (!pts.size){ if (!moved) select(pick(e.clientX, e.clientY)); drag = null; cv.classList.remove('drag'); } };
+cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+const clampZ = z => Math.max(0.5, Math.min(3.5, z));
+cv.addEventListener('wheel', e => { e.preventDefault(); target.zoom = clampZ(target.zoom * Math.exp(-e.deltaY*0.0012)); }, {passive:false});
+
+function pick(x, y){
+  let best = null, bd = 1e9;
+  for (const p of P){ const d = Math.hypot(x - p.sx, y - p.sy); if (d < p.sr + 8 && d < bd){ bd = d; best = p; } }
+  return best;
+}
+function select(p){
+  sel = p;
+  if (!p){ card.classList.remove('on'); return; }
+  card.innerHTML = `<h2><i style="background:${p.c[1]}"></i>${p.n}</h2><p>${p.note}</p>
+    <dl><dt>Güneş'e uzaklık</dt><dd>${p.d}</dd><dt>Yörünge süresi</dt><dd>${p.t}</dd><dt>Çap</dt><dd>${p.km}</dd></dl>
+    <button id="close">Kapat</button>`;
+  card.classList.add('on');
+  document.getElementById('close').onclick = () => select(null);
+}
+
+const playBtn = document.getElementById('play');
+const setPlay = v => { playing = v; playBtn.textContent = v ? 'Duraklat' : 'Oynat'; playBtn.setAttribute('aria-pressed', String(!v)); };
+setPlay(playing);
+playBtn.onclick = () => setPlay(!playing);
+speedEl.oninput = showSpd;
+const tog = (id, fn) => { const b = document.getElementById(id); b.onclick = () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); fn(v); }; };
+tog('lbl', v => showLbl = v); tog('orb', v => showOrb = v);
+document.getElementById('reset').onclick = () => { target = {...def}; };
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === ' '){ e.preventDefault(); setPlay(!playing); }
+  if (e.key === 'ArrowLeft') target.yaw -= .15;
+  if (e.key === 'ArrowRight') target.yaw += .15;
+  if (e.key === 'ArrowUp') target.tilt = Math.max(.12, target.tilt - .1);
+  if (e.key === 'ArrowDown') target.tilt = Math.min(1.5, target.tilt + .1);
+  if (e.key === 'Escape') select(null);
+});
+}
+</script>
+</body>
+</html>
