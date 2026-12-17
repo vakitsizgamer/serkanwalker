@@ -137,3 +137,18 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
   Clamp the sampled time to after the jump.
 - Rider offsets must be rotated the same way in every segment (ride with rot vs a free path), or the rider jumps.
 - Weakest part: the 14 s intro globe is calm (0.03x); next long video should open on action and show the globe later.
+
+## Hoop Shot (episode 20, first episode on the trial engine features A–E)
+- A ball game needs ONE gravity: every ball flight is a parabola with g = PHYS.g (3000), planned from estimated hand
+  points (`handEst`) and blended from the real hand over 0.14 s. Swats/blocks are planned backwards: pick the ball
+  point at the swat time, then put the blocker's apex (hand pose included) exactly there.
+- Draw a loose ball AFTER the characters: dribbled in front of Pip it vanished behind his body (first contact sheet).
+- `AT(track, t, …)` moves the track cursor forward to t: a `path()` written after AT calls for later times starts too
+  late (Grim never fell through the rim). Add such a segment directly to `segs` (then sort) or write it before the AT calls.
+- Wide shots that hold the hoop (y 905), the fan and both characters make the characters tiny in 9:16. Follow one
+  subject at 'medium'/'close' and cut between Pip and Grim; the hoop only needs to be in frame when the ball is near it.
+- Report: hook 1.16x; ending first 0.15x (still close-up after the last gag) → shortened to 0.95 s after the gag and
+  gave Grim an angry wiggle with the ball wobbling on his head. Calmest beat left: 23–25 s (Pip's "idea" look).
+- A shot with `props: ['ball']` at the moment of a throw frames thrower AND target: at the cut the ball is still in
+  Pip's hand, so the "close" on Grim came out wide (z 1.25). Frame the target by `pts` and let the ball fly in.
+  Ending energy after the fixes: 0.28x (from 0.15x).

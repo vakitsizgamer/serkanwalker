@@ -538,6 +538,11 @@ def sfx(name):
         return out
     if name == 'tap':
         d = 0.08; t = T(d); return np.sin(2 * np.pi * 1300 * t) * env(len(t), 0.0003, curve=20) + fft_filter(noise(d), 1000, 5000) * env(len(t), 0.0002, curve=40) * 0.5
+    if name == 'swish':   # ball through a net: a soft airy rush with a rising net rustle (Hoop Shot)
+        d = 0.42; t = T(d)
+        air = tv_filter(noise(d), lambda tt: 1500 + 3000 * tt / d, lambda tt: 4000 + 6000 * tt / d) * np.sin(np.pi * t / d) ** 1.2
+        rust = fft_filter(noise(d), 3000, 9000) * (0.5 + 0.5 * np.sin(2 * np.pi * 38 * t)) * np.exp(-((t - 0.22) / 0.09) ** 2)
+        return (air * 1.3 + rust * 0.8)
     if name == 'twang':
         d = 0.5; t = T(d); f = 180 * (1 + 0.3 * np.exp(-t * 20)); ph = np.cumsum(f) / SR * 2 * np.pi; return (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)) * env(len(t), 0.001, curve=6) * (1 + 0.3 * np.sin(2 * np.pi * 25 * t))
     if name == 'crackle':

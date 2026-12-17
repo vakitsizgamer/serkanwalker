@@ -84,3 +84,11 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
   worm, salamanders, bats.
 - s9 camera: precomputed rate-limited camera (≤ 90 screen px per frame, snaps at CUTS). Checked: QA camera-jump 19 → 0.
 - Kt.get picks the latest key with time ≤ t, so out-of-order sets work (checked: s3 runs with AT reactions).
+
+## Episode 20 (hoop-shot) — TRIAL features A–E in use (commit b1ba46d; revert it if the user rejects the trial)
+- New set props `engine/hoops.js` (prefix `hp`): wall rail + sliding backboard with a pull cord (`hpBoard`, handle can
+  follow a hand via `o.end`), rim in two halves + net (swish wobble, stretch) so a character or ball passes through,
+  toy trampoline with mat sag, big floor fan with tilting head and air-stream streaks, basketball.
+- New sfx `swish` (ball through the net) in `audio/synth.py`.
+- Trial A `look('prop:ball')`, B `faceLook`, C `PHYS.g = 3000`, D `smoothCam(..., { maxPx: 90 })`, E acting audit
+  inside `qa.js`: all used. Checked: QA 0 critical / 0 major; 0 camera-jump; gaze audit only minor items.

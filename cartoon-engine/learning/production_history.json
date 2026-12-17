@@ -411,6 +411,62 @@
     "buried flag instead of hidden for the peep-hole"
    ],
    "user_feedback": null
+  },
+  {
+   "episode": 20,
+   "slug": "hoop-shot",
+   "title": "Grim vs the Hoop Shot",
+   "format": "1080x1920 60 fps Short",
+   "style": "2D characters on the 2.5D candy playroom (gum.js) + new hoops.js props",
+   "why": "user asked for a new video using the trial engine features A-E (keep if liked, revert b1ba46d if not)",
+   "duration_s": 37.35,
+   "qa": {
+    "critical": 0,
+    "major": 0,
+    "minor": 72
+   },
+   "first_render_report": {
+    "loudness_lufs": -14.1,
+    "decode": "clean",
+    "hook_energy": 1.16,
+    "ending_energy": 0.15,
+    "weakest": [
+     "23-25 s 0.30x (Pip looks at stuck Grim, idea)",
+     "34-37 s 0.24-0.31x (finger spin, still hat ending)"
+    ]
+   },
+   "problems": [
+    "ball drawn behind Pip while dribbling",
+    "Grim never fell through the rim (AT moved the cursor, path started late)",
+    "wide shots made characters tiny",
+    "hoop drag finished after the ball passed",
+    "impact frames covered Grim",
+    "calm ending"
+   ],
+   "fixes": [
+    "ball drawn after characters",
+    "wedge hold added as a direct segment",
+    "subject-following medium/close shots and cuts",
+    "Pip's second shot delayed 0.4 s, faster drag",
+    "impact frame r 70-80",
+    "spin 1.3 -> 0.8 s, angry wiggle ending, 0.95 s after the gag",
+    "final close-up framed on Grim's head only (a shot holding the ball widened to Pip's side at the cut)"
+   ],
+   "trial_features": "A prop gaze, B faceLook, C PHYS.g, D smoothCam, E acting audit in QA",
+   "user_feedback": null,
+   "final_report": {
+    "loudness_lufs": -13.9,
+    "true_peak_dbfs": -4.8,
+    "size_mb": 59.4,
+    "decode": "clean",
+    "frozen": "none",
+    "hook_energy": 1.16,
+    "ending_energy": 0.28,
+    "weakest": [
+     "23-25 s 0.30x (Pip's idea look at stuck Grim)",
+     "35-37 s 0.33x (ball-hat close-up)"
+    ]
+   }
   }
  ]
 }
