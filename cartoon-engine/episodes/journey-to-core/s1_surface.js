@@ -183,3 +183,4 @@ FXD.potato = (f, t, a, k) => {
 FX.filter(f => f.type === 'potato').forEach(f => { if (f.end === 'up') fx('potato2', f.t1, f.t1 + 0.8, { x0: f.x1, y0: f.y1, x1: f.x1 + 300, y1: L1 - 30, h: 380 }); if (f.end === 'back') fx('potato2', f.t1, f.t1 + 0.45, { x0: f.x1, y0: f.y1, x1: f.x2, y1: f.y2, h: 140 }); if (f.end === 'floor') fx('potato2', f.t1, f.t1 + 1.2, { x0: f.x1, y0: f.y1, x1: f.x1 + 120, y1: f.y1, h: 30 }); });
 FXD.potato2 = (f, t, a) => { const p = arc(t, f.t0, f.t1, f.x0, f.y0, f.x1, f.y1, f.h); ell(p.x, p.y, 26, 20, '#c8945a', 4, a * 12); };
 QA_IGNORE.push({ check: 'floating', who: 'pip', t0: 6.9, t1: 9.0 }, { check: 'sunk', who: 'pip', t0: 6.9, t1: 9.0 });
+QA_IGNORE.push({ check: 'teleport', who: 'grim', t0: BURST - 0.1, t1: BURST + 0.3 }); // Grim bursts out of the ground in his pod

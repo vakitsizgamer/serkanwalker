@@ -289,7 +289,7 @@ const T_EP = T_BITE + 3.8;
   music(T_EP, T_W3, 'sad'); music(T_W3, tB + 5, 'happy');
   shot(T_EP + 0.6, { x: PICX + 500, y: L0e - 380, z: 0.56, ease: 0.8 });
   fol(tOffer, t => [...pipPt(240)(t), ...grimPt(240)(t)], { size: 0.4, follow: 0.3, ease: 0.6 });
-  fol(T_W3 - 0.2, t => [...grimPt(260)(t), wormPt(t, WN - 1).concat(260), ...pipPt(220)(t)], { size: 0.6, follow: 0.3, ease: 0.4 });
+  fol(T_W3 - 0.2, t => [...grimPt(260)(t), wormPt(Math.max(t, T_W3 + 0.02), WN - 1).concat(260), ...pipPt(220)(t)], { size: 0.6, follow: 0.3, ease: 0.4 });
   fol(tB - 0.8, t => [...pipPt(240)(t), ...molePt(240)(t)], { size: 0.34, follow: 0.3, ease: 0.7 });
   var T_STORY_END = tB + 4.8;
 }
@@ -340,7 +340,7 @@ FXD.gemFly = (f, t, a, k) => { const p = TRACKS.pip.posAt(f.t1), q = arc(k, 0, 1
   fol(T_RE - 0.2, t => [[JX, jh(t) - 100, 460]], { size: 0.5, follow: 0.85, ease: 0.4 });
   fol(STOP.c6 + 0.6, t => [[JX, jh(t) - 100, 420], [-400, L6 - 100, 200]], { size: 0.6, follow: 0.6, ease: 0.6 });
   fol(T_SALJ + 0.6, t => [[JX, jh(t) - 100, 420]], { size: 0.45, follow: 0.6, ease: 0.6 });
-  fol(T_WIN, t => [[JX, jh(t) - 100, 420], wormPt(t, WN - 1).concat(260)], { size: 0.5, follow: 0.6, ease: 0.6 });
+  fol(T_WIN, t => [[JX, jh(t) - 100, 420], wormPt(Math.max(t, T_WIN + 0.02), WN - 1).concat(260)], { size: 0.5, follow: 0.6, ease: 0.6 });
   fol(T_WOUT - 0.4, t => [[JX, jh(t) - 100, 460]], { size: 0.5, follow: 0.85, ease: 0.6 });
   fol(T_BATS, t => [[JX, jh(t) - 100, 520]], { size: 0.55, follow: 0.6, ease: 0.5 });
   fol(STOP.c2 - 0.6, t => [[JX, jh(t) - 100, 400]], { size: 0.42, follow: 0.6, ease: 0.6 });
@@ -351,7 +351,7 @@ FXD.gemFly = (f, t, a, k) => { const p = TRACKS.pip.posAt(f.t1), q = arc(k, 0, 1
   fol(T_CATCH - 0.2, pipPt(260), { size: 0.3, follow: 0.3, ease: 0.6 });
   fol(T_CATCH + 2.0, t => [...pipPt(260)(t), [POSTX, L0e - 400, 220]], { size: 0.42, follow: 0.3, ease: 0.7 });
   fol(T_SNEAK, t => [...grimPt(260)(t), ...pipPt(240)(t), [POSTX, L0e - 400, 220]], { size: 0.62, follow: 0.3, ease: 0.8 });
-  fol(T_WORM2 - 0.2, t => [wormPt(t, WN - 1).concat(380), ...pipPt(240)(t)], { size: 0.62, follow: 0.4, ease: 0.4 });
+  fol(T_WORM2 - 0.2, t => [wormPt(Math.max(t, T_WORM2 + 0.02), WN - 1).concat(380), ...pipPt(240)(t)], { size: 0.62, follow: 0.4, ease: 0.4 });
   fol(T_MOLE2 - 0.4, t => [...pipPt(260)(t), ...molePt(260)(t), [POSTX, L0e - 450, 200]], { size: 0.5, follow: 0.3, ease: 0.8 });
   fol(T_BITE - 0.6, t => [...pipPt(240)(t), ...molePt(240)(t)], { size: 0.34, follow: 0.3, ease: 0.8 });
 }

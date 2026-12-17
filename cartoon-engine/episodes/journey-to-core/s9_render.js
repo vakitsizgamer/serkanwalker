@@ -6,7 +6,20 @@ var T_END = T_STORY_END;
 P.build(); G.build(); linkProps();
 window.T_TOTAL = T_END;
 const SHOT = shots(SH, { end: T_END, at: [0.5, 0.56], zmin: 0.3 });
-const CUTS = SHOT.cuts, cam = SHOT.cam;
+const CUTS = SHOT.cuts;
+// rate-limited camera: no glide moves more than ~100 screen px in one frame (hard cuts still snap)
+const cam = (() => {
+  const dt = 1 / 120, n = Math.ceil(T_END / dt) + 2, A = new Float64Array(n * 3), cuts = CUTS.slice().sort((a, b) => a - b);
+  let p = Object.assign({}, SHOT.cam(0)), ci = 0;
+  for (let i = 0; i < n; i++) { const t = i * dt, c = SHOT.cam(t);
+    let cut = false; while (ci < cuts.length && cuts[ci] <= t) { if (cuts[ci] > t - dt) cut = true; ci++; }
+    const d = Math.hypot((c.x - p.x) * c.z, (c.y - p.y) * c.z) + Math.abs(c.z - p.z) * 1000;
+    if (cut || i === 0 || d <= 45) p = { x: c.x, y: c.y, z: c.z }; else { const k = 45 / d; p = { x: lerp(p.x, c.x, k), y: lerp(p.y, c.y, k), z: lerp(p.z, c.z, k) }; }
+    A[i * 3] = p.x; A[i * 3 + 1] = p.y; A[i * 3 + 2] = p.z; }
+  return t => { const f = clamp(t / dt, 0, n - 1.001), i = Math.floor(f), k = f - i, j = i + 1;
+    const near = cuts.some(c => c > i * dt && c <= j * dt); const kk = near ? (t >= cuts.find(c => c > i * dt && c <= j * dt) ? 1 : 0) : k;
+    return Object.assign({}, SHOT.cam(t), { x: lerp(A[i * 3], A[j * 3], kk), y: lerp(A[i * 3 + 1], A[j * 3 + 1], kk), z: lerp(A[i * 3 + 2], A[j * 3 + 2], kk) }); };
+})();
 
 function drawFx(t) {
   for (const f of FX) { if (t < f.t0 || t >= f.t1) continue; const d = FXD[f.type]; if (d) d(f, t, t - f.t0, seg(t, f.t0, f.t1)); }
@@ -47,7 +60,7 @@ function hud(t) {
 }
 // ------------------------------- the long-video frame: intro (Earth cut-away) · story · recap ------
 const T_PRE = 22, T_S = T_END;
-const REC_SRC = [0.2, T_AVA - 1.0, T_PULL - 0.6, T_LIFT - 0.6, T_FLY - 1.6, T_WORM - 0.4, T_POP - 2.4, T_BREAK - 2.2, T_A8 + 0.4, T_YK - 1.0, T_POPS - 0.4, T_ATT3 + 0.2];
+const REC_SRC = [0.2, T_AVA - 1.0, T_PULL - 0.6, T_LIFT - 0.6, T_FLY - 1.6, T_WORM - 0.4, T_POP - 2.4, T_BREAK - 2.2, T_A8 + 6.0, T_YK - 1.0, T_POPS - 0.4, T_ATT3 + 0.2];
 const REC_D = 4.6, REC_END = 6.4, T_REC = REC_SRC.length * REC_D + REC_END, T_R0 = T_PRE + T_S;
 window.T_TOTAL = T_PRE + T_S + T_REC;
 // sound for the long video: story cues shift by the intro; the recap replays each clip's own sounds

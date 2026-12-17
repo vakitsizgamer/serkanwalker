@@ -48,7 +48,8 @@ CARTG.path(1.2, t => { const a = Math.min(t, T_GLAND + 0.15) - T_FLY; return { x
 // Grim rides it all: up the loop, off the gap, splat on the floor
 {
   const t0 = T_GO_G - 0.3; ride(G, CARTG, T_FLY - t0, 0, -130, { rot: true, on: 'cart' });
-  G.set({ on: undefined, noLean: true }).path(T_GLAND - T_FLY, t => { const a = t - T_FLY; return { x: FLY0[0] + VFLY[0] * a, y: FLY0[1] - 150 + VFLY[1] * a + 1300 * a * a, rot: -GAP - a * 7, air: true }; });
+  { const A = T_GLAND - T_FLY, dyE = L4 - (FLY0[1] + VFLY[1] * A + 1300 * A * A);
+  G.set({ on: undefined, noLean: true }).path(A, t => { const a = t - T_FLY, k = E.sm(clamp(a / A)), r = -GAP - a * 7; return { x: FLY0[0] + VFLY[0] * a + 130 * Math.sin(r) * (1 - k), y: FLY0[1] + VFLY[1] * a + 1300 * a * a - 130 * Math.cos(r) * (1 - k) + dyE * k, rot: lerp(-GAP, -2 * Math.PI, k), air: true }; }); }
   G.set({ noLean: undefined }).teleport(FLY0[0] + VFLY[0] * (T_GLAND - T_FLY), L4).impact(0.45).cue('thud', 1).cue('crash', 0.9);
   GHAT.push([T_GLAND + 0.15, 'cart']); cue(T_GLAND + 0.15, 'clang', 1); addShake(T_GLAND, 22, 0.5); camPunch(T_GLAND, 0.08);
   AT(G, T_GO_G - 0.2, g => g.expr('evil').vo('laugh', { n: 4 }));
@@ -140,7 +141,7 @@ const T_YANK = T_LASSO + 1.0;
   WORM.move(0.6, 1150, L5 - 520, 'o').move(0.35, 700, L5 - 200, 'i2').set({ expr: 'happy' });
   const T_SLAM = WORM.t;
   // Grim on the rope behind the head (hidden while inside the rock)
-  G.at(T_YANK).set({ on: 'rope', noLean: true }).path(T_SLAM - T_YANK, t => { const p = wormPt(t, 7); return { x: p[0], y: p[1] + 60, rot: Math.sin(t * 13) * 0.6, air: true }; });
+  G.at(T_YANK); { const gx0 = G.x, gy0 = G.y; G.set({ on: 'rope', noLean: true }).path(T_SLAM - T_YANK, t => { const p = wormPt(t, 7), k = E.o(seg(t, T_YANK, T_YANK + 0.45)); return { x: lerp(gx0, p[0], k), y: lerp(gy0, p[1] + 60, k) - Math.sin(Math.PI * k) * 120, rot: Math.sin(t * 13) * 0.6 * k, air: true }; }); }
   for (const [a, b] of [[T_YANK + 1.11, tE1 + 0.56], [tE1 + 1.81, tE2 + 0.56]]) { G.set({ hidden: true }, a); G.set({ hidden: undefined }, b); }
   G.vo('scream', { d: 1.0, dt: -(T_SLAM - T_YANK) + 0.1 });
   G.set({ on: undefined, noLean: undefined }).fall(700, L5, { land: 0.5 }).expr('shock');

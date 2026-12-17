@@ -89,8 +89,8 @@ const T_SLIDE = T_BURY + 4.4, T_WHIRL = T_SLIDE + 1.9, T_SINK = T_WHIRL + 4.6;
   AT(P, T_SLIDE - 0.6, p => p.expr('shock').vo('uhoh')); AT(MOLE, T_SLIDE - 0.6, m => m.set({ expr: 'shock', hands: 'up' }));
   HEAP.at(T_SLIDE).move(1.4, 1300, SEA + 60, 'i2', -0.35).shake(0.5, 6);
   cue(T_SLIDE + 1.4, 'splash_big', 1.1, 0.7); fx('ironSplash', T_SLIDE + 1.4, T_SLIDE + 2.6, { x: 1300, y: SEA });
-  const spiral = t => { const k = seg(t, T_WHIRL, T_SINK), r = 740 * (1 - E.i(k)), a = -k * 5.2 * Math.PI; return { x: WX + r * Math.cos(a), y: SEA + 60 + 40 * Math.sin(a) + 40 * k, rot: a * 0.35 }; };
-  HEAP.at(T_WHIRL).path(T_SINK - T_WHIRL, spiral).path(0.9, t => { const k = seg(t, T_SINK, T_SINK + 0.9); return { x: WX, y: SEA + 60 + 80 + 520 * k * k, rot: -5.2 * Math.PI * 0.35 - k * 3 }; });
+  const spiral = t => { const k = seg(t, T_WHIRL, T_SINK), r = 740 * (1 - E.i(k)), a = -k * 5.2 * Math.PI; return { x: WX + r * Math.cos(a), y: SEA + 60 + 40 * Math.sin(a) + 40 * k, rot: a * 0.35 - 0.35 }; };
+  HEAP.at(T_WHIRL).path(T_SINK - T_WHIRL, spiral).path(0.9, t => { const k = seg(t, T_SINK, T_SINK + 0.9); return { x: WX, y: SEA + 60 + 80 + 520 * k * k, rot: -5.2 * Math.PI * 0.35 - 0.35 - k * 3 }; });
   cue(T_WHIRL, 'vortex', 1); cue(T_SINK, 'suck', 1); cue(T_SINK + 0.4, 'whoosh_down', 1);
   // riders stay on the pile (Grim inside it)
   const hp = (dx, dy) => t => { const h = HEAP.pos(t), c = Math.cos(h.rot), s = Math.sin(h.rot); return { x: h.x + dx * c - dy * s, y: h.y + dx * s + dy * c, rot: h.rot * 0.5, air: true }; };
