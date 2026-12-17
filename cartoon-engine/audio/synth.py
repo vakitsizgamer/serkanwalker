@@ -498,6 +498,34 @@ def sfx(name):
         d = 0.22; ph, _ = sweep(700, 2200, 0.06); s = np.sin(ph) * env(len(ph), 0.001, curve=6); return np.pad(s, (0, int(d * SR) - len(s)))
     if name == 'hammer':
         d = 0.25; t = T(d); return (np.sin(2 * np.pi * 1800 * t) * 0.5 + np.sin(2 * np.pi * 2700 * t) * 0.3) * env(len(t), 0.0005, curve=14) + fft_filter(noise(d), 200, 3000) * env(len(t), 0.0003, curve=25)
+    if name == 'drill':  # drill pod motor + grinding rock (1 s, chain them)
+        d = 1.0; t = T(d); hum = sum(np.sin(2 * np.pi * f * t) / k for k, f in enumerate((95, 190, 285, 570), 1))
+        grit = fft_filter(noise(d), 200, 2500) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 23 * t)))
+        return (hum * 0.4 + grit * 0.6) * np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.03)
+    if name == 'dig':  # claws scraping dirt fast (0.5 s)
+        d = 0.5; t = T(d); return fft_filter(noise(d), 300, 3000) * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 14 * t))) * np.sin(np.pi * t / d) ** 0.6
+    if name == 'lava_blub':  # thick lava bubble pop
+        d = 0.45; t = T(d); ph, _ = sweep(90, 260, d); return np.sin(ph) * np.exp(-t * 7) * 0.9 + fft_filter(noise(d), 100, 900) * np.exp(-t * 12) * 0.5
+    if name == 'echo_grr':  # growl with cave echoes
+        d = 1.6; t = T(d); base = fft_filter(noise(0.4), 80, 700) * np.sin(np.pi * T(0.4) / 0.4); out = np.zeros(len(t))
+        for k, a in enumerate((1, 0.5, 0.28, 0.15)):
+            i0 = int(k * 0.32 * SR); n = min(len(base), len(out) - i0); out[i0:i0 + n] += base[:n] * a
+        return out
+    if name == 'flaps':  # many bat wings
+        d = 1.2; t = T(d); return fft_filter(noise(d), 600, 4000) * (0.3 + 0.7 * np.abs(np.sin(2 * np.pi * 11 * t)) ** 3) * np.sin(np.pi * t / d) ** 0.5
+    if name == 'rails':  # mine cart on rails (1 s, chain them)
+        d = 1.0; t = T(d); clack = np.zeros(len(t))
+        for c in (0.0, 0.12, 0.5, 0.62):
+            i0 = int(c * SR); n = min(int(0.05 * SR), len(t) - i0); clack[i0:i0 + n] += np.sin(2 * np.pi * 700 * T(0.05)[:n]) * np.exp(-T(0.05)[:n] * 60)
+        return clack * 0.8 + fft_filter(noise(d), 1500, 6000) * 0.25
+    if name == 'magnet':  # magnetic hum swelling
+        d = 1.0; t = T(d); return (np.sin(2 * np.pi * 120 * t) * 0.5 + np.sin(2 * np.pi * 240 * t) * 0.3) * (0.5 + 0.5 * np.sin(2 * np.pi * 6 * t)) * np.sin(np.pi * t / d)
+    if name == 'clang':  # metal sticks to metal
+        d = 0.6; t = T(d); return sum(np.sin(2 * np.pi * f * t) * np.exp(-t * dc) for f, dc in ((520, 6), (1310, 9), (2210, 14))) * 0.5
+    if name == 'xylo':  # bone xylophone note (pitch via the cue)
+        d = 0.5; t = T(d); return (np.sin(2 * np.pi * 880 * t) + 0.3 * np.sin(2 * np.pi * 2640 * t)) * np.exp(-t * 10) * 0.8
+    if name == 'geyser':  # huge eruption roar
+        d = 2.5; t = T(d); return tv_filter(noise(d), lambda u: 60 + 600 * u / d, lambda u: 800 + 4000 * u / d) * np.minimum(1, t / 0.1) * np.minimum(1, (d - t) / 0.6) * 1.6
     if name == 'saw':
         d = 0.3; t = T(d); return fft_filter(noise(d), 800, 5000) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 40 * t))) * np.sin(np.pi * t / d) ** 0.7
     if name == 'spray':
