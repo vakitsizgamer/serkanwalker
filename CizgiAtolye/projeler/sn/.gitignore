@@ -1,0 +1,4 @@
+fr/
+*.wav
+__pycache__/
+out.mp4
