@@ -23,6 +23,7 @@
 | 18 | thin-ice | Grim vs the Thin Ice (twilight frozen pond, growing cracks, pogo stick, giant mallet, ice block, snowman head) | 36.2 s | 60 | videolar/Pip_ve_Grim_Thin_Ice.mp4 |
 | 19 | journey-to-core | Pip & Grim Dig to Earth's Core (long 16:9, 8.5 min: 10 layers with info cards, mole, giant worm, salamanders, bats, geyser ride home) | 8:32 | 60 | videolar/Pip_ve_Grim_Journey_to_the_Core.mp4 |
 | 20 | hoop-shot | Grim vs the Hoop Shot (candy playroom, sliding wall hoop, trampoline, giant fan, Grim wedged in the rim; first episode on the trial engine features A–E) | 38 s | 60 | videolar/Pip_ve_Grim_Hoop_Shot.mp4 |
+| 21 | christmas-cookies | Grim vs the Christmas Cookies (Christmas living room, candy-cane fishing hook from the tree top, glass dome, Christmas cracker trap, tree catapult into the fireplace and up the chimney, coal) | 38 s | 60 | videolar/Pip_ve_Grim_Christmas_Cookies.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 

@@ -152,3 +152,17 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - A shot with `props: ['ball']` at the moment of a throw frames thrower AND target: at the cut the ball is still in
   Pip's hand, so the "close" on Grim came out wide (z 1.25). Frame the target by `pts` and let the ball fly in.
   Ending energy after the fixes: 0.28x (from 0.15x).
+
+## Christmas Cookies (episode 21)
+- A tall vertical layout (Grim on the tree top, Pip at a low table ~1000 px below) suits 9:16: one shot follows the
+  hooked cookie straight up (the hook opening scored 1.50x). Two-shots of both still make the characters small:
+  cut between a close on each, and frame the action point (the knob, the hook) with `pts` plus one character.
+- A character must not `look('prop:X')` across the moment it `place()`s X: the place mode reads the held state, which
+  evaluates the placer, whose gaze reads the prop again (infinite recursion). Look at a fixed point around the place.
+- `propPath` functions that use absolute `t` keep running after t1 (the prop rests at fn(1, t) for every later t):
+  clamp `t = Math.min(t, t1)` or the prop drifts away (the dome fell through the floor).
+- Acting written after all moves: `handPose(i, …)` mirrors by the track's FINAL facing, not the facing at that time.
+  Use explicit `[[x, y], [x, y]]` hand arrays there.
+- A held small prop needs a grip offset (cookie `grip: [0, 20]`) or the hand circle covers its centre.
+- Calmest stretch: Pip eating and sipping (32–36 s, 0.27–0.41x). Next time keep the reward beat under 2 s or put a
+  gag in it. Ending energy 0.62x: the coal falling on Grim in the last second works.

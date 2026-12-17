@@ -467,6 +467,48 @@
      "35-37 s 0.33x (ball-hat close-up)"
     ]
    }
+  },
+  {
+   "episode": 21,
+   "slug": "christmas-cookies",
+   "title": "Grim vs the Christmas Cookies",
+   "style": "2D (Christmas living room from episode 3 with the fireplace moved right; new props in engine/cookies.js)",
+   "why": "seasonal idea; the user liked the warm Christmas room's colours",
+   "open_question": "who gets the last cookie?",
+   "qa": {
+    "critical": 0,
+    "major": 0,
+    "minor": 75
+   },
+   "report": {
+    "duration_s": 38.32,
+    "loudness_lufs": -14.1,
+    "true_peak_dbfs": -5.2,
+    "size_mb": 60.2,
+    "decode": "clean",
+    "frozen": "none",
+    "hook_energy": 1.5,
+    "ending_energy": 0.62,
+    "weakest": [
+     "32-34 s 0.27x (Pip eats the last cookie)",
+     "34-37 s 0.37-0.41x (milk sip, Grim drops back down)"
+    ]
+   },
+   "problems": [
+    "infinite recursion: a character gazing at a prop while placing it ('place' mode reads the held state, which evaluates the placer, whose gaze reads the prop again)",
+    "propPath fn using absolute t kept moving after t1 (dome fell through the floor, 20000 px prop teleport, camera jump)",
+    "'party' is a music style, not an sfx: the audio step failed on the first render",
+    "the fire drawn in front of Grim in the fireplace hid him completely",
+    "Pip's eating hand covered the cookie (looked like a monocle); handPose mirrored by the track's final facing, not the facing at that time"
+   ],
+   "fixes": [
+    "gaze at a fixed point around place() times",
+    "clamp t to t1 inside propPath functions that use absolute time",
+    "removed the cue",
+    "front fire at 45 % alpha, scaled 0.75 x 0.6",
+    "explicit hand arrays for acting written after all moves; cookie grip [0, 20], milk grip [0, -18]; patched 31-36 s"
+   ],
+   "user_feedback": null
   }
  ]
 }

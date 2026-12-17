@@ -96,3 +96,10 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
   (`episodes/_template/story.js`) now sets `PHYS.g = 3000`, `faceLook: true` on both tracks and wraps the camera in
   `smoothCam`. Checked: a fresh template episode loads and passes QA (only the placeholder's weak-ending), Thin Ice
   0 critical / 0 major, Hoop Shot 0 critical / 0 major. "trial" labels removed from engine comments.
+
+## Episode 21 (christmas-cookies)
+- New prop file `engine/cookies.js` (prefix `ck`): armchair, wall shelf with a gingerbread jar and snow globe, gingerbread
+  man, gift pile, pendulum clock, coffee table with a cloth, plate, cookie with bites, milk glass with a level, glass cake
+  dome, candy-cane hook and line, Christmas cracker that snaps in two, paper crown, coal lump, bauble, fireplace flare,
+  soot puffs and confetti. Works with `engine/xmas.js`; the fireplace can move by setting `XM.fire` before drawing.
+- No engine core changes. Checked: QA 0 critical / 0 major; report: decode clean, −14.1 LUFS, hook 1.50x, ending 0.62x.
