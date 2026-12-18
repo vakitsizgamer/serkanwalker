@@ -108,3 +108,7 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
 3. Tüm videodan 20 sn'de bir kare → tek contact sheet, insan gözüyle bak; hataları düzelt, sonra render. Render öncesi `storyboard.py` çıktısı kullanıcıya gider.
 4. Final render `MB=4` ile; sonra `jumpcheck.py` ile donma/sıçrama taraması.
 5. Her proje bitince yedekle (zip), hiçbir dosya kaybolmasın.
+
+## Mekân her videoda değişir (18 Aralık 2026, kullanıcı)
+- Her videoda aynı mekânı kullanma: mekânı konuya göre seç, arka planı her videoda bir öncekinden daha zengin ve gelişmiş yap.
+- motor2d setleri `motor2d/src/set_*.js`: `set_kulube.js` (kulübe içi), `set_senlik.js` (açık hava bahçe şenliği; balon makinesi `SEN_CFG.BONK`). Yeni konu → yeni set dosyası, aynı arayüz (room, sideProps, copier, lights, front).

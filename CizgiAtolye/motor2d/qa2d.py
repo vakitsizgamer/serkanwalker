@@ -45,4 +45,4 @@ if not rep['sorunlar']: print('QA: sorun bulunmadı (adım', step, 'sn)')
 for s in rep['sorunlar']: print(f"{s['başla']:6.2f}-{s['bitir']:6.2f}  {s['tür']:22s} {s['kim']:8s} {s['not']}")
 if '--sheet' in sys.argv and rep['sorunlar']:
     ts = sorted({s['başla'] for s in rep['sorunlar']})[:24]
-    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'render.py'), 'shot', 'qa_sheet.jpg'] + [str(x) for x in ts], cwd=proj)
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'render.py'), 'shot', 'qa_sheet.jpg'] + [str(x) for x in ts], cwd=proj, env=dict(os.environ, PROJ=os.path.abspath(proj)))
