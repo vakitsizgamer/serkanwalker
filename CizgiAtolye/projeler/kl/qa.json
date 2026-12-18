@@ -1,0 +1,34 @@
+{
+ "hatalar": [],
+ "uyarılar": [],
+ "sorunlar": [
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 7.75,
+   "bitir": 7.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 19.25,
+   "bitir": 19.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 24.25,
+   "bitir": 24.5,
+   "not": ""
+  },
+  {
+   "tür": "küçük",
+   "kim": "T",
+   "başla": 23.5,
+   "bitir": 23.75,
+   "not": 225
+  }
+ ]
+}

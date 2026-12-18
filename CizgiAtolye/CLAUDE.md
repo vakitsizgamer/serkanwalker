@@ -111,4 +111,4 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
 
 ## Mekân her videoda değişir (18 Aralık 2026, kullanıcı)
 - Her videoda aynı mekânı kullanma: mekânı konuya göre seç, arka planı her videoda bir öncekinden daha zengin ve gelişmiş yap.
-- motor2d setleri `motor2d/src/set_*.js`: `set_kulube.js` (kulübe içi), `set_senlik.js` (açık hava bahçe şenliği; balon makinesi `SEN_CFG.BONK`). Yeni konu → yeni set dosyası, aynı arayüz (room, sideProps, copier, lights, front).
+- motor2d setleri `motor2d/src/set_*.js`: `set_kulube.js` (kulübe içi), `set_senlik.js` (açık hava bahçe şenliği; balon makinesi `SEN_CFG.BONK`), `set_salon.js` (yaz salonu, duvarda klima; `SAL_CFG.temp/cold`). Yeni konu → yeni set dosyası, aynı arayüz (room, sideProps, copier, lights, front).
