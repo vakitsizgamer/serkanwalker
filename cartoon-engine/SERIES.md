@@ -25,6 +25,7 @@
 | 20 | hoop-shot | Grim vs the Hoop Shot (candy playroom, sliding wall hoop, trampoline, giant fan, Grim wedged in the rim; first episode on the trial engine features A–E) | 38 s | 60 | videolar/Pip_ve_Grim_Hoop_Shot.mp4 |
 | 21 | christmas-cookies | Grim vs the Christmas Cookies (Christmas living room, candy-cane fishing hook from the tree top, glass dome, Christmas cracker trap, tree catapult into the fireplace and up the chimney, coal) | 38 s | 60 | videolar/Pip_ve_Grim_Christmas_Cookies.mp4 |
 | 22 | bowling-strike | Grim vs the Bowling Strike (neon bowling alley, FULL 2.5D one-off via engine/deep.js: dolly camera down the lane; sweep-bar bounce-back, toy ramp, bumpers vs flame ball, Grim disguised in the ball return and bowled for a strike, swept into the pit and spat back out) | 41 s | 60 | videolar/Pip_ve_Grim_Bowling_Strike.mp4 |
+| 23 | roller-coaster | Grim Sabotages the Roller Coaster (amusement park, physics-simulated coaster: lift hill, drop, dark tunnel, loop, camelback airtime, giant loop; Grim maxes the speed lever, hits the wrong button, falls into car 2, is launched and flung into a giant cotton candy pile) | 40 s | 60 | videolar/Pip_ve_Grim_Roller_Coaster.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 

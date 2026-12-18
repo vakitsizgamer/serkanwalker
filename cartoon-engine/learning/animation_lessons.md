@@ -177,3 +177,16 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - A carried character should sit where both faces read (over the carrier's head), not behind the carrier.
 - Pacing: the calmest windows were waiting beats (Pip waiting for the ball return 11–14 s, 0.21x; Grim curled in the
   rack 23–25 s, 0.27x). Next time cut waiting beats under 1.5 s or give them a gag.
+
+## Episode 23 (roller-coaster)
+- Ride physics reads as "convincing" when speed comes from the track itself: simulate the car (gravity along the slope,
+  chain lift, boosters, brakes) and drive the rider from the car (lean from acceleration, float on crests, squash in
+  loops). Hook energy 3.05x came from the moving car + a pull-back camera.
+- Solve a flight backwards from where it must land (pile beside the loop) instead of from the car's exact velocity:
+  the shot then frames itself and the landing spot can be set up early in the episode.
+- A character covered in the same material as the pile he lands next to disappears: land him clear of it and keep the
+  face uncovered (tufts on the head and sides only).
+- Tall 9:16 frames of a side-view track leave a big empty band; fill the foreground strip (hedges, lamps, benches, carts,
+  patterned paving) and frame riders a little lower.
+- Calmest windows: Pip dizzy on the deck (0.51x) and the fuming/laughing close-ups (0.47x). Ending fixed with a final
+  jump + steam blast (0.44x → 0.62x).

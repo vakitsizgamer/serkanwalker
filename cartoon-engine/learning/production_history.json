@@ -551,6 +551,45 @@
     "camera-jump ignored in QA; checked with a 3D per-frame metric (peaks <= ~99, at the chase dolly)"
    ],
    "user_feedback": null
+  },
+  {
+   "n": 23,
+   "slug": "roller-coaster",
+   "title": "Grim Sabotages the Roller Coaster",
+   "date": "2026-12-18",
+   "style": "2D side view with parallax planes (default style; the user's storyboard). New engine/coaster.js: turtle-built track with continuous tangent, cars simulated with gravity, chain lift, boosters and brakes; riders get physics inertia (lean, airtime float, loop squash).",
+   "qa": {
+    "critical": 0,
+    "major": 0,
+    "minor": 48
+   },
+   "report": {
+    "duration_s": 39.7,
+    "size_mb": 73.4,
+    "lufs": -14.2,
+    "decode": "clean",
+    "hook": 3.05,
+    "ending": 0.62,
+    "weakest": [
+     "18-20 s 0.51x (Pip dizzy on the deck)",
+     "30-32 s 0.47x (Grim fuming / Pip laughing close-ups)"
+    ]
+   },
+   "problems": [
+    "sOfX assumed the brake run was the station line -> pile placed under the giant loop, stop time 10.6 s",
+    "negative colour index for x < 0 crashed glowDot",
+    "lower third of frames was empty grass",
+    "fluff-covered Grim blended into the pile when he landed next to it",
+    "ending energy 0.44x"
+   ],
+   "fixes": [
+    "search s along the brake run; the flight is solved to land on a pile placed beside the loop",
+    "abs() colour index",
+    "foreground strip: hedge, lamps, benches, popcorn cart, patterned plaza; ride camera framed higher",
+    "Grim lands 560 px from the pile, fluff only as tufts around the face",
+    "final happy jump + steam blast in the last 0.5 s (ending 0.62x)"
+   ],
+   "user_feedback": null
   }
  ]
 }

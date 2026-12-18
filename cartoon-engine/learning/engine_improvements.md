@@ -114,3 +114,12 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
 - qa.js `camera-jump` measures the z = 0 plane and gives meaningless numbers for dolly moves; for deep.js episodes ignore it
   and check a 3D per-frame metric instead (done: peaks ~99 at the chase dolly only).
 - Checked: QA 0 critical / 0 major; report decode clean, −14.3 LUFS, no frozen/black runs, hook 1.02x, ending 0.86x.
+
+## Episode 23 (roller-coaster)
+- New set file `engine/coaster.js` (prefix `cs`, loaded only by episodes/roller-coaster): `csBuildTrack` (line / turn / loop
+  turtle path, tangent-continuous, `at(s)`, `curv(s)`, `findTag`), `csSimCar` (gravity, drag, chain, boosters, brakes, exact
+  stop, launch), `csSeat` (rider placement), cars with lap bar (open / closed / popped), parallax park (ferris wheels, drop
+  towers, tents, balloons, bunting), station, cutaway control booth with see-through window, desk with lever / dial / red
+  button, trapdoor and chute, safety signal, launcher, brake fins, exit deck, cutaway tunnel mountain, cotton candy stand,
+  pile, fluff puffs and fluff coat.
+- No engine core changes. Checked: QA 0 critical / 0 major; report decode clean, −14.2 LUFS, hook 3.05x, ending 0.62x.
