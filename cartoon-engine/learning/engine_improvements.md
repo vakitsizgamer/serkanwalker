@@ -103,3 +103,14 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
   dome, candy-cane hook and line, Christmas cracker that snaps in two, paper crown, coal lump, bauble, fireplace flare,
   soot puffs and confetti. Works with `engine/xmas.js`; the fireplace can move by setting `XM.fire` before drawing.
 - No engine core changes. Checked: QA 0 critical / 0 major; report: decode clean, −14.1 LUFS, hook 1.50x, ending 0.62x.
+
+## Episode 22 (bowling-strike) — opt-in, one-off
+- `engine/deep.js` (new, loaded ONLY by episodes/bowling-strike): pinhole camera `{x, y, cz}` with `DEEP.F = 1000`,
+  horizon lens-shifted to `DEEP.HY`; `dTo(c, z, t)` sets a depth card's transform, `dQuad/dLine/dFloor` draw 3D polygons,
+  `dPush/dFlush` depth-sort, `dFrame(x, z, S)` frames a depth plane at a given scale, `dCam2D` gives qa.js a 2D camera.
+  The user asked for full 2.5D "tek seferlik": it is NOT a default and the template does not load it.
+- `engine/bowling.js` (prefix `bw`): neon alley (back wall, pinsetter masks, ceiling tubes, side walls, 3 lanes with
+  gutters/arrows), pins, balls, ball-return hood + rack (hood lane-side), hand dryer, sweep bar, toy ramp, bumpers, monitor.
+- qa.js `camera-jump` measures the z = 0 plane and gives meaningless numbers for dolly moves; for deep.js episodes ignore it
+  and check a 3D per-frame metric instead (done: peaks ~99 at the chase dolly only).
+- Checked: QA 0 critical / 0 major; report decode clean, −14.3 LUFS, no frozen/black runs, hook 1.02x, ending 0.86x.

@@ -509,6 +509,48 @@
     "explicit hand arrays for acting written after all moves; cookie grip [0, 20], milk grip [0, -18]; patched 31-36 s"
    ],
    "user_feedback": null
+  },
+  {
+   "n": 22,
+   "slug": "bowling-strike",
+   "title": "Grim vs the Bowling Strike",
+   "date": "2026-12-18",
+   "style": "FULL 2.5D one-off (user request: 'Full 2.5D kullanarak yeni video yap tek seferlik'). New opt-in engine/deep.js (pinhole camera, flat depth cards) + engine/bowling.js; characters stay the 2D rig on depth cards. NOT a new default.",
+   "qa": {
+    "critical": 0,
+    "major": 0,
+    "minor": 30
+   },
+   "report": {
+    "duration_s": 40.93,
+    "size_mb": 49.2,
+    "lufs": -14.3,
+    "decode": "clean",
+    "hook": 1.02,
+    "ending": 0.86,
+    "weakest": [
+     "11-14 s 0.21x (Pip waiting for the ball return)",
+     "23-25 s 0.27x (Grim curled in the rack)"
+    ]
+   },
+   "problems": [
+    "bwHood scaled from behind the camera -> all-black frame",
+    "hood box in front of the rack hid Pip and Grim in rack shots",
+    "overhead monitor filled the frame when the dolly passed under it",
+    "toy ramp and Pip's stopped ball stayed on the lane for the rest of the episode",
+    "carried Grim drawn behind Pip",
+    "qa camera-jump measures the z=0 plane: meaningless for dolly moves",
+    "QA ignore line swallowed by an inline // comment"
+   ],
+   "fixes": [
+    "early return when the hood is behind the lens",
+    "hood moved lane-side of the rack (real geometry), pushed at its back z",
+    "monitor skipped when < 750 from the camera",
+    "ramp pulled back off camera, ball knocked into the next lane, bumpers lowered",
+    "Grim carried over Pip's head, swung down for the throw",
+    "camera-jump ignored in QA; checked with a 3D per-frame metric (peaks <= ~99, at the chase dolly)"
+   ],
+   "user_feedback": null
   }
  ]
 }

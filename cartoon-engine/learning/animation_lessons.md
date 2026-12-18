@@ -166,3 +166,14 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - A held small prop needs a grip offset (cookie `grip: [0, 20]`) or the hand circle covers its centre.
 - Calmest stretch: Pip eating and sipping (32–36 s, 0.27–0.41x). Next time keep the reward beat under 2 s or put a
   gag in it. Ending energy 0.62x: the coal falling on Grim in the last second works.
+
+## Episode 22 (bowling-strike, full 2.5D one-off)
+- A long straight set seen down its axis (bowling lane) is what 2.5D is good at: the ball rolling away from / toward the
+  camera and the dolly chase read instantly. Characters stay flat cards; keep them facing the camera (3/4 read is fine).
+- In depth, anything between the lens and the action hides it: check every shot for boxes nearer than the characters
+  (the ball-return hood first sat in front of the rack and covered both characters). Put tall set pieces behind the action.
+- Overhead or near-camera objects must be culled when the dolly passes them (the monitor filled the frame).
+- Props that end a beat on the playing area (ramp, a stopped ball) must leave it, or every later shot carries them.
+- A carried character should sit where both faces read (over the carrier's head), not behind the carrier.
+- Pacing: the calmest windows were waiting beats (Pip waiting for the ball return 11–14 s, 0.21x; Grim curled in the
+  rack 23–25 s, 0.27x). Next time cut waiting beats under 1.5 s or give them a gag.
