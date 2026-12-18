@@ -2,7 +2,7 @@ import asyncio,sys
 from playwright.async_api import async_playwright
 async def main():
     async with async_playwright() as p:
-        br=await p.chromium.launch();pg=await br.new_page(viewport={'width':1920,'height':1080})
+        br=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium');pg=await br.new_page(viewport={'width':1920,'height':1080})
         errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:300]))
         await pg.goto('file:///home/claude/lv/index.html')
         print('load errs',errs[:3])
