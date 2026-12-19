@@ -190,3 +190,8 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
   patterned paving) and frame riders a little lower.
 - Calmest windows: Pip dizzy on the deck (0.51x) and the fuming/laughing close-ups (0.47x). Ending fixed with a final
   jump + steam blast (0.44x → 0.62x).
+
+## Episode 24 (balloon-pop, made on a low usage budget)
+- Reusing a finished set file (coaster.js park planes) made a new episode cheap. Hook 2.97x (balloon + dart pop in 1.7 s).
+- Weak: 23–26 s (0.18x, Grim stuck flat on the board while the star drifts down) and the ending (0.30x). 33.4 s is
+  under the 35 s target and loudness came out at −15.1 LUFS. Not fixed, because the user's usage limit was nearly spent.
