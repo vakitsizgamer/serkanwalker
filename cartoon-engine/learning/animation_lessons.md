@@ -195,3 +195,5 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - Reusing a finished set file (coaster.js park planes) made a new episode cheap. Hook 2.97x (balloon + dart pop in 1.7 s).
 - Weak: 23–26 s (0.18x, Grim stuck flat on the board while the star drifts down) and the ending (0.30x). 33.4 s is
   under the 35 s target and loudness came out at −15.1 LUFS. Not fixed, because the user's usage limit was nearly spent.
+
+- Ep 25 Ice Cream (36 s, hook 0.99x, ending 0.77x, QA 0/0): a sneeze in the last second that sends a prop into the winner's mouth gave a strong ending. The weakest window was 8–12 s (0.40x): the parasol beam-block is a static standoff; next time make the blocker move (Pip dodges/spins the parasol) or cut it shorter.
