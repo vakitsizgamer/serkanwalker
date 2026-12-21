@@ -1,0 +1,111 @@
+{
+ "hatalar": [],
+ "uyarılar": [],
+ "sorunlar": [
+  {
+   "tür": "çakışma",
+   "kim": "D+N",
+   "başla": 0.25,
+   "bitir": 0.25,
+   "not": "13%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "D+N",
+   "başla": 1.0,
+   "bitir": 2.25,
+   "not": "36%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "D+N",
+   "başla": 3.25,
+   "bitir": 3.25,
+   "not": "12%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "D+N",
+   "başla": 14.75,
+   "bitir": 17.25,
+   "not": "14%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "D+N",
+   "başla": 18.0,
+   "bitir": 18.25,
+   "not": "13%"
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 0.75,
+   "bitir": 2.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 8.0,
+   "bitir": 8.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 20.0,
+   "bitir": 21.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 1.0,
+   "bitir": 1.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 8.5,
+   "bitir": 8.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 17.5,
+   "bitir": 18.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 20.0,
+   "bitir": 21.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 21.75,
+   "bitir": 21.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "D",
+   "başla": 17.5,
+   "bitir": 17.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "D",
+   "başla": 18.25,
+   "bitir": 18.25,
+   "not": ""
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 import sys,json,os
 SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'src');sys.path.insert(0,SRC)
-PROJ=os.path.abspath(sys.argv[1]);SCN=sys.argv[2:]
+PROJ=os.path.abspath(sys.argv[1]);SCN=[a for a in sys.argv[2:] if a[0]!='+'];POST=[a[1:] for a in sys.argv[2:] if a[0]=='+']  # +dosya: dir.js'den sonra
 
 from dog import defs as ddefs,rig as drig
 def R(f):
@@ -70,6 +70,7 @@ const DATA={open(os.path.join(PROJ,'data.json')).read()};
 {R('visemes.js')}
 {''.join(R(x)+chr(10) for x in SCN)}
 {R('dir.js')}
+{''.join(R(x)+chr(10) for x in POST)}
 setupPofiTurn();setupPitirTurn();setupDog();setupCat();render(0);
 </script></body></html>"""
 open(os.path.join(PROJ,'index.html'),'w').write(body)
