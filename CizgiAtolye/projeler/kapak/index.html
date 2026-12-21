@@ -535,17 +535,20 @@ amp=function(w,t){const s=visShape(w,t);if(s===undefined)return _ampOrig(w,t);if
 function applyVisPofi(t){const s=visShape('P',t);if(!s)return;$('PmoE').setAttribute('rx',s.rx);$('PmoE').setAttribute('ry',Math.max(4,s.ry));$('PmoE').setAttribute('cy',500+s.ry*.25);$('PmoT').setAttribute('rx',s.rx*.55);$('PmoT').setAttribute('ry',Math.max(3,s.ry*.35));$('PmoT').style.display=s.ry>14||s.tongue?'':'none'}
 function applyVisPitir(t){const s=visShape('T',t);if(!s)return;const cy=540+s.ry*.2;$('TmE').setAttribute('rx',s.rx*.9);$('TmE').setAttribute('ry',Math.max(4,s.ry*.85));$('TmE').setAttribute('cy',cy);$('TmClipE').setAttribute('rx',s.rx*.9-4);$('TmClipE').setAttribute('ry',Math.max(2,s.ry*.85-4));$('TmClipE').setAttribute('cy',cy)}
 
-const MODE='profil',CX=965,CZ=1.42,SUN=[965,1330];
-const CAST={P:{rig:'pofi',amp:'P',x:856},T:{rig:'pitir',amp:'T',x:1110}};
+const MODE='profil',CX=965,CZ=1.95,SUN=[965,1330];
+const CAST={P:{rig:'pofi',amp:'P',x:965}};
+/* beyaz çıkartma konturu + yumuşak gölge */
+window.finish=()=>{const st=document.getElementById('stage');st.insertAdjacentHTML('afterbegin',`<defs><filter id="stk" filterUnits="userSpaceOnUse" x="0" y="800" width="1080" height="1120"><feMorphology in="SourceAlpha" operator="dilate" radius="11" result="d"/><feGaussianBlur in="d" stdDeviation="2" result="e"/><feComponentTransfer in="e" result="d2"><feFuncA type="linear" slope="6" intercept="-2.5"/></feComponentTransfer><feFlood flood-color="#FFFFFF"/><feComposite in2="d2" operator="in" result="w"/><feDropShadow in="w" dx="0" dy="12" stdDeviation="12" flood-color="#7A2E00" flood-opacity=".5" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`);
+ document.getElementById('stageChars').setAttribute('filter','url(#stk)')};
 
 /* Ağızlar karakterlerin KENDİ gülümsemesi (videolardaki gibi); üstüne ağız çizme. */
 const EYEH={pofi:206,pitir:147,bidik:157,dog:60,dino:125,cat:45};
 const TL={};for(const k in CAST){CAST[k].noShadow=true;const r=CAST[k].rig;TL[k]=[{t:-1,emo:'happy',look:[CAST[k].x,EYEH[r]],H:MODE==='kapak'&&k==='P'?'wave':'rest'}]}
 const SHOTS=[{t:0,shot:'wide',x:CX,z:CZ,tr:'cut'}];
-function room(t){const [cx,cy]=SUN,R=MODE==='kapak'?1900:560;
- let h=`<defs><radialGradient id="kBg" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${R}"><stop offset="0" stop-color="#FFE27A"/><stop offset=".45" stop-color="#FFBE3B"/><stop offset="1" stop-color="#FF8F1F"/></radialGradient><radialGradient id="kSh"><stop offset="0" stop-color="#8A3A00" stop-opacity=".55"/><stop offset="1" stop-color="#8A3A00" stop-opacity="0"/></radialGradient></defs><rect x="-6000" y="-6000" width="14000" height="14000" fill="url(#kBg)"/>`;
- for(let i=0;i<20;i++){const a=(i-.25)/20*2*Math.PI,b=(i+.25)/20*2*Math.PI;h+=`<path d="M${cx} ${cy} L${cx+Math.cos(a)*8000} ${cy+Math.sin(a)*8000} L${cx+Math.cos(b)*8000} ${cy+Math.sin(b)*8000}Z" fill="#FFF" opacity=".13"/>`}
- for(const id in CAST){const w=DNA[CAST[id].rig].hw;h+=`<ellipse cx="${CAST[id].x}" cy="${GY+(w>140?-14:2)}" rx="${w*1.05}" ry="${w*.17}" fill="url(#kSh)"/>`}
+function room(t){const [cx,cy]=SUN,R=MODE==='kapak'?1900:260;
+ let h=`<defs><radialGradient id="kBg" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${R}"><stop offset="0" stop-color="${MODE==='kapak'?'#FFE27A':'#FFD84D'}"/><stop offset=".45" stop-color="#FFBE3B"/><stop offset="1" stop-color="${MODE==='kapak'?'#FF8F1F':'#FF7A12'}"/></radialGradient><radialGradient id="kSh"><stop offset="0" stop-color="#8A3A00" stop-opacity=".55"/><stop offset="1" stop-color="#8A3A00" stop-opacity="0"/></radialGradient></defs><rect x="-6000" y="-6000" width="14000" height="14000" fill="url(#kBg)"/>`;
+ for(let i=0;i<20;i++){const a=(i-.25)/20*2*Math.PI,b=(i+.25)/20*2*Math.PI;h+=`<path d="M${cx} ${cy} L${cx+Math.cos(a)*8000} ${cy+Math.sin(a)*8000} L${cx+Math.cos(b)*8000} ${cy+Math.sin(b)*8000}Z" fill="#FFF" opacity="${MODE==='kapak'?.13:.2}"/>`}
+ if(MODE==='kapak')for(const id in CAST){const w=DNA[CAST[id].rig].hw;h+=`<ellipse cx="${CAST[id].x}" cy="${GY+(w>140?-14:2)}" rx="${w*1.05}" ry="${w*.17}" fill="url(#kSh)"/>`}
  return h}
 const FF=`<style>@font-face{font-family:Fr;src:url('file:///home/user/serkanwalker/cartoon-engine/branding/fonts/Fredoka-Bold.woff2')} .fr{font-family:Fr!important}</style>`;
 const LINES=[['Çizgi',1434],['Atölye',1491]];
