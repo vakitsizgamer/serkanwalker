@@ -60,7 +60,7 @@ function tkv(id,f,t,def){let cur=null,prev=null;for(const e of tkeys(id,f)){if(e
 function moveAxis(id,f,t,base){let v=base,pv=base,t0=-1e9,dur=0,mv='walk';for(const e of tkeys(id,f)){if(e.t<=t){pv=v;v=e[f];t0=e.t;dur=e.dur||.5;mv=e.move||(f==='y'?'slide':'walk')}else break}
  const u=clamp((t-t0)/Math.max(dur,1e-3));if(u>=1)return {v,dy:0,u:1,dir:0};
  let dy=0;if(mv==='hop')dy=sn_(u*PI)*(e_hop(id));if(mv==='walk'){const n=Math.max(1,Math.round(Math.abs(v-pv)/70));dy=Math.abs(sn_(u*PI*n))*12}
- return {v:lerp(pv,v,mv==='fall'?u*u:(mv==='rise'?easeOut(u):easeIO(u))),dy,u,dir:Math.sign(v-pv),mv}}
+ return {v:lerp(pv,v,mv==='lin'?u:mv==='fall'?u*u:(mv==='rise'?easeOut(u):easeIO(u))),dy,u,dir:Math.sign(v-pv),mv}}
 const e_hop=id=>CAST[id].hopH||140;
 function track(id,t){const c=CAST[id];const mx=moveAxis(id,'x',t,c.x),my=moveAxis(id,'y',t,c.y||0);return {x:mx.v,y:my.v+mx.dy+my.dy,mvx:mx,mvy:my}}
 /* ---------- kamera yönetmeni ---------- */

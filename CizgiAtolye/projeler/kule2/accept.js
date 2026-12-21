@@ -1,0 +1,8 @@
+(()=>{initShots();FZ.run();const R=[];const h=USTA.holds[1];let md=0,me=0,n=0,g={P:0,T:0},gt={P:0,T:0},eyes=new Set(),pip=0;
+for(let t=0;t<D;t+=1/30){render(t);const c=cam(t);
+ if(t>=h.grab+.02&&t<h.rel){const a=FZ.at('A',t);['L','R'].forEach((s,i)=>{const e=$('Phand'+s);const w=[(+e.getAttribute('cx')-540)/c.z+c.x,(c.gs-e.getAttribute('cy'))/c.z];const p=gripPt(h,t,i);md=Math.max(md,Math.hypot(w[0]-p[0],w[1]-p[1]))});n++}
+ const e=eventAt(t);if(e&&t>.6)for(const id of ['P','T']){const o=POS(t),q=scr(...FZ.at(e.o,t).slice(0,2),t),G=gazeAt(id,t,o),ey=[o[id].x,o[id].y-DNA[CAST[id].rig].eye*o[id].s],A=p=>Math.atan2(p[1]-ey[1],p[0]-ey[0])*180/Math.PI;let d=Math.abs(A(G)-A(q));d=Math.min(d,360-d);if(d>g[id]){g[id]=d;gt[id]=t}}
+ const u=(t)=>0}
+const A=FZ.at('A',8.6),B=FZ.at('B',8.6),E=FZ.at('E',13);let mv=0;for(let t=8.6;t<11.8;t+=.1){const q=FZ.at('A',t);mv=Math.max(mv,Math.hypot(q[0]-A[0],q[1]-A[1]))}
+let pen=0;for(let t=0;t<D;t+=1/60){const a=FZ.at('A',t),b=FZ.at('B',t);const ox=CS-Math.abs(a[0]-b[0]),oy=CS-Math.abs(a[1]-b[1]);if(ox>0&&oy>0)pen=Math.max(pen,Math.min(ox,oy))}
+return ['tutarken el-temas noktasi en buyuk sapma (birim): '+md.toFixed(2)+' / '+n+' kare','birakinca kup-kup dusey aralik: '+(A[1]-B[1]-CS).toFixed(2),'biraktiktan sonra 3 sn kayma: '+mv.toFixed(2),'3. kup aralik: '+(E[1]-A[1]-CS).toFixed(2),'ic ice gecme: '+pen.toFixed(2),'bakis en buyuk sapma P '+g.P.toFixed(0)+'@'+gt.P.toFixed(2)+' T '+g.T.toFixed(0)+'@'+gt.T.toFixed(2),'goz sayisi P '+$('PeyesOpen').querySelectorAll('[id^=PeyeL],[id^=PeyeR]').length+' T '+$('TeyeO').querySelectorAll('#TeyeS').length].concat(ustaQA().slice(0,6).map(x=>x.join(' ')),[JSON.stringify(FZ.ev)])})()
