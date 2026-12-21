@@ -60,6 +60,6 @@ const SCENE={room:t=>OY.room(t,cam(t).x),front:t=>OY.front(t,cam(t).x),noCap:()=
  props:(t)=>{FZ.at('k1',t);const ks=['k1','k2','k3','k4'];const held=USTA.holds.find(h=>t>=h.grab&&t<h.rel);const ord=ks.filter(k=>!held||held.o!==k).concat(held?[held.o]:[]);
   return `<g transform="${LTf(t)}">${ks.map(k=>cubeShadow(k,t)).join('')}${paw(t)}${ord.map(k=>cubeSVG(k,t)).join('')}${balloon(t)}</g>`+frontHands(t)},
  fx:t=>`<g transform="${LTf(t)}">${dust(t)}${clap(t)}${popFX(t)}</g>`,
- shakes:[[.78,5],[tHi,9],[tPop,7],[15.44,6],[17.42,11],[17.66,8],[21.58,6]],
+ shakes:[[1.29,6],[tHi,9],[tPop,7],[15.44,6],[17.42,11],[17.66,8],[21.58,6]],
  overlay:t=>{if(t<22.9)return '';const k=back(clamp((t-22.9)/.35)),k2=back(clamp((t-23.6)/.35));return `<g transform="translate(540 415) scale(${k})">${lampPill(0,0,760,'Sence suçlu kim?',76,'#FFD23F','#1B1B1F')}</g>`+(t>23.6?`<g transform="translate(540 560) scale(${k2})">${lampPill(0,0,420,'Abone ol!',52,'#E8434C','#FFFFFF')}</g>`:'')},
  qaAllow:()=>false};

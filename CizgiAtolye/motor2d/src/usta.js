@@ -61,5 +61,5 @@ window.ustaQA=function(){const r=[];if(!FZ.ready)FZ.run();const ks=Object.keys(F
   for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const a=FZ.at(ks[i],t),b=FZ.at(ks[j],t);const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<USTA.size*.93)r.push([+t.toFixed(2),ks[i]+ks[j],'ic ice',Math.round(d)])}
   for(const k of ks)if(FZ.at(k,t)[1]<USTA.size*.44)r.push([+t.toFixed(2),k,'zemine girdi'])}
  return r};
-/* açılışta (ilk 0,5 sn) göz kırpma yok: ilk kare kancadır */
-const _blinkAt=blinkAt;blinkAt=function(id,t,e){return t<.5?false:_blinkAt(id,t,e)};
+/* açılışta (ilk 1,2 sn) göz kırpma yok: ilk kare kancadır */
+const _blinkAt=blinkAt;blinkAt=function(id,t,e){return t<1.2?false:_blinkAt(id,t,e)};
