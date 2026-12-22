@@ -66,7 +66,7 @@ def kur():
     W=bpy.context.scene.world or bpy.data.worlds.new('w');bpy.context.scene.world=W;W.use_nodes=True;N=W.node_tree.nodes;L=W.node_tree.links;bg=N['Background'];tc=N.new('ShaderNodeTexCoord');sp=N.new('ShaderNodeSeparateXYZ');cr=N.new('ShaderNodeValToRGB');L.new(tc.outputs['Generated'],sp.inputs[0]);L.new(sp.outputs[2],cr.inputs[0]);L.new(cr.outputs[0],bg.inputs[0])
     e=cr.color_ramp.elements;e[0].position=0;e[0].color=lin('#FFE9C4');e[1].position=.55;e[1].color=lin('#4FB2F0');k=e.new(.16);k.color=lin('#A9E1FA');bg.inputs[1].default_value=.75
     su=bpy.data.lights.new('gunes','SUN');su.energy=4.2;su.color=(1,.88,.7);su.angle=.012;so=bpy.data.objects.new('gunes',su);bpy.context.scene.collection.objects.link(so);so.rotation_euler=Vector((.80,.62,-.62)).to_track_quat('-Z','Y').to_euler()
-    yol=tex('parke','#E3C7A0','#D3AF86','#A98A68',.62,.42,.035,.85);o=ob('yol',bpy.data.meshes.new('yol'),yol);setmesh(o,[(-40,-22,0),(70,-22,0),(70,D-1.5,0),(-40,D-1.5,0)],[(0,1,2,3)],False)
+    yol=tex('parke','#E3C7A0','#D3AF86','#A98A68',.62,.42,.035,.85);o=ob('yol',bpy.data.meshes.new('yol'),yol);setmesh(o,[(-40,-40,0),(70,-40,0),(70,D-1.5,0),(-40,D-1.5,0)],[(0,1,2,3)],False)
     kal=tex('kaldirim','#F1E6D4','#E4D5C0','#B9A98F',.9,.9,.03,.85);box('kaldirim',kal,(15,D+.2,.06),(110,3.4,.14),.04);box('bordur',mat('bordur','#D9CDBB',.9),(15,D-1.52,.07),(110,.16,.2),.05)
     x=-14;C=[(4.6,8.6,'#FFC36B','#E0583F','#2F8F8A','#E8505B'),(3.8,7.2,'#8FD3C7','#C8503C','#FF8A5C',None),(4.8,9.2,'#FF9C8A','#8A4FA0','#3E6FA8','#3FA7D6'),(4.0,7.6,'#FFE08A','#D9603A','#4FA35A',None),(4.6,8.8,'#A9C7F2','#E0583F','#F2B632','#F2B632')]
     i=0
@@ -74,15 +74,25 @@ def kur():
         w,h,c,r,sh,aw=C[i%5]
         if i==5:# dev gölge için geniş boş duvar
             ev(x+5,10,10.5,'#FFE9CF','#D9603A','#4FA35A',blank=True);x+=10.1;i+=1;continue
+        if i==9:ev(x+5,10,11,'#FFDDBE','#8A4FA0','#4FA35A',blank=True);x+=10.1;i+=1;continue
         ev(x+w/2,w,h,c,r,sh,aw);x+=w+.05;i+=1
     for k,(a,b) in enumerate([(-10,3.7),(-3.6,3.9),(1.2,3.8),(20.5,3.8),(27.5,3.8)]):agac(a,b,.95+.1*(k%2))
     for a in(-6.8,-.9,7.0,18.5,25):lamba(a,D-1.2)
-    for a in(-8,-1.5,20,28):flama((a,D-.1,6.6),(a+6,D-.1,6.4))
+    for a in(-8,-1.5,18.4,24.6):flama((a,D-.1,6.6),(a+6,D-.1,6.4))
     bn=mat('bank','#C9743C',.6,.2)
     for bx in(3.6,23.6):
         for q in range(3):box('bk',bn,(bx,D-1.05+q*.17,.55),(1.7,.14,.07),.02);box('bk2',bn,(bx,D-.55,.8+q*.19),(1.7,.07,.15),.02)
         for g in(-.7,.7):box('by',mat('demir','#2F4A5A'),(bx+g,D-.85,.3),(.08,.5,.5),.02)
+    # karşı sıra (ters açı planları için): 180° dönük, gölge düşürmez
+    onceki=set(bpy.data.objects);X=[0,4.7,8.6,13.5,17.6,22.3,26.2,31.1,35.2,39.9,43.8]
+    for j in range(10):
+        w,h,c,r_,sh,aw=C[(j+2)%5];w=X[j+1]-X[j]-.05;ev((X[j]+X[j+1])/2,w,h,c,r_,sh,aw)
+    for a in(3,11,19.5,27.5,34,41):agac(a,3.6,.95)
+    for a in(7,15.5,23.5,31,38):lamba(a,3.9)
+    from mathutils import Matrix
+    R_=Matrix.Translation((56,-11.5,0))@Matrix.Rotation(math.pi,4,'Z');bpy.context.view_layer.update();KARSI=[]
+    for o in set(bpy.data.objects)-onceki:o.matrix_world=R_@o.matrix_world;o.visible_shadow=False;KARSI.append(o)
     # sokağın sonu: saat kulesi + tepeler
     kx=52;box('kule',mat('kule','#FFD9A0',.85,0,0,0,0,.3),(kx,-1,7),(4,4,14),.1);prism('kc',tex('kiremit#8A4FA0','#8A4FA0','#8A4FA0','#5A2A2A',.42,.34,.03),[(-2.5,14),(2.5,14),(0,18.5)],-2.5,2.5,(kx,-1,0),.05)
     for k,(a,b,r,c) in enumerate([(60,14,16,'#8CCB6B'),(75,-8,20,'#74BE7A'),(66,-26,17,'#9BD675'),(20,40,26,'#8CCB6B'),(-10,42,24,'#74BE7A'),(48,40,24,'#9BD675')]):sph('tepe',mat('tepe'+c,c,.95,0,0,0,0,.5,.6),None,(r,r,r*.55),(a,b,-2),48,24)
-    return dict(sun=so,bulut=[bulut(18,26,17,2.2),bulut(34,20,15,1.8),bulut(3,28,19,2),bulut(50,4,20,2.4),bulut(-9,26,16,1.7)])
+    return dict(sun=so,karsi=KARSI,bulut=[bulut(18,26,17,2.2),bulut(34,20,15,1.8),bulut(3,28,19,2),bulut(50,4,20,2.4),bulut(-9,26,16,1.7)])

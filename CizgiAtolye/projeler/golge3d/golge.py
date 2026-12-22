@@ -44,13 +44,33 @@ class Golge:
             q=(round(p[0],5),round(p[1],5),k)
             if q not in ix:ix[q]=len(V);V.append(f(p[0],p[1]));K_.append(k)
             return ix[q]
-        for T in constrained_delaunay_triangles(ic).geoms:F.append([v(p,1.) for p in list(T.exterior.coords)[:3]])
-        ib=ic.boundary.buffer(1e-6)
-        for T in constrained_delaunay_triangles(dis.difference(ic)).geoms:F.append([v(p,1. if ib.contains(Point(p)) else 0.) for p in list(T.exterior.coords)[:3]])
+        ib=ic.boundary.buffer(1e-4);halka=dis.difference(ic);bol=f if isinstance(f,list) else [(None,f)]
+        poly=lambda h:[q for q in getattr(h,'geoms',[h]) if q.geom_type=='Polygon' and q.area>1e-7]
+        for kes,ff in bol:
+            ix.clear();g1=ic if kes is None else ic.intersection(kes);g2=halka if kes is None else halka.intersection(kes);f=ff
+            for q in poly(g1):
+                for T in constrained_delaunay_triangles(q).geoms:F.append([v(p,1.) for p in list(T.exterior.coords)[:3]])
+            for q in poly(g2):
+                for T in constrained_delaunay_triangles(q).geoms:F.append([v(p,1. if ib.contains(Point(p)) else max(0.,1-ic.distance(Point(p))/s.k)) for p in list(T.exterior.coords)[:3]])
         setmesh(s.o,V,F,False);me=s.o.data;a=me.attributes.get('k') or me.attributes.new('k','FLOAT','POINT');a.data.foreach_set('value',K_);s.o.hide_render=False
     def yok(s):s.o.hide_render=True
-def zemin(x,y,olc=1,boy=GU,yon=GY,z=.014):
-    def f(u,v):
-        X=x+yon[1]*u*olc+yon[0]*v*boy*olc;Y=y-yon[0]*u*olc+yon[1]*v*boy*olc;return (X,Y,.146 if Y>3.62 else z)
-    return f
-def duvar(x,z,olc=1,y=5.15,eg=0):return lambda u,v:(x+u*olc+eg*v*olc,y,z+v*olc)
+def zemin(x,y,olc=1,boy=GU,yon=GY,z=.014,YK=3.6,YD=5.02):
+    """yere düşen gölge; kaldırıma çıkar, duvara gelince yukarı kıvrılır"""
+    a,b=-yon[0]*olc,yon[1]*boy*olc;X=lambda u,v:x+yon[1]*u*olc+yon[0]*v*boy*olc;Yf=lambda u,v:y+a*u+b*v
+    def yari(y0,y1):# y0<Y<y1 şeridi (u,v)
+        W=9;return Polygon([(-W,(y0-y+a*W)/b),(W,(y0-y-a*W)/b),(W,(y1-y-a*W)/b),(-W,(y1-y+a*W)/b)])
+    return [(yari(-60,YK),lambda u,v:(X(u,v),Yf(u,v),z)),(yari(YK,YD),lambda u,v:(X(u,v),Yf(u,v),.15)),(yari(YD,60),lambda u,v:(X(u,v)-(Yf(u,v)-YD)*yon[0]/yon[1],YD,.15+(Yf(u,v)-YD)/(yon[1]*GU)))]
+def duvar(x,z,olc=1,y=4.93,eg=0):return lambda u,v:(x+u*olc+eg*v*olc,y,z+v*olc)
+
+def ucuncu(kol_=0,goz=0):
+    """üçüncü gölge: kim olduğu belli değil. kol_ 0..1 kollar kalkar, goz 0..1 gözler açılır"""
+    S=[el(0,1.5,.95,1.6),el(0,2.75,.8,.75)]
+    for g in(-1,1):S+=[yay([(g*.42,3.3),(g*.62,3.75),(g*.5,4.15+.05*g)],.14)]
+    for g in(-1,1):
+        h=(g*(1.35+.5*kol_),.9+2.7*kol_);S+=kol((g*.75,2.0),h,(g*(1.35+.35*kol_),1.5+.3*kol_),.15,.24)
+        for k in(-1,0,1):
+            a=(-math.pi/2)*(1-kol_)+(math.pi/2)*kol_+k*.55-g*.1;S.append(Polygon([(h[0]-.13*math.sin(a),h[1]+.13*math.cos(a)),(h[0]+.13*math.sin(a),h[1]-.13*math.cos(a)),(h[0]+.72*math.cos(a),h[1]+.72*math.sin(a))]).buffer(.02))
+    g=unary_union(S)
+    if goz>.03:
+        for q in(-1,1):g=g.difference(affinity.rotate(el(q*.32,2.85,.2,.16*goz),q*18))
+    return g
