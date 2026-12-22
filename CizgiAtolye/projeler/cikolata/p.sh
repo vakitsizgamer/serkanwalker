@@ -1,0 +1,1 @@
+(python3 render.py shot s1.jpg 0 .5 .95 1.5 1.9 2.6 4.5 7 10 12.5 14.8 17.4 2>&1 | tail -1 | cut -c1-500) & (python3 render.py shot s2.jpg 19.2 20.4 21.8 23.8 25 27 29.8 31.2 32.5 34.6 36.4 37.8 2>&1 | tail -1| cut -c1-500) & (python3 render.py shot s3.jpg 39.6 40.1 40.6 41.8 43.8 46.5 48.1 48.8 49.2 49.5 50.4 51.5 2>&1 | tail -1| cut -c1-500) & wait

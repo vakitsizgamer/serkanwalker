@@ -1,0 +1,360 @@
+{
+ "hatalar": [],
+ "uyarılar": [
+  "YERLEŞİM: T ile PA çok yakın (5 birim çakışma)",
+  "KADRAJ: çekim 0 temiz çözülemedi {\"x\":929.8,\"z\":1.4163277164439292,\"sc\":6019.12,\"off\":[]}",
+  "KADRAJ: çekim 0 temiz çözülemedi {\"x\":348,\"z\":1.5675,\"sc\":3636.64,\"off\":[\"PH\"]}",
+  "KADRAJ: çekim 1.98 temiz çözülemedi {\"x\":377.79999999999995,\"z\":1.4599070307960502,\"sc\":6018.8,\"off\":[]}",
+  "KADRAJ: çekim 1.98 temiz çözülemedi {\"x\":348,\"z\":1.5959999999999999,\"sc\":3634.24,\"off\":[\"PH\"]}",
+  "KADRAJ: çekim 3.62 temiz çözülemedi {\"x\":931.3,\"z\":1.4048084987419631,\"sc\":6015.2,\"off\":[]}",
+  "KADRAJ: çekim 3.62 temiz çözülemedi {\"x\":360,\"z\":1.6529999999999998,\"sc\":3628.72,\"off\":[\"PH\"]}",
+  "KADRAJ: çekim 6.12 temiz çözülemedi {\"x\":413.9200000000001,\"z\":1.4111997303976638,\"sc\":6015.92,\"off\":[]}",
+  "KADRAJ: çekim 6.12 temiz çözülemedi {\"x\":372,\"z\":1.5959999999999999,\"sc\":3632.8,\"off\":[\"PH\"]}",
+  "KADRAJ: çekim 8.72 temiz çözülemedi {\"x\":931.3,\"z\":1.4048084987419631,\"sc\":6015.2,\"off\":[]}"
+ ],
+ "sorunlar": [
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 0.75,
+   "bitir": 0.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 1.25,
+   "bitir": 1.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 39.5,
+   "bitir": 40.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 44.75,
+   "bitir": 45.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 49.25,
+   "bitir": 49.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PA",
+   "başla": 2.25,
+   "bitir": 3.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PA",
+   "başla": 9.0,
+   "bitir": 13.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PA",
+   "başla": 14.25,
+   "bitir": 15.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PA",
+   "başla": 16.25,
+   "bitir": 18.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PA",
+   "başla": 20.0,
+   "bitir": 20.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PA",
+   "başla": 21.25,
+   "bitir": 26.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PA",
+   "başla": 28.75,
+   "bitir": 30.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PA",
+   "başla": 32.0,
+   "bitir": 33.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PA",
+   "başla": 43.0,
+   "bitir": 45.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PA",
+   "başla": 49.75,
+   "bitir": 49.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "C",
+   "başla": 2.25,
+   "bitir": 3.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "C",
+   "başla": 11.25,
+   "bitir": 13.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "C",
+   "başla": 16.25,
+   "bitir": 18.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "C",
+   "başla": 20.75,
+   "bitir": 24.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "C",
+   "başla": 31.75,
+   "bitir": 33.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "C",
+   "başla": 36.0,
+   "bitir": 39.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "C",
+   "başla": 45.5,
+   "bitir": 48.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "C",
+   "başla": 49.75,
+   "bitir": 51.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PH",
+   "başla": 9.0,
+   "bitir": 10.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PH",
+   "başla": 20.0,
+   "bitir": 20.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PH",
+   "başla": 23.25,
+   "bitir": 25.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PH",
+   "başla": 26.25,
+   "bitir": 28.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PH",
+   "başla": 28.75,
+   "bitir": 30.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PH",
+   "başla": 31.75,
+   "bitir": 32.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PH",
+   "başla": 34.0,
+   "bitir": 35.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PH",
+   "başla": 40.75,
+   "bitir": 42.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "PH",
+   "başla": 50.0,
+   "bitir": 51.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 14.0,
+   "bitir": 15.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 24.5,
+   "bitir": 26.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 31.0,
+   "bitir": 31.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 34.25,
+   "bitir": 35.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 40.75,
+   "bitir": 42.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 43.25,
+   "bitir": 45.25,
+   "not": ""
+  },
+  {
+   "tür": "çakışma",
+   "kim": "PA+T",
+   "başla": 14.75,
+   "bitir": 15.75,
+   "not": "12%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "PA+T",
+   "başla": 20.25,
+   "bitir": 20.25,
+   "not": "15%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "PA+T",
+   "başla": 23.5,
+   "bitir": 23.5,
+   "not": "12%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "PA+T",
+   "başla": 24.25,
+   "bitir": 25.75,
+   "not": "12%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "PA+T",
+   "başla": 50.0,
+   "bitir": 50.0,
+   "not": "13%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "PA+PH",
+   "başla": 26.25,
+   "bitir": 28.5,
+   "not": "15%"
+  },
+  {
+   "tür": "konuşan_kadraj_dışı",
+   "kim": "PH",
+   "başla": 30.75,
+   "bitir": 30.75,
+   "not": ""
+  },
+  {
+   "tür": "sıçrama",
+   "kim": "T",
+   "başla": 31.0,
+   "bitir": 31.0,
+   "not": "77px"
+  },
+  {
+   "tür": "kesik",
+   "kim": "PC",
+   "başla": 42.75,
+   "bitir": 48.25,
+   "not": ""
+  },
+  {
+   "tür": "altyazı_yüzde",
+   "kim": "PC",
+   "başla": 42.75,
+   "bitir": 48.25,
+   "not": ""
+  },
+  {
+   "tür": "sıçrama",
+   "kim": "C",
+   "başla": 49.25,
+   "bitir": 49.25,
+   "not": "61px"
+  }
+ ]
+}
