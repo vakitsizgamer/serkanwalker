@@ -662,6 +662,25 @@
      ]
     }
    }
+  },
+  {
+   "n": 27,
+   "slug": "red-button-1",
+   "style": "2D characters in a room box (space.js: wall plane f0 0.8, locked floor and ceiling planes); first part of a 3-part story",
+   "why": "user asked for a part system; chose the space station idea",
+   "qa": "strict: 0 critical / 0 major (first pass 5 major)",
+   "problems": [
+    "wall-plane items drawn at L instead of f0*L (window 300 px off the button)",
+    "mallet and dome landed on Grim after the cut to Pip",
+    "two hard cuts missed by smoothCam (ghosted frames)",
+    "empty ceiling when looking up"
+   ],
+   "fixes": [
+    "wx = winX * f0",
+    "falls moved 0.3-0.6 s earlier, Pip shot later",
+    "cut times nudged 3 ms",
+    "ceiling light strips and vents"
+   ]
   }
  ]
 }

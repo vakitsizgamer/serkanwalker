@@ -18,7 +18,7 @@ const CUES = []; const cue = (t, n, g = 1, p = 1) => CUES.push({ t: +t.toFixed(3
 const AT = (tr, t, f) => { const s = tr.t; tr.t = t; f(tr); tr.t = Math.max(s, tr.t); };
 const T_END = 39.4; window.T_TOTAL = T_END;
 const HIT = 0.5, CLAP = 2.75, DOWN = 3.1, SMASH = 6.65, SELF = 6.88, PULL = 9.6, POP = 10.9, HEAD = 11.55, JUMPB = 13.45, CLICK1 = 14.0, ZG = 16.9, STEAL = 19.9, TOSS = 21.6,
-  GRABM = 22.0, THROW = 22.55, WALL = 23.05, CEIL1 = 23.4, FLOOR1 = 23.85, CEIL2 = 24.3, GRABC = 25.2, JET = 26.2, ARR = 27.4, PRESS = 28.45, DROP = 28.9, SPLAT = 29.55, CATCH = 31.0, TAP1 = 32.5, TAP2 = 33.6, EYE = 35.0, HUG = 36.9, DARK = 38.55;
+  GRABM = 22.0, THROW = 22.55, WALL = 23.05, CEIL1 = 23.4, FLOOR1 = 23.85, CEIL2 = 24.3, GRABC = 25.2, JET = 26.2, ARR = 27.4, PRESS = 28.45, DROP = 28.9, SPLAT = 29.55, CATCH = 31.1, TAP1 = 32.5, TAP2 = 33.6, EYE = 35.0, HUG = 36.9, DARK = 38.55;
 const zpath = (tr, keys, extra = {}) => { const t1 = keys[keys.length - 1][0], ks = i => keys.map(k => [k[0], k[i], k[4] || 'sm']); const X_ = ks(1), Y_ = ks(2), R_ = ks(3);
   return tr.path(t1 - tr.t, t => ({ x: kf(t, X_), y: kf(t, Y_) , rot: kf(t, R_), air: true, noBreath: true, ...extra })); };
 // ------------------------------- Pip ---------------------------------------------------------------
@@ -97,7 +97,7 @@ AT(G, HEAD, g => g.cue('clang', 0.6, 1.6).expr('confused').look([1880, LANE - 20
 AT(G, CLICK1 + 0.45, g => g.expr('confused').look([BTN - 300, LANE - 500])); AT(G, 14.75, g => g.look([BTN + 300, LANE - 500])); AT(G, 15.7, g => g.expr('bored').look('pip').vo('hmph')); AT(G, ZG + 0.25, g => g.expr('confused').look([BTN, LANE + 100]));
 AT(G, ZG + 0.75, g => g.expr('shock').vo('whoa', { pitch: 1.1 })); AT(G, 18.2, g => g.expr('joy').vo('laugh', { n: 4 })); AT(G, 19.1, g => g.expr('evil').look('prop:donutG')); AT(G, STEAL + 0.15, g => g.expr('bite')); AT(G, STEAL + 0.95, g => g.expr('confused')); AT(G, TOSS - 0.15, g => g.expr('angry').look('pip').vo('grr', { d: 0.5 }));
 AT(G, GRABM + 0.05, g => g.expr('evil')); AT(G, THROW, g => g.vo('hmph')); AT(G, THROW + 0.12, g => g.expr('shock').vo('scream', { d: 1.6, pitch: 1.15 })); AT(G, 24.4, g => g.set({ dizzy: 1 })); AT(G, 26.6, g => g.set({ dizzy: undefined }).expr('confused').look('pip'));
-AT(G, ARR + 0.05, g => g.expr('scared').vo('uhoh', { pitch: 1.1 })); AT(G, PRESS + 0.05, g => g.expr('shock').look([GEND, LANE])); AT(G, DROP, g => g.expr('scared').vo('scream', { d: 0.6, pitch: 1.2 })); AT(G, SPLAT, g => g.expr('strain').vo('oof')); AT(G, 30.5, g => g.set({ dizzy: 1 }).expr('sad'));
+AT(G, ARR + 0.05, g => g.expr('scared').vo('uhoh', { pitch: 1.1 })); AT(G, PRESS + 0.05, g => g.expr('shock').look([GEND, LANE])); AT(G, DROP, g => g.expr('scared').vo('scream', { d: 0.6, pitch: 1.2 })); AT(G, SPLAT, g => g.expr('strain').vo('oof')); AT(G, 30.45, g => g.set({ dizzy: 1 }).expr('sad'));
 AT(G, 31.7, g => g.set({ dizzy: undefined }).expr('angry').look([GEND, LANE - 400])); AT(G, 32.2, g => g.look('pip').vo('grr', { d: 0.4 })); AT(G, TAP1 + 0.15, g => g.expr('confused').look([BTN, LANE - 150])); AT(G, 33.0, g => g.expr('scared').look('pip').vo('uhoh')); AT(G, TAP2 + 0.15, g => g.expr('shock').look([BTN, LANE - 150])); AT(G, 34.25, g => g.look(WINP).expr('scared')); AT(G, EYE + 0.3, g => g.expr('shock').vo('gasp')); AT(G, HUG + 0.7, g => g.impact(0.25).expr('scared').vo('scream', { d: 0.8 }));
 // ------------------------------- props: keys while floating, gravity after `fall` ----------------------------------
 const FL = {};   // id → { keys: [[t,x,y,rot,ease]], fall: { t, y, x, h, rx } }
@@ -113,7 +113,7 @@ Object.assign(FL, {
   pot: { i: 2, keys: [[ZG + 0.25, 820, LANE - 180, 0], [19, 1010, 1330, -0.6], [23, 1180, 1060, -1.6], [28, 1330, 935, -TAU + 0.4]], fall: { t: PRESS + 0.2, y: LANE - 40, x: 1050, rx: 1020, gy: LANE - 38, h: 30 } },
   can: { i: 3, keys: [[ZG + 0.3, 730, LANE - 186, 0], [19, 640, 1200, 0.7], [23, 650, 1330, 1.2], [GRABC, 690, 1290, 0.2]] },
   plunger: { i: 4, keys: [[HEAD, 1830, LANE - 26, 0], [ZG + 0.3, 1830, LANE - 26, 0], [19, 1850, 1240, 0.9], [23, 1960, 1100, 2], [28, 1880, 900, 3.4]], fall: { t: SPLAT + 0.75, y: LANE - 26, x: 1930, rx: 1950, gy: LANE - 26, h: 40, rr: Math.PI } },
-  book: { i: 5, keys: [[ZG + 0.2, 560, LANE - 22, 0], [19, 900, 1120, 1], [24, 1420, 1240, 2.2], [28, 1560, 900, 4]], fall: { t: SPLAT + 0.42, y: GHEAD - 14, x: GEND - 30, rx: 1600, gy: LANE - 14, h: 80 } },
+  book: { i: 5, keys: [[ZG + 0.2, 560, LANE - 22, 0], [19, 900, 1120, 1], [24, 1420, 1240, 2.2], [28, 1560, 900, 4]], fall: { t: SPLAT + 0.2, y: GHEAD - 14, x: GEND - 30, rx: 1600, gy: LANE - 14, h: 80 } },
 });
 const handsIn = (id, t, i) => handWorld(id, t, i);
 // gaze target for the floating donut: a plain approximate path (never the real one: it depends on the hands → recursion)
@@ -137,12 +137,12 @@ function mallet(t) {
   if (t < ZG + 0.3) { const a = arc(t, SELF + 0.12, SELF + 0.6, ml0[0], ml0[1], 1900, LANE - 46, 60); return [a.x, a.y, lerp(1.3, Math.PI / 2, a.k)]; }
   if (t < GRABM) return [kf(t, [[ZG + 0.3, 1900], [19, 1800], [GRABM, ml1[0]]]), kf(t, [[ZG + 0.3, LANE - 46], [19, 1330], [GRABM, ml1[1]]]), kf(t, [[ZG + 0.3, Math.PI / 2], [GRABM, TAU + 0.4]])];
   if (t < THROW) return handsIn('grim', t, t < THROW - 0.1 ? 1 : 0).concat(kf(t, [[GRABM, 0.4], [THROW - 0.2, 1.1], [THROW, -1.0, 'i2']]));
-  const hw = THROW + 0.34; if (t < SPLAT + 0.2) return [kf(t, [[THROW, ml2[0]], [hw, 440, 'lin'], [25, 900], [28.2, GEND + 215], [SPLAT + 0.1, GEND + 40]]), kf(t, [[THROW, ml2[1]], [hw, 1130, 'lin'], [25, 1000], [28.2, 905]]), kf(t, [[THROW, -1.0], [hw, -7, 'lin'], [28.2, -7 + 9.5, 'o2']])];
-  const t0 = SPLAT + 0.2, y1 = GHEAD - 60, d = Math.sqrt((y1 - 905) / 1500); if (t < t0 + d) return [GEND + 40, 905 + 1500 * (t - t0) ** 2, 2.5 + (Math.PI - 2.5) * seg(t, t0, t0 + d)]; const a = arc(t, t0 + d, t0 + d + 0.62, GEND + 40, y1, 2120, LANE - 46, 120); return [a.x, a.y, lerp(Math.PI, Math.PI * 2.5, a.k)]; }
-const MHIT = SPLAT + 0.2 + Math.sqrt((GHEAD - 60 - 905) / 1500);
+  const hw = THROW + 0.34; if (t < SPLAT - 0.1) return [kf(t, [[THROW, ml2[0]], [hw, 440, 'lin'], [25, 900], [28.2, GEND + 215], [SPLAT - 0.1, GEND + 40]]), kf(t, [[THROW, ml2[1]], [hw, 1130, 'lin'], [25, 1000], [28.2, 905]]), kf(t, [[THROW, -1.0], [hw, -7, 'lin'], [28.2, -7 + 9.5, 'o2']])];
+  const t0 = SPLAT - 0.1, y1 = GHEAD - 60, d = Math.sqrt((y1 - 905) / 1500); if (t < t0 + d) return [GEND + 40, 905 + 1500 * (t - t0) ** 2, 2.5 + (Math.PI - 2.5) * seg(t, t0, t0 + d)]; const a = arc(t, t0 + d, t0 + d + 0.62, GEND + 40, y1, 2120, LANE - 46, 120); return [a.x, a.y, lerp(Math.PI, Math.PI * 2.5, a.k)]; }
+const MHIT = SPLAT - 0.1 + Math.sqrt((GHEAD - 60 - 905) / 1500);
 // dome: lowers on an arm, on the button, flies to Grim's head, pops off, falls back on him, ends on the floor
 const onG = t => { const s = evalChar('grim', t), q = charToWorld(s, 0, -GR * 0.12); return [q[0], q[1], s.rot || 0]; };
-const DT = SPLAT + 1.0, dm1 = onG(HEAD), dm2 = onG(WALL), dm3 = [GEND, LANE - GR * 1.12], DHIT = DT + Math.sqrt((dm3[1] - 790) / 1500), OFF = 32.1;
+const DT = SPLAT + 0.15, dm1 = onG(HEAD), dm2 = onG(WALL), dm3 = [GEND, LANE - GR * 1.12], DHIT = DT + Math.sqrt((dm3[1] - 790) / 1500), OFF = 32.1;
 function dome(t) {
   if (t < DOWN) return [BTN, lerp(420, DOMEY, E.i2(seg(t, CLAP + 0.05, DOWN))), 0];
   if (t < POP) return [BTN, DOMEY, t > PULL ? 0.05 * Math.sin(t * 45) * seg(t, PULL, POP) : 0];
@@ -171,10 +171,10 @@ window.CUES = CUES; window.MUSIC = [{ t0: 0, t1: 2.2, style: 'chase' }, { t0: 4.
 const bp = t => [[BTN, LANE - 230, 90]];
 const SHOT = shots([
   { t: 0, x: 1560, y: 1310, z: 1.32, push: 0.06 }, { t: 0.95, on: ['grim'], size: 'medium', follow: true }, { t: 2.3, on: ['pip'], pts: bp, size: 'medium' }, { t: 4.45, on: ['grim'], size: 'close', follow: true }, { t: 5.75, on: ['grim'], pts: bp, size: 'medium' },
-  { t: 8.15, on: ['grim'], size: 'close' }, { t: 9.05, on: ['grim'], pts: bp, size: 'medium', follow: true }, { t: 11.2, on: ['grim'], size: 'medium', follow: true, ease: 0.3 }, { t: 12.95, on: ['grim'], pts: bp, size: 'medium', follow: true },
+  { t: 7.353, on: ['pip'], size: 'close' }, { t: 8.153, on: ['grim'], size: 'close' }, { t: 9.05, on: ['grim'], pts: bp, size: 'medium', follow: true }, { t: 11.2, on: ['grim'], size: 'medium', follow: true, ease: 0.3 }, { t: 12.95, on: ['grim'], pts: bp, size: 'medium', follow: true },
   { t: 14.25, on: ['pip'], size: 'close' }, { t: 14.803, x: BTN, y: 1290, z: 1.42, push: 0.05 }, { t: 16.3, on: ['pip'], size: 'medium', follow: true }, { t: 17.75, on: ['grim'], size: 'medium', follow: true }, { t: 19.4, on: ['grim'], pts: t => { const d = donut(t); return [[d[0], d[1], 60]]; }, size: 'medium', follow: true },
   { t: THROW + 0.03, on: ['pip'], size: 'medium', follow: false }, { t: WALL - 0.1, x: 1683, y: 1260, z: 1.31 }, { t: 24.75, on: ['pip'], size: 'medium', follow: 0.2 }, { t: ARR + 0.15, on: ['grim'], size: 'medium', at: [0.5, 0.4] }, { t: PRESS - 0.42, on: ['pip'], pts: bp, size: 'medium', dx: -95 },
-  { t: PRESS + 0.12, on: ['grim'], size: 'medium', follow: 0.12, at: [0.5, 0.5] }, { t: CATCH - 0.75, on: ['pip'], size: 'medium', follow: true }, { t: CATCH + 0.853, on: ['grim'], size: 'medium' }, { t: TAP1 - 0.08, x: BTN, y: 1290, z: 1.3 }, { t: 33.05, on: ['grim'], size: 'close' }, { t: TAP2 - 0.05, x: BTN, y: 1280, z: 1.28, push: 0.1 }, 
+  { t: PRESS + 0.12, on: ['grim'], size: 'medium', follow: 0.12, at: [0.5, 0.5] },  { t: SPLAT + 0.05, on: ['grim'], size: 'medium', at: [0.5, 0.68], ease: 0.25 }, { t: CATCH - 0.45, on: ['pip'], size: 'medium', follow: true }, { t: CATCH + 0.733, on: ['grim'], size: 'medium' }, { t: TAP1 - 0.08, x: BTN, y: 1290, z: 1.3 }, { t: 33.05, on: ['grim'], size: 'close' }, { t: TAP2 - 0.05, x: BTN, y: 1280, z: 1.28, push: 0.1 }, 
   { t: 36.75, x: 1580, y: 1270, z: 1.25, ease: 0.5, push: 0.08 },
 ], { end: T_END, at: [0.5, 0.66] });
 const CUTS = SHOT.cuts; const cam = smoothCam(SHOT.cam, CUTS, { end: T_END, maxPx: 90 });

@@ -18,9 +18,10 @@ Reuse drawing functions freely, but change palette, layout or time of day so no 
 | bowling-2.5D | bowling.js + deep.js | — | lane wood, neon | lane, pins, return hood | 22 bowling-strike |
 | amusement-park | coaster.js | 1600 | sky blue, pink, purple | coaster, booth, ferris, stands | 23, 24, 25 (**rested until ep 29**) |
 | supermarket | market.js (mk) | 1600 | teal wall, coral band, cream/mint floor | shelves, cart, fruit stand, mop bucket, puddle, boxes (contact.js) | 26 box-tower |
+| space-station | space.js (sp) | 1600 | violet wall, orange band, cyan/blue floor, yellow window frame | red button + glass dome, big window (visitor outside), locker, table, mallet, plunger; zero-g props | 27 (**parts 2 and 3 stay here by design**) |
 
 ## Wish list (not built yet)
-Beach, forest camp, desert, mountain cabin, bakery, laboratory, workshop, space station, underwater, haunted house, dinosaur island, robot factory, miniature world, water park, city street at night.
+Beach, forest camp, desert, mountain cabin, bakery, laboratory, workshop, underwater, haunted house, dinosaur island, robot factory, miniature world, water park, city street at night.
 
 ## Variation knobs to add per set (roadmap)
 `palette` shift, `timeOfDay` (day / sunset / night), `layoutSeed` (prop order), `weather` (rain, snow, wind).

@@ -152,3 +152,8 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
   - Moving camera (pan + zoom + vertical drift): 9083 comparisons, 0 over the limit, 0 holes.
   - Box Tower re-rendered: 14664 comparisons, 0 over the limit, 0 holes. Strict QA still 0/0.
 - **Regression of my own, caught by the checker.** The first version of the new floor ended above the screen bottom in close shots (a dark teal band). The hole check found it and longer rows fixed it.
+
+## Episode 27 (Red Button 1)
+- NEW `engine/space.js` (sp): room box with a wall plane and floor + ceiling ground planes locked to it. A wall item that must line up with lateral position L is drawn at x = L * SP.f0.
+- KNOWN ISSUE in `smoothCam` (not changed, so old episodes render the same): a cut time that falls exactly on a 1/120 s step can be missed by rounding; the camera then glides and ghosts. Workaround: add 3 ms to that cut. Check: compare `cam(c + 0.02)` with `SHOT.cam(c + 0.02)` for every cut.
+- `render/floor_check.py` reports "holes" when a rug, wall or tint fills the screen bottom; look at those frames before trusting the FAIL.
