@@ -167,3 +167,10 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
 - `engine/space.js` additions (append-only): `spMum`, `spMouthRoom`, `spUvulaEnd`, `spMolar`, `spGlaze` (icing on a ball character), `spBigDonut` (ring with a character-sized hole).
 - A hidden character has no pose (`evalChar` gives non-finite values when drawn): to draw a small copy of it elsewhere, evaluate it at a time when it is visible.
 - Shell: `pgrep -f name` in a wait loop can match the waiting shell itself and never end. Use a bracket pattern (`pgrep -f 'patch[.]sh'`).
+
+## Episode 30 (Super Squad 1)
+- NEW `engine/heroes.js` (hq): rooftop set, hero characters as normal rig characters (added to `SPEC`, so tracks, acting, voices and QA all work), `hqSuit` costumes through the rig's `behind` / `front` hooks, mask drawn under the eyes by wrapping `drawFace` (only when `s.mask` is set). New voices volt, mochi, bloop, giant in `audio/synth.py` (existing voices untouched).
+- `E.back(0)` is not exactly 0: gate "k > 0" effects at 0.03 or they show too early (Pip wore his costume from frame 1).
+- `render/floor_check.py --norm`: hue-only colour matching for floors with two similar colours. Without it a vignette-darkened light tile was read as the dark tile (false FAIL). `--shift 40` is a self-test that must FAIL. It still flags rows under a coloured glow or light rays.
+- NEW `render/floor_edges.py`: compares tile EDGE positions instead of colours, for exactly those rows (Ep 30: all within 3 px).
+- `floor_dump.js` calls FLOOR_MASK for every frame pair: compute the camera once per time, not once per point.

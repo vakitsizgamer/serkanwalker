@@ -8,6 +8,7 @@ the scene's window.FLOOR_MASK(t) world rects (e.g. a see-through cart) are maske
 
   node render/floor_dump.js episodes/<slug> /tmp/floor.json [--flat]
   python3 render/floor_check.py out/<slug>.mp4 /tmp/floor.json [--colors fff4d6,9ee6c8] [--t0 0 --t1 99]
+  --norm: brightness-independent colours (two similar floor colours)   --shift 40: self-test, must FAIL
 Pass: no pair over the mismatch limit (default 6 % of matched floor pixels). Prints the worst pairs and a verdict.
 """
 import sys, json, subprocess, numpy as np
@@ -24,7 +25,12 @@ def is_floor_dim(row):   # floor colour at 70-100 % brightness (the grade's vign
     p = row[:, None, :].astype(float); Cf = C[None].astype(float)
     k = np.clip((p * Cf).sum(2) / (Cf * Cf).sum(2), 0.7, 1.0)
     return (np.abs(p - k[..., None] * Cf).sum(2).min(axis=1) < 60)
+NORM, SHIFT = '--norm' in args, float(opt('--shift', 0))
+CN = C / C.sum(axis=1, keepdims=True)
 def classify(row):   # -1 = not floor, else index of the nearest floor colour
+    if NORM:   # compare hue only: for floors whose two colours are close, where a vignette-darkened light tile looks like the dark one
+        s = np.maximum(row.sum(axis=1), 1); d = np.abs((row / s[:, None])[:, None, :] - CN[None]).sum(axis=2); i = d.argmin(axis=1); q = s / C.sum(axis=1)[i]
+        return np.where((d.min(axis=1) < 0.06) & (q > 0.6) & (q < 1.12), i, -1)
     d = np.abs(row[:, None, :] - C[None, :, :]).sum(axis=2); i = d.argmin(axis=1); return np.where(d.min(axis=1) < 60, i, -1)
 buf = []; results = []; checked = 0; holes = []
 pairs = {}
@@ -46,6 +52,7 @@ while True:
         for sy, sy2, a, b in fr['rows']:
             y0, y1 = int(round(sy)), int(round(sy2))
             if not (2 <= y0 < H - 2 and 2 <= y1 < H - 2): continue
+            b += SHIFT   # self-test: pretend the floor slid by SHIFT px; the check must then fail
             r0 = classify(prev[y0]); xs = np.arange(W); xm = np.round(a * xs + b).astype(int); ok = (xm >= 1) & (xm < W - 1)
             # ±1 px tolerance (tile edges: antialiasing and video compression); a sliding or flipped floor moves by whole tiles
             R1 = [classify(cur[yy]) for yy in (y1 - 1, y1, y1 + 1)]

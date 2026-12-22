@@ -213,3 +213,7 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 
 - Ep 29 Red Button 3: a stretchy thing (tongue, arm) must keep its root attached for its whole life: open the mouth fast and scale the width in and out, or one frame shows it floating free. The contact sheet of the mp4 caught it, the planned stills did not: also sample stills at the start and end of each short move.
 - A trilogy finale answers the question physically (the station itself unfolds), then asks one small new question (blue button) and answers it at once.
+
+- Ep 30 Super Squad 1: five characters do not fit one z 1.27 shot. Plan who is OUT of each shot and move them fully away (Grim runs behind the tower before the squad lands); team shots at z 1.12–1.18 with QA.minSize 200.
+- One "power" per beat, each breaking a different part of the set (tower, moon, billboard), pays off later: the cut tower becomes the danger, the hole and half moon stay as memories in every later shot.
+- False relief before the big reveal works: the villain falls off the roof, everyone cheers, then rises city-sized.

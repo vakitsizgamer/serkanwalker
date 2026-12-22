@@ -755,6 +755,35 @@
     ],
     "floor_check": "0 of 7625 rows over the limit; 179 'hole' samples, all in the mouth and exterior scenes (no floor)"
    }
+  },
+  {
+   "n": 30,
+   "slug": "super-squad-1",
+   "style": "2D characters on the heroes.js night rooftop (space.js perspective floor)",
+   "why": "superhero trilogy requested by the user; original heroes Volt, Mochi, Bloop",
+   "qa": "strict: 0 critical / 0 major, 122 minor (first pass 35 major: framing, gaze, entrances); ignored with reasons in story.js: fast squad entrance and Grim's fall (hand-jitter), Mochi out of frame, the giant",
+   "problems": [
+    "five characters did not fit the usual shot size",
+    "hero costume visible from frame 1",
+    "floor_check false flags: dimmed light tiles read as dark ones, glow and light rays over the floor"
+   ],
+   "fixes": [
+    "wider team shots, Bloop drops between Pip and the shell",
+    "costume threshold 0.03",
+    "floor_check --norm / --shift, new floor_edges.py"
+   ],
+   "report": {
+    "duration": 43.4,
+    "lufs": -14.2,
+    "hook": 1.72,
+    "ending": 1.66,
+    "weakest": [
+     "9-11 s 0.46x",
+     "25-27 s 0.58x",
+     "6-8 s 0.59x"
+    ],
+    "floor_check": "--norm: 164 of 10456 rows over the limit (verdict FAIL), all at 0.9-3.0, 21.8-22.5 and 23.4-24.9 s under flash, glow and light rays; floor_edges.py on those windows: tile edges within 3 px in every measured row. 'Hole' samples: flashes and the dark ending"
+   }
   }
  ]
 }
