@@ -680,7 +680,19 @@
     "falls moved 0.3-0.6 s earlier, Pip shot later",
     "cut times nudged 3 ms",
     "ceiling light strips and vents"
-   ]
+   ],
+   "report": {
+    "duration": 39.4,
+    "lufs": -13.1,
+    "hook": 1.78,
+    "ending": 0.84,
+    "weakest": [
+     "2-4 s 0.46x",
+     "15-17 s 0.55x",
+     "31-33 s 0.55x"
+    ],
+    "floor_check": "0 of 2386 rows over the limit; 60 'hole' samples, the ones looked at were rug or wall at the screen bottom"
+   }
   }
  ]
 }
