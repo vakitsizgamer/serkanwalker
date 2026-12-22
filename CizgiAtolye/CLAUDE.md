@@ -126,3 +126,4 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 - **Teslim**: bitmiş videoyla birlikte, istenmesini beklemeden başlık, açıklama, etiket, sabit yorum ve TikTok metni verilir.
 - **Merak sona kadar (22 Aralık 2026, kullanıcı)**: her video fikri "ne olacak acaba" diye sonuna kadar izletmeli. İlk saniyede açık bir soru doğur (ör. geri sayım), cevabı yalnız son 5 sn'de ver, arada sahte rahatlama + büyüyen tehlike koy, ipucu baştan ekranda dursun.
 - **Seslendirme**: kullanıcı ElevenLabs ile kendisi yapar; yeni bölümde önce metni ver, mp3 gelince sahneyi sese göre zamanla (kullanıcı sessiz istemedikçe).
+- **Metin uzunluğu (22 Aralık 2026, kullanıcı)**: ses ASLA hızlandırılmaz, videoda geldiği gibi kullanılır. Metni baştan 35–40 sn'ye sığacak yaz: toplam ~55–60 kelime, satır başına 2–8 kelime; kalan süre sessiz aksiyona ayrılır.

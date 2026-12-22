@@ -1,27 +1,19 @@
-# Kırmızı Düğme (uzay) — seslendirmeli sürüm; sahne taslağı `src/uzay.js` sese göre yeniden zamanlanacak
-Bekleyen: pofi.mp3 (8 satır), pıtır.mp3 (8 satır). Sıra: T1 P1 T2 P2 P3 T3 P4 T4 P5 T5 P6 T6 P7 T7 P8 T8
-T1 Şey, ben galiba bir düğmeye bastım. (basış ondan ÖNCE, ilk saniyede sessiz)
-P1 Pıtır! Bu sayaç neden geri sayıyor?
-T2 Bilmiyorum ki! Sıfır olunca öğreniriz.
-P2 Öğrenmeyelim! Bir daha basıp durduruyorum.  (sayaç hızlanır, yerçekimi gider)
-P3 Eyvah, hızlandı! Üstelik uçuyoruz!
-T3 Ben şu kolu çekeyim mi?
-P4 Hayır, sakın çekme!
-T4 Çektim bile! Pofi, dışarıdaki şey bize mi geliyor?
-P5 Fişi çekiyorum, bitti bu iş!  (ekran söner)
-T5 Yaşasın, kurtulduk!  (sayaç 5 ile geri gelir)
-P6 Fişi çektim ama hâlâ sayıyor!
-T6 Üç, iki, bir!  (sessizlik, DİNG)
-P7 Bu, kızarmış ekmek mi?
-T7 Meğer bu düğme ekmek makinesiymiş!
-P8 Ben bir dilim ekmek için mi bu kadar korktum?
-T8 Ben bir tane daha istiyorum!  (yine uzanır → başa döner)
-Düzeltilecek: 23,5–26 sn yakın planda Pofi ve Pıtır kenardan kesik; büyük rakam UFO'yla çakışıyor; bakış/ağız sese göre.
-
-## Güncelleme: Bıdık eklendi (Serkan kendisi seslendirir, bıdık.mp3, 4 satır). P/T satırları değişmedi.
-Yeni sıra: T1 P1 T2 B1 P2 P3 B2 T3 P4 T4 P5 T5 P6 B3 T6 P7 T7 B4 P8 T8
-B1 Durun! O düğmeyi ben yaptım ama ne işe yaradığını unuttum.
-B2 Teknik olarak uçmuyoruz, süzülüyoruz.
-B3 Tabii sayar, yedek pil taktım!
-B4 Haa, şimdi hatırladım!
-Sahneye yapılacak: CAST'e B (rig bidik) + yerleşim; toplam süre en fazla 38 sn.
+# Kırmızı Düğme (uzay) — GEÇERLİ metin (kısa sürüm; öncekiler iptal). Hedef 35-40 sn, SES HIZLANDIRILMAZ
+Bekleyen: pofi.mp3 (7), pıtır.mp3 (5), bıdık.mp3 (4, Serkan). Taslak sahne: `src/uzay.js` (Bıdık eklenecek, sese göre zamanlanacak)
+1 T Şey, ben bir düğmeye bastım.   (basış ondan önce, sessiz)
+2 P Pıtır! Bu sayaç da ne?
+3 B Onu ben yaptım ama ne işe yaradığını unuttum.
+4 P Hemen durduruyorum!   (basar; sayaç hızlanır, yerçekimi gider)
+5 P Eyvah, hızlandı!
+6 B Teknik olarak uçuyoruz.
+7 T Şu kolu çekiyorum!   (herkes düşer, UFO belirir)
+8 P Dışarıdaki şey bize geliyor!   (fişi çeker, ekran söner)
+9 P Fişi çektim, bitti!
+10 T Yaşasın, kurtulduk!   (sayaç geri gelir)
+11 B Yedek pil taktım ki!
+12 T Üç, iki, bir!   (sessizlik, DİNG)
+13 P Ekmek mi?
+14 B Haa, ekmek makinesiydi!
+15 P Bunun için mi korktum?
+16 T Bir tane daha!   (yine uzanır → başa döner)
+Düzeltilecek: 23,5-26 sn yakın planda P/T kenardan kesik; büyük rakam UFO'yla çakışıyor.
