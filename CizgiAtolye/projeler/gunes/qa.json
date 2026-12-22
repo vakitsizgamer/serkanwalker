@@ -1,0 +1,262 @@
+{
+ "hatalar": [],
+ "uyarılar": [
+  "YERLEŞİM: T ile D çok yakın (2 birim çakışma)",
+  "YERLEŞİM: N ile B çok yakın (16 birim çakışma)",
+  "KADRAJ: çekim 0 temiz çözülemedi {\"x\":363,\"z\":1.4212827988338201,\"sc\":3604,\"off\":[\"D\"]}",
+  "KADRAJ: çekim 0 temiz çözülemedi {\"x\":200,\"z\":1.9094999999999995,\"sc\":3600.8,\"off\":[\"T\"]}",
+  "KADRAJ: çekim 2.6 temiz çözülemedi {\"x\":349.5,\"z\":1.3674614305750348,\"sc\":3604,\"off\":[\"D\"]}",
+  "KADRAJ: çekim 2.6 temiz çözülemedi {\"x\":200,\"z\":1.9094999999999995,\"sc\":3600.8,\"off\":[\"T\"]}",
+  "KADRAJ: çekim 4.15 temiz çözülemedi {\"x\":366.75,\"z\":1.3587347232207052,\"sc\":3609.16,\"off\":[\"D\"]}",
+  "KADRAJ: çekim 4.15 temiz çözülemedi {\"x\":205,\"z\":1.9094999999999995,\"sc\":3600.8,\"off\":[\"T\"]}",
+  "KADRAJ: çekim 5.4 temiz çözülemedi {\"x\":366.75,\"z\":1.3587347232207052,\"sc\":3609.16,\"off\":[\"D\"]}",
+  "KADRAJ: çekim 5.4 temiz çözülemedi {\"x\":205,\"z\":1.9094999999999995,\"sc\":3600.8,\"off\":[\"T\"]}"
+ ],
+ "sorunlar": [
+  {
+   "tür": "çakışma",
+   "kim": "T+D",
+   "başla": 0.25,
+   "bitir": 1.25,
+   "not": "12%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "T+D",
+   "başla": 21.5,
+   "bitir": 21.5,
+   "not": "18%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "T+D",
+   "başla": 35.75,
+   "bitir": 36.0,
+   "not": "12%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "T+D",
+   "başla": 36.5,
+   "bitir": 36.75,
+   "not": "12%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "T+D",
+   "başla": 37.25,
+   "bitir": 37.5,
+   "not": "12%"
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 0.75,
+   "bitir": 1.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 6.75,
+   "bitir": 6.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 17.25,
+   "bitir": 18.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 21.0,
+   "bitir": 21.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 23.0,
+   "bitir": 23.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 25.5,
+   "bitir": 26.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 2.75,
+   "bitir": 3.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 14.0,
+   "bitir": 16.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 18.75,
+   "bitir": 19.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 21.75,
+   "bitir": 22.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 32.0,
+   "bitir": 33.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 35.0,
+   "bitir": 35.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "C",
+   "başla": 7.25,
+   "bitir": 7.25,
+   "not": ""
+  },
+  {
+   "tür": "çakışma",
+   "kim": "B+D",
+   "başla": 12.75,
+   "bitir": 13.5,
+   "not": "14%"
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 13.25,
+   "bitir": 13.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 14.5,
+   "bitir": 15.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 19.0,
+   "bitir": 19.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 21.5,
+   "bitir": 21.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 22.0,
+   "bitir": 22.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 32.0,
+   "bitir": 33.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 35.0,
+   "bitir": 35.25,
+   "not": ""
+  },
+  {
+   "tür": "çakışma",
+   "kim": "P+T",
+   "başla": 13.25,
+   "bitir": 13.25,
+   "not": "12%"
+  },
+  {
+   "tür": "kesik",
+   "kim": "N",
+   "başla": 14.0,
+   "bitir": 21.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "N",
+   "başla": 23.0,
+   "bitir": 25.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "N",
+   "başla": 28.0,
+   "bitir": 31.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "N",
+   "başla": 32.0,
+   "bitir": 33.75,
+   "not": ""
+  },
+  {
+   "tür": "çakışma",
+   "kim": "P+D",
+   "başla": 21.0,
+   "bitir": 21.0,
+   "not": "19%"
+  },
+  {
+   "tür": "sıçrama",
+   "kim": "D",
+   "başla": 34.0,
+   "bitir": 34.0,
+   "not": "98px"
+  },
+  {
+   "tür": "sıçrama",
+   "kim": "N",
+   "başla": 34.0,
+   "bitir": 34.0,
+   "not": "75px"
+  },
+  {
+   "tür": "sıçrama",
+   "kim": "C",
+   "başla": 34.0,
+   "bitir": 34.0,
+   "not": "78px"
+  }
+ ]
+}

@@ -112,7 +112,7 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
 
 ## Mekân her videoda değişir (18 Aralık 2026, kullanıcı)
 - Her videoda aynı mekânı kullanma: mekânı konuya göre seç, arka planı her videoda bir öncekinden daha zengin ve gelişmiş yap.
-- motor2d setleri `motor2d/src/set_*.js`: `set_kulube.js` (kulübe içi), `set_senlik.js` (açık hava bahçe şenliği; balon makinesi `SEN_CFG.BONK`), `set_uzay.js` (uzay gemisi kokpiti; örnek `projeler/uzay`), `set_salon.js` (yaz salonu, duvarda klima; `SAL_CFG.temp/cold`). Yeni konu → yeni set dosyası, aynı arayüz (room, sideProps, copier, lights, front).
+- motor2d setleri `motor2d/src/set_*.js`: `set_kulube.js` (kulübe içi), `set_senlik.js` (açık hava bahçe şenliği; balon makinesi `SEN_CFG.BONK`), `set_gunes.js` (tepe + roket + buzlu asteroit + yüzlü güneş; örnek `projeler/gunes`), `set_uzay.js` (uzay gemisi kokpiti; örnek `projeler/uzay`), `set_salon.js` (yaz salonu, duvarda klima; `SAL_CFG.temp/cold`). Yeni konu → yeni set dosyası, aynı arayüz (room, sideProps, copier, lights, front).
 
 ## Kalıcı üretim standardı — Usta sistemi (22 Aralık 2026, kullanıcı onayı)
 Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py b.sh .gitignore` kopyala (`dbg.py` içindeki proje yolunu değiştir); sahneye `const USTA=` yaz (fizik + usta katmanı `build.py`'de otomatik eklenir).
