@@ -162,3 +162,8 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
 - `engine/space.js` additions (Part 1 stills compared with its mp4: same picture apart from compression): `spRoom({ hatch: 0..1 })` opens the airlock at wall x 60, `spBlip` (baby alien), `spLever`, `spLeverBase`, `spStation` (exterior), `spEye({ bare: true })`.
 - A non-rig creature can be a pure function (`blip(t)`: hop list, size keys, chomp list) with `PROPS.blip` + a `propState` override, so `.look('prop:blip')` works without recursion.
 - A hidden teleport followed by a sudden start makes the hands snap (drag filter). Teleport right after `hide()` and start the next motion before the character is shown.
+
+## Episode 29 (Red Button 3)
+- `engine/space.js` additions (append-only): `spMum`, `spMouthRoom`, `spUvulaEnd`, `spMolar`, `spGlaze` (icing on a ball character), `spBigDonut` (ring with a character-sized hole).
+- A hidden character has no pose (`evalChar` gives non-finite values when drawn): to draw a small copy of it elsewhere, evaluate it at a time when it is visible.
+- Shell: `pgrep -f name` in a wait loop can match the waiting shell itself and never end. Use a bracket pattern (`pgrep -f 'patch[.]sh'`).

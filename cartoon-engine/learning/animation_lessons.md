@@ -210,3 +210,6 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - Ep 28 Red Button 2: an eater that grows with every bite gives a visual counter without text; each bite must remove a real prop that stays gone.
 - "Alone in space" was the flattest beat (0.21x). A lonely beat still needs an action: failed swimming + a drifting prop that bonks him. After a jump to an empty set, plan the gag before the render.
 - Two-shots at z < 1.24 make the characters smaller than 230 px: start from z 1.27 (850 px of world) and block the action inside that width.
+
+- Ep 29 Red Button 3: a stretchy thing (tongue, arm) must keep its root attached for its whole life: open the mouth fast and scale the width in and out, or one frame shows it floating free. The contact sheet of the mp4 caught it, the planned stills did not: also sample stills at the start and end of each short move.
+- A trilogy finale answers the question physically (the station itself unfolds), then asks one small new question (blue button) and answers it at once.
