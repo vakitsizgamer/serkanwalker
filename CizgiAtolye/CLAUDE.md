@@ -124,3 +124,5 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 - **Hikâye**: ses kapalıyken de anlaşılır; ilk saniyede olay, üçleme, sebep-sonuç zinciri, son kare başa bağlanır.
 - **Mekân**: her videoda yeni set, fonda ince hareket ve olaya tepki veren öğeler.
 - **Teslim**: bitmiş videoyla birlikte, istenmesini beklemeden başlık, açıklama, etiket, sabit yorum ve TikTok metni verilir.
+- **Merak sona kadar (22 Aralık 2026, kullanıcı)**: her video fikri "ne olacak acaba" diye sonuna kadar izletmeli. İlk saniyede açık bir soru doğur (ör. geri sayım), cevabı yalnız son 5 sn'de ver, arada sahte rahatlama + büyüyen tehlike koy, ipucu baştan ekranda dursun.
+- **Seslendirme**: kullanıcı ElevenLabs ile kendisi yapar; yeni bölümde önce metni ver, mp3 gelince sahneyi sese göre zamanla (kullanıcı sessiz istemedikçe).
