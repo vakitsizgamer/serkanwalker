@@ -693,6 +693,37 @@
     ],
     "floor_check": "0 of 2386 rows over the limit; 60 'hole' samples, the ones looked at were rug or wall at the screen bottom"
    }
+  },
+  {
+   "n": 28,
+   "slug": "red-button-2",
+   "style": "2D characters in the space.js room box, plus a painted exterior space scene",
+   "why": "part 2 of the space station story, same set for continuity",
+   "qa": "strict: 0 critical / 0 major (first pass 17 major: mostly tiny or cropped framing)",
+   "problems": [
+    "two-shots too wide",
+    "hands snapped after hidden teleports",
+    "baby landed at the frame edge in the hook",
+    "32-35 s nearly static (0.21x)"
+   ],
+   "fixes": [
+    "z 1.27 two-shots",
+    "motion starts before the character is shown",
+    "landing moved into frame",
+    "swim + drifting donut gag (0.27x / 0.37x, still the calmest part)"
+   ],
+   "report": {
+    "duration": 38.8,
+    "lufs": -14.3,
+    "hook": 1.18,
+    "ending": 1.16,
+    "weakest": [
+     "32-34 s 0.27x",
+     "33-35 s 0.37x",
+     "36-38 s 0.50x"
+    ],
+    "floor_check": "0 of 8041 rows over the limit; 69 'hole' samples, all from 31.7 s on (exterior scene, no floor)"
+   }
   }
  ]
 }
