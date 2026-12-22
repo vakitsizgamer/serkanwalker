@@ -30,6 +30,8 @@
 
 [impressed] Demek her sabah odama gelen ışık buradan yola çıkıyor.
 
+[laughing] Fıstık da bundan çok memnun, kuyruğu hiç durmuyor.
+
 [worried] Şuradaki büyük tabloya bakın, beş lamba var ama biri sönmüş.
 
 [nervous] Peki hepsi sönerse ne olur?
@@ -45,6 +47,8 @@
 [angry] Hiç dokunma! Azıcık dokunma diye bir şey yok!
 
 [shocked] Pıtır, kol neden senin elinde duruyor?
+
+[annoyed] Umarım ismimizi vermezler, komşulara rezil oluruz.
 
 [panicked] Gülme! Çabuk şu kolu yerine tak!
 
@@ -101,6 +105,8 @@
 
 [nervous] Herkes el ele tutuşsun ve kimse ayrılmasın.
 
+[tired] Ben yüz basamaktan sonra saymayı bıraktım.
+
 [nervous] Titreyen ben değilim, seninki titriyor!
 
 [worried] Yukarıya bakın, bir lamba daha söndü. Kaldı bir tane.
@@ -123,6 +129,8 @@
 
 [sad] Demek yıllardır kapıyı çalıyordu ve hiç kimse duymadı.
 
+[softly] Ben bir saat yalnız kalınca bile sıkılıyorum, düşünsene.
+
 [shocked] Lamba! En baştaki lamba da titremeye başladı!
 
 [nervous] Ben komik değilim ki! Bir fıkra biliyordum, onu da unuttum!
@@ -139,7 +147,11 @@
 
 [laughing] Kıvılcımlar da kovalarını aldı, yine çalışıyorlar!
 
+[happy] O zaman seni her hafta ziyarete geleceğiz, söz.
+
 [nervous] Gökkuşağının freni var mı diye sorar mısın?
+
+[panicked] Buna hiç gülünmez! Freni olmayan gökkuşağı mı olur?
 
 [relieved] Oh, bahçemiz! Güzel, düz, hiç sallanmayan bahçemiz!
 
@@ -176,6 +188,8 @@
 
 [excited] Yutuluyoruz! Hayatımda ilk defa yutuluyorum!
 
+[whispering] Burası karanlık ama sıcacık, battaniyenin altı gibi.
+
 [echoing] Merhaba! Burada kimse var mı?
 
 [amazed] Her yerde minicik ateşler koşturuyor, çok tatlılar!
@@ -208,6 +222,8 @@
 
 [proud] Şimdi! Diyor ki, çok yorulduk ve bize hiç teşekkür eden yok.
 
+[happy] Hepinize çok teşekkür ederiz, ışığınız çok güzel!
+
 [curious] Bir şey daha söylüyor. Patron çok üzgünmüş, onu duymuyormuşuz.
 
 [scared] Ya da dev bir canavardır, dişleri de lavdandır!
@@ -220,6 +236,8 @@
 [excited] Ben önden giderim, tırmanmada üstüme yoktur!
 
 [giggling] Pofi, burnum kaşınıyor, bir saniye elimi bırakıyorum.
+
+[innocent] En azından burnum artık kaşınmıyor.
 
 [happy] Harika fikir! Kapı doyar, sonra bizi bırakır!
 
@@ -263,6 +281,8 @@
 
 [joyful] Bak, büyüyor! Kocaman oldu, bizden bile büyük!
 
+[happy] Diyor ki, siz benim ilk arkadaşlarımsınız!
+
 [excited] Kalp diyor ki, sıkı tutunun, sizi gökkuşağıyla göndereceğim!
 
 [laughing] Yok diyor! Hem de çok gülüyor!
@@ -296,6 +316,8 @@
 
 [proud] Bunlar kıvılcım. Işığı kovalara doldurup dışarı gönderiyorlar.
 
+[curious] Mırmır en sıcak kovayı buldu, içinde çoktan uyudu.
+
 [serious] Bu tablo güneşin gücünü gösteriyor. Beş lamba dolu demek.
 
 [nervous] Güneş bir daha hiç uyanmaz.
@@ -304,6 +326,8 @@
 
 [panicked] Güneşin rengi değişiyor! Dışarıda her yer masmavi oldu!
 
+[nervous] Haberlerde şu an kesin bizden bahsediyorlardır.
+
 [determined] Çekilin, ben hallederim. Yarım tur sağa, iki tur sola!
 
 [embarrassed] Tamir edeyim derken güneşi disko topuna çevirdim.
@@ -311,6 +335,8 @@
 [nervous] Gerçekten yer sallanıyor. Bu hiç iyi bir işaret değil.
 
 [worried] Durdular! Hepsi kollarını kavuşturdu, çalışmıyorlar.
+
+[surprised] Birkaç tanesi gülümsedi ama yine de kovalarını almıyorlar.
 
 [confused] Patron mu? Güneşin patronu mu varmış?
 
@@ -329,9 +355,13 @@
 
 [excited] Ateş! Bir dilim, iki dilim, üç dilim!
 
+[proud] Gördünüz mü, makinem bozuk değil, sadece çok cömert.
+
 [shocked] İnanmıyorum, kilit kendi kendine açılıyor!
 
 [confused] Bir dakika, burası dışarısı değil. Merdivenler aşağı iniyor.
+
+[nervous] Bu merdivenler hiç bitmiyor, tam üç yüz basamak saydım.
 
 [whispering] İkiniz de yanılıyorsunuz, titreyen Dino.
 

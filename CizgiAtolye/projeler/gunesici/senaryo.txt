@@ -30,6 +30,7 @@ T|excited|Yutuluyoruz! Hayatımda ilk defa yutuluyorum!
 P|shouting|Buna sevinilmez Pıtır, sıkı tutunun!
 B|shouting|Şapkam! Önce şapkamı kurtarın!
 P|scared|Kapandı. Güneşin ağzı arkamızdan kapandı.
+T|whispering|Burası karanlık ama sıcacık, battaniyenin altı gibi.
 # 3. İçeride: ışık fabrikası
 T|echoing|Merhaba! Burada kimse var mı?
 P|nervous|Bağırma, belki içeridekiler bizi duymasın istiyorum.
@@ -38,6 +39,8 @@ T|amazed|Her yerde minicik ateşler koşturuyor, çok tatlılar!
 B|proud|Bunlar kıvılcım. Işığı kovalara doldurup dışarı gönderiyorlar.
 P|impressed|Demek her sabah odama gelen ışık buradan yola çıkıyor.
 T|happy|Şu küçük olan Fıstık'ın kuyruğuna bindi, ata biniyor sanki!
+P|laughing|Fıstık da bundan çok memnun, kuyruğu hiç durmuyor.
+B|curious|Mırmır en sıcak kovayı buldu, içinde çoktan uyudu.
 P|worried|Şuradaki büyük tabloya bakın, beş lamba var ama biri sönmüş.
 B|serious|Bu tablo güneşin gücünü gösteriyor. Beş lamba dolu demek.
 P|nervous|Peki hepsi sönerse ne olur?
@@ -58,6 +61,8 @@ P|shocked|Pıtır, kol neden senin elinde duruyor?
 T|embarrassed|Koptu. Yemin ederim yalnızca bakıyordum.
 B|panicked|Güneşin rengi değişiyor! Dışarıda her yer masmavi oldu!
 T|laughing|Bak bak, şimdi yeşil oldu! Dünya kocaman bir salatalık!
+B|nervous|Haberlerde şu an kesin bizden bahsediyorlardır.
+P|annoyed|Umarım ismimizi vermezler, komşulara rezil oluruz.
 P|panicked|Gülme! Çabuk şu kolu yerine tak!
 B|determined|Çekilin, ben hallederim. Yarım tur sağa, iki tur sola!
 P|confused|Neden müzik çalmaya başladı şimdi?
@@ -78,6 +83,8 @@ T|proud|Durun, ben kıvılcımca biliyorum! Çıtır çıtır, pıtır pıtır!
 P|surprised|Sen ne zaman kıvılcımca öğrendin?
 T|proud|Şimdi! Diyor ki, çok yorulduk ve bize hiç teşekkür eden yok.
 P|thoughtful|Doğru söylüyor. Ben de bir kere bile teşekkür etmedim.
+T|happy|Hepinize çok teşekkür ederiz, ışığınız çok güzel!
+B|surprised|Birkaç tanesi gülümsedi ama yine de kovalarını almıyorlar.
 T|curious|Bir şey daha söylüyor. Patron çok üzgünmüş, onu duymuyormuşuz.
 B|confused|Patron mu? Güneşin patronu mu varmış?
 P|whispering|Belki de o tık tık sesini çıkaran odur.
@@ -95,6 +102,7 @@ P|straining|Az kaldı, biraz daha, sakın aşağı bakmayın!
 T|giggling|Pofi, burnum kaşınıyor, bir saniye elimi bırakıyorum.
 P|shouting|Bırakma! Hayır Pıtır, sakın bırakma!
 B|groaning|Tam üstüme düştünüz. İkiniz de çok ağırsınız.
+T|innocent|En azından burnum artık kaşınmıyor.
 P|tired|Tamam, birinci fikir olmadı. İkinci fikri olan var mı?
 B|proud|Elbette! Karşınızda cep tipi kapı açma makinem!
 P|suspicious|Bu bizim eski ekmek makinemiz değil mi?
@@ -104,6 +112,7 @@ P|sighing|Bu cümlenin hiçbir yerinde mantık bulamıyorum.
 B|excited|Ateş! Bir dilim, iki dilim, üç dilim!
 P|shocked|Ekmekler geri dönüyor, hem de kızarmış olarak!
 T|chewing|Mmm, çok güzel olmuş! Reçel getiren var mı?
+B|proud|Gördünüz mü, makinem bozuk değil, sadece çok cömert.
 P|annoyed|Pıtır, kapıdan kaçmaya çalışıyoruz, kahvaltı yapmıyoruz!
 T|excited|O zaman üçüncü fikir benden! Kapıya güzelce rica edelim.
 P|tired|Kapıya rica etmek mi? Peki, dene bakalım, ne kaybederiz.
@@ -117,6 +126,8 @@ B|confused|Bir dakika, burası dışarısı değil. Merdivenler aşağı iniyor.
 P|scared|Kapı arkamızdan yine kapandı. Artık tek yol aşağısı.
 T|whispering|Ses şimdi çok yakından geliyor. Tık, tık, tık.
 P|nervous|Herkes el ele tutuşsun ve kimse ayrılmasın.
+B|nervous|Bu merdivenler hiç bitmiyor, tam üç yüz basamak saydım.
+P|tired|Ben yüz basamaktan sonra saymayı bıraktım.
 T|scared|Pofi, elin neden bu kadar titriyor?
 P|nervous|Titreyen ben değilim, seninki titriyor!
 B|whispering|İkiniz de yanılıyorsunuz, titreyen Dino.
@@ -145,6 +156,7 @@ P|softly|Ne diyor Pıtır, onu anlayabiliyor musun?
 T|sad|Diyor ki, herkes güneşi görüyor ama kimse beni bilmiyor.
 P|sad|Demek yıllardır kapıyı çalıyordu ve hiç kimse duymadı.
 T|sad|Milyonlarca yıldır burada yalnızmış. Çok sıkılmış.
+P|softly|Ben bir saat yalnız kalınca bile sıkılıyorum, düşünsene.
 B|worried|Üzüldükçe ışığı azalıyor. Güneş bu yüzden sönüyormuş!
 P|shocked|Lamba! En baştaki lamba da titremeye başladı!
 B|panicked|Çok az zamanımız kaldı, onu hemen neşelendirmeliyiz!
@@ -164,11 +176,14 @@ P|amazed|Bakın, yanıyor! Bir lamba, iki lamba, üç lamba!
 B|excited|Dört, beş! Bütün lambalar yandı, güneş geri geldi!
 T|joyful|Bak, büyüyor! Kocaman oldu, bizden bile büyük!
 P|laughing|Kıvılcımlar da kovalarını aldı, yine çalışıyorlar!
+T|happy|Diyor ki, siz benim ilk arkadaşlarımsınız!
+P|happy|O zaman seni her hafta ziyarete geleceğiz, söz.
 # 9. Eve dönüş
 B|curious|Peki biz buradan nasıl çıkacağız şimdi?
 T|excited|Kalp diyor ki, sıkı tutunun, sizi gökkuşağıyla göndereceğim!
 P|nervous|Gökkuşağının freni var mı diye sorar mısın?
 T|laughing|Yok diyor! Hem de çok gülüyor!
+P|panicked|Buna hiç gülünmez! Freni olmayan gökkuşağı mı olur?
 B|shouting|Şapkamı tutun! Bu sefer kesin gidiyor!
 P|relieved|Oh, bahçemiz! Güzel, düz, hiç sallanmayan bahçemiz!
 B|proud|Güneş hiç bu kadar parlak olmamıştı. Bence bu benim ekmekler sayesinde.

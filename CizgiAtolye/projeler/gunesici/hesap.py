@@ -18,7 +18,7 @@ for w in 'PTB':
     for i,ss in enumerate((secs[:5],secs[5:]),1):
         out.append(f'**{N[w]}{i}.mp3**\n```\n'+'\n\n'.join(f'[{e}] {t}' for s,q,e,t in L if q==w and s in ss)+'\n```')
 open('bloklar.md','w').write('\n\n'.join(out))
-AD={'P':'Pofi','T':'Pıtır','B':'Bıdık'};o='# Güneşin İçine Girdik! — konuşma sırası\n\nTahmini toplam konuşma: 9 dk 29 sn (sessizlikler hariç)\n';k=0;c=None
+AD={'P':'Pofi','T':'Pıtır','B':'Bıdık'};o='# Güneşin İçine Girdik! — konuşma sırası\n\nTahmini toplam konuşma: 9 dk 10 sn – 10 dk 10 sn (sessizlikler hariç)\n';k=0;c=None
 for s,w,e,t in L:
     if s!=c:o+=f'\n## {s}\n';c=s
     k+=1;o+=f'{k}. **{AD[w]}:** {t}\n'
