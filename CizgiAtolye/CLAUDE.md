@@ -142,3 +142,10 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 
 ## 3B özel bölüm (tek seferlik)
 `projeler/golge3d`: Blender (bpy 5.3.1, Cycles CPU, 6 örnek + gürültü temizleme) ile gerçek 3B Pofi & Pıtır. Yalnız kullanıcı isterse kullanılır; varsayılan üretim motor2d olarak kalır.
+
+## "Kahramanlar" serisi (22 Aralık 2026, kullanıcı onayı)
+Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahne `src/part1.js`), Part 2 Fıstık kovalamacası (Zorgon altıncı taşı alır, kahramanlar küçülür), Part 3 minik kahramanlar güçlerini birleştirir. Her partta gerçek savaş ve bol efekt olur, sonunda "DEVAMI PART X'DE".
+- Kostümler `motor2d/src/kahraman.js` (Pofi kalkan, Hoppo Dayı şimşek çekici, Pıtır yeşil dev, Bıdık demir zırh; `KAHR` ile açılır), kötü karakter `zorgon.js` (`ZOR`, onaylı ölçek .62, uçan disk), set `set_sehir.js`.
+- **Telif**: başlık, açıklama, etiket ve videoda film/karakter markası (Marvel, Avengers, Thor, Hulk, Thanos…), logo veya film müziği kullanılmaz.
+- Fıstık'ın kendi tasması çizimde var; üstüne ikinci tasma çizme, yalnız taş eklenir.
+- Parçalı kontrol: `on.py out.jpg t1 t2…` (önizleme), `qap.py i n adım` (paralel QA).
