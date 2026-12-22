@@ -19,7 +19,7 @@ def wrap(ws,mx=28):
     if len(x)<=mx:return [x]
     best=min(range(1,len(ws)),key=lambda q:max(len(' '.join(ws[:q])),len(' '.join(ws[q:]))))
     return [' '.join(ws[:best]),' '.join(ws[best:])]
-t=0;L=[];voice={k:np.zeros(int(sr*120)) for k in KEYS};last=None
+t=0;L=[];voice={k:np.zeros(int(sr*CFG.get('MAXD',120))) for k in KEYS};last=None
 for who,i,gap in ORDER:
     if gap=='same':t=last[0]+.04;caponly=False
     else:t+=gap
@@ -31,7 +31,7 @@ for who,i,gap in ORDER:
     chunks=[];parts=TXT[who][i].split('#');wi=0
     for j,pt in enumerate(parts):
         n=len(pt.split());st=t if j==0 else words[wi][0];wi+=n;en=words[wi][0] if j<len(parts)-1 else t+dur+.25
-        chunks.append([round(st,3),round(en,3),'|'.join(wrap(pt.split()))])
+        chunks.append([round(st,3),round(en,3),'|'.join(wrap(pt.split(),CFG.get('WRAP',28)))])
     L.append({'lbl':f'{who}{i+1}','who':who,'s':round(t,3),'e':round(t+dur,3),'caps':chunks,'w':words});t+=dur
 D=round(t+TAIL,2);n=int(sr*D);AMP={};RAW={}
 for who in KEYS:

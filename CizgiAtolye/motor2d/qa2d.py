@@ -10,7 +10,7 @@ import sys, os, json, subprocess
 from playwright.sync_api import sync_playwright
 proj = os.path.abspath(sys.argv[1]); step = float(next((a for a in sys.argv[2:] if not a.startswith('-')), .25))
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/opt/pw-browsers/chromium'); pg = b.new_page(viewport={'width': 1080, 'height': 1920})
+    b = p.chromium.launch(executable_path='/opt/pw-browsers/chromium'); pg = b.new_page(viewport={'width': 1920, 'height': 1080} if 'viewBox="-420 840' in open(proj + '/index.html').read() else {'width': 1080, 'height': 1920})
     errs = []; warns = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('console', lambda m: (errs if m.type == 'error' else warns).append(m.text) if m.type in ('error', 'warning') else None)

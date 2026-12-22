@@ -75,4 +75,6 @@ const DATA={open(os.path.join(PROJ,'data.json')).read()};
 {''.join(R(x)+chr(10) for x in POST)}
 setupPofiTurn();setupPitirTurn();setupDog();setupCat();render(0);
 </script></body></html>"""
+if any('const YATAY' in R(f) for f in SCN):   # uzun video: 1920x1080
+    body=body.replace('width="1080" height="1920" viewBox="0 0 1080 1920"','width="1920" height="1080" viewBox="-420 840 1920 1080"').replace('<rect width="1080" height="1920" fill="url(#vigG)" opacity=".35"/>','<rect x="-420" y="840" width="1920" height="1080" fill="url(#vigG)" opacity=".22"/>').replace('<rect id="fade" width="1080" height="1920"','<rect id="fade" x="-420" y="840" width="1920" height="1080"')
 open(os.path.join(PROJ,'index.html'),'w').write(body)

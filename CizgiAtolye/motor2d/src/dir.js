@@ -7,6 +7,7 @@
    ===================================================================== */
 let TNOW=0,POSC=null,CUR=null;
 const RND2=(i)=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const YT=typeof YATAY!=='undefined',VX0=YT?-420:0,VX1=YT?1500:1080,VW_=VX1-VX0;/* YATAY: uzun video, viewBox -420 840 1920 1080 */
 const GY=1500;const gsOf=z=>Math.min(1765,1650+(z-1)*170);const PS_=.9,TS_=.74;
 /* ---------- 1. KARAKTER DNA (kimlik sabitleri; tasarım rig dosyalarında, burada yalnız ölçüler) ----------
    hw: dünyada yarım genişlik, h: boy, eye: göz hizasının yerden yüksekliği, eyes: göz sayısı (değişmez) */
@@ -67,7 +68,7 @@ function track(id,t){const c=CAST[id];const mx=moveAxis(id,'x',t,c.x),my=moveAxi
 const SH_=[];let _shReady=false;
 function actorSpan(id,t,pad=1){const d=DNA[CAST[id].rig];const hv=tkv(id,'H',t,'rest').v;const k=(CAST[id].scale||1)*pad*(hv==='rest'||!hv?1:1.15);const w=track(id,t);return [w.x-d.hw*k,w.x+d.hw*k,w.y,w.y+d.h*k]}
 const hiddenAt=(id,t)=>!!(CAST[id].hidden&&CAST[id].hidden(t));
-function planShot(sh,t0,t1){const all=Object.keys(CAST);let ids=sh.on?[].concat(sh.on):all.filter(i=>STAR[CAST[i].rig]&&!hiddenAt(i,t0+.05));
+function planShot(sh,t0,t1){if(YT&&sh.fix)return {x:sh.fix.x,z:sh.fix.z,sc:0,off:[]};const all=Object.keys(CAST);let ids=sh.on?[].concat(sh.on):all.filter(i=>STAR[CAST[i].rig]&&!hiddenAt(i,t0+.05));
  const ts=[t0+.04,(t0+t1)/2,Math.max(t0+.05,t1-.04)];let L=1e9,R=-1e9,H=0;
  for(const t of ts)for(const id of ids){const s=actorSpan(id,t);L=Math.min(L,s[0]);R=Math.max(R,s[1]);H=Math.max(H,s[3]-Math.min(0,s[2]))}
  const m=sh.margin??(sh.shot==='wide'||!sh.shot?14:40);let zd;
@@ -99,7 +100,7 @@ function camCut(t){initShots();const i=shotIdx(t);const s=SH_[i];return (s.tr===
 /* ---------- konumlar ---------- */
 let BASE={};
 function POS(t){const c=cam(t);const o={t};
- for(const id in CAST){const w=track(id,t);const p=scr(w.x,w.y,t);o[id]={x:p[0],y:p[1],b:p,s:c.z,gy:c.gs,air:w.y>4,walk:0,vis:p[0]>-500&&p[0]<1580&&!hiddenAt(id,t),wy:w.y,wx:w.x}}
+ for(const id in CAST){const w=track(id,t);const p=scr(w.x,w.y,t);o[id]={x:p[0],y:p[1],b:p,s:c.z,gy:c.gs,air:w.y>4,walk:0,vis:p[0]>VX0-500&&p[0]<VX1+500&&!hiddenAt(id,t),wy:w.y,wx:w.x}}
  if(CUR)o.P=o[CUR];if(o.T===undefined&&CAST.T)o.T=o.T;return o}
 function faceOf(o,k){if(Array.isArray(k))return k;const t=o&&o.t!==undefined?o.t:TNOW;
  if(k==='CAM')return [540,820];if(typeof OBJ!=='undefined'&&OBJ[k])return scr(OBJ[k][0],OBJ[k][1],t);
@@ -213,12 +214,12 @@ function actorEl(id){const r=CAST[id].rig;if(r==='pofi')return $('slot_'+id);if(
 DIR_QA=function(T){render(T);const t=SCENE.storyT?SCENE.storyT(T):T;const sh=[...document.querySelectorAll('.shd')];sh.forEach(e=>e.dataset.d=e.style.display,e=>0);sh.forEach(e=>e.style.visibility='hidden');
  const R={};for(const id in CAST){const e=actorEl(id);if(!e)continue;const disp=e.closest('[style*="display: none"]');if(disp||e.style.display==='none'||hiddenAt(id,t))continue;const b=e.getBoundingClientRect();if(b.width<2)continue;R[id]=[b.left,b.top,b.right,b.bottom]}
  sh.forEach(e=>e.style.visibility='');const out=[];const allow=(id,k)=>SCENE.qaAllow&&SCENE.qaAllow(t,id,k);
- for(const id in R){const [l,tp,r,bt]=R[id];if(r<0||l>1080)continue;
-  if(((l<-3&&r>10)||(r>1083&&l<1070))&&!camMoving(t)&&!allow(id,'cut'))out.push(['kesik',id]);
-  if(MAINRIG[CAST[id].rig]&&bt-tp<230&&l>0&&r<1080&&!allow(id,'small'))out.push(['küçük',id,Math.round(bt-tp)])}
+ for(const id in R){const [l,tp,r,bt]=R[id];if(r<0||l>VW_)continue;
+  if(((l<-3&&r>10)||(r>VW_+3&&l<VW_-10))&&!camMoving(t)&&!allow(id,'cut'))out.push(['kesik',id]);
+  if(MAINRIG[CAST[id].rig]&&bt-tp<(YT?170:230)&&l>0&&r<VW_&&!allow(id,'small'))out.push(['küçük',id,Math.round(bt-tp)])}
  const ids=Object.keys(R);for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const a=R[ids[i]],b=R[ids[j]];const w=Math.min(a[2],b[2])-Math.max(a[0],b[0]),h=Math.min(a[3],b[3])-Math.max(a[1],b[1]);if(w<=0||h<=0)continue;
   const ar=Math.min((a[2]-a[0])*(a[3]-a[1]),(b[2]-b[0])*(b[3]-b[1]));if(w*h/ar>.12&&!allow(ids[i]+'+'+ids[j],'overlap'))out.push(['çakışma',ids[i]+'+'+ids[j],Math.round(w*h/ar*100)+'%'])}
- const s=speakerAt(t);if(s){if(!R[s]||R[s][2]<0||R[s][0]>1080){if(!allow(s,'offscreen'))out.push(['konuşan_kadraj_dışı',s])}
+ const s=speakerAt(t);if(s){if(!R[s]||R[s][2]<0||R[s][0]>VW_){if(!allow(s,'offscreen'))out.push(['konuşan_kadraj_dışı',s])}
   if(LAST[s]&&LAST[s].eyes!=='open'&&ampOf(s,t)>.1)out.push(['konuşurken_göz_kapalı',s])}
  const cg=$('cap');if(cg.style.display!=='none'){const cb=$('capBox').getBoundingClientRect();for(const id in R){if(!MAINRIG[CAST[id].rig])continue;const [l,tp,r,bt]=R[id];const fb=tp+(bt-tp)*.55;if(cb.right>l&&cb.left<r&&cb.bottom>tp&&cb.top<fb)out.push(['altyazı_yüzde',id])}}
  const ctr={};for(const id in R)ctr[id]=[(R[id][0]+R[id][2])/2,(R[id][1]+R[id][3])/2];

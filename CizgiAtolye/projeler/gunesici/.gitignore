@@ -1,0 +1,9 @@
+fr/
+*.wav
+__pycache__/
+out.mp4
+voice_*.wav
+r*.log
+r*.log
+ses_*.log
+parca/
