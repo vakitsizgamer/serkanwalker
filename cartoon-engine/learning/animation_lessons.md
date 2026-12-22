@@ -206,3 +206,7 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 
 - Ep 27 Red Button 1: list every payoff time (hits, landings) and check it lies inside the shot that shows it: the mallet and dome first landed on Grim 0.03 s and 0.7 s after the cut away.
 - Part system: resolve the part's own story (button fight) first, then open the next question (knock, eye) in the last 7 s.
+
+- Ep 28 Red Button 2: an eater that grows with every bite gives a visual counter without text; each bite must remove a real prop that stays gone.
+- "Alone in space" was the flattest beat (0.21x). A lonely beat still needs an action: failed swimming + a drifting prop that bonks him. After a jump to an empty set, plan the gag before the render.
+- Two-shots at z < 1.24 make the characters smaller than 230 px: start from z 1.27 (850 px of world) and block the action inside that width.

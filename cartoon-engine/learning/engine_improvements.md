@@ -157,3 +157,8 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
 - NEW `engine/space.js` (sp): room box with a wall plane and floor + ceiling ground planes locked to it. A wall item that must line up with lateral position L is drawn at x = L * SP.f0.
 - KNOWN ISSUE in `smoothCam` (not changed, so old episodes render the same): a cut time that falls exactly on a 1/120 s step can be missed by rounding; the camera then glides and ghosts. Workaround: add 3 ms to that cut. Check: compare `cam(c + 0.02)` with `SHOT.cam(c + 0.02)` for every cut.
 - `render/floor_check.py` reports "holes" when a rug, wall or tint fills the screen bottom; look at those frames before trusting the FAIL.
+
+## Episode 28 (Red Button 2)
+- `engine/space.js` additions (Part 1 stills compared with its mp4: same picture apart from compression): `spRoom({ hatch: 0..1 })` opens the airlock at wall x 60, `spBlip` (baby alien), `spLever`, `spLeverBase`, `spStation` (exterior), `spEye({ bare: true })`.
+- A non-rig creature can be a pure function (`blip(t)`: hop list, size keys, chomp list) with `PROPS.blip` + a `propState` override, so `.look('prop:blip')` works without recursion.
+- A hidden teleport followed by a sudden start makes the hands snap (drag filter). Teleport right after `hide()` and start the next motion before the character is shown.
