@@ -11,7 +11,7 @@ def adim(v,f=1):t=_t(.11);return (np.sin(2*np.pi*np.cumsum(170*f*np.exp(-t*16)+6
 def fisil(d,v,f=1):# gölge fısıltısı: süzülen hava + ters ton
     t=_t(d);e=np.sin(np.pi*t/d)**1.4;return (noise(d,500*f,2600*f)*(.6+.4*np.sin(2*np.pi*7*t))+.5*np.sin(2*np.pi*np.cumsum(210*f+90*f*np.sin(2*np.pi*3.2*t))/SR))*e*v
 def ruzgar(d,v):t=_t(d);return noise(d,200,1500)*(.55+.45*np.sin(2*np.pi*.45*t+1))*np.minimum(1,np.minimum(t*1.5,(d-t)*1.5))*v
-def ugultu(d,v,f0=48,f1=70):t=_t(d);f=f0+(f1-f0)*t/d;p=np.cumsum(f)/SR;return (np.sin(2*np.pi*p)+.5*np.sin(4*np.pi*p+1)+.35*np.sin(2*np.pi*p*1.5)+.25*noise(d,60,300))*np.minimum(1,np.minimum(t*1.5,(d-t)*2.5))*v
+def ugultu(d,v,f0=48,f1=70):t=_t(d);f=f0+(f1-f0)*t/d;p=np.cumsum(f)/SR;return (np.sin(2*np.pi*p)+.5*np.sin(4*np.pi*p+1)+.35*np.sin(2*np.pi*p*1.5)+.25*noise(d,60,300))*np.minimum(1,np.minimum(t*1.5,(d-t)*2.5))*v*.42
 def boot(v,f=1):t=_t(.7);return np.sin(2*np.pi*np.cumsum(95*f*np.exp(-t*5)+34)/SR)*np.exp(-t*5.5)*v
 def yirt(v):t=_t(.5);return noise(.5,1200,7000)*np.exp(-((t-.25)/.16)**2)*(.5+.5*np.sign(np.sin(2*np.pi*46*t)))*v
 def plak(v):t=_t(.42);f=900+700*np.sin(2*np.pi*3.4*t);return (np.sin(2*np.pi*np.cumsum(f)/SR)*.6+noise(.42,900,5000)*.6)*np.exp(-t*4)*v
@@ -53,7 +53,7 @@ fx(slide_down(.25,.45),49.0);fx(sparkle(.4),49.42);fx(tin(1320,.2,.9),49.5)
 fx(ugultu(5.2,.3,38,60),52.0);fx(fisil(1.6,.4,.5),52.1)
 for t in(53.0,53.9,54.8,55.65,56.3,56.85):fx(kalp(.75),t)
 fx(whoosh(.35,.5),56.98);st('rise',57.15,.45);fx(gasp(.35),57.5);fx(ugultu(1.2,.55,50,120),57.25);st('hit',58.42,.9);fx(boot(1.6,.8),58.43);fx(fisil(.8,.3,.5),58.5)
-w=wave.open('voice.wav');v=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768;v=np.pad(v[:N],(0,max(0,N-len(v))));F=F[:N];U=U[:N]
+import subprocess;subprocess.run(f'ffmpeg -y -v error -i voice.wav -ar {SR} voice_mix.wav',shell=True,check=True);w=wave.open('voice_mix.wav');assert w.getframerate()==SR;v=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768;v=np.pad(v[:N],(0,max(0,N-len(v))));F=F[:N];U=U[:N]
 db=lambda x:20*np.log10(np.sqrt(np.mean(x**2))+1e-9);ref=db(v[np.abs(v)>.01]);F*=10**((ref-2.5-db(F[np.abs(F)>.01]))/20);U*=10**((ref-2.5-db(U[np.abs(U[:,0])>.004]))/20)
 g=np.ones(N)
 for k,a,b,t,_ in R:

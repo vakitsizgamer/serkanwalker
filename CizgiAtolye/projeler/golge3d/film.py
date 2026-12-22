@@ -233,7 +233,7 @@ def isik(t,T,bg,dol):
     ters=26.6<=t<28.9 or 30.15<=t<34.62 or 36.8<=t<39.05;dol.hide_render=not ters
 class Film:
     def __init__(s,w=1080,spp=6):
-        s.s,s.cam=basla(w,w*16//9,spp);c=s.s.cycles;c.use_adaptive_sampling=False;c.max_bounces=3;c.diffuse_bounces=1;c.glossy_bounces=1;c.denoising_quality='BALANCED';c.seed=7
+        s.s,s.cam=basla(w,w*16//9,spp);c=s.s.cycles;c.use_adaptive_sampling=False;c.max_bounces=2;c.diffuse_bounces=1;c.glossy_bounces=1;c.denoising_quality='BALANCED';c.seed=7
         s.T=kasaba.kur();s.K={'P':K.Kar('P'),'T':K.Kar('T')};s.A,s.B,s.X=G.Golge('gP'),G.Golge('gT'),G.Golge('gX',(.13,.11,.22));s.C={k:G.Golge('t'+k,(.16,.13,.16),.9) for k in 'PT'};s.bg=s.s.world.node_tree.nodes['Background'];s.bul0=[b.location.x for b in s.T['bulut']]
         for k in s.K.values():k.shadow(False)
         l=bpy.data.lights.new('dolgu','AREA');l.energy=170;l.size=5;l.color=(1,.86,.72);s.dol=bpy.data.objects.new('dolgu',l);s.s.collection.objects.link(s.dol);s.dol.location=(W,4.7,4.2);s.dol.rotation_euler=(Vector((W,0,1))-s.dol.location).to_track_quat('-Z','Y').to_euler();s.dol.visible_camera=False;s.dol.visible_glossy=False
@@ -271,7 +271,7 @@ if __name__=='__main__':
         F=Film(int(sys.argv[2]),int(sys.argv[3]));os.makedirs(sys.argv[4],exist_ok=True)
         for q in sys.argv[5].split(','):F.kur(float(q));F.ciz(f'{sys.argv[4]}/{float(q):06.2f}.jpg')
     else:# kare a b adım faz
-        F=Film(1080,6);a,b=int(sys.argv[2]),int(sys.argv[3]);os.makedirs('fr',exist_ok=True)
+        F=Film(1080,4);a,b=int(sys.argv[2]),int(sys.argv[3]);os.makedirs('fr',exist_ok=True)
         for i in range(a,b):
             f=f'fr/{i:05d}.jpg'
             if os.path.exists(f):continue
