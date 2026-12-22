@@ -38,7 +38,7 @@ function spOutside(t) {   // stars, nebula and a ringed planet (wall coordinates
   const R = rng(91); for (let i = 0; i < 70; i++) { const sx = x - 340 + ((R() * 680 + t * 6) % 680), sy = y - 240 + R() * 480; circ(sx, sy, (1.5 + R() * 3.5) * (0.75 + 0.25 * Math.sin(t * 3 + i)), i % 5 ? '#ffffff' : '#ffe98a', 0); }
   X.save(); X.translate(x + 175, y - 85); X.rotate(-0.35); circ(0, 0, 66, rgrad(0, 0, 66, ['#ffd98a', '#ff8a4a', '#c4417a']), 5); X.beginPath(); X.ellipse(0, 0, 118, 24, 0, 0.15, Math.PI - 0.15); X.strokeStyle = '#ffe9b0'; X.lineWidth = 13; X.stroke(); X.restore();
 }
-function spWall(c, t, zg, out) {
+function spWall(c, t, zg, out, hk = 0) {   // hk: 0..1 = airlock (the hatch at wall x 60) open
   const x0 = c.x - 1700, x1 = c.x + 1700, top = SP.horizon + (SP.ceil - SP.horizon) * SP.f0, bot = SP.horizon + (SP.ground - SP.horizon) * SP.f0;
   for (let i = Math.floor(x0 / 220); i * 220 < x1; i++) { const x = i * 220; X.fillStyle = i % 2 ? '#5b36c4' : '#6d45dc'; X.fillRect(x, top, 221, bot - top); line(x, top, x, bot - 110, '#3c2190', 7);
     for (const yy of [top + 74, bot - 140]) { circ(x + 24, yy, 6, '#b79cff', 0); circ(x + 196, yy, 6, '#b79cff', 0); }
@@ -55,7 +55,9 @@ function spWall(c, t, zg, out) {
   const tube = x => { rr(x - 62, 1000, 124, 400, 50, 'rgba(150,255,240,.35)', 6); rr(x - 70, 1350, 140, 60, 12, '#ff5a8a', 6); rr(x - 70, 985, 140, 40, 12, '#ff5a8a', 6); const s = Math.sin(t * 1.4 + x) * 8;
     X.beginPath(); X.moveTo(x, 1350); X.quadraticCurveTo(x + s * 2, 1240, x + s, 1120); X.strokeStyle = '#2f9a4a'; X.lineWidth = 12; X.stroke(); for (let i = 0; i < 4; i++) ell(x + (i % 2 ? 26 : -26) + s * 0.6, 1300 - i * 46, 27, 12, '#5ddc5a', 5, i % 2 ? -0.5 : 0.5); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; circ(x + s + Math.cos(a) * 22, 1112 + Math.sin(a) * 22, 14, '#ff8ae0', 4); } circ(x + s, 1112, 13, '#ffe14a', 4); for (let i = 0; i < 4; i++) circ(x - 30 + i * 20, 1340 - ((t * 40 + i * 77) % 300), 5, 'rgba(255,255,255,.8)', 0); };
   const poster = (x, y, k) => { X.save(); X.translate(x, y); X.rotate(k % 2 ? 0.04 : -0.05); rr(-70, -90, 140, 180, 8, k % 2 ? '#ffe9c0' : '#c8f4ff', 6); if (k % 2) { poly([0, -70, 26, -10, 26, 40, -26, 40, -26, -10], '#ff5a5a', 5); circ(0, -14, 13, '#8fdcff', 4); poly([-12, 42, 12, 42, 0, 74], '#ffb03a', 4); } else { circ(0, 0, 42, '#ff9a4a', 5); ell(0, 0, 66, 14, null, 7, -0.3); star(-40, -60, 14, '#ffd23f', 3); star(44, 58, 14, '#ff5a8a', 3); } X.restore(); };
-  const hatch = x => { circ(x, 1210, 200, '#ffd23f', 8); circ(x, 1210, 168, '#23a8c4', 7); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; circ(x + Math.cos(a) * 184, 1210 + Math.sin(a) * 184, 9, '#c4761a', 0); } circ(x, 1210, 60, '#ff5a8a', 7); for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + 0.5; line(x, 1210, x + Math.cos(a) * 88, 1210 + Math.sin(a) * 88, OL, 24); line(x, 1210, x + Math.cos(a) * 88, 1210 + Math.sin(a) * 88, '#ffe9c0', 12); } };
+  const hatch = x => { circ(x, 1210, 200, '#ffd23f', 8);
+    if (x === 60 && hk > 0) { for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; circ(x + Math.cos(a) * 184, 1210 + Math.sin(a) * 184, 9, '#c4761a', 0); } X.save(); X.beginPath(); X.arc(x, 1210, 168, 0, TAU); X.clip(); X.translate(x - SP.wx, 1210 - SP.winY); spOutside(t * 3); X.translate(SP.wx - x - 344 * hk, SP.winY - 1210); circ(x, 1210, 168, '#23a8c4', 7); circ(x, 1210, 60, '#ff5a8a', 7); X.restore(); circ(x, 1210, 168, null, 9, OL); return; }
+    circ(x, 1210, 168, '#23a8c4', 7); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; circ(x + Math.cos(a) * 184, 1210 + Math.sin(a) * 184, 9, '#c4761a', 0); } circ(x, 1210, 60, '#ff5a8a', 7); for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + 0.5; line(x, 1210, x + Math.cos(a) * 88, 1210 + Math.sin(a) * 88, OL, 24); line(x, 1210, x + Math.cos(a) * 88, 1210 + Math.sin(a) * 88, '#ffe9c0', 12); } };
   const shelf = x => { for (const yy of [1080, 1220, 1360]) { rr(x - 150, yy, 300, 20, 6, '#ffd23f', 5); const R = rng(x + yy); for (let i = 0; i < 5; i++) { const px = x - 120 + i * 60, col = ['#ff5a5a', '#4cc9f0', '#5ddc5a', '#ff9a3d', '#ff8ae0'][Math.floor(R() * 5)]; if (R() < 0.5) { rr(px - 20, yy - 66, 40, 64, 10, col, 5); rr(px - 14, yy - 78, 28, 14, 4, '#ffffff', 4); } else { circ(px, yy - 26, 24, col, 5); circ(px - 7, yy - 34, 6, 'rgba(255,255,255,.7)', 0); } } } };
   const items = [[-640, 'shelf'], [-330, 'con', 1], [60, 'hatch'], [500, 'con', 0], [768, 'poster', 1], [1640, 'tube'], [1790, 'poster', 0], [2040, 'con', 2], [2290, 'tube'], [2560, 'hatch'], [2900, 'shelf'], [3300, 'con', 1]];
   for (const [x, k, a] of items) if (Math.abs(x - c.x * SP.f0) < 1100) ({ con: () => con(x, a), tube: () => tube(x), poster: () => poster(x, 1120, a), hatch: () => hatch(x), shelf: () => shelf(x) })[k]();
@@ -67,7 +69,7 @@ function spWall(c, t, zg, out) {
 }
 function spRoom(c, t, o = {}) {
   X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#3c2190'; X.fillRect(0, 0, W, H);
-  spPar(c, t, SP.f0, () => spWall(c, t, o.zg || 0, o.out));
+  spPar(c, t, SP.f0, () => spWall(c, t, o.zg || 0, o.out, o.hatch || 0));
   applyCam(c, t); spGrid(c, spFloorWorld, SP.colors[0], SP.colors[1], y => y > c.y + H / (2 * c.z) + 120);
   spDisc(c, SP.winX, 1.02, 330, '#ff5a8a', 6); spDisc(c, SP.winX, 1.02, 282, '#ffd23f', 0); spDisc(c, SP.winX, 1.02, 236, '#7a4af0', 0);
   for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; spDisc(c, SP.winX + Math.cos(a) * 190, 1 / (1 / 1.02 + Math.sin(a) * 190 / 1250), 20, '#ffffff', 0); }
@@ -110,9 +112,10 @@ function spMug(x, y, rot) { X.save(); X.translate(x, y); X.rotate(rot); circ(34,
 function spCan(x, y, rot) { X.save(); X.translate(x, y); X.rotate(rot); rr(-26, -44, 52, 88, 12, '#ff4a5a', 6); poly([-26, 8, 26, -16, 26, 6, -26, 30], '#ffffff', 0); rr(-18, -52, 36, 12, 5, '#dfe6ff', 5); rr(-18, -36, 9, 60, 4, 'rgba(255,255,255,.5)', 0); X.restore(); }
 function spPot(x, y, rot, t) { X.save(); X.translate(x, y); X.rotate(rot); for (let i = -2; i <= 2; i++) { X.save(); X.rotate(i * 0.42 + Math.sin(t * 2 + i) * 0.05); ell(0, -66, 13, 40, i % 2 ? '#3fbf5a' : '#6be07a', 5); X.restore(); } poly([-38, -28, 38, -28, 28, 38, -28, 38], '#ff8a3d', 6); rr(-44, -40, 88, 20, 7, '#ffab5a', 6); X.restore(); }
 // ------------------------------- the visitor ----------------------------------------------------------------------
-function spEye(cx, cy, o) {
+function spEye(cx, cy, o) {   // o.bare: no skin behind the eye
+  if (!o.bare) {
   X.fillStyle = lgrad(0, cy - 240, 0, cy + 240, ['#12806a', '#1fb08a', '#0f6a60']); X.fillRect(cx - 345, cy - 250, 690, 500);
-  const R = rng(17); for (let i = 0; i < 26; i++) circ(cx - 330 + R() * 660, cy - 230 + R() * 460, 8 + R() * 18, i % 2 ? '#2fd0a0' : '#0f7a68', 0);
+  const R = rng(17); for (let i = 0; i < 26; i++) circ(cx - 330 + R() * 660, cy - 230 + R() * 460, 8 + R() * 18, i % 2 ? '#2fd0a0' : '#0f7a68', 0); }
   const op = clamp(o.open), rx = 262, ry = 176;
   X.save(); X.beginPath(); X.moveTo(cx - rx, cy); X.quadraticCurveTo(cx, cy - ry * 2 * op - 2, cx + rx, cy); X.quadraticCurveTo(cx, cy + ry * 2 * op * (1 - 0.75 * (o.smile || 0)) + 2, cx - rx, cy); X.closePath(); X.save(); X.clip();
   X.fillStyle = rgrad(cx, cy, 270, ['#fffbd8', '#fff3a0', '#ffd06a'], 0, 0); X.fillRect(cx - 270, cy - 200, 540, 400);
@@ -120,4 +123,33 @@ function spEye(cx, cy, o) {
   for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; line(ex + Math.cos(a) * 82, ey + Math.sin(a) * 82, ex + Math.cos(a) * 114, ey + Math.sin(a) * 114, 'rgba(255,220,255,.55)', 6); }
   circ(ex, ey, 74 * (o.pupil || 1), '#12041e', 0); circ(ex - 40, ey - 44, 27, '#ffffff', 0); circ(ex + 36, ey + 36, 13, '#ffffff', 0); X.restore();
   X.lineWidth = 15; X.strokeStyle = '#063a34'; X.stroke(); X.restore();
+}
+// the visitor's baby: (x, y) = feet, r = body radius.  o = { mouth 0..1, gx, gy, lid 0..1 (1 = shut), sq squash, rot, t, glow, flap, tongue }
+function spBlip(x, y, r, o = {}) {
+  const t = o.t || 0, m = clamp(o.mouth || 0), q = o.sq || 0, k = r / 100, fl = (o.flap || 0) * Math.sin(t * 60);
+  X.save(); X.translate(x, y); X.rotate(o.rot || 0); X.scale(k * (1 + q * 0.8), k * (1 - q) * (1 + 0.22 * m));
+  for (const d of [-1, 1]) { const sw = Math.sin(t * 7 + d) * 8 + fl * 14; X.beginPath(); X.moveTo(d * 38, -170); X.quadraticCurveTo(d * 48, -226, d * 72 + sw, -238); X.strokeStyle = OL; X.lineWidth = 22; X.lineCap = 'round'; X.stroke(); X.strokeStyle = '#1fb08a'; X.lineWidth = 11; X.stroke(); circ(d * 72 + sw, -240, 19, o.glow ? '#ff5a5a' : '#ff8ae0', 6); ell(d * 46, -8, 36, 17, '#12806a', 7); }
+  if (o.glow) glowDot(0, -90, 260, '#ff3a4a', o.glow);
+  X.beginPath(); X.moveTo(-104, -70); X.bezierCurveTo(-112 - fl * 8, -230, 112 + fl * 8, -230, 104, -70); X.bezierCurveTo(100, 14, -100, 14, -104, -70); X.closePath(); X.fillStyle = rgrad(0, -100, 130, ['#7af5c8', '#2fd0a0', '#148a70']); X.fill();
+  X.save(); X.clip(); for (const [a, b, c] of [[-78, -128, 15], [-88, -90, 9], [80, -136, 12], [88, -52, 16], [-64, -26, 11]]) circ(a, b, c, '#149a7c', 0); if (o.glow) withAlpha(o.glow, () => { circ(0, -46, 62, '#ff4a4a', 0); circ(0, -46, 34, '#ffd0a0', 0); }); X.restore();
+  X.lineWidth = 8; X.strokeStyle = OL; X.stroke();
+  // mouth
+  const my = -46, mw = lerp(26, 86, m), mh = lerp(3, 58, m);
+  if (m > 0.05) { ell(0, my, mw, mh, '#4a0f2e', 7); X.save(); X.beginPath(); X.ellipse(0, my, mw, mh, 0, 0, TAU); X.clip(); ell(0, my + mh * 0.7, mw * 0.65, mh * 0.55, '#ff6a9a', 0); for (const d of [-1, 1]) poly([d * mw * 0.5 - 13, my - mh, d * mw * 0.5 + 13, my - mh, d * mw * 0.5, my - mh * 0.35], '#ffffff', 0); X.restore(); }
+  else { X.beginPath(); X.moveTo(-26, my - 4); X.quadraticCurveTo(0, my + 20, 26, my - 4); X.stroke(); poly([8, my + 5, 20, my + 1, 15, my + 15], '#ffffff', 3); if (o.tongue) { ell(24, my + 12, 13, 19 * o.tongue, '#ff6a9a', 5, -0.4); } }
+  for (const d of [-1, 1]) ell(d * 72, -72, 14, 9, 'rgba(255,130,170,.75)', 0);
+  // the eye
+  const ey = -122 - 22 * m, lid = clamp(o.lid || 0); if (lid > 0.85) { X.beginPath(); X.arc(0, ey - 12, 46, 0.35, Math.PI - 0.35); X.lineWidth = 9; X.stroke(); }
+  else { ell(0, ey, 58, 54 * (1 - lid), '#fff3a0', 7); X.save(); X.beginPath(); X.ellipse(0, ey, 55, 51 * (1 - lid), 0, 0, TAU); X.clip(); const gx = (o.gx || 0) * 20, gy = (o.gy || 0) * 16; circ(gx, ey + gy, 36, '#d03ae0', 5); circ(gx, ey + gy, 23, '#12041e', 0); circ(gx - 12, ey + gy - 13, 11, '#ffffff', 0); circ(gx + 11, ey + gy + 11, 5, '#ffffff', 0); X.restore(); }
+  X.restore();
+}
+function spLever(x, a) {   // floor lever, a = lean (rad); returns the ball position
+  const g = SP.ground, L = 230, hx = x + Math.sin(a) * L, hy = g - 60 - Math.cos(a) * L; line(x, g - 50, hx, hy, OL, 30); line(x, g - 50, hx, hy, '#dfe6ff', 17); circ(hx, hy, 34, '#ff3a4a', 7); circ(hx - 11, hy - 12, 9, 'rgba(255,255,255,.8)', 0); return [hx, hy];
+}
+function spLeverBase(x) { const g = SP.ground; poly([x - 82, g, x + 82, g, x + 54, g - 62, x - 54, g - 62], '#ffd23f', 7); for (let i = 0; i < 3; i++) poly([x - 48 + i * 34, g - 12, x - 32 + i * 34, g - 12, x - 22 + i * 34, g - 44, x - 38 + i * 34, g - 44], '#2a1c5a', 0); }
+function spStation(x, y, s, t, fire) {   // the whole station from outside, nose to the right
+  X.save(); X.translate(x, y); X.scale(s, s);
+  for (const yy of [-70, 70]) { const L = fire * (170 + 40 * Math.sin(t * 50 + yy)); poly([-250, yy - 34, -250 - L, yy, -250, yy + 34], '#ff8a3d', 6); poly([-250, yy - 18, -250 - L * 0.6, yy, -250, yy + 18], '#fff36a', 0); rr(-268, yy - 40, 60, 80, 10, '#9fb4d8', 7); }
+  for (const d of [-1, 1]) { rr(-30, d * 215 - 60, 130, 120, 10, '#2a86dd', 7); for (let i = 1; i < 4; i++) line(-30 + i * 32, d * 215 - 56, -30 + i * 32, d * 215 + 56, '#8fe0ff', 5); line(35, d * 120, 35, d * 156, OL, 20); }
+  rr(-220, -125, 470, 250, 120, '#6d45dc', 9); rr(-150, 60, 330, 36, 16, '#ff8a3d', 6); rr(-60, -72, 210, 116, 56, '#ffd23f', 7); rr(-44, -58, 178, 88, 42, '#ff9adf', 6); circ(-135, -14, 36, '#23c4a8', 7); ell(20, -98, 130, 9, 'rgba(255,255,255,.4)', 0); X.restore();
 }
