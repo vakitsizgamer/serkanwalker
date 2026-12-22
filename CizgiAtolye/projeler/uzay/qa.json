@@ -1,0 +1,148 @@
+{
+ "hatalar": [],
+ "uyarılar": [
+  "YERLEŞİM: T ile B çok yakın (7 birim çakışma)"
+ ],
+ "sorunlar": [
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 0.25,
+   "bitir": 0.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 11.5,
+   "bitir": 12.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 14.5,
+   "bitir": 15.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 23.25,
+   "bitir": 24.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 28.25,
+   "bitir": 28.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 36.5,
+   "bitir": 37.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 0.25,
+   "bitir": 0.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 12.0,
+   "bitir": 12.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 14.5,
+   "bitir": 15.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "B",
+   "başla": 36.5,
+   "bitir": 37.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 1.25,
+   "bitir": 1.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 9.0,
+   "bitir": 9.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 9.5,
+   "bitir": 10.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 13.5,
+   "bitir": 14.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 17.0,
+   "bitir": 17.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 23.25,
+   "bitir": 24.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 28.5,
+   "bitir": 28.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 30.0,
+   "bitir": 30.0,
+   "not": ""
+  },
+  {
+   "tür": "çakışma",
+   "kim": "T+B",
+   "başla": 13.75,
+   "bitir": 14.25,
+   "not": "15%"
+  },
+  {
+   "tür": "sıçrama",
+   "kim": "T",
+   "başla": 24.25,
+   "bitir": 24.25,
+   "not": "78px"
+  }
+ ]
+}
