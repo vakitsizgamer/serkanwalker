@@ -138,3 +138,6 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 - **Render**: `cek.sh` (4 işçi, 1920x1080, MB=1; ölçülen hız ~26 kare/sn). Render sürerken `b.sh` çalıştırma.
 - **Mix**: `mix_gunesici.py` olay zamanlarını repliklerden hesaplar. **Kapak**: `kapak.py` (`#temiz` altyazısız kare).
 - Set: `motor2d/src/set_gunesici.js` (bahçe, uzay, tünel, kaydırak, fabrika, kapı, merdiven, kalp odası, gökkuşağı).
+
+## 3B özel bölüm (tek seferlik)
+`projeler/golge3d`: Blender (bpy 5.3.1, Cycles CPU, 6 örnek + gürültü temizleme) ile gerçek 3B Pofi & Pıtır. Yalnız kullanıcı isterse kullanılır; varsayılan üretim motor2d olarak kalır.

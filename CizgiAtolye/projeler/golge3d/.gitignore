@@ -1,0 +1,6 @@
+*.wav
+fr/
+__pycache__/
+*.log
+out.mp4
+test/
