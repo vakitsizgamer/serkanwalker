@@ -29,6 +29,7 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
 - **Pıtır**: pembe, tek gözlü, antenli; enerjik, saftirik, aceleci; olayı başlatır. Döndüğünde arka görünüm aynı renk, eller kaybolmaz. Tek gözü olduğu için gözlük/vizör tek camlı olur.
 - **Bıdık**: mor, pervaneli şapka + gözlük, kısa gövde renginde kollar, ayak yok; ukala mucit. Görünüş `motor/src/lib3d.js` → `bidikSVG` (orijinal hali; 15 Aralık 2026'da kullanıcı isteğiyle geri alındı, değiştirme): lila yumurta, küçük mavi şapka + kısa siper, küçük pervane, kalın çerçeveli gözlük, pembe yanak, açık göbek, sarı papyon, yanlarda yuvarlak eller. Göz yüksekliği -262. "Teknik olarak" sadece ara sıra, running gag olarak.
 - **Fıstık** (köpek), **Mırmır** (gri kedi), **Dino** (Fıstık boyunda sevimli bebek dinozor; `dinoSVG` 15 Aralık 2026 yeni hali, kullanıcı onayladı: gövdeden geniş yuvarlak kafa, iri parlak gözler, açık yeşil burun, tepede 3 küçük diken, sağa kıvrık kuyruk; değiştirme): konuşmaz, HER videoda görünür. Mırmır sadece miyav/mırlama; Dino kendine özgü sesler (kedi gibi miyavlamaz). Sesler kodla üretilir.
+- **Hoppo Dayı** (22 Aralık 2026): Pofi'nin dayısı, çikolata fabrikasının sahibi. Pofi rig'i + mavi ton (#38A9C4), kasket, pala bıyık, önlük; normal Türkçe konuşur, mahalle dayısı tarzı (yeğenim, yahu, be), Laz şivesi YOK. Çizimi `projeler/cikolata/src/cikolata_post.js`, set `motor2d/src/set_cikolata.js` (minik çikolata işçiler `CKF.mini`).
 - Kol sistemi onaylı (16 Kasım 2026): Pofi/Pıtır kollarına kullanıcı istemeden dokunma.
 
 ## Görsel kurallar
