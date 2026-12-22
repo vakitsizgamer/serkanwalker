@@ -12,7 +12,7 @@
   {
    "tür": "kesik",
    "kim": "D",
-   "başla": 5.75,
+   "başla": 6.0,
    "bitir": 6.0,
    "not": ""
   },
@@ -20,7 +20,7 @@
    "tür": "kesik",
    "kim": "D",
    "başla": 9.75,
-   "bitir": 11.75,
+   "bitir": 10.5,
    "not": ""
   },
   {
@@ -48,6 +48,20 @@
    "tür": "kesik",
    "kim": "P",
    "başla": 9.75,
+   "bitir": 10.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 11.75,
+   "bitir": 12.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 13.25,
    "bitir": 13.75,
    "not": ""
   },
@@ -74,15 +88,8 @@
   },
   {
    "tür": "kesik",
-   "kim": "C",
-   "başla": 5.75,
-   "bitir": 5.75,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
    "kim": "N",
-   "başla": 7.0,
+   "başla": 6.25,
    "bitir": 8.25,
    "not": ""
   },
