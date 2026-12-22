@@ -1,5 +1,5 @@
 /* =====================================================================
-   USTA KATMANI (deneme) — dir.js'den SONRA yüklenir (build.py'de adın başına + koy: +matter.js +usta.js)
+   USTA KATMANI (KALICI) — dir.js'den SONRA yüklenir; sahnede `const USTA=` varsa build.py matter.js + usta.js'i kendisi ekler
    1) duygu/beden ekleri  2) FİZİK (Matter.js, sabit adım, deterministik)  3) TUTMA MOTORU
    4) sabit kadraj + dikey kamera  5) olay kaydı (ses senkronu) ve QA ölçümü
    Rig'lere dokunmaz. Sahne `USTA` nesnesiyle yalnız veri verir.
@@ -85,3 +85,10 @@ const _bc=bodyCommon;bodyCommon=function(id,t,o,d){const b=_bc(id,t,o,d);const k
 function eventAt(t){let best=null;for(const h of USTA.holds){const a=h.who?h.reach-.7:h.look??h.rel,b=(h.toss?h.rel+h.toss.T:h.rel)+(h.stay??1.2);if(t>=a&&t<b&&(!best||a>best.a))best={a,b,o:h.o}}return best}
 const _al=autoLook;autoLook=function(id,t){if(!speakerAt(t)){const e=eventAt(t);if(e){const p=FZ.at(e.o,t);return [p[0],p[1]]}}return _al(id,t)};
 const _as=autoSwitch;autoSwitch=function(t){let c=_as(t);const e=eventAt(t);if(e&&e.a>c)c=e.a;for(const h of USTA.holds){const b=(h.toss?h.rel+h.toss.T:h.rel)+(h.stay??1.2);if(b<=t&&b>c)c=b}return c};
+
+/* ---------- 9. KALICI SİSTEM (22 Aralık 2026, kullanıcı onayı: "kalıcı olsun") ----------
+   USTA.obj(k,t) → [x,yükseklik,açı]: nesne yolu fizik yerine sahnenin kendi fonksiyonundan gelir (holds içinde k:1 yaz).
+   USTA.noBlink:[[t0,t1],…]: önemli anlarda göz kırpma yok. Tutan el nesneden ayrılmaz: gövde koruması tutuşta eli itmez. */
+if(USTA.obj){FZ.at=(k,t)=>USTA.obj(k,t);FZ.run=()=>{FZ.ready=true};FZ.ready=true}
+{const b0=blinkAt;blinkAt=(id,t,e)=>(USTA.noBlink||[]).some(q=>t>q[0]&&t<q[1])?false:b0(id,t,e)}
+{const g0=HG.guard;HG.guard=(c,kind,hands,obs)=>{const id=kind==='P'?CUR:'T',g=g0(c,kind,hands,obs);return hands.map((h,i)=>{const q=handGoal(id,i,TNOW);return q&&q.w>.01?[lerp(g[i][0],h[0],q.w),lerp(g[i][1],h[1],q.w)]:g[i]})}}

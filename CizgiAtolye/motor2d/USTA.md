@@ -1,3 +1,5 @@
+> **DURUM: KALICI (22 Aralık 2026, kullanıcı onayladı).** Aşağıda "deneme" ya da "onay bekliyor" diyen eski notlar geçersizdir. `const USTA=` yazan sahnede katman otomatik yüklenir.
+
 # Usta katmanı (DENEME: kullanıcı onayı bekliyor, varsayılan değil)
 Serkan'ın "Master Project" belgesine göre. Test: `projeler/kule` (21 Aralık 2026). Kullanıcı "kalıcı olsun" derse CLAUDE.md'ye varsayılan olarak yazılır.
 Derleme: `python3 motor2d/build.py projeler/<x> set_*.js sahne.js +matter.js +usta.js` (+ = dir.js'den sonra yüklenir; + yoksa eski videolar aynen çalışır).
@@ -21,6 +23,6 @@ Derleme: `python3 motor2d/build.py projeler/<x> set_*.js sahne.js +matter.js +us
 - **Kabul testi**: `projeler/kule2/accept.js` (el teması, küp aralığı, kayma, iç içe geçme, bakış açısı, göz sayısı).
 
 ## `projeler/kardan` (22 Aralık 2026) — konuşmasız bölüm, set: `set_kar.js`
-- Nesne yolu çözümlü olabilir: `kardan_post.js` içinde `FZ.at` sahnenin `OPOS(k,t)` fonksiyonuna bağlanır; tutma/bakış sistemi aynen çalışır (`holds` içinde `k:1`).
+- Nesne yolu çözümlü olabilir: `USTA.obj:(k,t)=>[x,yükseklik,açı]`; tutma/bakış sistemi aynen çalışır (`holds` içinde `k:1`).
 - Düzeltme: O/OO/joy ağızlı duygulara geçerken bir an görünen yanlış gülümseme (usta.js `closed`).
 - Kadrajlar karakter aralarına göre elle sabitlendi (A, C, Wd pencereleri).

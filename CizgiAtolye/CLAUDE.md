@@ -18,6 +18,7 @@ Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) 
     - `storyboard.py <proje>`: her satırın ortasından + her olaydan kare → `storyboard.jpg` (etiketli: no, sn, konuşan, altyazı) + `storyboard.md` tablo. Tam render'dan ÖNCE kullanıcıya gönder.
     - `motion.js` ek: `MK.smear(t,fx,fy,cx,cy)` hızlı harekette yön boyunca esneme (hacim korunur, yavaşta etkisiz), `MK.speedLines(t,fx,fy,r)` hız çizgileri. Hızlı fırlama/kaçış/düşüşte kullan.
 - `motor2d/` — **YENİ VİDEOLARDA BUNU KULLAN** (18 Aralık 2026, kullanıcı onayıyla): yönetmen motoru. Sahne yalnız veri yazar (CAST/TL/SHOTS/SCENE); duygu→yüz geçişleri, bakış (konuşana otomatik bakma, sakkad, kafa gecikmesi), konuşurken kırpmama, beden kalıpları (jump/flinch/stomp…), otomatik kadraj (yarım karakter yok), çoklu Pofi, Rhubarb dudak senkronu ve `qa2d.py` otomatik kontrol. Ayrıntı: `motor2d/README.md`, örnek: `projeler/test2d`. Set: `motor2d/src/set_kulube.js` (Çizgi Atölye kulübesi). Eski projeler eski motorla kalır.
+  - **USTA SİSTEMİ KALICI (22 Aralık 2026, kullanıcı: "Kalıcı olsun bu özellik çok iyi olmuş")**: her yeni video bununla yapılır. Kaliteyi `videolar/Kardan_Adamin_Burnu_TASLAK.mp4` belirler; örnek kaynak `projeler/kardan`, belge `motor2d/USTA.md`. Eski videolar düzeltilmez.
 - `projeler/` — önceki videoların kaynakları (pk Piknik, yb Yılbaşı, kb Son Kurabiye, fs Fişi Çekme, ss Sessiz Sinema, dk Doktor, kr, ts, yp, a3/at atmosfer testleri, eng motor testi). Örnek olarak kullan.
 - `.claude/skills/` (repo kökünde) — kanal skill'leri. Video işlerinde `cizgi-atolye-animator-v2`, `pofi-shorts-story`, `pofi-motion-kit`, `pofi-lipsync`, `pofi-cartoon-sfx` önce okunur.
 - Bulut oturumunda: Chromium hazır gelir; yeni bir konteynerde `kur.sh` yerine pip paketlerini kur, Rhubarb'ı `~/.rhubarb`'a indir, Poppins'i raw.githubusercontent.com'dan al. faster_whisper modeli huggingface.co kapalı olduğu için inemiyor; kelime zamanları gerekirse ağ izni ister.
@@ -112,3 +113,14 @@ Her yeni videoda bu akışı izle (kanalın mevcut kurallarıyla birlikte):
 ## Mekân her videoda değişir (18 Aralık 2026, kullanıcı)
 - Her videoda aynı mekânı kullanma: mekânı konuya göre seç, arka planı her videoda bir öncekinden daha zengin ve gelişmiş yap.
 - motor2d setleri `motor2d/src/set_*.js`: `set_kulube.js` (kulübe içi), `set_senlik.js` (açık hava bahçe şenliği; balon makinesi `SEN_CFG.BONK`), `set_salon.js` (yaz salonu, duvarda klima; `SAL_CFG.temp/cold`). Yeni konu → yeni set dosyası, aynı arayüz (room, sideProps, copier, lights, front).
+
+## Kalıcı üretim standardı — Usta sistemi (22 Aralık 2026, kullanıcı onayı)
+Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py b.sh .gitignore` kopyala (`dbg.py` içindeki proje yolunu değiştir); sahneye `const USTA=` yaz (fizik + usta katmanı `build.py`'de otomatik eklenir).
+- **Kollar**: yalnız rig'in kendi kolu ve yuvarlak eli. Eldiven/avuç şekli, gövdenin önünden geçen kol YOK (kullanıcı "çok kötü" dedi).
+- **Tutuş**: bak → uzan → dokun → kavra → taşı → koy → bırak (`USTA.holds`). El tuttuğu nesneden ayrılmaz; `ustaQA()` ile ölç. Nesne havada kalmaz.
+- **Yüz**: her duygunun kendi ağzı; hep aynı düz ağız yok. Önemli anlarda göz kırpma yok (`USTA.noBlink`).
+- **Bakış**: konuşan yoksa herkes o an hareket eden nesneye bakar (otomatik).
+- **Kadraj**: pencere kenarları karakter aralarına denk gelsin (`fix:{x,z,gs}`), geniş + orta + yakın planlar karışsın; karakter kesilmesin, geniş planda küçük kalmasın.
+- **Hikâye**: ses kapalıyken de anlaşılır; ilk saniyede olay, üçleme, sebep-sonuç zinciri, son kare başa bağlanır.
+- **Mekân**: her videoda yeni set, fonda ince hareket ve olaya tepki veren öğeler.
+- **Teslim**: bitmiş videoyla birlikte, istenmesini beklemeden başlık, açıklama, etiket, sabit yorum ve TikTok metni verilir.

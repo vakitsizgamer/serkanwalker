@@ -24,7 +24,7 @@ const OBJ={SM:[SX,330],PUD:[SX,20]};
 const A={x:315,z:1.63,gs:1640,push:.015},C={x:874,z:2.02,gs:1600,push:.02},Wd={x:549,z:.92,gs:1620,push:.02};
 const SHOTS=[{t:0,shot:'wide',fix:Wd},{t:1.4,shot:'two',tr:'cut',fix:C},{t:2.85,shot:'two',tr:'cut',fix:A},{t:6.1,shot:'wide',tr:'cut',fix:Wd},{t:9.0,shot:'close',on:'P',tr:'cut',fix:{x:240,z:2.05,gs:1560,push:.03}},{t:10.85,shot:'two',tr:'cut',fix:A},{t:12.85,shot:'wide',tr:'cut',fix:Wd},{t:14.4,shot:'two',tr:'cut',fix:C},{t:16.9,shot:'wide',tr:'cut',fix:Wd},{t:19.3,shot:'two',tr:'cut',fix:{...A,push:0}},{t:22.6,shot:'two',tr:'cut',fix:{x:432,z:1.25,gs:1640,push:0}},{t:26.95,shot:'two',tr:'cut',fix:{x:303,z:1.7,gs:1640,push:.03}}];
 const Hd=(k,p)=>({o:k,who:null,k:1,...p});
-const USTA={size:34,holds:[Hd('K1',{look:-1,rel:2.6,stay:.2}),
+const USTA={size:34,obj:(k,t)=>OPOS(k,t),noBlink:[[3,3.6],[6.9,7.8],[13.2,14.3],[16.9,19.2],[21,22.6],[28.4,30]],holds:[Hd('K1',{look:-1,rel:2.6,stay:.2}),
  {o:'K2',who:'P',hand:1,grip:'left',reach:3.45,grab:3.9,rel:5.2,out:.4,stay:.6,k:1},Hd('K2',{look:J2-.6,rel:8.4,stay:.1}),
  {o:'K3',who:'P',hand:1,grip:'left',reach:9.3,grab:9.75,rel:12.1,out:.4,stay:.5,k:1},Hd('K3',{look:12.9,rel:15.2,stay:.2}),
  {o:'H',who:'T',hand:0,grip:'top',reach:23.15,grab:23.55,rel:24.1,out:.35,stay:.3,k:1,toss:{T:.42}},

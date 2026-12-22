@@ -7,6 +7,8 @@ def R(f):
     for p in (os.path.join(PROJ,'src',f),os.path.join(SRC,f),os.path.join(PROJ,f)):
         if os.path.exists(p):return open(p).read()
     raise FileNotFoundError(f)
+# KALICI: sahne USTA verisi yazıyorsa fizik + usta katmanı otomatik (eski projeler etkilenmez)
+if any('const USTA=' in R(f) for f in SCN):POST=[f for f in ('matter.js','usta.js') if f not in POST]+POST
 DEFS='''<defs>
 <clipPath id="Pbclip"><path d="M400 200 C 540 195, 620 300, 615 430 C 610 570, 520 640, 400 640 C 270 640, 185 565, 188 430 C 190 300, 270 205, 400 200 Z"/></clipPath>
 <clipPath id="PceL"><ellipse cx="340" cy="360" rx="43" ry="55"/></clipPath>
