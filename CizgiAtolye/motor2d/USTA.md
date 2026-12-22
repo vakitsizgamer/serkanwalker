@@ -10,3 +10,12 @@ Derleme: `python3 motor2d/build.py projeler/<x> set_*.js sahne.js +matter.js +us
 - **Duygu/beden ek**: shock, focus, mischief, deadpan; lift, recoil, windup.
 - **QA** `ustaQA()`: el-nesne ayrılması, kol aşırı uzaması, iç içe geçme, zemine girme.
 - Yeni set: `set_oyuncakci.js`.
+
+## 2. tur (22 Aralık 2026) — test: `projeler/kule2`, set: `set_vitrin.js`
+- **KOL KURALI (kullanıcı):** eldiven/avuç şekli ve gövdenin ÖNÜNDEN geçen kol çizilmez; "çok kötü gözüküyor" dedi. Yalnız rig'in kendi kolu ve yuvarlak eli kullanılır.
+- **İki elle tutma** `hand:'both'`: bir el üst yüzde, bir el yakın yan yüzde. Uzak kol gövdenin arkasından çıkar (`backHand`), temas eden el nesnenin önünde.
+- **Taşıma**: `xf`/`add` ile nesne yürüyen karaktere bağlı, `da` bırakış açısı (küp fizikle oturur).
+- **Ağızlar**: surprise/shock/excited/fear/focus/curiosity/happy artık farklı (`MSH`, grin, purse); konuşma varsa dudak senkronu önceliklidir.
+- **Dikkat** `eventAt`: konuşan yokken herkes o an hareket eden nesneye bakar (look yazmak gerekmez).
+- **Beden**: `bend` (yüke eğilme), yürürken paytak salınım. Tutarken göz kırpma yok.
+- **Kabul testi**: `projeler/kule2/accept.js` (el teması, küp aralığı, kayma, iç içe geçme, bakış açısı, göz sayısı).
