@@ -197,3 +197,8 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
   under the 35 s target and loudness came out at −15.1 LUFS. Not fixed, because the user's usage limit was nearly spent.
 
 - Ep 25 Ice Cream (36 s, hook 0.99x, ending 0.77x, QA 0/0): a sneeze in the last second that sends a prop into the winner's mouth gave a strong ending. The weakest window was 8–12 s (0.40x): the parasol beam-block is a static standoff; next time make the blocker move (Pip dodges/spins the parasol) or cut it shorter.
+
+- Ep 26 Box Tower (35 s, hook 1.72x, ending 0.74x):
+  - A real physical rule makes a gag: fast yank = the tower drops intact (twice), the greedy slow drag = it topples onto Grim. Rule of three with a cause the viewer can see.
+  - Strict QA caught framing defects the old QA only listed as minor: two-shots with characters 1000 px apart shrink both to ~125 px. Keep a two-shot only when the characters are within ~600 px.
+  - Keep the camera on the character doing the punchline: the first cut left Grim's slip off-camera.

@@ -1,0 +1,26 @@
+# Environment catalog
+
+Check this before choosing a set. **Rotation rule:** do not reuse a set from any of the last 3 episodes.
+Reuse drawing functions freely, but change palette, layout or time of day so no full composition repeats.
+
+| id | file (prefix) | lane | palette | key props / interaction points | episodes |
+|---|---|---|---|---|---|
+| kitchen-garden | backgrounds.js | 1600 | warm wood, green | counters, pool, garden | early episodes |
+| snow-yard | winter.js | 1470 | white, blue | snow forts, snowballs | snowball-war |
+| living-room | heatwave.js | 1600 | orange, teal (style reference) | 3D fan, ice, chest freezer | 12 heat-wave |
+| lemonade-street | lemonade.js | 1600 | yellow, pink | stand, juice machine, chicks | lemonade |
+| candy-playroom | gum.js, hoops.js | 1600 | pink, purple | gumball machine, hoop, trampoline | gum, 20 hoop-shot |
+| farm | farm.js | 1600 | green, red barn | carrot patch, tractor, mud pond | giant-carrot |
+| attic-observatory | attic.js | 1600 | night blue, stars | grabber, vortex cannon, cradle | mystery-egg |
+| neon-arcade | arcade.js | 1600 | neon violet | claw, vending machine | vending-machine |
+| frozen-pond | icepond.js | 1600 | twilight, aurora | ice cracks, hut, mallet | thin-ice |
+| christmas-house | xmas.js, cookies.js | 1600 | deep red, green | tree, fireplace, cookie tray | christmas-cookies |
+| bowling-2.5D | bowling.js + deep.js | — | lane wood, neon | lane, pins, return hood | 22 bowling-strike |
+| amusement-park | coaster.js | 1600 | sky blue, pink, purple | coaster, booth, ferris, stands | 23, 24, 25 (**rested until ep 29**) |
+| supermarket | market.js (mk) | 1600 | teal wall, coral band, cream/mint floor | shelves, cart, fruit stand, mop bucket, puddle, boxes (contact.js) | 26 box-tower |
+
+## Wish list (not built yet)
+Beach, forest camp, desert, mountain cabin, bakery, laboratory, workshop, space station, underwater, haunted house, dinosaur island, robot factory, miniature world, water park, city street at night.
+
+## Variation knobs to add per set (roadmap)
+`palette` shift, `timeOfDay` (day / sunset / night), `layoutSeed` (prop order), `weather` (rain, snow, wind).

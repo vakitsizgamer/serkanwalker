@@ -13,6 +13,8 @@ const HINT = {
   'camera-jump': 'Camera jumps without a CUTS entry: add the time to CUTS (so motion blur does not smear) or ease the camera.',
   floating: 'Character is not airborne and not on the ground or a surface. Set air: true during arcs, land on LANE, or declare the surface in window.QA.surfaces / jumpTo(..., { on }).',
   sunk: 'Character contact point is below the ground line. Clamp y to LANE or mark it as intentional in window.QA.ignore.',
+  tiny: 'Strict: the character is under ~230 px tall on screen for over 1 s. Use a medium or close shot, or follow the action.',
+  'grip-gap': 'Strict: a hand takes a box from more than 30 px away. Move the hand pose or the character to the box before the take.',
   offscreen: 'Character is outside the frame. Reframe cam(t) or hide the character while it is meant to be away.',
   cropped: 'Character is partly cut by the frame edge. Widen the shot (lower z) or move cam x/y toward the character.',
   overlap: 'Characters overlap. Keep at least one body width apart unless it is a deliberate hit (then add an impact).',
@@ -72,6 +74,7 @@ const SEV = { 'gaze-none': 'major', 'hand-jitter': 'major', 'gaze-away': 'minor'
           const sx = (s.x - c.x) * c.z + W / 2, sy = (s.y - R - c.y) * c.z + H / 2, r = R * c.z * 1.2;
           if (sx + r < 0 || sx - r > W || sy + r < 0 || sy - r > H) add('offscreen', id, t, '');
           else if (sx - r < 0 || sx + r > W || sy - r * 1.3 < 0 || sy + r > H) add('cropped', id, t, '');
+          else if (QA.strict && R * c.z * 2 < (QA.minSize || 230)) add('tiny', id, t, `${(R * c.z * 2).toFixed(0)} px tall on screen`);
         }
       }
       for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
@@ -112,9 +115,11 @@ const SEV = { 'gaze-none': 'major', 'hand-jitter': 'major', 'gaze-away': 'minor'
       for (let i = 1; i < sg.length; i++) { const a = sg[i - 1], b = sg[i], la = a.f(a.t1).x - a.f(a.t0).x, lb = b.f(b.t1).x - b.f(b.t0).x;
         const same = Math.abs((a.t1 - a.t0) - (b.t1 - b.t0)) < 0.02 && Math.abs(la - lb) < 10 && Math.abs(lb) > 30;
         run = same ? run + 1 : 1; if (run === 4) add('repetitive', id, b.t0, '4 identical moves in a row'); } }
+    for (const ci of (window.CONTACT_ISSUES || [])) add(ci.check, ci.who, ci.t, ci.detail);
     // ignore rules
     return out.filter(i => !(QA.ignore || []).some(r => (!r.check || r.check === i.check) && (!r.who || r.who === i.who) && i.t >= (r.t0 ?? -1) && i.t <= (r.t1 ?? 1e9)));
   }, fps);
+  const strict = args.includes('--strict') || (!errors.length && await page.evaluate(() => !!(window.QA && window.QA.strict)));
   await browser.close();
   // merge consecutive samples into ranges
   const issues = errors.map(e => ({ check: 'page-error', who: 'page', t0: 0, t1: 0, detail: e.split('\n')[0], n: 1 }));
@@ -133,6 +138,9 @@ const SEV = { 'gaze-none': 'major', 'hand-jitter': 'major', 'gaze-away': 'minor'
     } catch (e) { issues.push({ check: 'page-error', who: 'audit', t0: 0, t1: 0, detail: 'audit.js failed: ' + String(e.message).split('\n')[0], n: 1 }); }
   }
   for (const i of issues) { i.severity = SEV[i.check] || 'minor'; i.fix = HINT[i.check]; }
+  // strict mode (--strict or window.QA.strict, episode 26+): framing and contact defects block the render
+  if (strict) for (const i of issues) { const d = i.t1 - i.t0;
+    if ((i.check === 'cropped' && d >= 0.4) || (i.check === 'tiny' && d >= 1) || i.check === 'grip-gap') i.severity = 'major'; }
   // static ranges start 1.5 s earlier than detected
   for (const i of issues) if (i.check === 'static') i.t0 = +(i.t0 - 1.5).toFixed(2); else if (i.check === 'frozen') i.t0 = +(i.t0 - 2.5).toFixed(2);
   const order = { critical: 0, major: 1, minor: 2 };

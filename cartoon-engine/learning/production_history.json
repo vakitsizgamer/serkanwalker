@@ -590,6 +590,63 @@
     "final happy jump + steam blast in the last 0.5 s (ending 0.62x)"
    ],
    "user_feedback": null
+  },
+  {
+   "n": 25,
+   "slug": "ice-cream",
+   "style": "2D, amusement-park planes reused",
+   "qa": "0 critical / 0 major / 42 minor",
+   "report": {
+    "duration": 36.0,
+    "lufs": -15.3,
+    "hook": 0.99,
+    "ending": 0.77,
+    "weakest": "8-12 s 0.40x"
+   },
+   "problems": [
+    "characters tiny in two-shots",
+    "Pip cropped 24-35 s",
+    "third park episode in a row"
+   ],
+   "note": "added afterwards during the episode 26 overhaul"
+  },
+  {
+   "n": 26,
+   "slug": "box-tower",
+   "style": "2D, new supermarket set (market.js), contact-aware boxes (contact.js), strict QA",
+   "why": "user's engine overhaul directive: object interaction and physics first, new environment, framing gate",
+   "qa": "strict: 0 critical / 0 major / 85 minor (before fixes 14 then 8 majors: tiny two-shot, Pip cropped in 3 steal shots, cart-grip hand jump)",
+   "report": {
+    "duration": 35.0,
+    "size_mb": 35.9,
+    "lufs": -14.5,
+    "hook": 1.72,
+    "ending": 0.74,
+    "weakest": [
+     "3-5 s 0.48x",
+     "15-17 s 0.46x",
+     "29-31 s 0.53x"
+    ]
+   },
+   "problems": [
+    "fast yank dragged the stack",
+    "falling boxes overlapped then popped sideways",
+    "held boxes invisible (hold hook id)",
+    "staircase floor",
+    "ending slip happened off-camera",
+    "1.5 s wait before the box returned"
+   ],
+   "fixes": [
+    "slip speed rule with smoothed hand speed",
+    "falling-stack contact",
+    "hold(who, ...)",
+    "constant tile width",
+    "shot on Grim during the slip, earlier return + celebration hop (patch 27.9-35 s)"
+   ],
+   "open": [
+    "Grim slides through two floor boxes at 28.0-28.4 s",
+    "box rises from chest to overhead in the first 0.25 s"
+   ]
   }
  ]
 }

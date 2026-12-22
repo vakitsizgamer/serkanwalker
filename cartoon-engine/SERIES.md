@@ -28,6 +28,7 @@
 | 23 | roller-coaster | Grim Sabotages the Roller Coaster (amusement park, physics-simulated coaster: lift hill, drop, dark tunnel, loop, camelback airtime, giant loop; Grim maxes the speed lever, hits the wrong button, falls into car 2, is launched and flung into a giant cotton candy pile) | 40 s | 60 | videolar/Pip_ve_Grim_Roller_Coaster.mp4 |
 | 24 | balloon-pop | Grim vs the Balloons (amusement park planes reused from coaster.js; darts pop Pip's balloons, the foil star bounces a dart back, Grim inflates on helium and steals the star, a party horn deflates him into his own dart board) | 33 s | 60 | videolar/Pip_ve_Grim_Balloons.mp4 |
 | 25 | ice-cream | Grim vs the Ice Cream (park planes reused; magnifying glass melts Pip's triple scoop, parasol, mirror dish burns through it, Pip reflects the beam back with a silver tray, Grim dives into the freezer and is served as a frozen scoop on the sign cone; a sneeze sends the cherry into Pip's mouth) | 36 s | 60 | videolar/Pip_ve_Grim_Ice_Cream.mp4 |
+| 26 | box-tower | Grim vs the Box Tower (new supermarket set market.js + contact-aware box physics contact.js; Pip places the top box mid-jump, wet floor sends Grim and the cart into the fruit stand, two fast yanks drop the tower intact, the greedy slow drag topples it onto Grim, Pip stacks a box on his head, Grim spins away on the wet floor) | 35 s | 60 | videolar/Pip_ve_Grim_Box_Tower.mp4 |
 
 YouTube titles, descriptions and tags: `episodes/<slug>/youtube.md`.
 

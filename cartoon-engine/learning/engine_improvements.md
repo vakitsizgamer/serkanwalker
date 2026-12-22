@@ -123,3 +123,15 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
   button, trapdoor and chute, safety signal, launcher, brake fins, exit deck, cutaway tunnel mountain, cotton candy stand,
   pile, fluff puffs and fluff coat.
 - No engine core changes. Checked: QA 0 critical / 0 major; report decode clean, −14.2 LUFS, hook 3.05x, ending 0.62x.
+
+## Episode 26 (Box Tower): engine overhaul stage 1 (opt-in, old episodes unchanged)
+- NEW `engine/contact.js` `boxWorld()`:
+  - deterministic 240 Hz box world: grip (2-hand or 1-hand + offset), 0.08 s grip blend, carry, release with hand velocity;
+  - stacking with a support test, slow drag carries the stack / fast yank slides out, rigid column topple, heads as round supports;
+  - materials `MAT`; events for sound; `CONTACT_ISSUES` for QA; held boxes drawn through the rig's `hold` hook (hands over the box).
+- NEW `engine/market.js` (mk): supermarket aisle set, cart, fruit stand, bucket, puddle, ripples, wet-floor sign.
+- `render/qa.js`: opt-in strict mode (`--strict` or `window.QA.strict`):
+  - `tiny` (< 230 px for ≥ 1 s), `cropped` ≥ 0.4 s and `grip-gap` become major;
+  - reads `CONTACT_ISSUES`.
+  - Without strict, output for old episodes is unchanged (checked: christmas-cookies, roller-coaster and ice-cream gave the same counts as before).
+- Checked: strict QA 0/0 on episode 26; frames from the final file show the grips, the intact drops, the topple and the head stack.
