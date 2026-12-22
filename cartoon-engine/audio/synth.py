@@ -731,7 +731,12 @@ VOICE_STYLES = {
                'grim': dict(f0=560, fs=1.5, tilt=1.4, form=0.35, vib=0.04, vibf=6.0, scoop=0.1, growl=0.12, breath=0.03)},
     # D: C tuned against the reference measurements (pitch range ×1.7, brighter Pip, lower Grim)
     'squeak2': {'pip': dict(f0=1250, fs=1.9, tilt=0.95, form=0.3, vib=0.045, vibf=7.0, scoop=0.12, growl=0.0, breath=0.02, range=1.7),
-                'grim': dict(f0=420, fs=1.4, tilt=1.15, form=0.35, vib=0.04, vibf=6.0, scoop=0.1, growl=0.12, breath=0.03, range=1.6)},
+                'grim': dict(f0=420, fs=1.4, tilt=1.15, form=0.35, vib=0.04, vibf=6.0, scoop=0.1, growl=0.12, breath=0.03, range=1.6),
+                # Super Squad heroes (episode 30+) and giant Grim
+                'volt': dict(f0=1000, fs=1.8, tilt=0.9, form=0.3, vib=0.06, vibf=9.0, scoop=0.12, growl=0.0, breath=0.02, range=1.7),
+                'mochi': dict(f0=620, fs=1.35, tilt=1.2, form=0.4, vib=0.05, vibf=5.0, scoop=0.14, growl=0.0, breath=0.04, range=1.5),
+                'bloop': dict(f0=1450, fs=2.0, tilt=0.9, form=0.3, vib=0.05, vibf=6.0, scoop=0.2, growl=0.0, breath=0.03, range=1.8),
+                'giant': dict(f0=170, fs=0.95, tilt=0.9, form=0.45, vib=0.04, vibf=5.0, scoop=0.1, growl=0.3, breath=0.05, range=1.4)},
 }
 VOICE_STYLE = 'squeak2'
 def voice(v, style=None):
