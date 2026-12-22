@@ -153,3 +153,42 @@ function spStation(x, y, s, t, fire) {   // the whole station from outside, nose
   for (const d of [-1, 1]) { rr(-30, d * 215 - 60, 130, 120, 10, '#2a86dd', 7); for (let i = 1; i < 4; i++) line(-30 + i * 32, d * 215 - 56, -30 + i * 32, d * 215 + 56, '#8fe0ff', 5); line(35, d * 120, 35, d * 156, OL, 20); }
   rr(-220, -125, 470, 250, 120, '#6d45dc', 9); rr(-150, 60, 330, 36, 16, '#ff8a3d', 6); rr(-60, -72, 210, 116, 56, '#ffd23f', 7); rr(-44, -58, 178, 88, 42, '#ff9adf', 6); circ(-135, -14, 36, '#23c4a8', 7); ell(20, -98, 130, 9, 'rgba(255,255,255,.4)', 0); X.restore();
 }
+// the visitor's mum: (x, y) = body centre, s = scale (1 = 1520 px wide).  o = { open, gx, gy, pupil, smile, mouth 0..1, chew, t, lump: [x, y] | null }
+function spMum(x, y, s, o = {}) {
+  const t = o.t || 0, m = o.mouth || 0, ch = (o.chew || 0) * Math.sin(t * 13); X.save(); X.translate(x, y); X.scale(s * (1 + 0.02 * ch), s * (1 - 0.02 * ch));
+  for (const d of [-1, 1]) { const sw = Math.sin(t * 2 + d) * 16 + ch * 14; X.beginPath(); X.moveTo(d * 200, -890); X.quadraticCurveTo(d * 250, -1090, d * 350 + sw, -1150); X.strokeStyle = OL; X.lineWidth = 70; X.lineCap = 'round'; X.stroke(); X.strokeStyle = '#1fb08a'; X.lineWidth = 48; X.stroke(); circ(d * 350 + sw, -1160, 66, '#ff8ae0', 10); }
+  if (o.lump) circ(o.lump[0], o.lump[1], 130, '#1fa888', 14, '#063a34');
+  X.beginPath(); X.ellipse(0, 0, 760, 1010, 0, 0, TAU); X.fillStyle = lgrad(0, -1010, 0, 550, ['#3ae0b0', '#1fa888', '#0f5a58']); X.fill(); X.lineWidth = 16; X.strokeStyle = '#063a34'; X.stroke();
+  if (o.lump) { X.save(); X.beginPath(); X.ellipse(0, 0, 752, 1002, 0, 0, TAU); X.clip(); circ(o.lump[0], o.lump[1], 122, '#1fa888', 0); X.restore(); }
+  const Q = rng(17); for (let i = 0; i < 26; i++) { const a = Q() * TAU, r = 0.55 + Q() * 0.38; circ(Math.cos(a) * 760 * r, Math.sin(a) * 1010 * r, 16 + Q() * 34, i % 2 ? '#2fd0a0' : '#0f7a68', 0); }
+  for (const d of [-1, 1]) ell(d * 440, -330, 84, 52, 'rgba(255,130,170,.55)', 0);
+  X.save(); X.translate(0, -640 - 70 * m); X.scale(1.22, 1.22); spEye(0, 0, Object.assign({ bare: true, open: 1 }, o)); X.restore();
+  const my = -150 - 40 * m; if (m > 0.04) { const w = 400 * m, h = 310 * m; ell(0, my, w, h, '#4a0f2e', 14); X.save(); X.beginPath(); X.ellipse(0, my, w, h, 0, 0, TAU); X.clip(); ell(0, my + h * 0.75, w * 0.7, h * 0.5, '#ff6a9a', 0); for (let i = -2; i <= 2; i++) poly([i * w * 0.36 - 58 * m, my - h, i * w * 0.36 + 58 * m, my - h, i * w * 0.36, my - h * 0.5], '#ffffff', 6); X.restore(); }
+  else { X.beginPath(); X.moveTo(-170, -120 + ch * 12); X.quadraticCurveTo(0, -60 + 40 * (o.happy || 0) - ch * 22, 170, -120 + ch * 12); X.lineWidth = 16; X.strokeStyle = '#063a34'; X.stroke(); }
+  X.restore();
+}
+// inside the mum's mouth, looking at the throat; (cx) = middle, tongue surface at SP.ground.  o = { t, ua uvula angle, wob, wind -1..1 }
+const SP_UV = { y: 740, L: 330 };
+const spUvulaEnd = (cx, a) => [cx + Math.sin(a) * SP_UV.L, SP_UV.y + Math.cos(a) * SP_UV.L];
+function spMouthRoom(c, o) {
+  const t = o.t, cx = o.cx, g = SP.ground, w = o.wob || 0; X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#5a1236'; X.fillRect(0, 0, W, H); applyCam(c, t);
+  for (let i = 6; i >= 0; i--) { const k = i / 6, b = 1 + 0.03 * Math.sin(t * 5 + i) * (1 + 4 * w); ell(cx, 1180 + 40 * k, lerp(190, 940, k) * b, lerp(210, 1050, k) * b, ['#22041a', '#4a0f38', '#7a1a4e', '#a82a62', '#c83c74', '#e0508a', '#f0689c'][i], i ? 9 : 0); }
+  for (let i = 0; i < 9; i++) { const a = -2.75 + i * 0.3; line(cx + Math.cos(a) * 560, 1200 + Math.sin(a) * 620, cx + Math.cos(a) * 700, 1200 + Math.sin(a) * 790, 'rgba(255,190,215,.55)', 16); }
+  const e = spUvulaEnd(cx, o.ua || 0); X.beginPath(); X.moveTo(cx - 90, SP_UV.y - 70); X.quadraticCurveTo(cx - 20, SP_UV.y + 60, e[0] - 24, e[1] - 30); X.lineTo(e[0] + 24, e[1] - 30); X.quadraticCurveTo(cx + 20, SP_UV.y + 60, cx + 90, SP_UV.y - 70); X.closePath(); sty('#ff7aa8', 9); X.fill(); X.stroke(); circ(e[0], e[1] - 12, 46, '#ff94ba', 9); circ(e[0] - 14, e[1] - 26, 11, 'rgba(255,255,255,.7)', 0);
+  // tongue
+  X.beginPath(); X.moveTo(cx - 640, g + 700); X.bezierCurveTo(cx - 720, g - 60, cx - 300, g - 60 - 30 * w * Math.sin(t * 20), cx, g - 34); X.bezierCurveTo(cx + 300, g - 60 + 30 * w * Math.sin(t * 20), cx + 720, g - 60, cx + 640, g + 700); X.closePath(); X.fillStyle = lgrad(0, g - 60, 0, g + 420, ['#ff8ab4', '#ff5a92', '#c4306c']); X.fill(); X.lineWidth = 10; X.strokeStyle = OL; X.stroke();
+  line(cx, g + 40, cx, g + 420, '#d03a78', 16); const R = rng(8); for (let i = 0; i < 40; i++) ell(cx - 520 + R() * 1040, g + 30 + R() * 380, 15, 8, 'rgba(255,190,215,.65)', 0);
+}
+function spMolar(x, y, up) {   // y = biting edge; up = grows upward (from above) or downward
+  X.save(); X.translate(x, y); X.scale(1, up ? 1 : -1); X.beginPath(); X.moveTo(-118, -900); X.lineTo(-128, -70); X.quadraticCurveTo(-120, 6, -62, 2); X.quadraticCurveTo(0, -34, 62, 2); X.quadraticCurveTo(120, 6, 128, -70); X.lineTo(118, -900); X.closePath(); sty('#fffbe8', 10); X.fill(); X.stroke(); rr(-92, -330, 26, 250, 13, 'rgba(255,255,255,.95)', 0); rr(66, -400, 34, 330, 16, '#e6dcc0', 0); X.restore();
+}
+function spGlaze(R, k = 1) {   // pink icing + sprinkles on a ball of radius R centred at (0, 0)
+  X.save(); X.globalAlpha *= k; X.beginPath(); X.arc(0, 0, R * 1.02, Math.PI * 1.02, Math.PI * 1.98); const n = 6; for (let i = 0; i < n; i++) { const a = lerp(0.98, -0.98, (i + 0.5) / n), b = lerp(0.98, -0.98, (i + 1) / n); X.quadraticCurveTo(a * R, -R * (i % 2 ? 0.28 : 0.42), b * R, -R * 0.5 * (1 - b * b * 0.8)); } X.closePath(); sty('#ff7ac6', 6); X.fill(); X.stroke();
+  const S = rng(4); for (let i = 0; i < 13; i++) { const a = Math.PI * (1.12 + 0.76 * S()), r = R * (0.62 + 0.3 * S()); X.save(); X.translate(Math.cos(a) * r, Math.sin(a) * r); X.rotate(S() * 3); rr(-10, -4, 20, 8, 4, ['#ffffff', '#ffe14a', '#4cc9f0', '#5ddc5a'][i % 4], 3); X.restore(); } X.restore();
+}
+function spBigDonut(x, y, r, rot, t) {   // the giant donut, hole radius 0.36 r (a character fits in it)
+  const h = r * 0.36; X.save(); X.translate(x, y); X.rotate(rot); const ring = (a, b, col, lw) => { X.beginPath(); X.arc(0, 0, a, 0, TAU); X.moveTo(b, 0); X.arc(0, 0, b, 0, TAU, true); sty(col, lw); X.fill('evenodd'); if (lw) X.stroke(); };
+  ring(r, h, '#e8a04a', 9); X.beginPath(); for (let i = 0; i <= 60; i++) { const a = i / 60 * TAU, q = r * (0.86 + 0.05 * Math.sin(a * 7) + 0.02 * Math.sin(a * 11 + 1)); X.lineTo(Math.cos(a) * q, Math.sin(a) * q); } X.moveTo(h * 1.2, 0); X.arc(0, 0, h * 1.2, 0, TAU, true); sty('#ff6ac0', 6, '#c43a8a'); X.fill('evenodd'); X.stroke();
+  X.beginPath(); X.arc(0, 0, r * 0.74, 3.5, 4.6); X.strokeStyle = 'rgba(255,255,255,.7)'; X.lineWidth = r * 0.06; X.lineCap = 'round'; X.stroke();
+  const R = rng(9); for (let i = 0; i < 34; i++) { const a = i / 34 * TAU * 5.17, q = r * (0.5 + 0.3 * R()); X.save(); X.translate(Math.cos(a) * q, Math.sin(a) * q); X.rotate(R() * 6); rr(-17, -6, 34, 12, 6, ['#ffffff', '#ffe14a', '#4cc9f0', '#5ddc5a'][i % 4], 4); X.restore(); } X.restore();
+}
