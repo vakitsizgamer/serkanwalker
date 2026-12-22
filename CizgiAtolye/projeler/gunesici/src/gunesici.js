@@ -77,7 +77,7 @@ const SHOTS=[];{let alt=0,last=null,lt=0;const push_=(k,t)=>{const s=mkShot(k,t)
 function SHN(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q.t-1e-9)s=q;else break;return s}
 /* ---------- nesneler ---------- */
 const kAt=sA(54)+2.0,kSn=eA(54)+.72,kRt=eA(62)+.1;
-const USTA={size:30,obj:(k,t)=>OPOS(k,t),noBlink:[[eA(162),sA(167)]],points:[],holds:[{o:'KO',who:'T',hand:1,grip:'left',reach:kAt,grab:kAt+.55,rel:kRt,out:.3,stay:0,k:1},{o:'TS',who:'T',hand:1,grip:'left',reach:sA(107)+.6,grab:sA(107)+1.1,rel:sA(111)-.1,out:.3,stay:0,k:1}]};
+const USTA={size:30,obj:(k,t)=>OPOS(k,t),noBlink:[[eA(162),sA(167)]],points:[{who:'P',hand:1,t0:sA(121)+.9,t1:eA(126),p:t=>[316,352+5*sn_(t*31)*(t>sA(124))]},{who:'T',hand:0,t0:sA(121)+1.1,t1:eA(126),p:t=>[352,350+5*sn_(t*31)*(t>sA(124))]}],holds:[{o:'KO',who:'T',hand:1,grip:'left',reach:kAt,grab:kAt+.55,rel:kRt,out:.3,stay:0,k:1},{o:'TS',who:'T',hand:1,grip:'left',reach:sA(107)+.6,grab:sA(107)+1.1,rel:sA(111)-.1,out:.3,stay:0,k:1}]};
 function OPOS(k,t){if(k==='KO'){if(t<kSn)return [LV-4*sn_(clamp((t-kAt-.55)/(kSn-kAt-.55))*PI*6),186,0];const u=easeOut(clamp((t-kSn)/.4)),h=[lerp(LV,790,u),lerp(186,225,u)+4*sn_(t*4)];if(t<kRt)return [h[0],h[1],0];const v=clamp((t-kRt)/.45);return [lerp(790,LV,v),lerp(225,186,v)+120*sn_(v*PI),0]}
  if(k==='TS')return [1150,215+(t>sA(108)?26*Math.abs(sn_((t-sA(108))*6))*(t<eA(108)?1:0):0),0];return [0,0,0]}
 const LTf=t=>{const c=cam(t);return `translate(${540-c.x*c.z} ${c.gs-GY*c.z}) scale(${c.z})`};const Yw=a=>GY-a;
@@ -142,7 +142,7 @@ const SCENE={
   let s='';
   for(const [a,b,sp] of [[sA(5)-.1,eA(7)+.15,0],[sA(22)-.2,eA(22)+.35,0],[sA(136)-.2,eA(136)+.15,1],[sA(145)-.2,eA(145)+.15,1]])if(t>a&&t<b&&!hiddenAt('B',t)){const y=track('B',t);s+=GI.gauge(y.x+110,y.y+150,t,sp?t*14:sn_(t*3)*.9,6*sn_(t*2.2))}
   if(t>=sA(38)-.5&&t<tM&&!(t>=tC&&t<tC2)&&vis_('D',t)&&t>tF){const y=track('D',t);const u=clamp((t-sA(38)+.5)/.5);s+=GI.spark(y.x-78+(1-u)*-160,y.y+78+60*sn_(u*PI)+5*Math.abs(sn_(t*8)),.62,t,{i:2,m:'happy'})}
-  return `<g transform="${LTf(t)}">${w}</g>`+suits(t)+`<g transform="${LTf(t)}">${s}</g>`+(vis_('T',t)?frontHands(t):'')},
+  return `<g transform="${LTf(t)}">${w}</g>`+suits(t)+`<g transform="${LTf(t)}">${s}</g>`+(vis_('T',t)&&(t<tM||vis_('P',t))?frontHands(t):'')},
  fx:t=>{let h=tikAll(t);
   h+=['P','T','B'].map(i=>t<tU&&!hiddenAt(i,t)?puffA(POSD[i][0],150,t,iceOn-.05,9,1.25,'#DFF6FF'):'').join('');
   h+=starB(LV,190,t,kSn,1)+starB(610,560,t,sA(71)-.7,.9)+starB(825,560,t,sA(71)-.45,.9);

@@ -128,3 +128,13 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 - **Seslendirme**: kullanıcı ElevenLabs ile kendisi yapar; yeni bölümde önce metni ver, mp3 gelince sahneyi sese göre zamanla (kullanıcı sessiz istemedikçe).
 - **Metin uzunluğu (22 Aralık 2026, kullanıcı)**: ses ASLA hızlandırılmaz, videoda geldiği gibi kullanılır. Metni baştan 35–40 sn'ye sığacak yaz: toplam ~55–60 kelime, satır başına 2–8 kelime; kalan süre sessiz aksiyona ayrılır.
 - **Uzun video metni (22 Aralık 2026, kullanıcı)**: konuşma toplamı (boşluklar hariç) 9–10 dk, asla 9 dk altı değil. Süreyi `projeler/gunesici/hesap.py` ile ölç (434 gerçek satırdan: Pofi .26+.0621·harf, Pıtır .30+.0655·harf, Bıdık .29+.0657·harf sn). DİKKAT: son videolarda gerçek süre tahminin ~0,90–0,93 katı çıktı, tahmini en az 10 dk 5 sn tut. Karakter başına 2 dosya (pofi1/pofi2…).
+
+## Uzun video hattı (motor2d, yatay; 22 Aralık 2026)
+Örnek: `projeler/gunesici` ("Güneşin İçine Girdik", 11 dk 32 sn, 190 replik). Yeni uzun videoya onu kopyalayarak başla.
+- **Yatay mod**: sahneye `const YATAY=1` yaz. Görünen alan motor x −420..1500, y 840..1920; merkez x=540 ve zemin aynı kalır. Planlar `fix:{x,z,gs,push}` ile verilir. Dikey projeler etkilenmez.
+- **Ses**: mp3'leri `ses/P1,P2,T1,T2,B1,B2.mp3` yap → `hizala.py` (satırlara böler, `seg.json`) → `lines.py` (aralar `G`) → `../../motor2d/build_audio.py`. Ses hızlandırılmaz.
+- **Oyunculuk**: `senaryo.txt` etiketleri (`src/tags.js`) duygu, el ve dinleyici tepkisini otomatik verir; özel anlar `EX(...)`, satıra özel kadraj `SHX`, ek plan `X.push`.
+- **Kontrol**: `sheet.py out.jpg 1-40` (satırlar) veya `sheet.py out.jpg t:1.2,3.4` (anlar). Geçiş anlarına ayrıca bak: hatalar en çok orada çıkıyor.
+- **Render**: `cek.sh` (4 işçi, 1920x1080, MB=1; ölçülen hız ~26 kare/sn). Render sürerken `b.sh` çalıştırma.
+- **Mix**: `mix_gunesici.py` olay zamanlarını repliklerden hesaplar. **Kapak**: `kapak.py` (`#temiz` altyazısız kare).
+- Set: `motor2d/src/set_gunesici.js` (bahçe, uzay, tünel, kaydırak, fabrika, kapı, merdiven, kalp odası, gökkuşağı).

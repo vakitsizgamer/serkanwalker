@@ -105,14 +105,14 @@
    "kim": "T+D",
    "başla": 442.0,
    "bitir": 446.0,
-   "not": "58%"
+   "not": "38%"
   },
   {
    "tür": "çakışma",
    "kim": "T+D",
    "başla": 449.0,
-   "bitir": 452.0,
-   "not": "48%"
+   "bitir": 454.5,
+   "not": "40%"
   },
   {
    "tür": "çakışma",
@@ -761,9 +761,16 @@
   {
    "tür": "çakışma",
    "kim": "P+D",
+   "başla": 442.0,
+   "bitir": 446.0,
+   "not": "61%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "P+D",
    "başla": 449.0,
    "bitir": 454.5,
-   "not": "49%"
+   "not": "61%"
   },
   {
    "tür": "çakışma",
@@ -855,132 +862,6 @@
    "başla": 690.5,
    "bitir": 690.5,
    "not": "66%"
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 116.5,
-   "bitir": 118.0,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 127.5,
-   "bitir": 129.5,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 160.0,
-   "bitir": 161.0,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 169.0,
-   "bitir": 170.5,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 202.5,
-   "bitir": 202.5,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 225.5,
-   "bitir": 225.5,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 226.5,
-   "bitir": 228.0,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 232.5,
-   "bitir": 238.0,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 248.0,
-   "bitir": 248.5,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 249.5,
-   "bitir": 252.0,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 256.0,
-   "bitir": 258.5,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 264.5,
-   "bitir": 267.0,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 289.0,
-   "bitir": 291.0,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 296.0,
-   "bitir": 298.5,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 304.0,
-   "bitir": 304.0,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 308.0,
-   "bitir": 308.0,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 310.0,
-   "bitir": 310.5,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "N",
-   "başla": 315.0,
-   "bitir": 318.0,
-   "not": ""
   },
   {
    "tür": "konuşan_kadraj_dışı",
@@ -1144,20 +1025,6 @@
    "not": ""
   },
   {
-   "tür": "kesik",
-   "kim": "P",
-   "başla": 271.0,
-   "bitir": 273.5,
-   "not": ""
-  },
-  {
-   "tür": "kesik",
-   "kim": "P",
-   "başla": 690.5,
-   "bitir": 690.5,
-   "not": ""
-  },
-  {
    "tür": "çakışma",
    "kim": "D+N",
    "başla": 338.0,
@@ -1218,6 +1085,13 @@
    "kim": "D",
    "başla": 662.0,
    "bitir": 662.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 690.5,
+   "bitir": 690.5,
    "not": ""
   },
   {
