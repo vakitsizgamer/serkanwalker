@@ -1,0 +1,113 @@
+{
+ "hatalar": [],
+ "uyarılar": [
+  "YERLEŞİM: D ile T çok yakın (7 birim çakışma)"
+ ],
+ "sorunlar": [
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 1.25,
+   "bitir": 1.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "T",
+   "başla": 16.25,
+   "bitir": 19.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 7.5,
+   "bitir": 7.5,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 17.25,
+   "bitir": 17.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 21.75,
+   "bitir": 22.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 24.75,
+   "bitir": 24.75,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "P",
+   "başla": 29.75,
+   "bitir": 29.75,
+   "not": ""
+  },
+  {
+   "tür": "çakışma",
+   "kim": "T+D",
+   "başla": 13.0,
+   "bitir": 13.0,
+   "not": "14%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "T+D",
+   "başla": 13.5,
+   "bitir": 13.5,
+   "not": "15%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "T+D",
+   "başla": 14.25,
+   "bitir": 14.25,
+   "not": "14%"
+  },
+  {
+   "tür": "kesik",
+   "kim": "D",
+   "başla": 19.75,
+   "bitir": 22.0,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "D",
+   "başla": 27.0,
+   "bitir": 27.25,
+   "not": ""
+  },
+  {
+   "tür": "kesik",
+   "kim": "N",
+   "başla": 22.75,
+   "bitir": 26.75,
+   "not": ""
+  },
+  {
+   "tür": "çakışma",
+   "kim": "P+T",
+   "başla": 26.25,
+   "bitir": 26.5,
+   "not": "40%"
+  },
+  {
+   "tür": "çakışma",
+   "kim": "P+D",
+   "başla": 29.25,
+   "bitir": 29.5,
+   "not": "14%"
+  }
+ ]
+}

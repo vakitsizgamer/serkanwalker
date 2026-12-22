@@ -19,3 +19,8 @@ Derleme: `python3 motor2d/build.py projeler/<x> set_*.js sahne.js +matter.js +us
 - **Dikkat** `eventAt`: konuşan yokken herkes o an hareket eden nesneye bakar (look yazmak gerekmez).
 - **Beden**: `bend` (yüke eğilme), yürürken paytak salınım. Tutarken göz kırpma yok.
 - **Kabul testi**: `projeler/kule2/accept.js` (el teması, küp aralığı, kayma, iç içe geçme, bakış açısı, göz sayısı).
+
+## `projeler/kardan` (22 Aralık 2026) — konuşmasız bölüm, set: `set_kar.js`
+- Nesne yolu çözümlü olabilir: `kardan_post.js` içinde `FZ.at` sahnenin `OPOS(k,t)` fonksiyonuna bağlanır; tutma/bakış sistemi aynen çalışır (`holds` içinde `k:1`).
+- Düzeltme: O/OO/joy ağızlı duygulara geçerken bir an görünen yanlış gülümseme (usta.js `closed`).
+- Kadrajlar karakter aralarına göre elle sabitlendi (A, C, Wd pencereleri).
