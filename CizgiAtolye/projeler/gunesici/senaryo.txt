@@ -1,0 +1,184 @@
+# 1. Güneş göz kırpıyor (bahçe)
+T|surprised|Pofi, koş! Güneş yine bir yanıyor bir sönüyor!
+P|sleepy|Pıtır, sabahın altısında şakanın hiç sırası değil.
+T|excited|Şaka değil! Bak, bana göz kırptı, ben de ona kırptım!
+P|worried|Dur bir dakika, bu bana hiç normal gelmiyor.
+B|proud|Merak etmeyin, güneş ölçerim hemen cevabı bulur.
+P|suspicious|Güneş ölçer dediğin şey mutfaktaki süzgeç değil mi?
+B|smug|Teknik olarak süzgeç, ama üstüne iki düğme taktım.
+T|curious|Şşş, susun! Güneşten bir ses geliyor, duydunuz mu?
+P|whispering|Tık, tık, tık. Sanki birisi içeriden kapıya vuruyor.
+T|excited|İçeride biri mi var yani? Hadi gidip bakalım!
+P|nervous|Güneşin içine girilmez Pıtır, orası çok ama çok sıcak.
+B|excited|İşte bugün için yaptığım o muhteşem buzlu kıyafetler!
+P|suspicious|Bu kıyafetler gerçekten güvenli mi Bıdık?
+B|proud|Yüzde yüz güvenli! Sadece bir tanesi biraz eridi.
+T|laughing|Benimki dondurma kokuyor, yolda acıkmayız!
+P|determined|Tamam, sadece uzaktan bakıp hemen geri döneceğiz.
+# 2. Güneşin önünde, yutulma
+T|amazed|Vay be, yakından ne kadar da kocamanmış!
+P|serious|Kimse hiçbir şeye dokunmasın, özellikle sen Pıtır.
+T|innocent|Ben zaten hiçbir şeye dokunmam ki!
+P|annoyed|Geçen hafta güneşe on tane dondurma yedirdin!
+T|embarrassed|Ama o dokunmak değildi, ikram etmekti.
+B|curious|İlginç, ölçerim güneşin çok uykulu olduğunu gösteriyor.
+P|confused|Güneşin uykusu mu gelir? Gece uyumuyor mu bu?
+T|surprised|Pofi, ağzını açıyor! Galiba bize gülümsüyor!
+P|panicked|O gülümseme değil Pıtır, güneş esniyor! Geri çekilin!
+B|panicked|Çok güçlü çekiyor, roketin freni tutmuyor!
+T|excited|Yutuluyoruz! Hayatımda ilk defa yutuluyorum!
+P|shouting|Buna sevinilmez Pıtır, sıkı tutunun!
+B|shouting|Şapkam! Önce şapkamı kurtarın!
+P|scared|Kapandı. Güneşin ağzı arkamızdan kapandı.
+# 3. İçeride: ışık fabrikası
+T|echoing|Merhaba! Burada kimse var mı?
+P|nervous|Bağırma, belki içeridekiler bizi duymasın istiyorum.
+B|amazed|İnanamıyorum, güneşin içi kocaman bir fabrikaymış!
+T|amazed|Her yerde minicik ateşler koşturuyor, çok tatlılar!
+B|proud|Bunlar kıvılcım. Işığı kovalara doldurup dışarı gönderiyorlar.
+P|impressed|Demek her sabah odama gelen ışık buradan yola çıkıyor.
+T|happy|Şu küçük olan Fıstık'ın kuyruğuna bindi, ata biniyor sanki!
+P|worried|Şuradaki büyük tabloya bakın, beş lamba var ama biri sönmüş.
+B|serious|Bu tablo güneşin gücünü gösteriyor. Beş lamba dolu demek.
+P|nervous|Peki hepsi sönerse ne olur?
+B|nervous|Güneş bir daha hiç uyanmaz.
+T|scared|Hiç mi? Yarın da mı uyanmaz?
+P|serious|Yarın da, öbür gün de. Demek ki işin sırrı burada.
+T|curious|Şşş, bakın yine aynı ses! Tık, tık, tık!
+P|whispering|Ses aşağıdan geliyor, çok derinden bir yerden.
+B|nervous|Haritaya göre aşağıda hiçbir oda yok.
+P|suspicious|Haritada olmayan bir odadan kim kapı çalar ki?
+# 4. Dokunma yazan kol
+T|curious|Pofi, bu kolun üstünde ne yazıyor?
+P|serious|Üstünde kocaman harflerle dokunma yazıyor.
+T|innocent|Peki azıcık dokunma mı, yoksa hiç dokunma mı?
+P|angry|Hiç dokunma! Azıcık dokunma diye bir şey yok!
+T|nervous|Tamam, ama ben bu soruyu biraz geç sordum galiba.
+P|shocked|Pıtır, kol neden senin elinde duruyor?
+T|embarrassed|Koptu. Yemin ederim yalnızca bakıyordum.
+B|panicked|Güneşin rengi değişiyor! Dışarıda her yer masmavi oldu!
+T|laughing|Bak bak, şimdi yeşil oldu! Dünya kocaman bir salatalık!
+P|panicked|Gülme! Çabuk şu kolu yerine tak!
+B|determined|Çekilin, ben hallederim. Yarım tur sağa, iki tur sola!
+P|confused|Neden müzik çalmaya başladı şimdi?
+B|embarrassed|Tamir edeyim derken güneşi disko topuna çevirdim.
+T|excited|Yaşasın! Bütün kıvılcımlar dans ediyor, hadi Pofi sen de gel!
+P|annoyed|Ben dans etmem. Ayaklarım bile yok benim.
+T|laughing|Ama bak sallanıyorsun, demek ki hoşuna gitti!
+P|embarrassed|Sallanmıyorum, sadece yer sallanıyor!
+B|nervous|Gerçekten yer sallanıyor. Bu hiç iyi bir işaret değil.
+P|shocked|Lambalara bakın! İki tanesi birden söndü!
+T|worried|Beş taneydi, biri söndü, ikisi daha söndü, kaldı iki.
+P|serious|Bravo Pıtır, matematiğin iyi. Keşke elin de rahat dursa.
+# 5. Kıvılcımlar küstü
+T|confused|Kıvılcımlar neden kovalarını yere bırakıyor?
+B|worried|Durdular! Hepsi kollarını kavuşturdu, çalışmıyorlar.
+P|worried|Küçük dostum, neden işi bıraktınız, ne oldu?
+T|proud|Durun, ben kıvılcımca biliyorum! Çıtır çıtır, pıtır pıtır!
+P|surprised|Sen ne zaman kıvılcımca öğrendin?
+T|proud|Şimdi! Diyor ki, çok yorulduk ve bize hiç teşekkür eden yok.
+P|thoughtful|Doğru söylüyor. Ben de bir kere bile teşekkür etmedim.
+T|curious|Bir şey daha söylüyor. Patron çok üzgünmüş, onu duymuyormuşuz.
+B|confused|Patron mu? Güneşin patronu mu varmış?
+P|whispering|Belki de o tık tık sesini çıkaran odur.
+T|scared|Ya da dev bir canavardır, dişleri de lavdandır!
+P|nervous|Pıtır, lütfen hayal gücünü biraz kapatır mısın?
+B|scared|Üşümeye başladım. Güneşin içinde üşüyorum, bu çok saçma!
+P|serious|Güneş soğuyor. Önce buradan çıkıp yardım getirmeliyiz.
+T|worried|Ama kapı neredeydi? Az önce tam burada bir kapı vardı!
+P|shocked|Kapı kapanmış, üstünde de dev bir kilit var.
+B|nervous|Yani biz şu an güneşin içinde kilitli kaldık.
+# 6. Üç kaçış denemesi
+P|determined|Sakin olalım. Birinci fikrim, geldiğimiz kaydıraktan yukarı tırmanmak.
+T|excited|Ben önden giderim, tırmanmada üstüme yoktur!
+P|straining|Az kaldı, biraz daha, sakın aşağı bakmayın!
+T|giggling|Pofi, burnum kaşınıyor, bir saniye elimi bırakıyorum.
+P|shouting|Bırakma! Hayır Pıtır, sakın bırakma!
+B|groaning|Tam üstüme düştünüz. İkiniz de çok ağırsınız.
+P|tired|Tamam, birinci fikir olmadı. İkinci fikri olan var mı?
+B|proud|Elbette! Karşınızda cep tipi kapı açma makinem!
+P|suspicious|Bu bizim eski ekmek makinemiz değil mi?
+B|smug|Evet ama artık kapılara ekmek fırlatıyor.
+T|happy|Harika fikir! Kapı doyar, sonra bizi bırakır!
+P|sighing|Bu cümlenin hiçbir yerinde mantık bulamıyorum.
+B|excited|Ateş! Bir dilim, iki dilim, üç dilim!
+P|shocked|Ekmekler geri dönüyor, hem de kızarmış olarak!
+T|chewing|Mmm, çok güzel olmuş! Reçel getiren var mı?
+P|annoyed|Pıtır, kapıdan kaçmaya çalışıyoruz, kahvaltı yapmıyoruz!
+T|excited|O zaman üçüncü fikir benden! Kapıya güzelce rica edelim.
+P|tired|Kapıya rica etmek mi? Peki, dene bakalım, ne kaybederiz.
+T|sweetly|Sevgili kapı, bizi dışarı bırakır mısın, lütfen?
+B|shocked|İnanmıyorum, kilit kendi kendine açılıyor!
+P|amazed|Bu kadar mıydı yani? Bir lütfen mi yetiyormuş?
+T|proud|Annem hep derdi, sihirli kelime her kapıyı açar!
+P|relieved|Oh, kurtulduk! Hadi çabuk, eve gidiyoruz!
+# 7. Yanlış kapı: daha derine
+B|confused|Bir dakika, burası dışarısı değil. Merdivenler aşağı iniyor.
+P|scared|Kapı arkamızdan yine kapandı. Artık tek yol aşağısı.
+T|whispering|Ses şimdi çok yakından geliyor. Tık, tık, tık.
+P|nervous|Herkes el ele tutuşsun ve kimse ayrılmasın.
+T|scared|Pofi, elin neden bu kadar titriyor?
+P|nervous|Titreyen ben değilim, seninki titriyor!
+B|whispering|İkiniz de yanılıyorsunuz, titreyen Dino.
+P|worried|Yukarıya bakın, bir lamba daha söndü. Kaldı bir tane.
+T|sad|Eğer güneş sönerse bir daha dondurma yiyemeyiz.
+P|sad|Dondurma mı? Çiçekler açmaz, kuşlar uyanmaz, hiç sabah olmaz.
+B|sad|Ben de gölgemi çok özlerim. Tek takipçim oydu.
+T|determined|O zaman geri dönmek yok. O kapıyı bulacağız!
+P|proud|İlk defa seninle aynı fikirdeyim Pıtır.
+B|nervous|Buldum galiba. Önümüzde dağ kadar büyük bir kapı var.
+P|scared|Ve ses tam bunun arkasından geliyor.
+T|scared|Canavar çok büyük olmalı. Baksana kapısı bile dev gibi!
+B|scared|Ölçerim delirdi, ibre dönüp duruyor. İçerideki çok güçlü!
+P|determined|Ben açıyorum. Bir şey olursa siz Fıstık'ı alıp kaçın.
+T|crying|Olmaz! Biz seni hiç bırakır mıyız?
+P|emotional|Teşekkür ederim. Tamam, hep beraber itiyoruz.
+# 8. Güneşin kalbi
+P|straining|İtin! Biraz daha itin! Açılıyor!
+T|confused|Hani canavar? Ben burada kimseyi göremiyorum.
+B|surprised|Aşağıya bakın, tam ayaklarınızın dibine.
+T|amazed|Bu minicik bir ışık! Avucuma bile sığar!
+P|surprised|Bütün o sesi çıkaran bu küçücük şey miydi?
+B|amazed|Ölçerim doğru söylüyormuş. Bu güneşin kalbi!
+T|softly|Merhaba küçük kalp. Neden bir köşede tek başına oturuyorsun?
+P|softly|Ne diyor Pıtır, onu anlayabiliyor musun?
+T|sad|Diyor ki, herkes güneşi görüyor ama kimse beni bilmiyor.
+P|sad|Demek yıllardır kapıyı çalıyordu ve hiç kimse duymadı.
+T|sad|Milyonlarca yıldır burada yalnızmış. Çok sıkılmış.
+B|worried|Üzüldükçe ışığı azalıyor. Güneş bu yüzden sönüyormuş!
+P|shocked|Lamba! En baştaki lamba da titremeye başladı!
+B|panicked|Çok az zamanımız kaldı, onu hemen neşelendirmeliyiz!
+P|nervous|Ben komik değilim ki! Bir fıkra biliyordum, onu da unuttum!
+B|nervous|Ben teknik bir şaka yapabilirim. İki vida yolda karşılaşmış.
+P|confused|Sonra ne olmuş?
+B|embarrassed|Hiç. Birbirlerine dönmüşler.
+T|serious|Bu çok kötüydü Bıdık, kalp biraz daha küçüldü.
+P|panicked|Işık gidiyor! Pıtır, bir şey yap, bu işi ancak sen yaparsın!
+T|determined|Ben ona şaka yapmayacağım. Ben ona sarılacağım.
+P|worried|Dikkat et, o çok sıcak, elin yanabilir!
+T|softly|Yanmıyor. Sadece biraz ısınıyor. Artık yalnız değilsin küçük dostum.
+P|whispering|Lamba söndü. Her yer karanlık oldu.
+B|whispering|Geç mi kaldık yoksa?
+T|whispering|Şşş, bekleyin. Bir şey duyuyorum. Gülüyor!
+P|amazed|Bakın, yanıyor! Bir lamba, iki lamba, üç lamba!
+B|excited|Dört, beş! Bütün lambalar yandı, güneş geri geldi!
+T|joyful|Bak, büyüyor! Kocaman oldu, bizden bile büyük!
+P|laughing|Kıvılcımlar da kovalarını aldı, yine çalışıyorlar!
+# 9. Eve dönüş
+B|curious|Peki biz buradan nasıl çıkacağız şimdi?
+T|excited|Kalp diyor ki, sıkı tutunun, sizi gökkuşağıyla göndereceğim!
+P|nervous|Gökkuşağının freni var mı diye sorar mısın?
+T|laughing|Yok diyor! Hem de çok gülüyor!
+B|shouting|Şapkamı tutun! Bu sefer kesin gidiyor!
+P|relieved|Oh, bahçemiz! Güzel, düz, hiç sallanmayan bahçemiz!
+B|proud|Güneş hiç bu kadar parlak olmamıştı. Bence bu benim ekmekler sayesinde.
+P|softly|Hayır Bıdık. Sadece birinin onu fark etmesi gerekiyormuş.
+T|happy|Teşekkürler güneş! Yarın sabah yine görüşürüz!
+P|surprised|Bak, bize göz kırptı! Bu sefer ben de gördüm!
+T|nervous|Pofi, sana bir şey söyleyeceğim ama kızmak yok.
+P|suspicious|Pıtır, o cümleden sonra hep kızıyorum. Ne oldu?
+T|embarrassed|Cebimde bir şey kıpırdıyor. Galiba kalp de bizimle gelmiş.
+B|panicked|Kalp buradaysa, güneşin içinde şu an kim var?
+P|panicked|Bunu söyleme! Yukarı bakmak istemiyorum!
+T|innocent|Pofi, güneş yine söndü. Ama azıcık söndü.
+P|shouting|Pıtır! Hemen rokete!
