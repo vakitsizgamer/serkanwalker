@@ -3,7 +3,7 @@
 // market.js — bright supermarket aisle (episode 26), lane 1600. Prefix mk. Own palette: teal wall, coral/orange
 // sign band, warm products, cream/mint checker floor. Parallax planes only (no screen-edge foreground).
 //   mkBack(c, t)  screen-space wall + ceiling lights (f 0.35)      mkShelves(c, t)  shelving units (f 0.75)
-//   mkFloor(c, t) checker floor in world space                       mkStand(x, t)    fruit stand (world)
+//   mkFloor(c, t) world-locked perspective checker floor (ground plane, see MKF)                       mkStand(x, t)    fruit stand (world)
 //   mkCart(x, y, rot, t, load)  shopping cart, (x, y) = between the wheels on the floor, faces left
 //   mkBucket(x, y, tip)  mop bucket (tip 0..1 tips it over to the right)   mkPuddle(x0, x1, k, t)  wet floor
 //   mkSign(x, y)  yellow wet-floor A-frame (slipping icon, no text)
@@ -44,15 +44,34 @@ function mkShelves(c, t) {
       rr(x + 14, 1420, 592, 90, 10, '#e63946', 7); }
   });
 }
+// ---- world-locked perspective floor (ground plane) --------------------------------------------------------
+// A floor point has a lateral world coordinate L and a parallax factor f (1 / depth; f = 1 at the characters' lane,
+// f = 0.75 at the shelves' base, which moves with the 0.75 shelf plane, so the seam never slides). Its world position
+// for camera c is mkFloorWorld(c, L, f); applyCam() then maps it to the screen, so shake and zoom stay consistent.
+// The tile grid (rows uniform in depth, columns every MKF.w in L, checker parity from (column + row)) is built once
+// and never depends on the camera: tiles keep their place, size and colour in every frame.
+const MKF = { w: 150, horizon: 1240, f0: 0.75, colors: ['#fff4d6', '#9ee6c8'] };
+const MKF_ROWS = (() => { const r = []; for (let d = 1 / MKF.f0; d > 0.16; d -= 0.11) r.push(1 / d); for (let d = r.length ? 1 / r[r.length - 1] - 0.03 : 0.1; d > 0.015; d -= 0.03) r.push(1 / d); return r; })();   // the second loop: rows reach the screen bottom at any zoom
+function mkFloorWorld(c, L, f) { return [c.x + f * (L - c.x), MKF.horizon + (MK.ground - MKF.horizon) * f + (c.y - 1150) * (1 - f)]; }
 function mkFloor(c, t) {
-  const x0 = c.x - W / c.z - 200, x1 = c.x + W / c.z + 200, g = MK.ground;
-  X.fillStyle = '#fff4d6'; X.fillRect(x0, g - 110, x1 - x0, 1400);
-  let y = g - 110, hgt = 34; const w = 150;
-  for (let r = 0; r < 14; r++) { X.fillStyle = '#9ee6c8';
-    for (let x = Math.floor(x0 / w) * w + (r % 2) * w; x < x1; x += w * 2) X.fillRect(x, y, w, hgt);
-    y += hgt; hgt *= 1.18; }
-  X.fillStyle = 'rgba(255,255,255,.18)'; X.fillRect(x0, g - 104, x1 - x0, 10);
+  const halfW = W / (2 * c.z) + 60, bottom = c.y + H / (2 * c.z) + 120;
+  const fl = MKF_ROWS[MKF_ROWS.length - 1];
+  const p = [mkFloorWorld(c, c.x - 4 * halfW / MKF.f0, MKF.f0), mkFloorWorld(c, c.x + 4 * halfW / MKF.f0, MKF.f0), mkFloorWorld(c, c.x + 4 * halfW / MKF.f0, fl), mkFloorWorld(c, c.x - 4 * halfW / MKF.f0, fl)];
+  poly(p.flat(), MKF.colors[0], 0);
+  X.fillStyle = MKF.colors[1]; X.beginPath();
+  for (let k = 0; k < MKF_ROWS.length - 1; k++) {
+    const f0 = MKF_ROWS[k], f1 = MKF_ROWS[k + 1];
+    if (mkFloorWorld(c, c.x, f0)[1] > bottom) break;
+    const j0 = Math.floor((c.x - halfW / f0) / MKF.w) - 1, j1 = Math.ceil((c.x + halfW / f0) / MKF.w) + 1;
+    for (let j = j0; j <= j1; j++) { if (((j % 2) + 2 + k) % 2) continue;
+      const L0 = j * MKF.w, L1 = L0 + MKF.w, q = [mkFloorWorld(c, L0, f0), mkFloorWorld(c, L1, f0), mkFloorWorld(c, L1, f1), mkFloorWorld(c, L0, f1)];
+      X.moveTo(q[0][0], q[0][1]); for (let i = 1; i < 4; i++) X.lineTo(q[i][0], q[i][1]); X.closePath(); }
+  }
+  X.fill();
 }
+// for render/floor_check: how a floor point moves on screen (same transform as the drawing)
+window.FLOOR_MODEL = { colors: MKF.colors, world: mkFloorWorld, fRange: [MKF.f0, MKF_ROWS[MKF_ROWS.length - 1]],
+  rows: MKF_ROWS.slice(0, -1).map((f, k) => 2 / (1 / f + 1 / MKF_ROWS[k + 1])), edges: MKF_ROWS };   // tile-row centres (in depth)
 function mkStand(x, t) {   // fruit stand: three crates, apples, bananas, oranges
   const g = MK.ground;
   rr(x - 170, g - 260, 340, 260, 12, '#c98a4a', 7); for (const yy of [-200, -130, -60]) line(x - 164, g + yy, x + 164, g + yy, '#8a5a2a', 5);

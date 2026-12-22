@@ -646,7 +646,22 @@
    "open": [
     "Grim slides through two floor boxes at 28.0-28.4 s",
     "box rises from chest to overhead in the first 0.25 s"
-   ]
+   ],
+   "rework": {
+    "user_feedback": "checkerboard floor shifts, changes alignment and perspective, duplicated horizontal bands",
+    "fix": "world-locked perspective ground plane in market.js, floor_check on consecutive frames + 0.5 s lag + holes",
+    "verified": "floor_check PASS on static and moving-camera acceptance tests and the re-rendered episode; old video FAIL 759",
+    "report": {
+     "lufs": -14.5,
+     "hook": 1.75,
+     "ending": 0.83,
+     "weakest": [
+      "3-5 s 0.51x",
+      "15-17 s 0.47x",
+      "29-31 s 0.59x"
+     ]
+    }
+   }
   }
  ]
 }

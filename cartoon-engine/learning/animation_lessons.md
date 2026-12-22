@@ -202,3 +202,4 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
   - A real physical rule makes a gag: fast yank = the tower drops intact (twice), the greedy slow drag = it topples onto Grim. Rule of three with a cause the viewer can see.
   - Strict QA caught framing defects the old QA only listed as minor: two-shots with characters 1000 px apart shrink both to ~125 px. Keep a two-shot only when the characters are within ~600 px.
   - Keep the camera on the character doing the punchline: the first cut left Grim's slip off-camera.
+- A patterned floor must be a ground plane locked to the same depth as the set plane it meets (the floor's far edge moves with the shelves' parallax). A flat world rectangle under a parallax backdrop slides and makes bands. Check temporal stability on the mp4 over consecutive frames AND 0.5 s apart: slow drift hides under per-frame tolerances.

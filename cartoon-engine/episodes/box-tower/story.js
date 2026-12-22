@@ -212,6 +212,8 @@ const SHOT = shots([
   { t: SLIP2 - 0.1, on: ['grim'], size: 'medium', follow: true }, { t: GONE, on: ['pip'], size: 'medium', follow: true },
 ], { end: T_END });
 const CUTS = SHOT.cuts; const cam = smoothCam(SHOT.cam, CUTS, { end: T_END, maxPx: 90 });
+// floor_check: the puddle grows and ripples (an animated decal on the floor), and the see-through cart
+window.FLOOR_MASK = t => [[PUD[0] - 40, LANE - 40, PUD[1] + 40, LANE + 50], [cartX(t) - 110, LANE - 160, cartX(t) + 140, LANE + 15]];
 window.QA = { strict: true, // grim's hand jumps once at 2.0 s while he is still off-screen (cart grip pose)
   surfaces: [{ name: 'b3', y: LANE - BH, x0: 981, x1: 1091, t0: 23.5, t1: 26.2 }], ignore: [{ check: 'floating', who: 'grim', t0: SCOOP, t1: 10.8 }, { check: 'gaze-none', who: 'grim', t0: 0, t1: 2.3 }, { check: 'hand-jitter', who: 'grim', t0: 1.9, t1: 2.1 }, ...[[PULL1, PULL1 + 0.35], [PULL2, PULL2 + 0.35], [YANK3, YANK3 + 0.5]].map(([t0, t1]) => ({ check: 'hand-jitter', who: 'grim', t0, t1 })), { check: 'hand-jitter', who: 'pip', t0: P_APEX3, t1: P_APEX3 + 0.3 }, { check: 'overlap', t0: 21, t1: 23 }] };
 // ------------------------------- render ---------------------------------------------------------------------

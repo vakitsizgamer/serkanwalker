@@ -135,3 +135,20 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
   - reads `CONTACT_ISSUES`.
   - Without strict, output for old episodes is unchanged (checked: christmas-cookies, roller-coaster and ice-cream gave the same counts as before).
 - Checked: strict QA 0/0 on episode 26; frames from the final file show the grips, the intact drops, the topple and the head stack.
+
+## Floor stability (user report: the supermarket checker floor shifted, changed perspective and showed bands)
+- **Root cause.** `mkFloor` was a flat world-space rectangle with vertical checker columns and rows that grew 1.18× in world y.
+  - The shelves move with the 0.75 parallax plane, so the floor's top edge slid against the shelf base and covered the red baseboard. That is the band.
+  - Rows and columns had no perspective, so every zoom or pan changed the apparent perspective.
+- **Fix** (`engine/market.js`, mk set only): a world-locked ground plane.
+  - `mkFloorWorld(c, L, f)` places a floor point from its lateral world coordinate L and its depth factor f (f = 1 at the lane, 0.75 at the shelf base, matching the shelf plane).
+  - Tile rows are uniform in depth and tile columns are fixed in L. The grid is built once and never depends on the camera; only the camera transform moves it.
+  - Rows continue to the screen bottom at any zoom.
+  - `window.FLOOR_MODEL` exposes the model for QA.
+  - The lane line is unchanged (f = 1 gives y = MK.ground), so characters, shadows, props and boxes keep their contact points.
+- **New tools:** `render/floor_dump.js` and `render/floor_check.py` (see QUALITY_CONTROL_RULES.md).
+- **Acceptance tests** (`episodes/_tests/floor-static`, `floor-pan`, story `_tests/floor/story.js`, 10 s): Pip walks, runs, jumps and carries a box; Grim pushes a cart.
+  - Static camera: 9015 comparisons, 0 over the limit, 0 holes.
+  - Moving camera (pan + zoom + vertical drift): 9083 comparisons, 0 over the limit, 0 holes.
+  - Box Tower re-rendered: 14664 comparisons, 0 over the limit, 0 holes. Strict QA still 0/0.
+- **Regression of my own, caught by the checker.** The first version of the new floor ended above the screen bottom in close shots (a dark teal band). The hole check found it and longer rows fixed it.
