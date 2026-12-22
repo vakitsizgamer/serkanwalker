@@ -17,3 +17,11 @@ T7 Meğer bu düğme ekmek makinesiymiş!
 P8 Ben bir dilim ekmek için mi bu kadar korktum?
 T8 Ben bir tane daha istiyorum!  (yine uzanır → başa döner)
 Düzeltilecek: 23,5–26 sn yakın planda Pofi ve Pıtır kenardan kesik; büyük rakam UFO'yla çakışıyor; bakış/ağız sese göre.
+
+## Güncelleme: Bıdık eklendi (Serkan kendisi seslendirir, bıdık.mp3, 4 satır). P/T satırları değişmedi.
+Yeni sıra: T1 P1 T2 B1 P2 P3 B2 T3 P4 T4 P5 T5 P6 B3 T6 P7 T7 B4 P8 T8
+B1 Durun! O düğmeyi ben yaptım ama ne işe yaradığını unuttum.
+B2 Teknik olarak uçmuyoruz, süzülüyoruz.
+B3 Tabii sayar, yedek pil taktım!
+B4 Haa, şimdi hatırladım!
+Sahneye yapılacak: CAST'e B (rig bidik) + yerleşim; toplam süre en fazla 38 sn.
