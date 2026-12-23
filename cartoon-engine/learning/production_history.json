@@ -784,6 +784,37 @@
     ],
     "floor_check": "--norm: 164 of 10456 rows over the limit (verdict FAIL), all at 0.9-3.0, 21.8-22.5 and 23.4-24.9 s under flash, glow and light rays; floor_edges.py on those windows: tile edges within 3 px in every measured row. 'Hole' samples: flashes and the dark ending"
    }
+  },
+  {
+   "n": 31,
+   "slug": "super-squad-2",
+   "style": "2D characters; rooftop, new secret base, cockpit and flat mini-city",
+   "why": "part 2 of the superhero trilogy",
+   "qa": "strict: 0 critical / 0 major, 106 minor (first pass 35 major: framing, poses blending across cuts); ignored with reasons: hand-jitter of the city-sized robot and Grim, free fall right after a cut, the giant",
+   "problems": [
+    "hand poses blended across a cut",
+    "giant arm cut off beside the hole",
+    "cockpit console covered the mouths",
+    "loudness -14.9 LUFS"
+   ],
+   "fixes": [
+    "set poses and teleport while hidden, before the cut",
+    "arm angle computed so it always passes through the hole",
+    "seats raised",
+    "+0.9 dB on the final file"
+   ],
+   "report": {
+    "duration": 41.8,
+    "lufs": "-14.9 rendered, raised 0.9 dB in the delivered file",
+    "hook": 2.6,
+    "ending": 1.0,
+    "weakest": [
+     "9-11 s 0.43x",
+     "15-17 s 0.57x",
+     "8-10 s 0.65x"
+    ],
+    "floor_check": "base: 0 of 3474 rows over the limit (--shift 40: 2949 of 3361 fail, as intended); roof: 11 of 1259 rows, all at 1.1-1.7 s under the flash and ring, measured with floor_edges.py. Cockpit and city have no patterned floor"
+   }
   }
  ]
 }

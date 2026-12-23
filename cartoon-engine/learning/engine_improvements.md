@@ -174,3 +174,8 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
 - `render/floor_check.py --norm`: hue-only colour matching for floors with two similar colours. Without it a vignette-darkened light tile was read as the dark tile (false FAIL). `--shift 40` is a self-test that must FAIL. It still flags rows under a coloured glow or light rays.
 - NEW `render/floor_edges.py`: compares tile EDGE positions instead of colours, for exactly those rows (Ep 30: all within 3 px).
 - `floor_dump.js` calls FLOOR_MASK for every frame pair: compute the camera once per time, not once per point.
+
+## Episode 31 (Super Squad 2)
+- NEW `engine/herobase.js` (hb): base room, robot `hbMech` (takes any evaluated track state), `hbHand` (open / grip / pinch, two palettes), `hbClip` (things fall through or reach through a hole), cockpit, `hbCity`, `hbRift`. Opt-in additions in heroes.js: `hqTower(..., part)`, `hqSuit({ noStar })`.
+- A character shown after a cut: hide it, teleport and set the hands at least 0.15 s earlier, then show; otherwise the smoothed hands sweep across the screen.
+- floor_check with two floors in one episode: run once per set with `--t0/--t1` and that set's colours (its "hole" list ignores the time range, so read the row count).

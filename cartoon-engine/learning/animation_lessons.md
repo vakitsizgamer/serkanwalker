@@ -217,3 +217,7 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - Ep 30 Super Squad 1: five characters do not fit one z 1.27 shot. Plan who is OUT of each shot and move them fully away (Grim runs behind the tower before the squad lands); team shots at z 1.12–1.18 with QA.minSize 200.
 - One "power" per beat, each breaking a different part of the set (tower, moon, billboard), pays off later: the cut tower becomes the danger, the hole and half moon stay as memories in every later shot.
 - False relief before the big reveal works: the villain falls off the roof, everyone cheers, then rises city-sized.
+
+- Ep 31 Super Squad 2: plant and pay off: three gadgets fail on small heroes, then the same three work robot-sized. The glove's CLANG behind the curtain hints at the robot before the reveal.
+- Chain reveals by cause: cactus → sore hand flails → grabs the curtain → robot. No beat needs an explanation.
+- Hook 2.60x: replaying the last 0.3 s of the previous part, then breaking out of the black. Weakest: 9–11 s (0.43x), the look round the new base before the first gadget; start the first gadget sooner.
