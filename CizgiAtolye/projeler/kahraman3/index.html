@@ -704,7 +704,7 @@ const OBJ={get ZR(){return zP([0,-480],TNOW)},get EL(){const e=ELD(TNOW);return 
 /* ---- ÇEKİÇ ---- */
 const elPH=t=>{const e=KST.el.PH;return e?s2w(e[1],t):[track('PH',t).x+190,300]};
 const HMR=t=>{if(hiddenAt('PH',t)||t>46.3&&t<48.72)return null;const h=elPH(t);let r=8+Math.sin(t*2)*3,g=.35;if(t>2&&t<4.9){g=1;r=t<GID-.3?8+Math.sin(t*4)*5:KF([[GID-.3,8],[GID-.1,-30],[GID+.02,62,HZL],[4.9,58]],t)}if(ICI(t,[35.52,37.22]))g=1;return {w:h,r,g}};
-const X=(t,x,o={})=>({t:t+.001,x,dur:.01,...o});
+const X=(t,x,o={})=>({t:t-.006,x,dur:.005,...o})/* kesmenin ilk karesinde yerinde olsun */;
 const TL={
  PA:[{t:0,emo:'shock',look:'UST'},{t:.3,act:'shiver'},{t:1.22,x:210,dur:.4,move:'hop',emo:'fear'},{t:PAT,act:'flinch'},X(4.9,330,{look:'BRN',emo:'shock'}),{t:HAP,x:-420,dur:.7,move:'lin'},X(6.1,640,{look:'KD',emo:'surprise'}),{t:6.35,emo:'happy',act:'bounce'},{t:7.3,look:'CAM',H:'pointR',emo:'excited'},{t:7.95,look:'KD',H:'rest',act:'windup'},{t:ATL,x:985,dur:.34,move:'hop'},X(11.4,560,{look:'SAG',emo:'surprise'}),X(13.6,560,{look:'SAG',emo:'excited',H:'pointR'}),
   X(25.9,300,{look:'EL',emo:'shock',H:{m:'point',tg:'EL',len:190}}),{t:26.8,emo:'nervous',H:'up'},{t:27.6,act:'shiver'},X(28.85,150,{look:'UST',emo:'awe',H:'up'}),{t:29.5,emo:'happy',act:'hop'},X(33.25,610,{look:'CAM',emo:'anger',act:'stomp',H:'rest'}),{t:34.4,look:'PH'},{t:35.0,look:'UST',emo:'focus'},X(39,600,{look:'UST',emo:'effort'}),{t:39.4,look:'CAM',emo:'anger'},{t:40.3,act:'shiver'},{t:40.9,look:'SAG',act:'stomp'},
