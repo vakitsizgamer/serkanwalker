@@ -168,7 +168,7 @@ def golgeler(t,A,B,X):
         if t<22:# Pıtır'ınki yerden sökülüp duvara çıkar
             u=go(t,15.35,16.1);x=gT(t)[0];s_=kos('T',t) if (15.35<t<17.4 or t>19.35) else don(G.silo('T',[(-1.3,1.7+.25*sin(t*12)),(1.3,1.7-.25*sin(t*12))],True,goz=(-.6,-.5),agiz=1),7*sin(t*8),1+.08*sin(t*16))
             h=.35*abs(sin(2*pi*1.9*t))*(1 if t<17.4 or t>19.3 else .4);z=kf(t,(15.35,.3),(16.2,2.7),(17.6,3.2));yk=back((t-15.4)/.6);s_=affinity.scale(s_,1.05,max(.12,yk),origin=(0,0))
-            if x<17.6:B.koy(s_,G.duvar(x,z+h,1.12))
+            if x<18.6:B.koy(s_,G.duvar(x,z+h,1.12))
         if t<20.2:
             if t<17.8:A.koy(G.silo('P',ka(p)),G.zemin(p['x'],p['y']))
         else:# Pofi'ninki sessizce kaçar
