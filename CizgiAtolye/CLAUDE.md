@@ -157,3 +157,9 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - Yeni set `set_lunapark.js`: `LUN.room/dolap/kapi/makro` (minik dünya). Ortak efektler `kahraman_fx.js` (KF, puf, halka, yazi, isinY…). `ZOR` yeni seçenekler: `kask:°` (yamuk kask), `pamuk:1` (şeker sakal).
 - `const USTA=` ayrı satırda yazılmalı: `build.py` bu metni arar, bulamazsa `fix` kameraları sessizce çalışmaz.
 - Çekim başına görünen karakterler `SHOTS[].v` listesinde; hareketli kamera `KAM(t)`.
+
+## POFENGERS Part 3 (`projeler/kahraman3`) notları
+- "Dev Kedi Zorgon'a Karşı": dosya düzeni Part 2 ile aynı (`src/part3.js`, `src/part3_post.js`, `mix_part3.py`, `kart.py`, `kapak/kapak.py`, `birlestir.sh`). Son kart "ŞİMDİ NE OLACAK?": devamı açık bırakıldı.
+- Dev Mırmır: `CSC(t)` ölçek, `CSt` sarmalayıcısı (bakış, göz, ağız), `KAHR.C(t)=6` pati eldiveni (zırh ve kask post'ta gizlenir), `BIN(t)` kahramanlar başında.
+- `LUN.makro(t,kay)`: kay verilirse minik dünya sola kayar (koşu). `GUNES(t)` tanımlanırsa set güneşi taşınır ya da gizlenir. `ZOR` yeni seçenek `ciplak:1` (eldivensiz el).
+- Kapak yazı tipinde (Luckiest Guy) `İ` yok: kapakta İ içermeyen kelime seç.
