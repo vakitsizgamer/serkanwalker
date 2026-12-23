@@ -37,7 +37,7 @@ function hqSuit(id, s, t, o = {}) {
     if (id === 'volt') poly([-em * 0.1, -em, em * 0.7, -em, em * 0.2, -em * 0.2, em * 0.8, -em * 0.2, -em * 0.4, em, -em * 0.05, em * 0.1, -em * 0.6, em * 0.1], o.dull ? '#c8cada' : '#ffe14a', 4);
     else if (id === 'mochi') { X.scale(R / 95 * 0.62, R / 95 * 0.62); heart(0, 0, 1, o.dull ? '#c8cada' : '#ff4a8a'); }
     else if (id === 'bloop') { circ(0, 0, em * 0.7, o.dull ? '#c8cada' : '#c8f4ff', 4); circ(-em * 0.2, -em * 0.2, em * 0.2, '#ffffff', 0); }
-    else star(0, 0, em * (1 + 0.12 * Math.sin(t * 8)), id === 'grim' ? '#ff5a6a' : '#fff36a', 4, 0);
+    else if (!o.noStar) star(0, 0, em * (1 + 0.12 * Math.sin(t * 8)), id === 'grim' ? '#ff5a6a' : '#fff36a', 4, 0);
     X.restore();
     if (id === 'mochi') { X.save(); X.translate(0, -R * 0.98); for (const d of [-1, 1]) { X.save(); X.scale(d, 1); X.beginPath(); X.moveTo(0, 0); X.quadraticCurveTo(R * 0.2, -R * 0.36, R * 0.46, -R * 0.22); X.quadraticCurveTo(R * 0.52, R * 0.06, R * 0.4, R * 0.16); X.quadraticCurveTo(R * 0.2, R * 0.16, 0, 0); X.closePath(); sty(S[2], 6); X.fill(); X.stroke(); X.restore(); } circ(0, 0, R * 0.11, S[0], 6); X.restore(); }
     if (id === 'bloop') { X.beginPath(); X.arc(0, 0, R * 1.03, Math.PI * 1.17, Math.PI * 1.83); X.quadraticCurveTo(0, -R * 0.36, -Math.cos(Math.PI * 0.17) * R * 1.03, -Math.sin(Math.PI * 0.17) * R * 1.03); X.closePath(); sty(S[2], 6); X.fill(); X.stroke(); poly([-R * 0.12, -R * 0.98, R * 0.02, -R * 1.5, R * 0.3, -R * 0.94], S[0], 6); }
@@ -106,9 +106,10 @@ function hqMeteor(x, y, r, rot, t, crack = 0) { X.save(); X.translate(x, y); X.r
 function hqShell(x, y, r, rot, dark) { X.save(); X.translate(x, y); X.rotate(rot); X.beginPath(); X.arc(0, 0, r, 0, Math.PI); X.closePath(); sty(rgrad(0, 0, r, ['#8a60c8', '#5a3a9a', '#2a1650']), 8); X.fill(); X.stroke(); ell(0, 0, r, r * 0.3, dark ? '#1a0838' : '#ffcf6a', 7); ell(0, 5, r * 0.72, r * 0.17, dark ? '#5a1aa0' : '#fff2b0', 0); X.restore(); }
 function hqLaser(x0, y0, x1, y1, t, k) { if (k <= 0) return; const w = 1 + 0.2 * Math.sin(t * 70); glowDot(x0, y0, 90, '#ff3a3a', 0.8 * k); for (const [q, col] of [[44, 'rgba(255,60,60,.35)'], [26, '#ff3a3a'], [11, '#fff0e0']]) line(x0, y0, x1, y1, col, q * k * w); glowDot(x1, y1, 120, '#ff8a4a', 0.8 * k); star(x1, y1, 46 * k * w, '#fff36a', 5, t * 20, 7); }
 const HQ_TW = { x: 1840, leg: 90, cy: 600, r: 150 };   // tower centre, half leg spacing, tank centre height, tank radius
-function hqTower(ang, cut, t, patch = 0) {   // tips over its left foot
+function hqTower(ang, cut, t, patch = 0, part = 'all') {   // part (opt-in): 'legs' = only the stumps, 'top' = only the cut-off tower   // tips over its left foot
   const { x, leg } = HQ_TW, g = SP.ground, L = 118; X.save();
-  if (cut >= 1) for (const d of [-1, 1]) { rr(x + d * leg - 15, g - L, 30, L, 5, '#c86a2a', 7); ell(x + d * leg, g - L, 15, 6, ang ? '#ff9a3a' : '#7a3412', 4); rr(x + d * leg - 26, g - 14, 52, 18, 6, '#ffd23f', 6); }
+  if (cut >= 1 && part !== 'top') for (const d of [-1, 1]) { rr(x + d * leg - 15, g - L, 30, L, 5, '#c86a2a', 7); ell(x + d * leg, g - L, 15, 6, ang ? '#ff9a3a' : '#7a3412', 4); rr(x + d * leg - 26, g - 14, 52, 18, 6, '#ffd23f', 6); }
+  if (part === 'legs') { X.restore(); return; }
   X.translate(x - leg, g - (cut >= 1 ? L : 0)); X.rotate(ang); X.translate(-(x - leg), -g + (cut >= 1 ? L : 0));
   const b = cut >= 1 ? g - L : g; for (const d of [-1, 1]) { line(x + d * leg, b, x + d * leg * 0.8, g - 420, OL, 40); line(x + d * leg, b, x + d * leg * 0.8, g - 420, '#e0803a', 26); } for (const [y0, y1] of [[g - 400, g - 270], [g - 270, g - 140]]) { line(x - leg * 0.85, y0, x + leg * 0.92, y1, '#a8501a', 11); line(x + leg * 0.85, y0, x - leg * 0.92, y1, '#a8501a', 11); }
   if (cut < 1) for (const d of [-1, 1]) rr(x + d * leg - 26, g - 14, 52, 18, 6, '#ffd23f', 6);
