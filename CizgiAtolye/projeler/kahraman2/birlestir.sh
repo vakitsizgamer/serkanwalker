@@ -1,0 +1,3 @@
+# kareler + 0,6 sn kapak + ses → videolar/
+O=../../../videolar/Altinci_Tas_Part2.mp4
+ffmpeg -v error -y -framerate 60 -i fr/%05d.jpg -loop 1 -framerate 60 -t 0.6 -i kapak/kapak.png -i mix.wav -filter_complex "[0:v]scale=out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1[a];[1:v]scale=1080:1920:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1[v];[2:a]volume=4.4dB,alimiter=limit=0.87:level=0,aresample=48000,apad=pad_dur=0.6[s]" -map "[v]" -map "[s]" -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -movflags +faststart $O
