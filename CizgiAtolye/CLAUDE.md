@@ -151,3 +151,9 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - **Takım/seri adı: POFENGERS**. Shorts kapağı kullanıcı isteyince `projeler/kahraman/kapak/kapak.py` ile (karakter kesitleri PNG) yapılır; kapak videonun sonuna 0,6 sn eklenir ki mobilde kare olarak seçilebilsin.
 - Fıstık'ın kendi tasması çizimde var; üstüne ikinci tasma çizme, yalnız taş eklenir.
 - Parçalı kontrol: `on.py out.jpg t1 t2…` (önizleme), `qap.py i n adım` (paralel QA).
+
+## POFENGERS Part 2 (`projeler/kahraman2`) notları
+- Derleme `b.sh`, ses `ses.py` (küçülen kahramanların sesi rubberband ile incelir, **süre değişmez**) → `lines.py` → `build_audio.py` → `mix_part2.py`; kapak `kart.py` + `kapak/kapak.py`.
+- Yeni set `set_lunapark.js`: `LUN.room/dolap/kapi/makro` (minik dünya). Ortak efektler `kahraman_fx.js` (KF, puf, halka, yazi, isinY…). `ZOR` yeni seçenekler: `kask:°` (yamuk kask), `pamuk:1` (şeker sakal).
+- `const USTA=` ayrı satırda yazılmalı: `build.py` bu metni arar, bulamazsa `fix` kameraları sessizce çalışmaz.
+- Çekim başına görünen karakterler `SHOTS[].v` listesinde; hareketli kamera `KAM(t)`.
