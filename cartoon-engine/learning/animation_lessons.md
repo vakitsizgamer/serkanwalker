@@ -221,3 +221,8 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - Ep 31 Super Squad 2: plant and pay off: three gadgets fail on small heroes, then the same three work robot-sized. The glove's CLANG behind the curtain hints at the robot before the reveal.
 - Chain reveals by cause: cactus → sore hand flails → grabs the curtain → robot. No beat needs an explanation.
 - Hook 2.60x: replaying the last 0.3 s of the previous part, then breaking out of the black. Weakest: 9–11 s (0.43x), the look round the new base before the first gadget; start the first gadget sooner.
+
+- Ep 32 Super Squad 3: the threat of two episodes becomes something harmless and huge (a baby). Every "attack" is then a game, so each beat is new: rattle, squeaky toy, spinning top, ball.
+- The helper pair needs a physical reason to cooperate: each end of the seesaw can only lift the other one. A failed first try (three light heroes) teaches the rule without words.
+- A prop that lands somewhere new (rift, half moon) must be checked in its first and last visible frames: the heroes started above the rift, and the half moon hovered at the top before the hand came.
+- Weakest windows: 22–24 s (the light heroes stack up, 0.42x) and 38–41 s (sneaking in the cot, 0.41x). The dark hook is only 1.02x: open on a bigger movement next time.

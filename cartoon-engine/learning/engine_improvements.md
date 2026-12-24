@@ -179,3 +179,9 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
 - NEW `engine/herobase.js` (hb): base room, robot `hbMech` (takes any evaluated track state), `hbHand` (open / grip / pinch, two palettes), `hbClip` (things fall through or reach through a hole), cockpit, `hbCity`, `hbRift`. Opt-in additions in heroes.js: `hqTower(..., part)`, `hqSuit({ noStar })`.
 - A character shown after a cut: hide it, teleport and set the hands at least 0.15 s earlier, then show; otherwise the smoothed hands sweep across the screen.
 - floor_check with two floors in one episode: run once per set with `--t0/--t1` and that set's colours (its "hole" list ignores the time range, so read the row count).
+
+## Episode 32 (Super Squad 3)
+- NEW `engine/nursery.js` (nb): `nbBaby` works at any size and has an eyes-only mode for the dark; `nbArm` + `nbFingers` = a hand that holds a character (palm behind, fingers in front).
+- A track that looks at `prop:x` must not also carry prop x through `evalChar` (endless recursion): look at a person instead.
+- Do not name a story constant `top`, `name` or `status` (browser globals).
+- floor_edges.py over more than ~16 s of video can run out of memory next to other jobs: use windows of 8 s.

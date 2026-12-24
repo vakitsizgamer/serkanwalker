@@ -22,6 +22,7 @@ Reuse drawing functions freely, but change palette, layout or time of day so no 
 | hero-rooftop | heroes.js (hq), needs space.js | 1600 | violet/pink night sky, teal parapet, orange floor, yellow trim | sliceable moon, billboard with hole, water tower (tips, cut legs), squad dome, star lamp, landing pad; characters volt, mochi, bloop; giant behind the parapet | 30 (**parts 2 and 3 of Super Squad may stay here or go down into the city**) |
 | hero-base | herobase.js (hb), needs space.js + heroes.js | 1600 | coral-red wall, violet ceiling, teal/blue floor, yellow trim | costume tubes, monitor wall, robot bay, curtain, ceiling hole, cactus, gadgets, giant Pip robot (hbMech), giant hands (hbHand) | 31 |
 | mini-city street | herobase.js hbCity | 1600 | violet night, rainbow buildings, purple road, teal pavement | characters at scale 1.85 look city-sized; hopping buildings, cars, bakery, sky rift, cockpit (hbCockpit) | 31 |
+| cosmic nursery | nursery.js (nb), needs space.js + heroes.js + herobase.js | 1600 | violet striped wallpaper, pink/mint play mat, rainbow playpen, gold trim | giant baby (nbBaby, 8 expressions), galaxy window, toy shelf, playpen rail, night lamp, seesaw, blocks; bedtime set nbCot + nbQuilt | 32 |
 
 ## Wish list (not built yet)
 Beach, forest camp, desert, mountain cabin, bakery, laboratory, workshop, underwater, haunted house, dinosaur island, robot factory, miniature world, water park, city street at night.
