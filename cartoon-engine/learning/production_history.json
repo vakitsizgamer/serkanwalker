@@ -815,6 +815,36 @@
     ],
     "floor_check": "base: 0 of 3474 rows over the limit (--shift 40: 2949 of 3361 fail, as intended); roof: 11 of 1259 rows, all at 1.1-1.7 s under the flash and ring, measured with floor_edges.py. Cockpit and city have no patterned floor"
    }
+  },
+  {
+   "n": 32,
+   "slug": "super-squad-3",
+   "style": "2D characters; new cosmic nursery with a giant baby, rooftop, bedtime cot",
+   "why": "finale of the superhero trilogy",
+   "qa": "strict: 0 critical / 0 major, 95 minor; ignored with reasons: hand-jitter right after cuts, launches and tumbles, Grim hanging in the lamp",
+   "problems": [
+    "heroes started above the rift they fall out of",
+    "half moon hovered before the hand came",
+    "fingers looked detached from the palm",
+    "moon hidden behind the billboard"
+   ],
+   "fixes": [
+    "rift raised, half moon shown only with the hand",
+    "fingers curl down from the palm",
+    "camera raised"
+   ],
+   "report": {
+    "duration": 43.2,
+    "lufs": "-14.3 rendered, -14.1 in the delivered file",
+    "hook": 1.02,
+    "ending": 0.79,
+    "weakest": [
+     "38-40 s 0.41x",
+     "22-24 s 0.42x",
+     "39-41 s 0.44x"
+    ],
+    "floor_check": "nursery 0 of 11996 rows over the limit (--shift 40: 11900 of 11902 fail, as intended), roof 0 of 204; edges within 3 px except one low-confidence row (5 px at 13.57 s)"
+   }
   }
  ]
 }
