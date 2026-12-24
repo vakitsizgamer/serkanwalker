@@ -206,6 +206,6 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - **Dünyalar**: `src/dunya.js` büyük vadi (`kur`, `kaz` ile oyma), `src/mekan.js` küçük özel dünyalar (`mekan({kutu,doldur…})`: maden, Ters Orman, Cam Çöl, Uyuyan Bulutlar, 99. gece odası), `src/yapi.js` yıkılan blok yapılar, `src/esya.js` eşyalar, `b13.js` yuvarlak hatlı salon.
 - **Çekim**: `python3 render.py bak x.jpg 12.5 80` önizleme; `./sira.sh &` arkada çalışır, `echo 7 >> sira.txt` bölümü sıraya ekler (`dur` durdurur), çıktı `bol/kNN.mp4`. 1920x1080, 30 fps, yaklaşık 3,5 kare/sn.
 - **Ses**: `olay.py` → `mix_kupistan.py` → `duyulur.py` (örtülen %10 altı). **Kapak**: `kapak.py 1|2 out.jpg` (`src/kapak.js`). **Birleştirme**: `birlestir.sh`.
-- **Teslim**: gönderim sınırı 500 MB; `./sikistir.sh teslim/ad.mp4 4650` sınırın altında 1080p kopya yapar.
+- **Teslim**: gönderim sınırı 400 MB (24 Aralık 2026); 13,5 dakikalık film için `./sikistir.sh teslim/ad.mp4 3700` sınırın altında 1080p kopya yapar.
 - **Düzeltme sonrası**: `./bitir.sh "4 7" film.mp4 23` yalnız o bölümleri yeniden çeker, sesi günceller, filmi birleştirir.
 - **Boşluk testi**: `bosluk_film.py 6,7 1.5` filmin gerçek kameralarından ve rastgele açılardan bakar; sonuna `kir` yazılırsa testin kendisi sınanır. Tüm ekranı kaplayan işaret, kameranın toprağın içinde kalmasıdır; kareye bakıp karar ver.
