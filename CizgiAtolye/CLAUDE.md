@@ -166,5 +166,5 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 
 ## "Yeşil Alarm" serisi (24 Aralık 2026, kullanıcı isteği)
 - 3 partlık laboratuvar/virüs serisi (`projeler/yesilalarm1`, metin `metin.md`): bulaşan yeşile döner ve sarılmak ister. İlham alınan filmin adı, logosu, müziği kullanılmaz.
-- **Ayla** (laboratuvar bilgisayarı) sesini Claude üretir: `ayla.py` (Supertonic 3, Türkçe `F1` + robot efekti). Diğer sesleri kullanıcı yükler. Lisans gereği açıklamaya "Ayla'nın sesi yapay zekâ ile üretilmiştir." yazılır.
+- **Ayla** (laboratuvar bilgisayarı) sesini Claude üretir: `ayla.py` (Supertonic 3, Türkçe `F3` + robot efekti, kullanıcı seçti). Diğer sesleri kullanıcı yükler. Lisans gereği açıklamaya "Ayla'nın sesi yapay zekâ ile üretilmiştir." yazılır.
 - huggingface.co artık açılıyor: `faster_whisper` çalışıyor (dosya yolu yerine 16 kHz float32 numpy dizisi ver).

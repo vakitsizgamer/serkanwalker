@@ -2,7 +2,7 @@
 # kur: pip install supertonic   kullanım: python3 ayla.py [F1..F5]
 import sys,json,os,subprocess,wave,numpy as np
 from supertonic import TTS
-V=sys.argv[1] if len(sys.argv)>1 else 'F1';OUT=sys.argv[2] if len(sys.argv)>2 else 'ses/A.wav'
+V=sys.argv[1] if len(sys.argv)>1 else 'F3';OUT=sys.argv[2] if len(sys.argv)>2 else 'ses/A.wav'
 M=["Dikkat! Yeşil virüs yayıldı. Kapılar kilitleniyor.","Üç dakika sonra laboratuvar kapanacak.","Uyarı! Virüs bu odada."]
 SR=44100;t=TTS(auto_download=True);st=t.get_voice_style(V);x=[];seg=[];n=0
 def robot(y):
