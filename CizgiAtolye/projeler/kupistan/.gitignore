@@ -1,6 +1,15 @@
-fr/
+*.log
 *.wav
 __pycache__/
+fr*/
+fr/
+out*.mp4
 out.mp4
-*.log
 ses/
+tts/
+wav/
+bol/
+fr/
+rep/
+sira.txt
+sira.log

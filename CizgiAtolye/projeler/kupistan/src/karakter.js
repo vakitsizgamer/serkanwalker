@@ -29,7 +29,10 @@ const goz=(g,x,y,rx,ry,s,o={})=>{let [gx,gy]=s.gz;const gl=Math.hypot(gx,gy);if(
  if(lid>0){g.fillStyle=o.kapak;g.fillRect(x-rx-.1,y+ry-lid*2*ry,2*rx+.2,2*ry+.2);g.strokeStyle=L;g.lineWidth=.045;g.beginPath();g.moveTo(x-rx,y+ry-lid*2*ry);g.lineTo(x+rx,y+ry-lid*2*ry);g.stroke()}g.restore();g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.strokeStyle=L;g.lineWidth=o.lw||.052;g.stroke()};
 const kas=(g,x,y,w,a,lw=.06)=>{g.save();g.translate(x,y);g.rotate(a);g.strokeStyle=L;g.lineWidth=lw;g.beginPath();g.moveTo(-w,-.03);g.quadraticCurveTo(0,.06,w,-.03);g.stroke();g.restore()};
 const yan=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
-const agiz=(g,x,y,w,m,o={})=>{g.strokeStyle=L;g.lineWidth=.052;g.beginPath();const A=o.a??1;
+/* surekli agiz: m={o:aciklik 0-1, r:yuvarlaklik 0-1, s:gulumseme -1..1} */
+const agizS=(g,x,y,w,m,o)=>{const op=clamp(m.o,0,1.15),r=clamp(m.r),s=clamp(m.s,-1,1);g.strokeStyle=L;g.lineWidth=.052;g.beginPath();const W=w*(1-.5*r)*(1+.1*Math.max(0,s)),kk=.055*s*(1-r);if(op<.07){g.moveTo(x-W,y+kk);g.quadraticCurveTo(x,y-.17*s-.01,x+W,y+kk);g.stroke();if(o.dis&&s>.2){g.fillStyle='#fff';g.lineWidth=.03;for(const d of [-.065,.01]){g.beginPath();g.rect(x+d,y-.08*s-.05,.066,.085);g.fill();g.stroke()}}return}
+ const h=.36*op*(1+.2*r)+.03,u=y+.03*(1-r)+.05*r*op;g.moveTo(x-W,u+kk);g.bezierCurveTo(x-W*.5,u+kk*.2+.09*r*op,x+W*.5,u+kk*.2+.09*r*op,x+W,u+kk);g.bezierCurveTo(x+W*1.02,u-h*(.55+.15*Math.max(0,-s)),x+W*.62,u-h,x,u-h);g.bezierCurveTo(x-W*.62,u-h,x-W*1.02,u-h*(.55+.15*Math.max(0,-s)),x-W,u+kk);g.closePath();g.save();g.fillStyle='#6B1A2A';g.fill();g.clip();g.fillStyle='#FF6F91';g.beginPath();g.ellipse(x,u-h-.02,W*.62,h*.42,0,0,7);g.fill();if(o.dis){g.fillStyle='#fff';g.fillRect(x-.08,u-.075,.075,.1);g.fillRect(x+.005,u-.075,.075,.1)}g.restore();g.stroke()};
+const agiz=(g,x,y,w,m,o={})=>{if(typeof m==='object')return agizS(g,x,y,w,m,o);g.strokeStyle=L;g.lineWidth=.052;g.beginPath();const A=o.a??1;
  if(m==='gul'){g.moveTo(x-w,y+.04);g.quadraticCurveTo(x,y-.14,x+w,y+.04);g.stroke();if(o.dis){g.fillStyle='#fff';g.lineWidth=.03;for(const d of [-.065,.01]){g.beginPath();g.rect(x+d,y-.13,.066,.09);g.fill();g.stroke()}}}
  else if(m==='duz'){g.moveTo(x-w*.8,y);g.lineTo(x+w*.8,y);g.stroke()}
  else if(m==='dal'){g.moveTo(x-w,y);for(let i=1;i<=16;i++)g.lineTo(x-w+i*w/8,y+Math.sin(i*1.25)*.045);g.stroke()}
