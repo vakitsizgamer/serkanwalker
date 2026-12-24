@@ -163,3 +163,8 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - Dev Mırmır: `CSC(t)` ölçek, `CSt` sarmalayıcısı (bakış, göz, ağız), `KAHR.C(t)=6` pati eldiveni (zırh ve kask post'ta gizlenir), `BIN(t)` kahramanlar başında.
 - `LUN.makro(t,kay)`: kay verilirse minik dünya sola kayar (koşu). `GUNES(t)` tanımlanırsa set güneşi taşınır ya da gizlenir. `ZOR` yeni seçenek `ciplak:1` (eldivensiz el).
 - Kapak yazı tipinde (Luckiest Guy) `İ` yok: kapakta İ içermeyen kelime seç.
+
+## "Yeşil Alarm" serisi (24 Aralık 2026, kullanıcı isteği)
+- 3 partlık laboratuvar/virüs serisi (`projeler/yesilalarm1`, metin `metin.md`): bulaşan yeşile döner ve sarılmak ister. İlham alınan filmin adı, logosu, müziği kullanılmaz.
+- **Ayla** (laboratuvar bilgisayarı) sesini Claude üretir: `ayla.py` (Supertonic 3, Türkçe `F1` + robot efekti). Diğer sesleri kullanıcı yükler. Lisans gereği açıklamaya "Ayla'nın sesi yapay zekâ ile üretilmiştir." yazılır.
+- huggingface.co artık açılıyor: `faster_whisper` çalışıyor (dosya yolu yerine 16 kHz float32 numpy dizisi ver).
