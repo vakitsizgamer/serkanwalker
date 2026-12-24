@@ -845,6 +845,36 @@
     ],
     "floor_check": "nursery 0 of 11996 rows over the limit (--shift 40: 11900 of 11902 fail, as intended), roof 0 of 204; edges within 3 px except one low-confidence row (5 px at 13.57 s)"
    }
+  },
+  {
+   "n": 33,
+   "slug": "giant-firework",
+   "style": "2D characters; new snowy town square on New Year's night (fireworks.js)",
+   "why": "stand-alone seasonal episode; one burning fuse is the open question",
+   "qa": "strict: 0 critical / 0 major, 48 minor; one 'cropped' window for Grim ignored (camera leaves him for Pip)",
+   "problems": [
+    "first render: hook 0.49x, marshmallow scene 0.22x",
+    "camera y moved the wrong way, too much bare floor",
+    "town vanished at once during the climb"
+   ],
+   "fixes": [
+    "extra loop with a camera that follows Pip",
+    "ending chain: pop, snowman crumbles, hat lands on Grim",
+    "floor line placed by formula",
+    "far layers skipped only when off screen"
+   ],
+   "report": {
+    "duration": 40.4,
+    "lufs": "-14.4 rendered, -13.9 in the delivered file",
+    "hook": 3.56,
+    "ending": 0.95,
+    "weakest": [
+     "36-38 s 0.29x",
+     "20-22 s 0.42x",
+     "9-11 s 0.48x"
+    ],
+    "floor_check": "0 of 6127 rows over the limit (--shift 40: 2692 of 2723 fail, as intended); edge outliers only in the two snow-burst windows (34.4-35.2 s, 39-39.3 s), 34.5 s frames viewed: tiles still, snow passing in front"
+   }
   }
  ]
 }
