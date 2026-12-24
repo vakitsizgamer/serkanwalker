@@ -1,0 +1,226 @@
+# 1. KONSOL
+B|proud|Bitti! Otuz yıllık oyun konsolunu tamir ettim!
+P|curious|Ekranda bir isim yazıyor. Küpistan. Bu nasıl bir oyun?
+B|thoughtful|Kimse bilmiyor. Kutusundan sadece küçük bir kâğıt çıktı: Basma!
+T|mischievous|Neye basmayacakmışız? Şu kocaman kırmızı düğmeye mi?
+P|panicked|Pıtır, sakın! Elini hemen oradan çek!
+T|innocent|Çektim. Ama çekerken birazcık bastım.
+H|shocked|Yahu ekran beni içeri çekiyor! Bıyığımdan tuttu!
+P|screaming|Sıkı tutunun! Hepimiz oyunun içine düşüyoruz!
+T|amazed|Vay be! Ağaçlar küp, bulutlar küp, her şey küp!
+T|excited|Yoksa burası Maynkraft mı?
+B|serious|Hayır, burası Küpistan. Buranın kuralları bambaşka!
+P|nervous|Gökyüzünde bir yazı var. Çıkış yüzüncü günde. Canınız ortak.
+H|confused|Canımız ortak ne demek? Ben bakkalı bile ortak açmam!
+B|gasps|Fıstık'ın tasmasındaki fenere bakın! O ışık hepimizin canı!
+T|curious|Nasıl yani? Ben şu taşa ayağımı vursam ne olur?
+P|pained|Ah! Taşa sen vurdun, benim ayağım acıdı!
+H|pained|Benimki de! Bakın, fenerin ışığı biraz azaldı!
+B|worried|Fener tamamen sönerse oyun biter. Bir daha eve dönemeyiz.
+P|determined|O zaman ilk kural belli. Kimse tek başına saçmalamayacak!
+T|offended|Neden herkes bana bakıyor?
+# 2. İLK AĞAÇ
+B|serious|Önce odun lazım. Odun yoksa alet yok, alet yoksa ev yok.
+H|brave|Çekilin! Ben gençken ormanda az ağaç devirmedim!
+P|curious|Baltan yok ki dayı. Ağacı neyle keseceksin?
+B|proud|Burada her alet üç parçadan yapılır. Sap, uç ve bağ!
+P|excited|Dal buldum, sapı oldu. Keskin taş buldum, ucu oldu!
+H|proud|Bağ için de ayakkabımın ipi var. Al sana balta!
+T|proud|Ben de kazma yaptım! Ucuna kocaman bir balık taktım!
+P|annoyed|Pıtır, balıktan kazma olmaz!
+T|excited|Olmaz mı? Bak, koca kaya ikiye bölündü!
+B|shocked|Bu imkânsız! Balık, kayadan daha sert çıktı!
+P|focused|Ben ağaca vuruyorum. Bir, iki, üç!
+B|warning|Dikkat edin! Bu oyunda kesilen ağaç gerçekten devrilir!
+H|panicked|Niye benim tarafıma geliyor? Yahu niye benim tarafıma?
+P|worried|Dayı, iyi misin? Yaprakların altından bir ses ver!
+H|dazed|İyiyim. Ama şapkamın içinde bir sincap ailesi var.
+T|laughing|Fener yine azaldı ama sincaplar dayıma çok yakıştı!
+# 3. İLK EV
+P|worried|Güneş batıyor. Karanlık basmadan bir ev yapmalıyız.
+B|explaining|Unutmayın, her bloğun ağırlığı var. Altı boş kalan duvar çöker!
+T|excited|Ben çatıyı bitirdim! Şimdi altına duvar yapalım!
+P|confused|Önce duvar yapılır Pıtır. Çatı en üste gelir.
+T|strained|Haa! Demek o yüzden çatıyı kafamda taşıyorum!
+H|proud|Kapıyı da ben taktım. Usta işi, hiç gıcırdamaz!
+P|annoyed|Dayı, kapıyı tavana takmışsın.
+H|smug|Hırsız gelirse kafası karışsın diye!
+B|proud|Duvar tamam, çatı tamam. Hesabıma göre bu ev yüz yıl dayanır.
+P|whispering|Mırmır duvarın üstüne çıktı. Uzanıyor. Kimse nefes almasın.
+T|whispering|Bir şey olmaz. Küçücük kedi kaç kilo gelir ki?
+B|screaming|Hesaba kediyi katmamıştım! Kaçın, ev çöküyor!
+H|dazed|Yüz yıl dedin, yüz saniye dayanmadı be yeğenim!
+K|laughing|Bu ne biçim ev böyle? Benim kümesim bile daha sağlam!
+P|surprised|Sen de kimsin?
+K|smug|Ben Kübo! Küpistan'ın en büyük, en iyi, en yakışıklı ustası!
+T|curious|Sen üst üste konmuş iki portakal kasası değil misin?
+K|offended|Kasa değilim ben! Özel tasarımım!
+P|hopeful|Kübo, buradan nasıl çıkılacağını biliyor musun?
+K|boasting|Çıkış yüzüncü gün açılır. Ama o kapıdan ilk ben geçeceğim!
+K|mocking|Siz bu evle ilk geceyi bile çıkaramazsınız!
+# 4. İLK GECE
+P|whispering|Herkes burada mı? Dışarısı çok karanlık oldu.
+T|scared|Pofi, ağaçların arasında biri duruyor. Bize bakıyor.
+B|trembling|Başı hilal gibi. Yüzünde de tam üç tane göz var!
+H|whispering|Belki yeni komşudur. Komşular bazen biraz tuhaf olur.
+G|muffled whisper|Ka... ma...
+P|scared|Duydunuz mu? Bize bir şey fısıldadı!
+T|scared|Kaçma dedi! Bize kaçma dedi!
+H|panicked|Kaçma diyorsa kesin yakalayacak! Kaçın!
+B|shouting|Fenerin yanına gelin! Işığa yaklaşmıyor, uzakta duruyor!
+P|relieved|Gitti. Bakın, güneş doğuyor. İlk geceyi atlattık!
+T|yawning|Ben hiç dinlenemedim. Nedense kollarım çok yorgun.
+P|confused|Durun bir dakika. Evin yanındaki bu basamak dün yoktu.
+B|curious|Yerin altına inen bir basamak. Birisi gece burayı kazmış!
+H|suspicious|Gece gece kim merdiven kazar yahu?
+P|serious|Kimse ona yaklaşmasın. Önümüzde daha doksan dokuz gün var.
+# 5. YEDİNCİ GÜN
+P|tired|Yedinci gün. Yeni evimiz sağlam ama karnımız bomboş.
+T|dramatic|Ben artık bulutları pamuk şeker gibi görüyorum!
+B|explaining|Açlık da ortak. Birimiz acıkınca hepimizin karnı gurulduyor.
+H|embarrassed|O gurultu bendendi. Siz deprem oluyor sandınız, sustum.
+T|excited|Dino bir karpuz çekirdeği buldu! Hadi hemen yiyelim!
+P|determined|Yemiyoruz, ekiyoruz. Sabredersek kocaman bir karpuz olur.
+T|impatient|Büyüdü mü? Şimdi büyüdü mü? Peki ya şimdi?
+P|annoyed|Pıtır, daha üstüne toprak bile atmadık.
+T|whispering|Kübo'nun tarlası karpuz dolu. Bir tanecik ödünç alsak?
+P|firm|Yenen karpuz geri verilmez Pıtır! Ona ödünç denmez!
+H|whispering|Ben bir büyüğünüz olarak şunu söylüyorum. Önden Pıtır gitsin!
+K|furious|Hey! Karpuzuma dokunan o pembe el kimin?
+T|innocent|Ben dokunmadım! Karpuz benim elime dokundu!
+K|smug|Madem öyle, yarışalım! Duvarı ilk bitiren karpuzu alır!
+P|determined|Kabul! Bıdık taşı uzat, dayı sen diz, ben tutuyorum!
+B|nervous|Kübo çok hızlı! Ama acele ederken altını boş bırakıyor!
+K|proud|Bitirdim! Kazandım! Ben her zaman kazanırım!
+B|smug|Üç, iki, bir. Ve çöktü!
+K|shocked|Duvarım! Benim güzelim duvarım!
+P|kind|Karpuz bizim oldu. Ama gel Kübo, beraber yiyelim.
+K|embarrassed|Ben rakibimle karpuz yemem! Şey... Çekirdeksiz mi?
+# 6. YİRMİ BEŞİNCİ GÜN
+P|curious|Yirmi beşinci gün. Merdiven de yirmi beş basamak oldu.
+B|thoughtful|Her gece tam bir basamak uzuyor. Hiç şaşmıyor.
+T|yawning|Ben yine çok yorgunum. Rüyamda dev bir çörek arıyordum.
+P|suspicious|Pıtır, pijamandaki bu toprak lekesi ne?
+T|confused|Bilmem ki. Belki rüyam biraz tozluydu.
+H|energetic|Lafı bırakın! Bize sağlam alet lazım, madene iniyoruz!
+B|excited|Şu parlayan taşlara bakın! Bunlardan kırılmayan alet yapılır!
+P|warning|Önce tavana destek koyalım. Yoksa dağ üstümüze iner.
+T|shouting|Merhaba! Burada yankı var! Yankı var!
+H|nervous|Bağırma yahu! Belki dağın uykusu hafiftir!
+B|scared|Susun! Aşağıdan bir horultu geliyor!
+P|calm|Korkma, Mırmır'dır o. Yine uyuyakalmıştır.
+B|scared|Mırmır benim kucağımda. Üstelik gözleri açık!
+T|scared|O zaman yerin altında horlayan kim?
+G|muffled whisper|Kaz... ma...
+P|screaming|Yine o! Hilal başlı tam arkamızda!
+T|screaming|Yine kaçma diyor! Çabuk kaçalım!
+H|strained|Benim göbekle koşulmaz! Hemen maden arabasına binin!
+B|panicked|Ama bu arabanın freni yok! Freni yarın takacaktım!
+T|excited|Ellerinizi havaya kaldırın! Bu çok eğlenceli!
+P|screaming|Raylar bitiyor! Raylar bitti!
+H|dazed|Herkes sağ mı? Benim şapkam nereye uçtu?
+T|laughing|Fıstık'ın kafasında! Ona senden çok yakışmış!
+B|worried|Fenerin ışığı yarıya indi. Artık hiç hata yapamayız.
+# 7. ELLİNCİ GÜN
+P|proud|Ellinci gün! Yolun yarısındayız ve evimiz üç katlı oldu.
+H|proud|Balkonu da var. Çayımı içer, küp küp manzaraya bakarım!
+K|mocking|Küçücük bir şey! Benimki koca kale! Kulesi var, köprüsü var!
+T|curious|Peki o koca kalenin tuvaleti var mı?
+K|embarrassed|Ona... Ona daha sıra gelmedi.
+B|worried|Bulutlar karardı. Hava ölçerim deli gibi dönüyor!
+P|alarmed|Nehir taşıyor! Herkes hemen eve girsin!
+B|panicked|Su hafif blokları taşır! Bizim evin altı tamamen tahta!
+T|excited|Yani evimiz gemi mi oldu? O zaman kaptan benim!
+H|shouting|Kaptan, önümüzde kocaman bir şelale var!
+P|shouting|Ağır taşları arkaya taşıyın! Evin burnu havaya kalksın!
+B|shouting|Taşlar arkada, burun havada! Tutunun, atlıyoruz!
+T|cheering|Uçan ev! Bizim artık uçan bir evimiz var!
+P|relieved|Kurtulduk. Ama koca evden geriye tek bir kapı kaldı.
+H|proud|O da benim tavana taktığım kapı! Usta işi demiştim!
+K|crying|Benim kalem de gitti! Kulem de gitti, köprüm de!
+T|gentle|Ağlama Kübo. Hiç değilse artık tuvaleti dert etmezsin.
+P|kind|Gel bizimle kal. Hepimiz bir fenerin etrafına sığarız.
+K|quiet|Ama ben sizin rakibinizim.
+H|warm|Rakip dediğin de acıkır evladım. Otur, sıcak çorba var.
+K|touched|Bana daha önce hiç kimse çorba vermemişti.
+T|whispering|Yavaş iç, içinden ayakkabı bağı çıkabilir.
+# 8. YETMİŞ BEŞİNCİ GÜN
+P|serious|Yetmiş beşinci gün. Bugün merdivenin dibine iniyoruz.
+B|nervous|Yetmiş üç, yetmiş dört, yetmiş beş. Aşağısı buz gibi!
+K|scared|Ben yukarıda bekleyeyim. Birinin manzaraya bakması lazım.
+H|laughing|Yürü bakalım koca usta! Cesaret merdivenle gelmez!
+P|amazed|Burada dev bir kapı var! Üstüne de üç göz çizilmiş!
+T|scared|Bunlar hilal başlının gözleri!
+B|scared|O horultu da kapının arkasından geliyor. Çok yakında!
+P|determined|Demek merdiveni kazan o! Bu gece onu yakalayacağız!
+K|smug|Tuzak işinde benden iyisi yoktur. Ağ gerelim, zil takalım!
+T|yawning|Siz nöbet tutun. Ben azıcık gözümü dinlendireyim.
+P|whispering|Gece yarısı oldu. Kimse ses çıkarmasın.
+B|whispering|Ayak sesi geliyor! Elinde de bir kazma var!
+K|shouting|Şimdi! Çekin ipi! Yakaladık onu!
+P|shocked|Bir dakika. Ağın içindeki Pıtır!
+T|sleep talking|Çörek... Dev çörek... Biraz daha kazarsam bulacağım.
+B|shocked|Gözü kapalı, uykusunda yürüyor! Merdiveni kazan Pıtır'mış!
+H|shocked|Vay be! Yetmiş beş gecedir bizimki kazıyormuş!
+T|confused|Ne oldu? Ben niye ağın içindeyim? Çöreğim nerede?
+P|worried|Peki kazan Pıtır'sa, hilal başlı bizden ne istiyor?
+# 9. DOKSAN DOKUZUNCU GÜN
+P|nervous|Doksan dokuzuncu gün. Fenerde minicik bir kıvılcım kaldı.
+K|proud|Merak etmeyin. Pıtır'ı yatağına bağladım, bu gece kazamaz!
+H|confused|İyi de evladım, yatak nerede?
+B|panicked|Yatağı da götürmüş! Pıtır aşağıda, kazması kapıya değdi!
+P|scared|Kapı açılıyor! Hilal başlı da burada, tam önümüzde!
+G|urgent whisper|Kazma!
+T|waking up|Durun! Bu sefer iyi duydum. Kaçma demiyor ki!
+B|realizing|Kazma diyor! Doksan dokuz gecedir bize kazma diyormuş!
+P|amazed|Sen bizi korkutmuyordun. Sen bizi uyarıyordun!
+G|soft whisper|Ben kapının bekçisiyim.
+H|annoyed|Be mübarek, insan biraz yüksek sesle konuşur!
+G|soft whisper|Onu uyandırmamak için fısıldadım.
+K|scared|Kimi? Kimi uyandırmamak için?
+B|screaming|Onu! Kapının arkasındaki o dev şeyi!
+P|shouting|Herkes yukarı! Koşun! Arkanıza bakmayın!
+# 10. YÜZÜNCÜ GÜN
+P|shouting|Yüzüncü gün! Çıkış açıldı! Tam şu tepenin üstünde!
+B|scared|Ama önünde Koca Moloz duruyor! Dağ kadar büyük!
+K|determined|O kapıdan ilk ben geçecektim. Ama sizi bırakıp gitmem!
+T|touched|Duydunuz mu? Kübo bizi seviyor!
+K|embarrassed|Sevmiyorum! Sadece çorbanız güzeldi!
+H|brave|Savulun! Ben gençken bunun babasını yenmiştim!
+P|worried|Dayı, dur! Tek bir darbe alırsak fener söner!
+B|thinking|Onu güçle yenemeyiz. Ama kurallarla yenebiliriz!
+P|realizing|Kesilen ağaç devrilir. Su toprağı taşır. Altı boş kalan çöker!
+T|proud|Ben bunların hepsini yanlış yapa yapa öğrendim!
+P|commanding|Dayı, ağaçları devir! Ama bu sefer onun tarafına!
+H|triumphant|Yüz gündür bu anı bekliyorum! Devriliyor!
+B|excited|Ağaç bacağına çarptı! Koca Moloz sendeledi!
+P|commanding|Kübo, şimdi sen! Barajı aç, suyu bırak!
+K|shouting|Su geliyor! Ayağının altındaki toprak kayıyor!
+B|worried|Yetmedi! Altında tek bir destek kaldı, o da çok sert!
+T|determined|Çekilin. Ben bu an için doğmuşum. Balık kazma!
+P|nervous|Pıtır, dikkat et! Sadece bir vuruşluk ışığımız var!
+T|shouting|Doksan dokuz gece çalıştım ben buna! Hop!
+B|cheering|Destek kırıldı! Kendi ağırlığıyla çöküyor!
+H|triumphant|Yıkıl bakalım koca hafriyat!
+P|scared|Başardık! Ama durun... Fener... Fener söndü.
+T|sad|Fıstık? Işığımız nereye gitti? Oyun bitti mi?
+G|warm whisper|Benim ışığım sizin olsun.
+K|amazed|Gözlerinden birini fenerin içine koydu!
+P|emotional|Fener yandı! Hem de eskisinden daha parlak!
+# 11. EVE DÖNÜŞ
+P|warm|Kübo, sen de bizimle gelsene.
+K|proud|Olmaz. Buranın ustası benim. Hem artık bir komşum var.
+G|shy whisper|Çorba var mı?
+H|laughing|Tarifini bıraktım! Ayakkabı bağını koymayı unutma!
+T|shouting|Hoşça kal Kübo! Tuvaleti de yapmayı unutma!
+K|shouting|Unutmam! Şey... Yine gelin! Yani, isterseniz!
+P|relieved|Evdeyiz! Halımız, koltuğumuz, yuvarlak ağaçlarımız!
+B|amazed|Burada yüz gün geçmemiş. Sadece yüz saniye geçmiş!
+H|happy|Oh be! Çayım bile daha soğumamış!
+P|serious|Konsolu kutusuna koydum. O düğmeye bir daha kimse basmayacak.
+T|yawning|Ben çok yoruldum. Azıcık uyuyacağım.
+P|sleepy|Günaydın herkese. Oh, ne güzel. Her şey normal.
+B|nervous|Pofi, salonun ortasındaki bu basamak dün var mıydı?
+H|shocked|Yahu güzelim halıyı da delmiş!
+T|sleep talking|Çörek... Bu sefer çok yakınım.
+P|shouting|Pıtır, kazma!

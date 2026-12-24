@@ -1,10 +1,8 @@
 **pofi1.mp3**
 ```
-[curious] Ekranda bir isim yazıyor. Küpistan. Bu nasıl bir oyun?
+[screaming] Düşüyoruz! Herkes birbirine tutunsun!
 
-[panicked] Pıtır, sakın! Elini hemen oradan çek!
-
-[screaming] Sıkı tutunun! Hepimiz oyunun içine düşüyoruz!
+[angry] Pıtır! Üstünde basma yazan düğmeye bastın, değil mi?
 
 [nervous] Gökyüzünde bir yazı var. Çıkış yüzüncü günde. Canınız ortak.
 
@@ -12,31 +10,19 @@
 
 [determined] O zaman ilk kural belli. Kimse tek başına saçmalamayacak!
 
-[curious] Baltan yok ki dayı. Ağacı neyle keseceksin?
-
 [excited] Dal buldum, sapı oldu. Keskin taş buldum, ucu oldu!
 
 [annoyed] Pıtır, balıktan kazma olmaz!
-
-[focused] Ben ağaca vuruyorum. Bir, iki, üç!
-
-[worried] Dayı, iyi misin? Yaprakların altından bir ses ver!
 
 [worried] Güneş batıyor. Karanlık basmadan bir ev yapmalıyız.
 
 [confused] Önce duvar yapılır Pıtır. Çatı en üste gelir.
 
-[annoyed] Dayı, kapıyı tavana takmışsın.
+[annoyed] Dayı, sen de kapıyı tavana takmışsın.
 
 [whispering] Mırmır duvarın üstüne çıktı. Uzanıyor. Kimse nefes almasın.
 
 [surprised] Sen de kimsin?
-
-[hopeful] Kübo, buradan nasıl çıkılacağını biliyor musun?
-
-[whispering] Herkes burada mı? Dışarısı çok karanlık oldu.
-
-[scared] Duydunuz mu? Bize bir şey fısıldadı!
 
 [relieved] Gitti. Bakın, güneş doğuyor. İlk geceyi atlattık!
 
@@ -44,66 +30,66 @@
 
 [serious] Kimse ona yaklaşmasın. Önümüzde daha doksan dokuz gün var.
 
-[tired] Yedinci gün. Yeni evimiz sağlam ama karnımız bomboş.
+[amazed] Onuncu gün. Bakın, tepenin ardında bir köy var!
 
-[determined] Yemiyoruz, ekiyoruz. Sabredersek kocaman bir karpuz olur.
+[kind] Korkmayın, biz dostuz. Sadece biraz yiyecek arıyoruz.
 
-[annoyed] Pıtır, daha üstüne toprak bile atmadık.
+[determined] Göreceğiz Kübo. Yarış başlasın!
 
-[firm] Yenen karpuz geri verilmez Pıtır! Ona ödünç denmez!
-
-[determined] Kabul! Bıdık taşı uzat, dayı sen diz, ben tutuyorum!
-
-[kind] Karpuz bizim oldu. Ama gel Kübo, beraber yiyelim.
-
-[curious] Yirmi beşinci gün. Merdiven de yirmi beş basamak oldu.
+[curious] Otuzuncu gün. Bizim merdiven de tam otuz basamak oldu.
 
 [suspicious] Pıtır, pijamandaki bu toprak lekesi ne?
 
-[warning] Önce tavana destek koyalım. Yoksa dağ üstümüze iner.
+[creepy whisper] Pıtır... Buraya gel... Karanlık çok güzel...
 
-[calm] Korkma, Mırmır'dır o. Yine uyuyakalmıştır.
+[scared] Pıtır, dur! Ben buradayım. O konuşan ben değilim!
 
-[screaming] Yine o! Hilal başlı tam arkamızda!
+[creepy whisper] Dayı... Çayın hazır... Gel...
 
-[screaming] Raylar bitiyor! Raylar bitti!
+[shouting] Dayı, hayır! Herkes maden arabasına binsin!
 ```
 
 **pofi2.mp3**
 ```
-[proud] Ellinci gün! Yolun yarısındayız ve evimiz üç katlı oldu.
+[amazed] Ellinci gün, ilk dünya. Ters Orman! Ağaçlar gökten sarkıyor!
 
-[alarmed] Nehir taşıyor! Herkes hemen eve girsin!
+[thinking] Altın fitil şu ağacın en ucunda. Oraya nasıl çıkacağız?
 
-[shouting] Ağır taşları arkaya taşıyın! Evin burnu havaya kalksın!
+[triumphant] Fitil bizde! Bakın, fener hemen parladı!
 
-[relieved] Kurtulduk. Ama koca evden geriye tek bir kapı kaldı.
+[whispering] Duydun mu Pıtır? Hiç ses çıkarmayacaksın.
 
-[kind] Gel bizimle kal. Hepimiz bir fenerin etrafına sığarız.
+[panicked whisper] Dayı, hayır! Çabuk burnunu tut!
 
-[serious] Yetmiş beşinci gün. Bugün merdivenin dibine iniyoruz.
+[shouting] Cam fanus orada! Dino, yakala onu!
 
-[amazed] Burada dev bir kapı var! Üstüne de üç göz çizilmiş!
+[annoyed] Pıtır, arkana bak. Koca çöl kırıldı.
 
-[determined] Demek merdiveni kazan o! Bu gece onu yakalayacağız!
+[whispering] Sekseninci gün. Bu gördüğünüz ada, aslında uyuyan bir bulut.
 
-[whispering] Gece yarısı oldu. Kimse ses çıkarmasın.
+[excited whisper] Kıvılcım taşı orada! Üçüncü parçayı da bulduk!
 
-[shocked] Bir dakika. Ağın içindeki Pıtır!
+[angry] Kübo, bağırma! Bulutu uyandırdın!
 
-[worried] Peki kazan Pıtır'sa, hilal başlı bizden ne istiyor?
+[determined] Pes etmek yok. Köye dönüyoruz.
 
-[nervous] Doksan dokuzuncu gün. Fenerde minicik bir kıvılcım kaldı.
+[commanding] Duvarları çift örün! Kapıların arkasını doldurun!
 
-[scared] Kapı açılıyor! Hilal başlı da burada, tam önümüzde!
+[worried] Ama çok kalabalıklar! Duvar daha fazla dayanmaz!
+
+[warm] Bizim değil, hepimizin. Aramıza hoş geldin Kübo.
+
+[nervous] Doksan dokuzuncu gece. Yarın çıkış kapısı açılacak.
+
+[whispering] Ayak sesi geliyor. Hazır olun. Şimdi! Çekin ipi!
+
+[scared] Kazması kapıya değdi! Kapı açılıyor!
 
 [amazed] Sen bizi korkutmuyordun. Sen bizi uyarıyordun!
 
-[shouting] Herkes yukarı! Koşun! Arkanıza bakmayın!
-
 [shouting] Yüzüncü gün! Çıkış açıldı! Tam şu tepenin üstünde!
 
-[worried] Dayı, dur! Tek bir darbe alırsak fener söner!
+[scared] Çıkardığı toz feneri söndürüyor! Minicik bir kıvılcım kaldı!
 
 [realizing] Kesilen ağaç devrilir. Su toprağı taşır. Altı boş kalan çöker!
 
@@ -121,7 +107,7 @@
 
 [relieved] Evdeyiz! Halımız, koltuğumuz, yuvarlak ağaçlarımız!
 
-[serious] Konsolu kutusuna koydum. O düğmeye bir daha kimse basmayacak.
+[serious] Konsolu kutusuna kaldırdım. O düğmeye bir daha kimse basmayacak.
 
 [sleepy] Günaydın herkese. Oh, ne güzel. Her şey normal.
 
@@ -130,13 +116,11 @@
 
 **pıtır1.mp3**
 ```
-[mischievous] Neye basmayacakmışız? Şu kocaman kırmızı düğmeye mi?
+[excited] Aşağıya bakın! Ağaçlar küp, bulutlar küp, her şey küp!
 
-[innocent] Çektim. Ama çekerken birazcık bastım.
+[innocent] Basmadım! Elimi üstünde birazcık dinlendirdim!
 
-[amazed] Vay be! Ağaçlar küp, bulutlar küp, her şey küp!
-
-[excited] Yoksa burası Maynkraft mı?
+[curious] Peki burası Maynkraft mı?
 
 [curious] Nasıl yani? Ben şu taşa ayağımı vursam ne olur?
 
@@ -146,13 +130,11 @@
 
 [excited] Olmaz mı? Bak, koca kaya ikiye bölündü!
 
-[laughing] Fener yine azaldı ama sincaplar dayıma çok yakıştı!
+[laughing] Fener biraz azaldı ama sincaplar dayıma çok yakıştı!
 
 [excited] Ben çatıyı bitirdim! Şimdi altına duvar yapalım!
 
 [strained] Haa! Demek o yüzden çatıyı kafamda taşıyorum!
-
-[whispering] Bir şey olmaz. Küçücük kedi kaç kilo gelir ki?
 
 [curious] Sen üst üste konmuş iki portakal kasası değil misin?
 
@@ -162,25 +144,19 @@
 
 [yawning] Ben hiç dinlenemedim. Nedense kollarım çok yorgun.
 
-[dramatic] Ben artık bulutları pamuk şeker gibi görüyorum!
+[excited] Köylülerin hepsi çaydanlık! Ay, çok tatlılar!
 
-[excited] Dino bir karpuz çekirdeği buldu! Hadi hemen yiyelim!
-
-[impatient] Büyüdü mü? Şimdi büyüdü mü? Peki ya şimdi?
-
-[whispering] Kübo'nun tarlası karpuz dolu. Bir tanecik ödünç alsak?
-
-[innocent] Ben dokunmadım! Karpuz benim elime dokundu!
+[mischievous] Bizim dayı evin kapısını tavana taktı!
 
 [yawning] Ben yine çok yorgunum. Rüyamda dev bir çörek arıyordum.
 
 [confused] Bilmem ki. Belki rüyam biraz tozluydu.
 
-[shouting] Merhaba! Burada yankı var! Yankı var!
+[excited] Tık tık, çın! Buldum! Işıl ışıl bir taş buldum!
 
-[scared] O zaman yerin altında horlayan kim?
+[cheerful] Tamam Pofi, geliyorum!
 
-[screaming] Yine kaçma diyor! Çabuk kaçalım!
+[terrified] Sen buradaysan... Orada konuşan kim?
 
 [excited] Ellerinizi havaya kaldırın! Bu çok eğlenceli!
 
@@ -189,23 +165,27 @@
 
 **pıtır2.mp3**
 ```
-[curious] Peki o koca kalenin tuvaleti var mı?
+[laughing] Zıpladım ama geri inemiyorum! Yukarı düşüyorum!
 
-[excited] Yani evimiz gemi mi oldu? O zaman kaptan benim!
+[mischievous] Kübo, ayakkabının bağı çözülmüş!
 
-[cheering] Uçan ev! Bizim artık uçan bir evimiz var!
+[whispering] Ben mi? Ben zaten çok sessizimdir.
 
-[gentle] Ağlama Kübo. Hiç değilse artık tuvaleti dert etmezsin.
+[shouting] Yaşasın! Dayımın hapşırığı geçti!
 
-[whispering] Yavaş iç, içinden ayakkabı bağı çıkabilir.
+[proud] Dino kaptı! Gördünüz mü, bağırmam işe yaradı!
 
-[scared] Bunlar hilal başlının gözleri!
+[singing softly] Uyu pofuduk bulut, bütün gürültüyü unut.
+
+[curious] Şu yerdeki halı ne kadar da güzelmiş!
+
+[laughing] Dayım dürüm oldu!
+
+[surprised] Kübo! Sen kaçmamış mıydın?
 
 [yawning] Siz nöbet tutun. Ben azıcık gözümü dinlendireyim.
 
 [sleep talking] Çörek... Dev çörek... Biraz daha kazarsam bulacağım.
-
-[confused] Ne oldu? Ben niye ağın içindeyim? Çöreğim nerede?
 
 [waking up] Durun! Bu sefer iyi duydum. Kaçma demiyor ki!
 
@@ -219,7 +199,7 @@
 
 [sad] Fıstık? Işığımız nereye gitti? Oyun bitti mi?
 
-[shouting] Hoşça kal Kübo! Tuvaleti de yapmayı unutma!
+[shouting] Hoşça kal Kübo! Hoşça kalın çaydanlıklar!
 
 [yawning] Ben çok yoruldum. Azıcık uyuyacağım.
 
@@ -228,9 +208,7 @@
 
 **bıdık1.mp3**
 ```
-[proud] Bitti! Otuz yıllık oyun konsolunu tamir ettim!
-
-[thoughtful] Kimse bilmiyor. Kutusundan sadece küçük bir kâğıt çıktı: Basma!
+[nervous] Şey... Tamir ettiğim oyun konsolu bizi içine çekti galiba.
 
 [serious] Hayır, burası Küpistan. Buranın kuralları bambaşka!
 
@@ -258,42 +236,40 @@
 
 [curious] Yerin altına inen bir basamak. Birisi gece burayı kazmış!
 
-[explaining] Açlık da ortak. Birimiz acıkınca hepimizin karnı gurulduyor.
+[worried] Peki onu nasıl tamir edebiliriz?
 
-[nervous] Kübo çok hızlı! Ama acele ederken altını boş bırakıyor!
+[serious] Üç dünyaya gitmek için sağlam alet şart. Madene iniyoruz!
 
-[smug] Üç, iki, bir. Ve çöktü!
+[explaining] Duvara vurup dinleyin. Tok ses taş demek, çınlama hazine!
 
-[thoughtful] Her gece tam bir basamak uzuyor. Hiç şaşmıyor.
+[scared] Horlama... Horlama kaç demek!
 
-[excited] Şu parlayan taşlara bakın! Bunlardan kırılmayan alet yapılır!
-
-[scared] Susun! Aşağıdan bir horultu geliyor!
-
-[scared] Mırmır benim kucağımda. Üstelik gözleri açık!
+[scared] Bu bir Yankı! Karanlıkta arkadaşının sesini taklit eder!
 
 [panicked] Ama bu arabanın freni yok! Freni yarın takacaktım!
-
-[worried] Fenerin ışığı yarıya indi. Artık hiç hata yapamayız.
 ```
 
 **bıdık2.mp3**
 ```
-[worried] Bulutlar karardı. Hava ölçerim deli gibi dönüyor!
+[shouting] Burada her şey yukarı düşüyor! Bir yere tutunun!
 
-[panicked] Su hafif blokları taşır! Bizim evin altı tamamen tahta!
+[excited] Ağacı kesersek yukarı devrilir, bizi de götürür!
 
-[shouting] Taşlar arkada, burun havada! Tutunun, atlıyoruz!
+[whispering] Altmış beşinci gün. Cam Çöl. Burada bağırırsak zemin çatlar.
 
-[nervous] Yetmiş üç, yetmiş dört, yetmiş beş. Aşağısı buz gibi!
+[screaming] Pıtır! Zemin çatlıyor! Koşun!
 
-[scared] O horultu da kapının arkasından geliyor. Çok yakında!
+[whispering] Uyanırsa altımızdan uçup gider. Parmak ucunda yürüyün.
 
-[whispering] Ayak sesi geliyor! Elinde de bir kazma var!
+[panicked] Ada uçup gidiyor! Herkes Büyük Demlik'e atlasın!
 
-[shocked] Gözü kapalı, uykusunda yürüyor! Merdiveni kazan Pıtır'mış!
+[scared] Bunlar Sökücü! Evlerin destek taşlarını çalıyorlar!
 
-[panicked] Yatağı da götürmüş! Pıtır aşağıda, kazması kapıya değdi!
+[excited] Demlikler gülünce buhar çıkarıyor! Canavarlar buhardan kaçıyor!
+
+[serious] Merdiven de doksan dokuz basamak. Dibinde kocaman bir kapı var.
+
+[shocked] Bir dakika. Ağın içindeki Pıtır!
 
 [realizing] Kazma diyor! Doksan dokuz gecedir bize kazma diyormuş!
 
@@ -302,8 +278,6 @@
 [scared] Ama önünde Koca Moloz duruyor! Dağ kadar büyük!
 
 [thinking] Onu güçle yenemeyiz. Ama kurallarla yenebiliriz!
-
-[excited] Ağaç bacağına çarptı! Koca Moloz sendeledi!
 
 [worried] Yetmedi! Altında tek bir destek kaldı, o da çok sert!
 
@@ -316,11 +290,9 @@
 
 **hoppo.mp3**
 ```
-[shocked] Yahu ekran beni içeri çekiyor! Bıyığımdan tuttu!
+[panicked] Yahu ben sadece çayımı içiyordum!
 
 [confused] Canımız ortak ne demek? Ben bakkalı bile ortak açmam!
-
-[pained] Benimki de! Bakın, fenerin ışığı biraz azaldı!
 
 [brave] Çekilin! Ben gençken ormanda az ağaç devirmedim!
 
@@ -330,8 +302,6 @@
 
 [dazed] İyiyim. Ama şapkamın içinde bir sincap ailesi var.
 
-[proud] Kapıyı da ben taktım. Usta işi, hiç gıcırdamaz!
-
 [smug] Hırsız gelirse kafası karışsın diye!
 
 [dazed] Yüz yıl dedin, yüz saniye dayanmadı be yeğenim!
@@ -340,33 +310,35 @@
 
 [panicked] Kaçma diyorsa kesin yakalayacak! Kaçın!
 
-[suspicious] Gece gece kim merdiven kazar yahu?
+[excited] Fıkra mı? Evladım, sen tam adamını buldun!
 
-[embarrassed] O gurultu bendendi. Siz deprem oluyor sandınız, sustum.
+[proud] Küp neden okula gitmiş? Köşeyi dönmek için!
 
-[whispering] Ben bir büyüğünüz olarak şunu söylüyorum. Önden Pıtır gitsin!
+[offended] Ama o fıkra değildi ki!
 
-[energetic] Lafı bırakın! Bize sağlam alet lazım, madene iniyoruz!
+[curious] Benim duvar horluyor. Horlama ne demekti yeğenim?
 
-[nervous] Bağırma yahu! Belki dağın uykusu hafiftir!
-
-[strained] Benim göbekle koşulmaz! Hemen maden arabasına binin!
+[tempted] Çay mı? Belki de iyi kalpli bir canavardır?
 
 [dazed] Herkes sağ mı? Benim şapkam nereye uçtu?
 
-[proud] Balkonu da var. Çayımı içer, küp küp manzaraya bakarım!
+[strained] Göbeğim dallara takıldı! Beni aşağı indirin yahu!
 
-[shouting] Kaptan, önümüzde kocaman bir şelale var!
+[whispering] Çocuklar, benim hapşırığım geldi.
 
-[proud] O da benim tavana taktığım kapı! Usta işi demiştim!
+[about to sneeze] Hap... Hap... Oh. Geçti.
 
-[warm] Rakip dediğin de acıkır evladım. Otur, sıcak çorba var.
+[sleepy] Vallahi işe yarıyor. Ben bile uyuyorum.
 
-[laughing] Yürü bakalım koca usta! Cesaret merdivenle gelmez!
+[sad] Üçüncü parça da gitti. Bizi resmen soydu bu çocuk.
 
-[shocked] Vay be! Yetmiş beş gecedir bizimki kazıyormuş!
+[muffled] Çok geç! Beni çoktan sardı!
 
-[confused] İyi de evladım, yatak nerede?
+[annoyed] Madem dürüm oldum, bari içime biraz acı koyun!
+
+[triumphant] Güldüler! Yüz yıl sürse de bir gün gülecekler demiştim!
+
+[shocked] Vay be! Doksan dokuz gecedir bizimki kazıyormuş!
 
 [annoyed] Be mübarek, insan biraz yüksek sesle konuşur!
 
@@ -375,8 +347,6 @@
 [triumphant] Yüz gündür bu anı bekliyorum! Devriliyor!
 
 [triumphant] Yıkıl bakalım koca hafriyat!
-
-[laughing] Tarifini bıraktım! Ayakkabı bağını koymayı unutma!
 
 [happy] Oh be! Çayım bile daha soğumamış!
 
@@ -391,49 +361,62 @@
 
 [offended] Kasa değilim ben! Özel tasarımım!
 
-[boasting] Çıkış yüzüncü gün açılır. Ama o kapıdan ilk ben geçeceğim!
+[boasting] Yüzüncü gün çıkış kapısı açılınca ilk ben geçeceğim!
 
 [mocking] Siz bu evle ilk geceyi bile çıkaramazsınız!
 
-[furious] Hey! Karpuzuma dokunan o pembe el kimin?
+[smug] O parçaları ben alırım! Çıkıştan da ilk ben geçerim!
 
-[smug] Madem öyle, yarışalım! Duvarı ilk bitiren karpuzu alır!
+[smug] Ben çoktan tırmandım bile! Fitil benim!
 
-[proud] Bitirdim! Kazandım! Ben her zaman kazanırım!
+[confused] Benim ayakkabım yok ki! Ah! Yukarı düşüyorum!
 
-[shocked] Duvarım! Benim güzelim duvarım!
+[shouting] Bulduk değil, buldum! Teşekkürler, hoşça kalın!
 
-[embarrassed] Ben rakibimle karpuz yemem! Şey... Çekirdeksiz mi?
+[heroic] Duvar dediğin böyle örülür! Çekilin, usta geldi!
 
-[mocking] Küçücük bir şey! Benimki koca kale! Kulesi var, köprüsü var!
+[embarrassed] Kaçtım. Ama tek başına kazanmak çok sıkıcıymış.
 
-[embarrassed] Ona... Ona daha sıra gelmedi.
+[quiet] Alın, üçüncü parça sizin. Özür dilerim.
 
-[crying] Benim kalem de gitti! Kulem de gitti, köprüm de!
-
-[quiet] Ama ben sizin rakibinizim.
-
-[touched] Bana daha önce hiç kimse çorba vermemişti.
-
-[scared] Ben yukarıda bekleyeyim. Birinin manzaraya bakması lazım.
-
-[smug] Tuzak işinde benden iyisi yoktur. Ağ gerelim, zil takalım!
-
-[shouting] Şimdi! Çekin ipi! Yakaladık onu!
-
-[proud] Merak etmeyin. Pıtır'ı yatağına bağladım, bu gece kazamaz!
+[smug] Bu gece merdiveni kim kazıyorsa yakalayacağız. Ağım hazır!
 
 [scared] Kimi? Kimi uyandırmamak için?
 
 [determined] O kapıdan ilk ben geçecektim. Ama sizi bırakıp gitmem!
 
-[embarrassed] Sevmiyorum! Sadece çorbanız güzeldi!
+[embarrassed] Sevmiyorum! Sadece çayınız güzeldi!
 
 [shouting] Su geliyor! Ayağının altındaki toprak kayıyor!
 
 [amazed] Gözlerinden birini fenerin içine koydu!
 
-[proud] Olmaz. Buranın ustası benim. Hem artık bir komşum var.
+[proud] Olmaz. Buranın ustası benim. Hem artık bir sürü komşum var.
+```
 
-[shouting] Unutmam! Şey... Yine gelin! Yani, isterseniz!
+**muhtar.mp3**
+```
+[panicked] Fiyuuu! Yabancılar geldi! Herkes kapağını kapatsın!
+
+[proud] Ben Muhtar Demlik. Bu köyde para geçmez, fıkra geçer!
+
+[deadpan] Hiç gülmedim. Size yarım havuç.
+
+[laughing] Ha ha ha! İşte bu güzel! Verin bunlara üç sepet yemek!
+
+[worried] Feneriniz her gün biraz daha sönüyor. Yüzüncü güne dayanmaz.
+
+[mysterious] Üç parça lazım. Üçü de Büyük Demlik'in içindeki üç dünyada.
+
+[panicked] Fiyuuu! Doksanıncı gece geldi! Canavarlar köye iniyor!
+
+[shouting] Sakın basma! O halı değil, Kilim! Basanı dürüm yapar!
+
+[laughing hard] Ha ha ha! Acı koyun dedi! Ha ha ha!
+
+[cheering] Canavarlar kaçıyor! Köyümüz kurtuldu! Çaylar benden!
+
+[shouting] Demlikler, buharı verin! Gözü hiçbir şey görmesin!
+
+[warm] Yine gelin! Ama o fıkrayı bir daha anlatmayın!
 ```

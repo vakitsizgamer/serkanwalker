@@ -190,7 +190,10 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - Oyun markası, logosu, dokusu ve yaratıkları kullanılmaz; başlık ve etikette de yazılmaz.
 
 ## Küpistan (uzun 3B bölüm: "100 Gün, Tek Can", metin aşaması)
-- `projeler/kupistan/`: `senaryo.txt` (215 replik), `hesap.py` (süre + `bloklar.md` + `KONUSMA_SIRASI.md`). Kullanıcı `blok3d` testini beğendi: aynı Three.js motoru ve tarz, yatay 1920x1080, bizimkiler HEP yuvarlak.
+- `projeler/kupistan/`: `senaryo.txt` (güncel metin, 203 replik, 13 bölüm; `senaryo_v1.txt` eski hâli, kullanılmaz), `hesap.py` (süre + `bloklar.md` + `KONUSMA_SIRASI.md`). Kullanıcı `blok3d` testini beğendi: aynı Three.js motoru ve tarz, yatay 1920x1080, bizimkiler HEP yuvarlak.
 - Dünya kendi oyunumuz: ortak can = Fıstık'ın tasmasındaki fener; ağaç devrilir; alet = sap + uç + bağ; altı boş duvar çöker; su hafif bloğu taşır. Başka oyunun dokusu, karakteri, arayüzü, üretim ızgarası kullanılmaz. Minecraft adı yalnız bir replikte şaka olarak geçer (seste "Maynkraft").
 - Yeni karakterler: Kübo (üst üste iki turuncu kasa, tek kalın kaş, tepesinde yeşil filiz; `kübo.mp3`), Gecegöz (hilal baş, mor yosun pelerin, üç kehribar göz; fısıltısını biz üretiriz), Koca Moloz (dev).
 - İpucu: Gecegöz "Kazma!" der, herkes "Kaçma!" duyar. Merdiveni uyurgezer Pıtır kazar, pijamasında hep toprak lekesi var.
+- Köylüler Demlikler (çaydanlık gövdeli, para yerine fıkra alır, gülünce buhar çıkarır; Muhtar Demlik = `muhtar.mp3`). Canavarlar: Yankı (arkadaş sesini taklit eder; replikleri `pofi1.mp3` içinde `[creepy whisper]`, efekti biz veririz), Sökücü (destek taşı çalar), Kilim (basanı dürüm yapar), Koca Moloz.
+- Üç dünya Büyük Demlik'in ağızlarından girilir: Ters Orman (yukarı düşülür, altın fitil), Cam Çöl (bağırınca çatlar, cam fanus), Uyuyan Bulutlar (uyanınca ada gider, kıvılcım taşı).
+- Önce köylü/canavar/dünya tasarım resimleri kullanıcıya gösterilir, sonra kısa deneme sahnesi, onaydan sonra tamamı çekilir.
