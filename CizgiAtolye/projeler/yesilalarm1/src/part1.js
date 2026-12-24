@@ -1,6 +1,7 @@
 /* YEŞİL ALARM — PART 1. Mırmır şişeyi iter → Pofi yakalar → Fıstık'ın kuyruğu kavanozu devirir (yeşil damla Pofi'nin eline!) → alarm, Dino kapıya sıkışır → Hoppo zombi → koridor, ışınlar → kontrol odası → "virüs bu odada" → Pofi */
 const PAT0=.4,DUS=1.28,YAK=1.84,KUY=3.98,DEV=4.12,KIR=4.62,DAM=5.0,KAP=7.55,HYL=13.55,HZB=17.45,SAR=22.95,KAC=24.62,KPN=25.72,ISN=31.2,BAS=38.95,KPT=39.12,GST=52.35,GOZ=56.15,YZI=57.0;
-const S_=(t,v,x,z,gs,push=.02)=>({t,v:v?v.split(' '):[],shot:'two',on:['PA'],tr:t?'cut':undefined,fix:{x,z,gs,push}});
+const KR=t=>Math.ceil(t*60-1e-6)/60;/* kesmeler kare ızgarasında */
+const S_=(t,v,x,z,gs,push=.02)=>({t:KR(t),v:v?v.split(' '):[],shot:'two',on:['PA'],tr:t?'cut':undefined,fix:{x,z,gs,push}});
 const SHOTS=[S_(0,'PA T PH C',650,1.0,1545,.03),S_(2.05,'PA T',700,1.36,1610,.03),S_(3.82,'PA D',900,1.02,1540,0),S_(5.12,'',540,1.75,2400,.05),S_(7.28,'N T',1150,1.3,1600,.03),S_(9.42,'B T',560,1.12,1500,.03),S_(12.0,'PH',540,1.5,1640,.03),S_(15.42,'T PH',590,1.24,1570,.03),S_(18.42,'T PH',570,1.24,1570,.05),S_(21.72,'B',540,1.02,1500,.02),
  S_(24.42,'PA T B D N C',1010,.92,1500,.02),S_(25.92,'PA T B D N C',610,.8,1470,.02),S_(29.55,'PA T B D N C',610,.86,1490,0),S_(32.85,'B T PA',560,1.12,1500,.03),S_(34.62,'PH',540,1.0,1520,.1),S_(37.42,'PA B',620,.95,1520,.02),S_(39.42,'PA T B D N C',560,.88,1480,.03),S_(42.68,'',600,1.38,2150,.05),
  S_(44.78,'T N D C',560,1.12,1510,.03),S_(47.78,'B T',540,1.22,1540,.03),S_(50.52,'PA',560,1.5,1640,.04),S_(53.55,'T B N D',540,.98,1500,.05),S_(55.35,'PA',560,1.62,1660,.12)];
@@ -21,7 +22,7 @@ const KAHR={C:()=>-1};
 const SY=t=>{/* küçük şişe: [x,yük,açı] */if(t<DUS){const u=clamp((t-PAT0)/(DUS-PAT0));return [752+u*38,618+0*u,t<PAT0?Math.sin(t*22)*3:Math.sin(t*20)*5+u*u*42]}if(t<YAK){const u=(t-DUS)/(YAK-DUS);return [lerp(790,846,u),lerp(618,330,u*u),42+u*318]}const w=track('PA',t);return [w.x+(t<2.05?6:0),t<2.05?lerp(330,360,clamp((t-YAK)/.2)):395+Math.sin(t*3)*5,360+Math.sin(t*4)*4]};
 const KV=t=>{/* kavanoz: [x,yük,açı] */if(t<DEV-.14)return [1075,250,0];if(t<DEV)return [1075-22*((t-DEV+.14)/.14),250,-5*(t-DEV+.14)/.14];if(t<KIR){const u=(t-DEV)/(KIR-DEV);return [lerp(1053,905,YVS(u)),lerp(250,40,u*u),lerp(-5,-96,u)]}return null};
 const OBJ={get SIS(){const s=SY(TNOW);return [s[0],s[1]]},get KAV(){const k=KV(TNOW);return k?[k[0],k[1]+130]:[905,60]},AYL:[540,900],KPI:[1330,350],HOL:[560,640],DGR:[-500,300],SAG:[1900,300],SOL:[-900,300],ISI:[1500,320],get ELH(){return TNOW<15.4?[765,345]:[965,350]},OKP:[770,420],DUG:[405,350],ODA:[500,1190],ELP:[800,360],YER:[700,0],UST:[600,1200],get PEL(){return [TNOW<5?700:420,120]}};
-const X=(t,x,o={})=>({t:t-.006,x,dur:.005,...o});
+const X=(t,x,o={})=>({t:KR(t)-.006,x,dur:.005,...o});
 const TL={
  PA:[{t:0,emo:'surprise',look:'SIS'},{t:.35,emo:'fear',H:'up'},{t:DUS-.1,act:'windup'},{t:DUS+.05,x:846,dur:.48,move:'hop',emo:'surprise'},X(2.05,840,{emo:'proud',look:'SIS'}),{t:2.35,look:'CAM',emo:'excited'},{t:3.2,look:'T',emo:'proud'},X(3.82,620,{look:'T',emo:'happy',H:'rest'}),{t:KUY,look:'KAV',emo:'surprise'},{t:DEV+.05,emo:'shock',H:{m:'point',tg:'KAV',len:190}},{t:KIR,act:'flinch',emo:'fear',H:'up'},{t:DAM,emo:'nervous',look:'PEL'},
   X(24.42,850,{look:'KPI',emo:'fear',H:'pointR'}),{t:KAC,x:1330,dur:.6,move:'walk'},X(25.92,600,{look:'SAG',emo:'fear',H:'rest'}),{t:27.4,look:'DGR'},{t:28.2,look:'SAG'},X(29.55,600,{look:'ISI',emo:'shock'}),{t:32.45,emo:'relief',act:'sigh',look:'T'},X(32.85,930,{look:'B',emo:'curiosity',H:'rest'}),{t:34.2,look:'SOL',emo:'fear'},
@@ -43,15 +44,16 @@ const TL={
  C:[{t:0,x:655,y:560,look:'SIS',emo:'neutral'},X(24.42,1470,{y:-30,look:'KPI'}),{t:KAC-.05,x:1330,dur:.4,move:'walk'},X(25.92,600,{y:290,look:'SAG'}),X(29.55,600,{y:290,look:'ISI'}),{t:30.98,x:235,y:-70,dur:.2},X(39.42,880,{y:-190,look:'PA'}),X(44.78,965,{y:-20,look:'CAM'})]};
 Object.assign(OBJ,{KOLT:[250,330],ZGR:[300,250]});
 const pafH=(k)=>t=>{const s=SY(t);return [s[0]+(k?46:-46),s[1]-34]};
+const TUT=(w,h,a,b,p,i=.14,o=.2)=>HOLD(w,h,i===.01?KR(a)-.0005:a,o===.01?KR(b)-.0005:b,p,i===.01?.0004:i,o===.01?.0004:o);/* kesmede tutuş tam karede başlar/biter */
 const USTA={size:34,obj:()=>[0,0,0],holds:[],noBlink:[[0,5.1],[9.4,12],[15.4,21.7],[29.5,34.6],[39.3,41],[44.7,47.7],[50.5,59.3]],points:[
- HOLD('PA',0,YAK-.12,3.82,pafH(0),.14,.01),HOLD('PA',1,YAK-.12,3.82,pafH(1),.14,.01),
- HOLD('PA',1,3.82,5.12,t=>t<DAM-.12?[775,170]:[790,250],.01,.01),
- HOLD('PH',1,HYL-.1,15.42,()=>[765,345],.18,.01),HOLD('PH',1,15.42,HZB,()=>[965,350],.01,.2),
- HOLD('PH',0,18.42,21.72,t=>[track('PH',t).x-215,235+Math.sin(t*5)*16],.01,.01),HOLD('PH',1,18.42,21.72,t=>[track('PH',t).x-150,165+Math.sin(t*5+1)*16],.01,.01),
- HOLD('PH',0,34.62,37.42,t=>[track('PH',t).x-235,215+Math.sin(t*6)*18],.01,.01),HOLD('PH',1,34.62,37.42,t=>[track('PH',t).x+235,215+Math.sin(t*6+1)*18],.01,.01),
- HOLD('PA',1,39.42,42.68,()=>[1000,120],.01,.01),
- HOLD('PA',1,50.52,GST,()=>[660,120],.01,.01),HOLD('PA',1,GST,55.35,t=>KF([[GST,[660,120]],[GST+.5,[795,360],YAY]],t),.01,.01),
- HOLD('PA',1,55.35,57.6,t=>[790,330+Math.sin(t*30)*2],.01,.2)]};
+ TUT('PA',0,YAK-.12,3.82,pafH(0),.14,.01),TUT('PA',1,YAK-.12,3.82,pafH(1),.14,.01),
+ TUT('PA',1,3.82,5.12,t=>t<DAM-.12?[775,170]:[790,250],.01,.01),
+ TUT('PH',1,HYL-.1,15.42,()=>[765,345],.18,.01),TUT('PH',1,15.42,HZB,()=>[965,350],.01,.2),
+ TUT('PH',0,18.42,21.72,t=>[track('PH',t).x-215,235+Math.sin(t*5)*16],.01,.01),TUT('PH',1,18.42,21.72,t=>[track('PH',t).x-150,165+Math.sin(t*5+1)*16],.01,.01),
+ TUT('PH',0,34.62,37.42,t=>[track('PH',t).x-235,215+Math.sin(t*6)*18],.01,.01),TUT('PH',1,34.62,37.42,t=>[track('PH',t).x+235,215+Math.sin(t*6+1)*18],.01,.01),
+ TUT('PA',1,39.42,42.68,()=>[1000,120],.01,.01),
+ TUT('PA',1,50.52,GST,()=>[660,120],.01,.01),TUT('PA',1,GST,55.35,t=>KF([[GST,[660,120]],[GST+.5,[795,360],YAY]],t),.01,.01),
+ TUT('PA',1,55.35,57.6,t=>[790,330+Math.sin(t*30)*2],.01,.2)]};
 /* ---- parçalar ---- */
 const KORK=(x,a,s,c)=>`<g transform="translate(${x} ${Yw(a)}) scale(${s})"><path d="M0 26 C-46 -8 -30 -40 0 -18 C30 -40 46 -8 0 26Z" fill="${c}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/></g>`;
 const kalpler=(t,x0,x1,a,n=5)=>{let h='';for(let i=0;i<n;i++){const u=(t*.55+i/n)%1;h+=KORK(lerp(x0,x1,RND2(i+3))+Math.sin(u*6+i)*22,a+u*380,(1+.5*u)*Math.min(1,Math.sin(u*PI)*2.2),'#A6E84E')}return h};
@@ -103,7 +105,7 @@ const SCENE={
   return `<g transform="${LTf(t)}">${h}</g>`},
  front:t=>'',
  screen:(T,t)=>LAB.on(t,cek(t).t,KOR(t)?KAY(t):0),
- overlay:(T,t)=>{let h='';if(ICI(t,[26.95,37.42],[50.52,53.55])){const s=surec(t),k=clamp((t-26.95)/.25),kr=.5+.5*Math.sin(t*7),tx=`0${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`,b=t<29.4?1.5:lerp(1.5,1,easeIO(clamp((t-29.4)/.15)));h+=`<g transform="translate(${b>1.25?540:lerp(900,540,(b-1)*2)} ${470}) scale(${Math.max(.01,back(k))*b})"><rect x="-132" y="-52" width="264" height="104" rx="30" fill="#1A0D22" stroke="#FF5A4F" stroke-width="${8+3*kr}"/><circle cx="-88" cy="0" r="19" fill="${kr>.5?'#FF4B4B':'#7A1E2B'}"/><text x="28" y="22" font-size="60" text-anchor="middle" fill="#FFF">${tx}</text></g>`}
+ overlay:(T,t)=>{let h='';if(ICI(t,[26.95,37.42])){const s=surec(t),k=clamp((t-26.95)/.25),kr=.5+.5*Math.sin(t*7),tx=`0${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`,b=t<29.4?1.5:lerp(1.5,1,easeIO(clamp((t-29.4)/.15)));h+=`<g transform="translate(${b>1.25?540:lerp(900,540,(b-1)*2)} ${470}) scale(${Math.max(.01,back(k))*b})"><rect x="-132" y="-52" width="264" height="104" rx="30" fill="#1A0D22" stroke="#FF5A4F" stroke-width="${8+3*kr}"/><circle cx="-88" cy="0" r="19" fill="${kr>.5?'#FF4B4B':'#7A1E2B'}"/><text x="28" y="22" font-size="60" text-anchor="middle" fill="#FFF">${tx}</text></g>`}
   if(t>YZI+.3){const k=back(clamp((t-YZI-.3)/.3));h+=`<g transform="translate(540 480) scale(${Math.max(.01,k)*(1+.02*Math.sin(t*6))}) rotate(-3)"><rect x="-450" y="-96" width="900" height="180" rx="50" fill="#2C8A2E" stroke="${INK}" stroke-width="14"/><rect x="-428" y="-76" width="856" height="140" rx="36" fill="none" stroke="#D8FF7A" stroke-width="8"/><text y="24" font-size="76" text-anchor="middle" fill="#FFF" stroke="${INK}" stroke-width="16" paint-order="stroke" stroke-linejoin="round">DEVAMI PART 2'DE</text></g>`}return h},
  noCap:t=>false,
  shakes:[[KIR,12],[5.15,5],[KAP+.18,9],[HZB+.3,8],[KPN,10],[34.66,9],[KPT+.2,14],[39.9,4],[41,4],[GST+.35,6],[GOZ,6]],
