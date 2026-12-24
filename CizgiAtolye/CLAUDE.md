@@ -168,3 +168,7 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - 3 partlık laboratuvar/virüs serisi (`projeler/yesilalarm1`, metin `metin.md`): bulaşan yeşile döner ve sarılmak ister. İlham alınan filmin adı, logosu, müziği kullanılmaz.
 - **Ayla** (laboratuvar bilgisayarı) sesini Claude üretir: `ayla.py` (Supertonic 3, Türkçe `F3` + robot efekti, kullanıcı seçti). Diğer sesleri kullanıcı yükler. Lisans gereği açıklamaya "Ayla'nın sesi yapay zekâ ile üretilmiştir." yazılır.
 - huggingface.co artık açılıyor: `faster_whisper` çalışıyor (dosya yolu yerine 16 kHz float32 numpy dizisi ver).
+- **Part 1** (`projeler/yesilalarm1`, "Yeşil Alarm"): `src/part1.js`, `src/part1_post.js`, `ses.py`→`lines.py`→`build_audio.py`→`mix_part1.py`, kapak `kart.py`+`kapak/kapak.py` (İ harfinin noktası elle çizilir), `birlestir.sh`.
+- Set `motor2d/src/set_lab.js`: `LAB.lab` (laboratuvar), `LAB.kor(t,kay)` (kayan koridor), `LAB.oda` (kontrol odası, kapı `ac`, pencere yüzleri `yuz`, sayaç `sure`), `LAB.holo`, `LAB.ayla`, `LAB.zmb` (zombi görevli, `norm:1` sağlam hali), `LAB.on` (alt ön plan).
+- Yeşerme: `ZH` (Hoppo 0..1), `ZPG` (Pofi), `RENKZ(t)` renk çevirir; laboratuvar önlüğü `ONLUK` post dosyasında.
+- Part 2'ye kalanlar: saat 02:28'de, Pofi yarı zombi, panzehir en alt katta, Hoppo ve görevliler kapının dışında.

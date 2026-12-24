@@ -1,0 +1,22 @@
+SPK.A='AYL';
+/* yeşerme renkleri */
+const RENKZ=t=>{const k=ZH(t),g=CUR=>CUR;return {PH:[['#3EC7B6',KMIX('#38A9C4','#86D14F',k)],['#2DA594',KMIX('#2B86A3','#57A233',k)],['stroke-width="13"','stroke-width="21"']],PA:t>GOZ?[['#3EC7B6',KMIX('#3EC7B6','#86D14F',ZPG(t))],['#2DA594',KMIX('#2DA594','#57A233',ZPG(t))]]:[]}};
+/* laboratuvar önlükleri */
+const ONLUK=(W)=>`<path d="M130 470 Q176 556 300 566 L400 664 L500 566 Q624 556 670 470 V700 H130Z" fill="#FFF" ${W(11)}/><path d="M300 566 L322 640 L400 664 M500 566 L478 640 L400 664" fill="#E3EAF6" ${W(8)}/><rect x="516" y="590" width="62" height="16" rx="6" fill="#C9D4EA" ${W(6)}/><path d="M536 590 v-22 M556 590 v-26" stroke="#FF5F8F" stroke-width="9" stroke-linecap="round"/>`;
+{const s0=setupPofiTurn;setupPofiTurn=function(){const g=el('g',{id:'Lonl','clip-path':'url(#Pbclip)'});g.innerHTML=ONLUK(KST.st);$('Ppofi').insertBefore(g,$('PeyesOpen'));s0()}}
+{const s0=setupPitirTurn;setupPitirTurn=function(){const g=el('g',{id:'LonT','clip-path':'url(#Tbclip)'});g.innerHTML=ONLUK(KST.st).replace('M130 470','M130 500').replace('670 470','670 500');$('Tfront').insertBefore(g,$('TeyeO'));s0()}}
+{const d0=drawPofi;drawPofi=function(t,p,o){const id=CUR,z=id==='PH'?ZH(t):id==='PA'?ZPG(t):0;if(z>.5){p.lid=Math.max(p.lid||0,id==='PH'?.36:.2);p.eyes='open'}d0(t,p,o);$('Hapr').style.display='none';const sak=id==='PA'&&ICI(t,[39.42,42.68],[50.52,GST+.04])?'none':'';for(const i of ['PhandR','ParmRo','ParmRi'])$(i).style.display=sak;
+ const y=id==='PH'?KMIX('#38A9C4','#86D14F',ZHE(t)):id==='PA'&&t>DAM?KMIX('#3EC7B6','#86D14F',t<GST-.05&&t>5.1?0:1):'#3EC7B6';$('PhandR').setAttribute('fill',y);$('PhandL').setAttribute('fill',id==='PH'&&z>.45?'#86D14F':'#3EC7B6');
+ const e=$('PeyeR').querySelector('ellipse'),f=$('PeyeL').querySelector('ellipse'),k=id==='PA'?clamp((t-GOZ)/.25):0,k2=id==='PA'?clamp((t-GOZ-1.2)/.3):0;
+ e.setAttribute('fill',k?KMIX('#FFFFFF','#B8FF4A',k):z>.9?'#F6FFC9':'#FFFFFF');f.setAttribute('fill',k2?KMIX('#FFFFFF','#B8FF4A',k2):z>.9?'#F6FFC9':'#FFFFFF')}}
+{const b0=bidikSVG;bidikSVG=function(o){return b0(o).replace('<path d="M-4 -98 L-44',`<path d="M-104 -150 L-34 -112 L-22 -8 Q-70 -6 -98 -44 Q-116 -90 -104 -150Z M104 -150 L34 -112 L22 -8 Q70 -6 98 -44 Q116 -90 104 -150Z" fill="#FFF" ${KST.st(6)}/><path d="M-4 -98 L-44`)}}
+/* koşu, eğilme, Bıdık'ın pervanesi */
+{const k0=track;track=function(id,t){const w=k0(id,t);if(KOS(t)&&'PA T D N C'.includes(id)){const f={PA:0,C:0,T:1.1,D:2.1,N:2.9}[id];return {...w,y:w.y+Math.abs(Math.sin(t*10+f))*(id==='D'||id==='N'?46:38)}}if(id==='B'&&KOS(t))return {...w,y:w.y+Math.sin(t*5)*16};return w}}
+const EGIL=(id,t)=>{const d={B:0,T:.12,PA:.24,D:.3,N:.4,C:.3}[id]||0;return KF([[30.98+d*.3,0],[31.16+d*.3,1,YVS],[32.05+d*.6,1],[32.3+d*.6,0]],t)};
+{const b0=bodyCommon;bodyCommon=function(id,t,o,d){const b=b0(id,t,o,d);if(KOS(t))b.rot+=(id==='B'?7:6)+Math.sin(t*10)*3;if(ICI(t,[30.95,32.85])){const k=EGIL(id,t);if('PA T B'.includes(id)){b.sy*=1-.42*k;b.sx*=1+.2*k}else if(id==='N')b.sy*=1-.2*k}
+ if(id==='PH'&&t>HZB)b.rot+=Math.sin(t*4.2)*5;if(id==='PA'&&t>57)b.rot+=Math.sin(t*3.4)*4;if(id==='N'&&ICI(t,[KAP+.15,9.4])){const k=.5+.5*Math.sin(t*22);b.sx*=.86-.03*k;b.sy*=1.08+.03*k}return b}}
+{const c0=CSt;CSt=function(t,o){const c=c0(t,o);c.sc*=CSC(t);const g=gazeAt('C',t,o);c.look=[clamp((g[0]-c.x)/60,-8,8),clamp((g[1]-c.y)/70,-6,6)];if(t<2){c.look=t<DUS?[8,3]:[5,8];c.eyes=ICI(t,[1.5,2])?'happy':'open';c.tilt=6}if(ICI(t,[24.4,32.9]))c.mouth='meow';if(ICI(t,[39.4,42.6]))c.eyes='happy';if(ICI(t,[44.7,47.7]))c.lid=.3;return c}}
+{const d0=drawCat;drawCat=function(t,c){d0(t,c);for(const i of ['Kczr','Kcel','Kmgf'])show(i,false);$('cPawR').style.display='';const u=t<PAT0-.25?0:t<PAT0?(t-PAT0+.25)/.25:t<DUS?1-.45*Math.abs(Math.sin((t-PAT0)*11)):clamp(1-(t-DUS)/.3);$('cPawR').setAttribute('transform',u?`translate(${52*u} ${-34*u}) rotate(${-38*u} 30 -60)`:'')}}
+{const r0=render;render=function(T){r0(T);const t=TNOW,o=POSC;if(o.C)$('shC').style.display=t<3||ICI(t,[25.9,31])?'none':'';if(o.D&&t<5.2)$('shD').style.display='none';else $('shD').style.display='';}}
+{const c0=drawCap;drawCap=function(t){c0(t);let son=null;for(const l of L)for(const c of l.caps)if(t>=c[0]&&t<c[1])son=l;$('cap').style.opacity='';if(son&&son.who==='A'){const nm='AYLA',nw=nm.length*19+34,x=+$('capPill').getAttribute('x');$('capName').textContent=nm;$('capPill').setAttribute('fill','#FF8A7A');$('capPill').setAttribute('width',nw);$('capName').setAttribute('x',x+nw/2)}
+ if(son&&cek(t).t>son.e)$('cap').style.opacity=0}}
