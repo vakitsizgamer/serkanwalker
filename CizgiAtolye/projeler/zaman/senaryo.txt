@@ -1,0 +1,188 @@
+# 1 DONAN ŞEHİR
+P|confused|Pıtır, şu kuşa bak. Havada duruyor!
+T|excited|Uçmayı unutmuş galiba. Hey kuş, kanat çırpsana!
+B|shocked|Unutmamış! Bütün şehir durdu. Fıskiyenin suyu bile havada kaldı!
+H|worried|Yahu simitçinin attığı simit de havada asılı!
+T|mischievous|Kimse yemiyorsa ben alabilir miyim?
+P|serious|Dokunma Pıtır! Bir saniye... Biz neden donmadık?
+B|nervous|Bunu bilmiyorum. Ben bilmediğim şeylerden çok korkarım.
+T|curious|Fıstık kuyruk sallıyor, Mırmır esniyor, Dino bize bakıyor. Onlar da donmamış!
+Z|evil laugh|Aradığınız cevap bende, minik kahramanlar!
+P|angry|Zorgon! Şehre ne yaptın?
+Z|smug|Çok basit. Büyük Saat'i söktüm. Artık zaman benim!
+H|annoyed|Zaman senin olur mu be! Pazardan karpuz mu aldın?
+Z|evil laugh|Saatin üç parçasını üç ayrı çağa sakladım. Haydi bulun bakalım!
+B|gasps|Üç parça mı? Akrep, yelkovan ve altın yay!
+Z|menacing|Gece yarısına kadar takamazsanız, herkes sonsuza dek böyle kalacak!
+T|curious|Peki bunu bize niye anlatıyorsun?
+Z|awkward|Çünkü... şey... anlatmayınca hiç eğlenceli olmuyor!
+P|heroic|Pofengers, hazır mısınız?
+T|excited|Hazırım! Ama önce şu simidi alabilir miyim?
+P|annoyed|Hayır!
+# 2 ZAMAN KAPISI
+B|proud|İşte en büyük icadım. Zaman kapısı!
+H|confused|Yeğenim, bu bildiğin çamaşır makinesi.
+B|offended|Eskiden öyleydi! Şimdi çağları yıkıyor, yani çağlara götürüyor.
+P|serious|Bu saat neyi gösteriyor Bıdık?
+B|serious|Gece yarısına kalan zamanı. Dünya durdu ama bu saat hâlâ çalışıyor.
+H|brave|Çekilin, dayınız önden gidiyor!
+T|laughing|Dayı, göbeğin kapıya sıkıştı!
+H|strained|Sıkışmadı yahu, kapıyı ölçüyorum!
+B|worried|Durun! Daha hangi çağa gideceğimizi seçmedim!
+T|screaming|Çok geç! Dönüyoruz!
+# 3 DİNOZOR ÇAĞI
+T|amazed|Vay! Buranın ağaçları gökdelen kadar!
+B|whispering|Sessiz olun. Bastığımız yer biraz sıcak... ve nefes alıyor.
+P|whispering|Bıdık, biz tepenin üstünde değiliz. Biz bir dinozorun sırtındayız!
+T|screaming|Kaçın!
+P|excited|Durun! Bakın, Dino hiç korkmuyor. Ona doğru koşuyor!
+T|emotional|Ona sarıldı! Yoksa bu... Dino'nun annesi mi?
+H|crying|Ay ben dayanamam böyle sahnelere. Gözüme toz kaçtı.
+B|curious|Boynundaki şeye bakın. Parlıyor. Bu, saatin akrebi!
+P|nervous|Pıtır, arkandaki yumurtaları gördün mü?
+P|shouting|Kalk oradan! Annesi seni gördü!
+H|shouting|Koşun! Hanımefendi çok kızdı!
+B|panicked|Kuyruk geliyor! Zırhım, yukarı!
+P|effort|Kalkanımın arkasına geçin!
+H|heroic|Önümüz uçurum! Çekicim köprü olsun!
+Z|evil laugh|Çok dokunaklı! Ama o akrep bana lazım!
+P|angry|Zorgon! Bizi nasıl buldun?
+Z|mysterious|Belki de içinizden biri bana yerinizi söylemiştir!
+T|suspicious|İçimizden biri mi? Hangimiz?
+Z|menacing|Bunu düşünürken benim volkanımla tanışın!
+B|panicked|Volkan uyanıyor! Lavlar bu tarafa akıyor!
+P|determined|Pıtır, sana ihtiyacımız var! Bizi biraz kızdırır mısın? Yani kendini!
+T|confused|Ama ben şu an çok mutluyum. Nasıl kızayım?
+H|mischievous|Zorgon senin kurabiyelerini yemiş diyorlar.
+T|growling|Ne dedin sen? Kurabiyelerimi mi?
+B|excited|İşe yaradı! Dev Pıtır geliyor!
+T|roaring|Kimse! Kurabiyelerime! Dokunamaz!
+Z|scared|Ben yemedim! Vallahi kurabiye bile sevmem!
+P|excited|Kayayı volkanın ağzına koydu! Aferin Pıtır!
+H|happy|Bakın, Dino'nun annesi akrebi bize uzatıyor!
+T|sad|Dino gitmek istemiyor. Annesinin kuyruğunu bırakmıyor.
+P|gentle|Saat düzelince yine geliriz Dino. Söz veriyorum.
+B|worried|Şey... Pofi, sana bir şey söyleyecektim. Neyse, sonra. Kapı açıldı!
+# 4 KORSAN ÇAĞI
+T|excited|Denizin ortasındayız! Ve ayağımın altında bir gemi var!
+H|surprised|Bu koca şapka da nereden kafama düştü?
+B|worried|Şapka düşmedi. Sen kaptanın üstüne düştün!
+P|nervous|Korsanlar bize doğru geliyor. Hem de çok sinirliler.
+T|confused|Bir dakika... Neden herkes diz çöktü?
+B|laughing|Kuralları çok basit. Şapka kimdeyse, kaptan odur!
+H|proud|Kaptan Hoppo! Vallahi yakıştı be!
+B|curious|Şu haritaya bakın. Kırmızı işaret geminin altını gösteriyor.
+P|surprised|Yani hazine denizin dibinde mi?
+T|amazed|Hayır! Dev bir ahtapotun kolunda! Hem de saat gibi takmış!
+B|panicked|Gemiyi sarıyor! Direkler kırılıyor!
+T|shouting|Gıdıklayın onu! Kollarını bırakacak! Mırmır, kuyruğunu kullan!
+P|triumphant|Yelkovan düşüyor! Yakaladım!
+Z|evil laugh|Yakaladın mı? Bir daha bak bakalım!
+P|shocked|Bu yelkovan değil! Bu bir balık!
+Z|smug|Gerçeği bende! Çünkü birisi bana yerini fısıldadı.
+H|angry|Yine mi? Kim bu hain?
+Z|menacing|Ateş, robot korsanlarım! Batırın şu gemiyi!
+P|shouting|Gülleler geliyor! Kalkanıma vurup geri dönsünler!
+B|excited|Bir gülle, iki gülle, üç gülle! Hepsi onun gemisine!
+Z|panicked|Durdurun şunu! Gemim delik deşik oldu!
+T|heroic|İpe tutunuyorum! Geliyorum Zorgon!
+T|triumphant|Yelkovan bizde! Bu sefer gerçek, ısırdım!
+P|suspicious|Durun. Şu yere bakın. Yeşil bir iz var.
+B|nervous|Yeşil mi? Yosundur. Kesin yosundur. Haydi gidelim!
+# 5 ROBOT ŞEHRİ
+P|worried|Burası neresi? Her yerde Zorgon'un heykeli var.
+B|sad|Burası bizim şehrimiz. Yüz yıl sonraki hâli.
+T|scared|Güneş yok, kuş yok, dondurmacı bile yok!
+H|shocked|Şu afişe bakın! Aranıyorlar yazıyor. Hem de bizim resmimizle!
+P|whispering|Robotlar geliyor. Hepiniz heykel gibi durun!
+T|sneezing|Hapşu!
+B|panicked|Bizi gördüler! Çatılara!
+H|shouting|Uçan araba! Atlayın, ben sürerim!
+P|panicked|Dayı, sen araba kullanmayı biliyor musun?
+H|excited|Bilmiyorum ama düğmeleri çok güzel!
+T|screaming|Baş aşağı gidiyoruz! Baş aşağı!
+H|awkward|Kırmızı düğmeye bastım. Şey, tekerlekler gitti galiba.
+P|panicked|Duvara gidiyoruz! Sıkı tutunun!
+T|excited|Fıstık direksiyonda! En iyi şoförümüz oymuş!
+P|amazed|Eski sığınağımız. Bakın, duvarda bir mesaj var.
+H|amazed|Bunlar biziz! Ama ihtiyarlamışız. Bıyığım bembeyaz olmuş!
+T|laughing|Pofi, senin de saçın kalmamış!
+P|annoyed|Zaten bir tane vardı Pıtır.
+B|reading|Mesaj diyor ki... Zorgon'u yenemedik. Çünkü içimizden biri parçaları ona verdi.
+T|shocked|Demek doğruymuş! Aramızda bir hain var!
+B|worried|Adı da yazıyormuş ama... Biri o kısmı koparmış.
+T|suspicious|Bıdık, sen iki çağdır bir şey saklıyorsun!
+B|defensive|Ben mi? Asıl sen cebinde ne saklıyorsun?
+T|embarrassed|Bu mu? Bu sadece... donmuş simit.
+P|disappointed|Pıtır! Almayacaktın hani!
+H|angry|Peki sen Pofi? Balığı yelkovan sandın. Bilerek mi yaptın?
+P|hurt|Dayı! Bana nasıl hain dersin?
+B|sad|Tamam, söylüyorum! Büyük Saat'i Zorgon'a ben tamir ettirmiştim.
+P|shocked|Ne? Saati Zorgon'a mı verdin?
+B|crying|Tamirci kılığındaydı! Kandırdı beni. Çok utandım, söyleyemedim.
+T|sad|Yani hain sen değilsin. Sadece kandırılmışsın.
+P|gentle|Hepimiz hata yaparız Bıdık. Ama bunu beraber düzeltiriz.
+H|warm|Gel buraya yeğenim. Dayına bir sarıl bakayım.
+T|worried|Peki o zaman gerçek hain kim?
+B|shocked|Bir dakika! Çanta boş! Akrep de yelkovan da gitmiş!
+Z|evil laugh|Bunları mı arıyorsunuz? Altın yay da zaten bendeydi!
+P|angry|Parçaları sana kim verdi Zorgon?
+Z|smug|Saat kulesine gelin de görün! Tabii yetişebilirseniz!
+B|panicked|Gece yarısına çok az kaldı! Kapıya!
+# 6 SAAT KULESİ
+T|amazed|Kule bulutları delmiş! Bin tane basamak var!
+B|shouting|Dikkat! Dişliler dönüyor! Zıplayın!
+Z|menacing|Hoş geldiniz! Yeni zırhım nasıl? Saatin gücüyle çalışıyor!
+P|heroic|Bu iş burada bitecek Zorgon!
+Z|evil laugh|Bitmek mi? Ben zamanı durdururum! Dur!
+T|confused|Kalkan havada dondu! Şimşek de dondu!
+Z|excited|Şimdi de geri sar! Kendi şimşeğini tat bakalım!
+H|panicked|Yandım! Kendi şimşeğim beni kovalıyor!
+B|panicked|Zamanla oynuyor! Ona nasıl vuracağız?
+Z|mischievous|Daha bitmedi! Biraz küçülmeye ne dersiniz?
+H|baby voice|Agu? Neden bıyığım yok benim?
+T|laughing|Hoppo Dayı bebek oldu! Çok tatlı!
+B|old voice|Ah belim! Ben de yüz yaşında oldum evladım!
+P|desperate|Pıtır, sadece ikimiz kaldık!
+T|crying|Kızmaya çalışıyorum ama Hoppo Dayı çok tatlı, olmuyor!
+Z|triumphant|Bir dakika kaldı! Zaman sonsuza dek benim!
+P|tense|Önce söyle! Sana kim yardım etti?
+Z|smug|Peki. Çık ortaya, küçük dostum!
+T|gasps|Olamaz... Dino?
+P|heartbroken|Dino! Yeşil izler seninmiş. Ama neden?
+Z|smug|Çünkü ona gerçeği söyledim. Saat düzelirse dinozor çağının kapısı kapanır!
+T|crying|Annesini bir daha göremeyecek diye korkmuş!
+P|gentle|Dino, sana kızmadım. Ben olsam ben de annemi özlerdim.
+T|emotional|Biz de senin aileniz. Ne seçersen seç, seni seviyoruz.
+Z|shocked|Hey! Nereye gidiyorsun? Parçaları bırak! Isırma!
+P|excited|Dino altın yayı söktü! Zırhı durdu!
+B|excited|Eski hâlime döndüm! Belim de düzeldi!
+H|excited|Bıyığım! Canım bıyığım geri geldi!
+T|growling|Sen Dino'mu ağlattın! İşte şimdi kızdım!
+Z|terrified|Hayır, hayır! Yeşil olma! Lütfen yeşil olma!
+T|roaring|Pofengers, hep beraber, vur!
+Z|screaming|Zırhım! Güzelim zırhım!
+B|shouting|On saniye! Akrebi tak! Yelkovanı tak!
+H|panicked|Yay uymuyor! Yamuk olmuş!
+T|panicked|Üç! İki!
+P|effort|Pıtır, simidi ver!
+T|shocked|Simidimi mi? Ama...
+P|shouting|Ver şunu!
+B|amazed|Tam oturdu! Simit saati çalıştırdı!
+H|joyful|Kuş uçtu! Fıskiye akıyor! Zaman geri geldi!
+# 7 FİNAL
+P|curious|Zorgon, neden yaptın bunu? Zamanı ne yapacaktın?
+Z|sad|Bugün benim doğum günüm. Her sene herkes unutur.
+Z|sad|Herkes zamanım yok diyor. Ben de zamanı durdurdum. Belki biri gelir diye.
+H|emotional|Yahu şimdi buna nasıl kızayım ben?
+P|warm|Pıtır, pastayı getir. Bir misafirimiz var.
+B|excited|Bir müjdem daha var! Kapıyı tamir ettim. Dino annesine her pazar gidebilir!
+B|curious|Buldum! Neden donmadığımızı buldum! Sabah Dino hepimize sarılmıştı!
+P|amazed|Dino başka bir çağdan geldi. Onun sarıldığı kimse donmuyor!
+T|happy|Yani bizi en baştan beri Dino korudu!
+H|cheerful|Haydi Zorgon, mumları üfle! Ama önce bir dilek tut.
+Z|happy|Hayatımın en güzel günü! Keşke bugün hiç bitmese!
+B|nervous|Bir dakika. Pasta neden parlıyor?
+H|confused|Mumu saatin üstünden mi yaktınız?
+T|confused|Bu simit yine elimde. Ben bunu yememiş miydim?
+P|shocked|Pıtır, şu kuşa bak. Yine havada duruyor!
