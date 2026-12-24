@@ -1,11 +1,13 @@
 SPK.Z='ZR';
+/* bakış yönü değişince gövde eğimi ve tepki yönü bir karede ters dönmesin: son 8 karenin ortalaması */
+{const b1=bodyCommon;bodyCommon=(id,t,o,d)=>{const b=b1(id,t,o,d);let r=b.rot,x=b.px;for(let k=1;k<8;k++){const q=b1(id,t-k/60,o,d);r+=q.rot;x+=q.px}b.rot=r/8;b.px=x/8;return b}}
 /* tünel, araba ve ip salınımı: bedenler nesneye bağlı */
 {const tr0=track,TN=[[tT,tS],[tT2,tG],[tT3,tN]];track=(id,t)=>{const w=tr0(id,t);
  if(TN.some(q=>t>=q[0]&&t<q[1])){const j=id.charCodeAt(id.length-1);return {...w,x:w.x+Q(t*2.2+j)*60,y:w.y+CS(t*1.8+j)*46}}
  if(t>=tC&&t<tB){let s=SEAT[id];if(id==='D'&&t>DIR-.25)s=[520,185];const p=carP(s[0]*1.02,s[1],t);return {...w,x:p[0],y:p[1]}}
  if(id==='T'&&t>=SAL&&t<aR(85,.95)){const e=aR(85,.95),g=t<KAP,u=easeIO(g?RP(t,SAL,KAP):1-RP(t,KAP,e)),x=lerp(g?90:190,1040,u);return {...w,x,y:470*u*u+120*Q(u*Math.PI)}}return w};
 const b0=bodyCommon;bodyCommon=(id,t,o,d)=>{const b=b0(id,t,o,d),j=id.charCodeAt(id.length-1);if(TN.some(q=>t>=q[0]&&t<q[1]))b.rot+=(j%2?1:-1)*(t*70)%360+Q(t*3+j)*20;if(t>=tC&&t<tB)b.rot+=ARC(t).r;for(const [a,e] of [[EMI,tT],[aR(63,.12),tT2],[aR(88,.05),tT3]])if(t>=a&&t<e)b.rot+=(j%2?1:-1)*620*((t-a)/(e-a))**2;
- if(id==='T'&&t>=SAL&&t<aR(85,.95))b.rot+=(t<KAP?1:-1)*20*Q(clamp((t-SAL)/(aR(85,.95)-SAL))*2*Math.PI);if(id==='PH'&&t>=SIK&&t<EMI)b.rot+=Q(t*7)*(IC(t,[sA(28),eA(28)])?5:2);return b}}
+ if(id==='T'&&t>=SAL&&t<aR(85,.95))b.rot+=20*Q(clamp((t-SAL)/(aR(85,.95)-SAL))*2*Math.PI);if(id==='PH'&&t>=SIK&&t<EMI)b.rot+=Q(t*7)*(IC(t,[sA(28),eA(28)])?5:2);return b}}
 /* kedi ölçeği (çekilme ve araba) */
 {const c0=CSt;CSt=(t,o)=>{const c=c0(t,o);c.sc*=KCK(t);if(t>=tC&&t<tB)c.tilt+=ARC(t).r;return c}}
 /* kule dışı: yukarıdan aşağı kamera */
