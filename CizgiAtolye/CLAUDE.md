@@ -172,3 +172,9 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - Set `motor2d/src/set_lab.js`: `LAB.lab` (laboratuvar), `LAB.kor(t,kay)` (kayan koridor), `LAB.oda` (kontrol odası, kapı `ac`, pencere yüzleri `yuz`, sayaç `sure`), `LAB.holo`, `LAB.ayla`, `LAB.zmb` (zombi görevli, `norm:1` sağlam hali), `LAB.on` (alt ön plan).
 - Yeşerme: `ZH` (Hoppo 0..1), `ZPG` (Pofi), `RENKZ(t)` renk çevirir; laboratuvar önlüğü `ONLUK` post dosyasında.
 - Part 2'ye kalanlar: saat 02:28'de, Pofi yarı zombi, panzehir en alt katta, Hoppo ve görevliler kapının dışında.
+
+## Zaman (Pofengers uzun video: "Zorgon Zamanı Çaldı!")
+- `projeler/zaman/`: 1920x1080, 60 fps, ~10:51. Olay anları `src/zaman.js` başında satır numarasından (`sA/eA/wA/aR`) türer; ses değişirse kendiliğinden kayar.
+- Set: `motor2d/src/set_zaman.js` (`ZM`): donmuş şehir, atölye, tünel, dinozor vadisi, korsan gemisi, neon şehir, uçan araba, sığınak, saat kulesi. Zorgon'a `sad` ve `scared` ifadeleri eklendi.
+- Sıra: `lines.py` + `build_audio.py` → `b.sh` → `sheet.py x.jpg 1-24` veya `sheet.py x.jpg "e:VUR-.1,KOP+.2"` → `tara.py` (sıçrama) → `cek.sh` → `olay.py` + `mix_zaman.py` → `kodla.sh` → `kapak.py`.
+- Yakın çekimde kadraja sığmayan karakter ve Zorgon otomatik gizlenir (`mkShot` show / `nz`).

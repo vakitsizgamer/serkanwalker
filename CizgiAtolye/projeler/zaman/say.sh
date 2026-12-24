@@ -1,0 +1,4 @@
+X=/tmp/claude-0/s/604283408182/scratchpad
+(timeout 115 python3 sheet.py $X/a.jpg "e:.6,ZGL+.4,ZGL+.8,eA(18)+.3,CAL,tA+.05,aR(27;.3),EMI+.3,tT+.6,wA(33;8)+.1,tV+.25,YAK+.3,tK+.4,KUY,KUY+.2,tU+.9,KOP+.2,GEC+.5,GEC+1.2,PAT+.2,DEV+.1,DEV+.6,ATS+.2,TIK+.1,FLE+.5,AKR+.3,aR(63;.1),tG+.3" & 
+timeout 115 python3 sheet.py $X/b.jpg "e:sA(66),sA(70)+.6,GEL+.2,GEL+1.3,GID+.8,DUS+.3,aR(76;.4),BLK_+.05,TP[0][0]+.05,TP[1][1]+.08,SAL+.3,KAP,KAP+.5,tN+.2,HAP+.3,ARB+.6,tC+.3,sA(97)+.6,TER+.25,TEK+.2,DIR,DIR+.6,tB+.05,SAR+.4,sA(120)+.2,CKI+.2,tKu+.4,tDi+.7" &
+timeout 115 python3 sheet.py $X/c.jpg "e:tTe+.4,VRS+.1,DUR+.1,GER+.3,sA(134)+.6,KUV-.1,KUV+.1,CIK+.5,CIK+1.3,KOS+.4,SOK+.1,SOK+.5,DV2+.1,DV2+.6,VUR-.25,VUR-.05,VUR+.1,VUR+.5,TK1-.2,TK2+.1,sA(160)-.45,wA(161;1)-.1,sA(163)+.3,SMT+.1,OTR+.1,OTR+.8,COZ+.2,PST+.6,SUS+.6,UFL+.2,PAR+.6,DON+.15" & wait) | grep -v YERL | cut -c1-300
