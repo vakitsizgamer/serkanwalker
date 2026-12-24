@@ -189,7 +189,7 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - `python3 render.py bak x.jpg 1.2 3.4` önizleme (`B=1` tam boy), `python3 render.py cek 4` tüm kareler (900 kare yaklaşık 5 dk), `python3 mix_blok.py` ses (zamanları `Z`'den okur).
 - Oyun markası, logosu, dokusu ve yaratıkları kullanılmaz; başlık ve etikette de yazılmaz.
 
-## Küpistan (uzun 3B bölüm: "100 Gün, Tek Can", metin aşaması)
+## Küpistan (uzun 3B bölüm: "100 Gün, Tek Can", 13:27; kendi özgün oyunumuz)
 - `projeler/kupistan/`: `senaryo.txt` (güncel metin, 203 replik, 13 bölüm; `senaryo_v1.txt` eski hâli, kullanılmaz), `hesap.py` (süre + `bloklar.md` + `KONUSMA_SIRASI.md`). Kullanıcı `blok3d` testini beğendi: aynı Three.js motoru ve tarz, yatay 1920x1080, bizimkiler HEP yuvarlak.
 - Dünya kendi oyunumuz: ortak can = Fıstık'ın tasmasındaki fener; ağaç devrilir; alet = sap + uç + bağ; altı boş duvar çöker; su hafif bloğu taşır. Başka oyunun dokusu, karakteri, arayüzü, üretim ızgarası kullanılmaz. Minecraft adı yalnız bir replikte şaka olarak geçer (seste "Maynkraft").
 - Yeni karakterler: Kübo (üst üste iki turuncu kasa, tek kalın kaş, tepesinde yeşil filiz; `kübo.mp3`), Gecegöz (hilal baş, mor yosun pelerin, üç kehribar göz; fısıltısını biz üretiriz), Koca Moloz (dev).
@@ -201,4 +201,9 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - **Büyük dünya (24 Aralık 2026, kullanıcı: "küçük olmasın", "güneş neden yuvarlak")**: `kur()` 221x226 blokluk vadi kurar (köy, nehir, göl, şelale, köprü, değirmen, tarla, orman, karlı dağlar). Güneş ve ay KÜPLERDEN yapılır, yuvarlak güneş yok. `NE`: `manzara|koy|selale|aksam|gece|moloz`. Kamera `bak()` ile konur, bloğun içine giremez (`disari`). `bosA(x,z)` kadraj önünü ağaç ve fenerden temizler. Dünya, dokular ve yaratıklar kendi çizimimiz; başka oyundan kopya yok.
 - **Boşluk kuralı (kullanıcı)**: bloğun hiçbir yüzü boş görünmez. `orgu()` altı yüzü de çizer. Her yeni dünyada `python3 bosluk.py <sahne> 0..2 3` (72 açı) çalıştır, "gerçek delik" 0 olmalı; `... 0 12 kir` testin kendisini sınar.
 - `src/yeni.js` (`demlik, bardak, kubo, gecegoz, yanki, sokucu, kilim, moloz`), `src/tasarim.js` (köy / canavar / moloz). `python3 tasarim.py koy out.jpg 1920 "px,py,pz,hx,hy,hz,fov"`. Kübo'nun ağzı iki kasanın arası (`c.ac(0..1)`), Gecegöz'ün gözleri `c.gz[i].ciz(acik)`.
-- Sesler geldi: `ses/` (9 mp3, git dışı; toplam konuşma 9:55, `ses_kontrol.py`). KULLANICI ONAY VERMEDEN VİDEO ÇEKİLMEZ ("video oluşturma").
+- Sesler geldi: `ses/` (9 mp3, git dışı; toplam konuşma 9:55, `ses_kontrol.py`). Kullanıcı görselleri görüp onayladı (24 Aralık 2026: "videoyu yapabilirsin başla").
+- **Motor**: `src/motor.js` (`Kisim`): her bölüm bir dosya (`src/b1.js`…`b13.js`), sahne yalnız olay yazar: `yer/git/duy/bak/kol/elde/nes/ses/toz/yazi/sars`, replik zamanları `sA(n)/eA(n)`. Kamera: `kam[i]` (satır başına) + `KAM` (zamanlı), kadraj kısaltması `'PT:e=.08'` (karakterler + kenar payı) veya `[[göz,hedef,fov],[…]]`. Görüntü zamanın saf fonksiyonu, paralel çekilir.
+- **Dünyalar**: `src/dunya.js` büyük vadi (`kur`, `kaz` ile oyma), `src/mekan.js` küçük özel dünyalar (`mekan({kutu,doldur…})`: maden, Ters Orman, Cam Çöl, Uyuyan Bulutlar, 99. gece odası), `src/yapi.js` yıkılan blok yapılar, `src/esya.js` eşyalar, `b13.js` yuvarlak hatlı salon.
+- **Çekim**: `python3 render.py bak x.jpg 12.5 80` önizleme; `./sira.sh &` arkada çalışır, `echo 7 >> sira.txt` bölümü sıraya ekler (`dur` durdurur), çıktı `bol/kNN.mp4`. 1920x1080, 30 fps, yaklaşık 3,5 kare/sn.
+- **Ses**: `olay.py` → `mix_kupistan.py` → `duyulur.py` (örtülen %10 altı). **Kapak**: `kapak.py 1|2 out.jpg` (`src/kapak.js`). **Birleştirme**: `birlestir.sh`.
+- **Boşluk testi**: `bosluk_film.py 6,7 1.5` filmin gerçek kameralarından ve rastgele açılardan bakar; sonuna `kir` yazılırsa testin kendisi sınanır. Tüm ekranı kaplayan işaret, kameranın toprağın içinde kalmasıdır; kareye bakıp karar ver.

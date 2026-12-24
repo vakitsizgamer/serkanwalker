@@ -67,6 +67,8 @@ def ev(x):
 eV=maximum_filter1d(gaussian_filter1d(ev(v),3),9);act=np.zeros(nf)
 for l in L:act[max(0,int(l['s']*50)-4):int(l['e']*50)+3]=1
 eV=np.where(act>0,np.maximum(eV,.035),9)
+for l in L:
+    if l['w']=='M':eV[max(0,int(l['s']*50)-4):int(l['e']*50)+3]*=.66
 def duck(x,db_,fl):
     q=maximum_filter1d(ev(x),5);k=np.clip(eV*10**(-db_/20)/q,fl,1);k=minimum_filter1d(k,7);k=gaussian_filter1d(k,3.2);return np.interp(np.arange(N),np.arange(nf)*h+h/2,k)
 F=F*duck(F,10,.13);U=U*g[:,None];U=U*duck(U.mean(1),14,.12)[:,None]
