@@ -188,3 +188,9 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - `src/dunya.js` (blok dünya, kendi 16x16 dokularımız), `src/karakter.js` (7 karakter; `sekil(k)` 0 yuvarlak, 1 küp; yüz her karede tuvale çizilir, küpte piksellenir), `src/film.js` (`Z` zaman tablosu, `BK` bakış, `AG` ağız, `KOL` eller, `CK` kamera).
 - `python3 render.py bak x.jpg 1.2 3.4` önizleme (`B=1` tam boy), `python3 render.py cek 4` tüm kareler (900 kare yaklaşık 5 dk), `python3 mix_blok.py` ses (zamanları `Z`'den okur).
 - Oyun markası, logosu, dokusu ve yaratıkları kullanılmaz; başlık ve etikette de yazılmaz.
+
+## Küpistan (uzun 3B bölüm: "100 Gün, Tek Can", metin aşaması)
+- `projeler/kupistan/`: `senaryo.txt` (215 replik), `hesap.py` (süre + `bloklar.md` + `KONUSMA_SIRASI.md`). Kullanıcı `blok3d` testini beğendi: aynı Three.js motoru ve tarz, yatay 1920x1080, bizimkiler HEP yuvarlak.
+- Dünya kendi oyunumuz: ortak can = Fıstık'ın tasmasındaki fener; ağaç devrilir; alet = sap + uç + bağ; altı boş duvar çöker; su hafif bloğu taşır. Başka oyunun dokusu, karakteri, arayüzü, üretim ızgarası kullanılmaz. Minecraft adı yalnız bir replikte şaka olarak geçer (seste "Maynkraft").
+- Yeni karakterler: Kübo (üst üste iki turuncu kasa, tek kalın kaş, tepesinde yeşil filiz; `kübo.mp3`), Gecegöz (hilal baş, mor yosun pelerin, üç kehribar göz; fısıltısını biz üretiriz), Koca Moloz (dev).
+- İpucu: Gecegöz "Kazma!" der, herkes "Kaçma!" duyar. Merdiveni uyurgezer Pıtır kazar, pijamasında hep toprak lekesi var.
