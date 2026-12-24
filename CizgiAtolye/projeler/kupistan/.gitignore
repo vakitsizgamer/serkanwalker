@@ -3,3 +3,4 @@ fr/
 __pycache__/
 out.mp4
 *.log
+ses/
