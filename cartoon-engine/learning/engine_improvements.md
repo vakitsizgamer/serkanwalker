@@ -185,3 +185,8 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
 - A track that looks at `prop:x` must not also carry prop x through `evalChar` (endless recursion): look at a person instead.
 - Do not name a story constant `top`, `name` or `status` (browser globals).
 - floor_edges.py over more than ~16 s of video can run out of memory next to other jobs: use windows of 8 s.
+
+## Episode 33 (Giant Firework)
+- NEW `engine/fireworks.js` (fw): town square, rocket, fuse spark, firework bursts, a face made of fireworks, hand props.
+- Clipped stripes must not reuse the current path for the outline (the last stripe gets the stroke): keep the shape in a Path2D.
+- A set layer may be skipped only when it is off screen for its own parallax factor, not at one camera height for all layers.

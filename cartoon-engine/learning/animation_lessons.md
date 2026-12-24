@@ -226,3 +226,8 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - The helper pair needs a physical reason to cooperate: each end of the seesaw can only lift the other one. A failed first try (three light heroes) teaches the rule without words.
 - A prop that lands somewhere new (rift, half moon) must be checked in its first and last visible frames: the heroes started above the rift, and the half moon hovered at the top before the hand came.
 - Weakest windows: 22–24 s (the light heroes stack up, 0.42x) and 38–41 s (sneaking in the cot, 0.41x). The dark hook is only 1.02x: open on a bigger movement next time.
+
+- Ep 33 Giant Firework: one burning fuse is a visible clock for the whole video; every gadget acts on the same spark. A false end (pfft) before the real bang gives the villain a reason to climb onto his own rocket.
+- The first render measured hook 0.49x: a small character looping in a still, wide frame is not a strong hook, even if he moves fast. Second version: an extra loop and a camera that follows him.
+- A quiet payoff (marshmallow) measured 0.22x over 3 s: shortened, and the ending got a chain of causes (pop, snowman crumbles, hat falls back).
+- `shots` with explicit x, y uses them as the frame CENTRE (`at` is ignored): for the floor line at 78 % use y = lane - 545 / z.
