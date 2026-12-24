@@ -8,7 +8,7 @@ class Q(SimpleHTTPRequestHandler):
 sv=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=D));threading.Thread(target=sv.serve_forever,daemon=True).start()
 sah=sys.argv[1];i0,N=int(sys.argv[2]),int(sys.argv[3]);r=random.Random(5);K=[]
 while len(K)<72:
-    x,y,z=r.uniform(-26,26),r.choice([.6,1.5,3,6,11,18]),r.uniform(-30,13);a=len(K)*math.tau/24+r.uniform(-.1,.1);e=r.uniform(-.9,.75);K.append(([x,y,z],[x+math.cos(a)*math.cos(e),y+math.sin(e),z+math.sin(a)*math.cos(e)]))
+    x,y,z=r.uniform(-75,75),r.choice([.6,1.5,3,6,11,18,30]),r.uniform(-110,42);a=len(K)*math.tau/24+r.uniform(-.1,.1);e=r.uniform(-.9,.75);K.append(([x,y,z],[x+math.cos(a)*math.cos(e),y+math.sin(e),z+math.sin(a)*math.cos(e)]))
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':640,'height':360});g.on('pageerror',lambda e:print('HATA',str(e)[:500]))
     g.goto(f'http://127.0.0.1:{sv.server_port}/tasarim.html?s={sah}&w=640&h=360');g.wait_for_function('window.hazir===true',timeout=90000);top=0;kul=0;ger=0

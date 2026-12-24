@@ -16,4 +16,4 @@ with sync_playwright() as p:
     if not K:Image.open(io.BytesIO(g.screenshot())).convert('RGB').save(sys.argv[2],quality=93)
     for i,k in enumerate(K):
         v=[float(x) for x in k.split(',')];g.evaluate(f'kamera({v[:3]},{v[3:6]},{v[6]})');Image.open(io.BytesIO(g.screenshot())).convert('RGB').save(sys.argv[2].replace('.jpg',f'{i}.jpg'),quality=93)
-    b.close()
+    print(sys.argv[1],"kare ms",round(g.evaluate("(()=>{const t=performance.now();ciz(3);const b=new Uint8Array(4),l=document.querySelector(\"canvas\").getContext(\"webgl2\");l.readPixels(0,0,1,1,l.RGBA,l.UNSIGNED_BYTE,b);return performance.now()-t})()")));b.close()
