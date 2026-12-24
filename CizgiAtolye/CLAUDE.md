@@ -174,7 +174,9 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - Part 2'ye kalanlar: saat 02:28'de, Pofi yarı zombi, panzehir en alt katta, Hoppo ve görevliler kapının dışında.
 
 ## Zaman (Pofengers uzun video: "Zorgon Zamanı Çaldı!")
-- `projeler/zaman/`: 1920x1080, 60 fps, ~10:51. Olay anları `src/zaman.js` başında satır numarasından (`sA/eA/wA/aR`) türer; ses değişirse kendiliğinden kayar.
+- `projeler/zaman/`: 1920x1080, 60 fps, 11:00. Olay anları `src/zaman.js` başında satır numarasından (`sA/eA/wA/aR`) türer; ses değişirse kendiliğinden kayar.
 - Set: `motor2d/src/set_zaman.js` (`ZM`): donmuş şehir, atölye, tünel, dinozor vadisi, korsan gemisi, neon şehir, uçan araba, sığınak, saat kulesi. Zorgon'a `sad` ve `scared` ifadeleri eklendi.
+- **SES KURALI (kullanıcı 'Pıtır'ın sesi kesiliyor' dedi)**: `lines.py`'ye `LEVEL=.13;TRIM=.0022;PADB=.03;PADE=.09` yaz (her replik aynı seviyede, baş/son kesilmez) ve `mix_*.py`'de `duck()` ile konuşma öncelikli miks kullan. Teslimden önce `sesqa.py` (kesilen hece: 0 olmalı) ve `duyulur.py` (örtülen oran %10 altı) çalıştır.
+- **EŞYA KURALI**: eşya havada durmaz, `USTA.tut` ile ele bağlanır (`motor2d/USTA.md` sonu). Kişi yer değiştirecekse kesmede değil, görünmediği çekimde değiştir.
 - Sıra: `lines.py` + `build_audio.py` → `b.sh` → `sheet.py x.jpg 1-24` veya `sheet.py x.jpg "e:VUR-.1,KOP+.2"` → `tara.py` (sıçrama) → `cek.sh` → `olay.py` + `mix_zaman.py` → `kodla.sh` → `kapak.py`.
 - Yakın çekimde kadraja sığmayan karakter ve Zorgon otomatik gizlenir (`mkShot` show / `nz`).
