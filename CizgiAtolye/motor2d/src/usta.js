@@ -92,3 +92,30 @@ const _as=autoSwitch;autoSwitch=function(t){let c=_as(t);const e=eventAt(t);if(e
 if(USTA.obj){FZ.at=(k,t)=>USTA.obj(k,t);FZ.run=()=>{FZ.ready=true};FZ.ready=true}
 {const b0=blinkAt;blinkAt=(id,t,e)=>(USTA.noBlink||[]).some(q=>t>q[0]&&t<q[1])?false:b0(id,t,e)}
 {const g0=HG.guard;HG.guard=(c,kind,hands,obs)=>{const id=kind==='P'?CUR:'T',g=g0(c,kind,hands,obs);return hands.map((h,i)=>{const q=handGoal(id,i,TNOW);return q&&q.w>.01?[lerp(g[i][0],h[0],q.w),lerp(g[i][1],h[1],q.w)]:g[i]})}}
+
+/* ---------- 10. ELDE TUTMA (24 Aralık 2026) ----------
+   USTA.tut:[{id,h:0|1,a,b, l:[x,y] rig yereli | w:t=>[x,yük] dünya hedefi, max, g:t=>svg, gx,gy tutuş noktası, s,r (sayı|t=>sayı)}]
+   Nesne ELE göre çizilir (elin yanına değil): TUTCIZ(t) nesneyi elin gerçek yerine koyar, yuvarlak eli üstüne çizer.
+   ELW(id,h,t) → elin o andaki dünya konumu (atış/yakalama yolları bununla başlar ve biter). Bıdık için h yerel birimi bidikSVG koordinatıdır. */
+const TUTL_=USTA.tut||[],tutAt=(id,t)=>TUTL_.filter(x=>x.id===id&&t>=x.a&&t<x.b);
+const OMZ={P:[[232,450],[572,450]],T:[[212,470],[588,470]]};
+{const h0=handOf;handOf=(id,t)=>{const b=h0(id,t);if(id==='B')return b;const q=tutAt(id,t);return q.length?{m:'tut',k:q.map(x=>TUTL_.indexOf(x)),b}:b};
+const l0=handsLocal;handsLocal=(c,kind,t,o)=>{const H=c.H;if(!H||H.m!=='tut')return l0(c,kind,t,o);const r=l0({...c,H:H.b||{m:'rest'}},kind,t,o).map(p=>p.slice());
+ for(const i of H.k){const x=TUTL_[i];if(x.l)r[x.h]=typeof x.l==='function'?x.l(t):x.l.slice();else{const w=x.w(t),q=toL(c,scr(w[0],w[1],t)),S0=OMZ[kind][x.h],dx=q[0]-S0[0],dy=q[1]-S0[1],d=Math.hypot(dx,dy)||1,m=Math.min(d,x.max||340);r[x.h]=[S0[0]+dx/d*m,S0[1]+dy/d*m]}}return r}}
+const BYON=(c,l)=>{const r=c.rot*PI/180,x=l[0]*c.s*c.sx,y=l[1]*c.s*c.sy;return [c.x+x*Math.cos(r)-y*Math.sin(r),c.y+x*Math.sin(r)+y*Math.cos(r)]};
+const BTERS=(c,p)=>{const r=-c.rot*PI/180,dx=p[0]-c.x,dy=p[1]-c.y;return [(dx*Math.cos(r)-dy*Math.sin(r))/(c.s*c.sx),(dx*Math.sin(r)+dy*Math.cos(r))/(c.s*c.sy)]};
+function BIDIK_EL(id,t,hands,c){for(const x of TUTL_){if(x.id!==id||t<x.a||t>x.b+.2)continue;const w=Math.min(easeIO(clamp((t-x.a)/.2)),easeIO(clamp((x.b+.2-t)/.2)));let l;if(x.l)l=typeof x.l==='function'?x.l(t):x.l;else{const q=x.w(t);l=BTERS(c,scr(q[0],q[1],t));const S0=[x.h?150:-150,-200],dx=l[0]-S0[0],dy=l[1]-S0[1],d=Math.hypot(dx,dy)||1,m=Math.min(d,x.max||230);l=[S0[0]+dx/d*m,S0[1]+dy/d*m]}
+ const h=hands[x.h];hands[x.h]=[lerp(h[0],l[0],w),lerp(h[1],l[1],w),h[2]]}return hands}
+let _elc={};function ELS(id,i,t){const k=id+i+t.toFixed(5);if(_elc[k])return _elc[k];if(Object.keys(_elc).length>400)_elc={};const T0=TNOW,C0=CUR,P0=POSC;TNOW=t;let p;
+ if(id==='B'){const o=POS(t);const b=BS('B',t,o);p=BYON(b,b.hands[i])}else{const kd=id==='T'?'T':'P';if(kd==='P')CUR=id;const o=POS(t),c=kd==='P'?PS(t,o):TS(t,o);p=HG.guard(c,kd,handsW(c,kd,t,o),[])[i]}
+ TNOW=T0;CUR=C0;POSC=P0;return _elc[k]=p}
+const ELW=(id,i,t)=>{const p=ELS(id,i,t),c=cam(t);return [(p[0]-540)/c.z+c.x,(c.gs-p[1])/c.z]};
+/* çizilen gerçek el dairesi (öne almak için) */
+const ELD=(id,i,t)=>{if(id==='T')return $(i?'ThandR':'ThandL').outerHTML.replace(/ id="[^"]*"/,'');const c=cam(t);if(id==='B'){const p=ELS('B',i,t),k=DNA.bidik.base*(CAST.B.scale||1)*c.z,z=typeof KAHR!=='undefined'&&KAHR.B&&KAHR.B(t);return `<g transform="translate(${p[0]} ${p[1]}) scale(${k})"><circle r="22" fill="${z?'url(#kGd)':'#B68CF2'}" stroke="#1B1B1F" stroke-width="7"/>${z?'<circle r="11" fill="url(#kRe)" stroke="#1B1B1F" stroke-width="4"/>':''}</g>`}
+ const p=KST.el[id][i],e=[...$('slot_'+id).querySelectorAll('circle')].find(q=>Math.abs(q.getAttribute('cx')-p[0])<.01&&Math.abs(q.getAttribute('cy')-p[1])<.01);return e?e.outerHTML:''};
+const ELG=(id,i,t)=>id==='T'?[+$(i?'ThandR':'ThandL').getAttribute('cx'),+$(i?'ThandR':'ThandL').getAttribute('cy')]:id==='B'?ELS('B',i,t):KST.el[id][i];
+function TUTCIZ(t){let h='';const z=cam(t).z,V=v=>typeof v==='function'?v(t):v;for(const x of TUTL_){if(t<x.a||t>=x.b||!POSC[x.id].vis||!x.g&&!x.on)continue;const p=ELG(x.id,x.h,t);if(x.g)h+=`<g transform="translate(${p[0]} ${p[1]}) rotate(${V(x.r)||0}) scale(${z*(V(x.s)??1)}) translate(${-(x.gx||0)} ${-(x.gy||0)})">${x.g(t)}</g>`;h+=ELD(x.id,x.h,t)}return h}
+/* göz kırpma: herkes aynı karede kırpmaz; kesmeden sonraki 0,3 sn'de kırpma yok; bakış değişiminde üçte bir olasılıkla, kişiye göre gecikmeli */
+blinkAt=function(id,t,e){if(t<1.2||e.wide>.45||e.lid>.9||talking(id,t)||(USTA.noBlink||[]).some(q=>t>q[0]&&t<q[1])||USTA.holds.some(h=>h.who===id&&t>h.reach&&t<h.rel+.3))return false;
+ const s=SH_[shotIdx(t)];if(s&&t-s.t<.3)return false;const sd=(id.charCodeAt(0)*13+(id.charCodeAt(1)||3)*7)%97;let tb=.5+RND2(sd)*2.6,n=0;while(tb<=t){if(t<tb+.12)return true;tb+=2.6+RND2(sd+(++n))*3.2}
+ const k=tkv(id,'look',t,'SPK'),r=RND2(sd+Math.floor(k.t0*7)),d=.05+r*.4;return r<.33&&k.v!==k.pv&&t-k.t0>d&&t-k.t0<d+.12};

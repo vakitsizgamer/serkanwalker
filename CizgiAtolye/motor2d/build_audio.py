@@ -12,7 +12,7 @@ def load(k):
 AU={k:load(k) for k in SRC}
 for k,v in ALIAS.items():AU[k]=AU[v]
 def trim(x):
-    hop=441;en=np.array([np.sqrt(np.mean(x[i:i+hop]**2)) for i in range(0,len(x),hop)]);a=np.where(en>.01)[0]
+    hop=441;en=np.array([np.sqrt(np.mean(x[i:i+hop]**2)) for i in range(0,len(x),hop)]);a=np.where(en>CFG.get('TRIM',.01))[0]
     return (a[0]*hop,(a[-1]+1)*hop) if len(a) else (0,len(x))
 def wrap(ws,mx=28):
     x=' '.join(ws)
@@ -23,8 +23,12 @@ t=0;L=[];voice={k:np.zeros(int(sr*CFG.get('MAXD',120))) for k in KEYS};last=None
 for who,i,gap in ORDER:
     if gap=='same':t=last[0]+.04;caponly=False
     else:t+=gap
-    last=(t,);a,b=SEG[who][i];seg=AU[who][int(a*sr):int(b*sr)].copy();s0,s1=trim(seg);seg=seg[max(0,s0-882):s1+2205]
+    last=(t,);a,b=SEG[who][i];seg=AU[who][int(a*sr):int(b*sr)].copy();s0,s1=trim(seg);seg=seg[max(0,s0-int(CFG.get('PADB',.02)*sr)):s1+int(CFG.get('PADE',.05)*sr)]
     f=int(sr*.01);seg[:f]*=np.linspace(0,1,f);seg[-f:]*=np.linspace(1,0,f)
+    if CFG.get('LEVEL'):  # her replik ayni duyulur seviyede (hiz/ton degismez)
+        e_=np.sqrt(np.convolve(seg**2,np.ones(2205)/2205,'same'));ac=e_>max(e_.max()*.12,.004);g_=CFG['LEVEL']*CFG.get('LGAIN',{}).get(len(L)+1,1)/max(1e-4,np.sqrt(np.mean(seg[ac]**2)));seg=seg*min(g_,6)
+        pk=np.abs(seg);k_=np.where(pk>.55)[0]
+        if len(k_):seg=np.sign(seg)*np.where(pk>.55,.55+.35*np.tanh((pk-.55)/.35),pk)
     i0=int(t*sr);voice[who][i0:i0+len(seg)]+=seg;dur=len(seg)/sr
     full=TXT[who][i].replace('#',' ').split();tot=sum(len(w)+1 for w in full);sp=dur-.15;c=t+.03;words=[]
     for w in full:d=sp*(len(w)+1)/tot;words.append([round(c,3),round(c+d,3),w]);c+=d

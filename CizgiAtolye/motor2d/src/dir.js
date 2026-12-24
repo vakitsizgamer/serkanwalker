@@ -163,8 +163,8 @@ function BS(id,t,o){const d=DNA.bidik;const b=bodyCommon(id,t,o,d);const e=b.e;c
  const ex=[b.px,b.py-262*s];let look;{const dx=b.g[0]-ex[0],dy=b.g[1]-ex[1];const L_=Math.hypot(dx,dy)||1;const m=Math.min(1,L_/150);look=[dx/L_*22*m,dy/L_*16*m]}
  const Hv=tkv(id,'H',t,'rest').v;const u=sn_(t*5);
  const HP={rest:[[-110,-100,-150],[110,-100,150]],up:[[-130,-230,-150],[130,-230,150]],gesture:[[-120,-120+u*20,-150],[200,-170-u*25,150]],pointR:[[-110,-100,-150],[230,-170,150]],pointL:[[-230,-170,-150],[110,-100,150]],hips:[[-150,-60,-150],[150,-60,150]]};
- const hands=Array.isArray(Hv)?Hv:(HP[Hv]||HP.rest);let eyes='open';if(blinkAt(id,t,e))eyes='blink';
- return {x:b.px,y:b.py,s,rot:b.rot,sx:b.sx,sy:b.sy,svg:bidikSVG({look,eyes,wide:e.wide>.5,brow:0,worry:e.tilt<-5,amp:ampOf(id,t),mouth:e.mouth==='sad'?'wavy':'smile',prop:t*3,hands,sweat:e.sweat,front:true,held:(SCENE.bidikHeld&&SCENE.bidikHeld(t))||''})}}
+ const HPv=v=>Array.isArray(v)?v:(HP[v]||HP.rest);let hands=[0,1].map(i=>[0,1,2].map(j=>{let q=0;for(let k=0;k<12;k++)q+=HPv(tkv(id,'H',t-k/60,'rest').v)[i][j];return q/12}));/* el pozu 0,2 sn'de akar, tek karede sıçramaz */if(typeof BIDIK_EL==='function')hands=BIDIK_EL(id,t,hands,{x:b.px,y:b.py,s,rot:b.rot,sx:b.sx,sy:b.sy});let eyes='open';if(blinkAt(id,t,e))eyes='blink';
+ return {x:b.px,y:b.py,s,rot:b.rot,sx:b.sx,sy:b.sy,hands,svg:bidikSVG({look,eyes,wide:e.wide>.5,brow:0,worry:e.tilt<-5,amp:ampOf(id,t),mouth:e.mouth==='sad'?'wavy':'smile',prop:t*3,hands,sweat:e.sweat,front:true,held:(SCENE.bidikHeld&&SCENE.bidikHeld(t))||''})}}
 function DS(t,o){const id='D';const d=DNA.dog;const b=bodyCommon(id,t,o,d);const e=b.e;const dx=b.g[0]-b.px;
  const sleep=e.name==='sleep';const happy=e.name==='happy'||e.name==='excited';const fo=faceOverride(id,t);
  let yaw=fo==='L'?-.6:fo==='R'?.6:(Math.abs(dx)>40?Math.sign(dx)*.5:0);yaw+=b.ac.yaw;

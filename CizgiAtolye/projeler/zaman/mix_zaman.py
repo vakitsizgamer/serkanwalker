@@ -100,6 +100,15 @@ for q in(s(161),wd(161,1),SMT):fx(tin(1047,.9,.8),q-.03)
 fx(whoosh(.8,OTR-SMT+.1),SMT);fx(boing(.5),SMT+.05);fx(boom(1.1),OTR);fx(clank(.8),OTR);fx(sparkle(.6),OTR+.05);st('fanfare',OTR+.2,.4);[fx(tin(262,.9,2.2),OTR+.1+i*1.1) for i in range(3)]
 fx(yanma(.6),COZ-.35);fx(whoosh(.6,.8),COZ);fx(sparkle(.5),COZ);fx(squeak(.2),COZ+.4);fx(ruzgar(DON-COZ,.05),COZ);fx(squeak(.3),PST+.2);fx(whoosh(.3,.9),PST+.1);fx(tada(.4),SUS);fx(pop(.6),SUS);fx(pop(.5),SUS+.2);fx(noise(.7,500,3500)*np.sin(np.pi*_t(.7)/.7)*.5,UFL);fx(tada(.3),UFL+.5)
 fx(yanma(.4),PAR);fx(sparkle(.4),PAR+.1);fx(tin(300,.3,1.2),s(179)-.3);fx(pop(.4),s(180)-.3);[fx(tik(.6),DON-1.6+i*.4) for i in range(4)];fx(don(1),DON);fx(boom(.8),DON);fx(gasp(.35),DON+.4);st('hit',e(181)+.02,.45)
+# ---- yeni etkilesimlerin sesleri
+fx(step_patter(.35,12,.08),s(34)+.2);fx(pop(.45),ALN);fx(tin(1320,.3),ALN+.03);fx(boing(.22),NKY+.05);fx(squeak(.2),NKY+.5)
+fx(zip_(.3),HRT-.1);[fx(tik(.18),HRT+.55+i*.2) for i in range(8)];fx(tin(1568,.3),HRT+2.1)
+fx(pop(.7),YKL);fx(tin(1760,.45),YKL+.02)
+[fx(pop(.16),s(86)-.05+i*.095) for i in range(16)]
+[fx(boing(.2+.05*(i%2),220,420,.22),KOS+.7+i*.42) for i in range(int((SOK-KOS-.8)/.42))]
+fx(pop(.45),AK1);fx(roket(TK1-AK1-.1,.35),AK1+.05);fx(pop(.45),AK2);fx(whoosh(.45,.35),AK3)
+[fx(squeak(.12),PST+.15+i*.28) for i in range(4)];fx(thud(.5),PST+1.25)
+fx(boing(.3),e(164)-.1)
 def rd(p):
     w=wave.open(p);x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(float)/32768;return x
 v=rd('voice.wav')[:N];v=np.pad(v,(0,N-len(v)));F=F[:N];U=U[:N]
@@ -108,7 +117,20 @@ F*=10**((ref-2-db(F[np.abs(F)>.01]))/20);U*=10**((ref-2-db(U[np.abs(U[:,0])>.004
 g=np.ones(N)
 for l in L:
     a=max(0,int((l['s']-.18)*SR));b=min(N,int((l['e']+.3)*SR));w=np.ones(b-a);k=int(.18*SR);w[:k]=np.linspace(0,1,k);k=int(.3*SR);w[-k:]=np.linspace(1,0,k);g[a:b]=np.minimum(g[a:b],1-.58*w)
-F=np.tanh(F*1.1)*(.55+.45*g);o=np.tanh((v[:,None]+F[:,None]+U*g[:,None])*.95)
+F=np.tanh(F*1.1)
+# konusma onceligi: her 20 ms'de 300-4000 Hz bandinda ses, efekt+muzikten en az 9/12 dB ustte kalir
+from scipy.signal import butter,sosfiltfilt
+from scipy.ndimage import maximum_filter1d,minimum_filter1d,gaussian_filter1d
+so=butter(3,[300,4000],'band',fs=SR,output='sos');h=int(SR*.02);nf=N//h+1
+def ev(x):
+    y=sosfiltfilt(so,x)**2;y=np.pad(y,(0,nf*h-len(y)));return np.sqrt(y.reshape(nf,h).mean(1))+1e-7
+eV=maximum_filter1d(gaussian_filter1d(ev(v),3),9);act=np.zeros(nf)
+for l in L:act[int(l['s']*50)-4:int(l['e']*50)+3]=1
+eV=np.where(act>0,np.maximum(eV,.035),9)
+def duck(x,db_,fl):
+    e=maximum_filter1d(ev(x),5);k=np.clip(eV*10**(-db_/20)/e,fl,1);k=minimum_filter1d(k,7);k=gaussian_filter1d(k,3.2);return np.interp(np.arange(N),np.arange(nf)*h+h/2,k)
+gF=duck(F,10,.13);U1=U*g[:,None];gU=duck(U1.mean(1),14,.12);F=F*gF;g=g*gU
+o=np.tanh((v[:,None]+F[:,None]+U*g[:,None])*.95)
 B=[(0,ZGL),(ZGL,tA),(tA,tT),(tT,tV),(tV,tZ),(tZ,tT2),(tT2,s(72)),(s(72),tT3),(tT3,tC),(tC,tB),(tB,tKu),(tKu,VRS),(VRS,s(142)),(s(142),VUR),(VUR,tF),(tF,D)]
 for a,b in B:i,j=int(a*SR),int(b*SR);print('%6.1f-%6.1f ses %.1f fx %.1f müzik %.1f toplam %.1f'%(a,b,db(v[i:j]),db(F[i:j]),db((U*g[:,None])[i:j]),db(o[i:j])))
 w=wave.open('mix.wav','w');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(o,-1,1)*32767).astype(np.int16).tobytes());w.close()
