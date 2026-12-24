@@ -182,3 +182,9 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - Sıra: `lines.py` + `build_audio.py` → `b.sh` → `sheet.py x.jpg 1-24` veya `sheet.py x.jpg "e:VUR-.1,KOP+.2"` → `tara.py` (sıçrama) → `cek.sh` → `olay.py` + `mix_zaman.py` → `kodla.sh` → `kapak/kart.py` + `kapak/kapak.py`.
 - **Uzun video kapağı (24 Aralık 2026)**: düz video karesi yerine `kapak/kart.py` (saydam figürler) + `kapak/kapak.py` (kompozisyon) kullan: en fazla 2-3 kelime, başlığı tekrar etmez, büyük yüz + net duygu, figürde beyaz kontur, arka plan bulanık/koyu. 168x94 küçültmede okunurluğa bak. Sağ alt köşeye (süre rozeti) önemli şey koyma. İkinci bir fikirle `kapak2.jpg` de ver (YouTube kapak testi).
 - Yakın çekimde kadraja sığmayan karakter ve Zorgon otomatik gizlenir (`mkShot` show / `nz`).
+
+## Blok Dünyası (Three.js testi, 24 Aralık 2026, kullanıcı isteği)
+- `projeler/blok3d/`: 15 sn, sessiz (konuşmasız) 3B test. Kullanıcı onaylarsa seri olur; varsayılan üretim motor2d olarak kalır.
+- `src/dunya.js` (blok dünya, kendi 16x16 dokularımız), `src/karakter.js` (7 karakter; `sekil(k)` 0 yuvarlak, 1 küp; yüz her karede tuvale çizilir, küpte piksellenir), `src/film.js` (`Z` zaman tablosu, `BK` bakış, `AG` ağız, `KOL` eller, `CK` kamera).
+- `python3 render.py bak x.jpg 1.2 3.4` önizleme (`B=1` tam boy), `python3 render.py cek 4` tüm kareler (900 kare yaklaşık 5 dk), `python3 mix_blok.py` ses (zamanları `Z`'den okur).
+- Oyun markası, logosu, dokusu ve yaratıkları kullanılmaz; başlık ve etikette de yazılmaz.
