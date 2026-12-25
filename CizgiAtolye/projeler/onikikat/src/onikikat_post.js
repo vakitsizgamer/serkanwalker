@@ -21,7 +21,7 @@ const golge=t=>{const c=cam(t);const S=(e,id)=>{if(!e)return;const g=GOL(id,t),w
 {const r0=render;render=T=>{r0(T);golge(TNOW);boyaT(TNOW);
  /* camdan düşen/yükselen: delik kenarının arkasında kal */const cl=IC(T,[KIR,t8]);for(const [i,id] of [['slot_PH','PH'],['slotT','T']]){const e=$(i);if(cl){let c=$('dlkc');if(!c){c=el('clipPath',{id:'dlkc'},$('stage').querySelector('defs'));el('path',{id:'dlkp'},c)}const p=(x,y)=>scr(x,y,T).join(' ');$('dlkp').setAttribute('d',`M${p(-2000,2000)} L${p(3000,2000)} L${p(3000,150)} L${p(1010,150)} L${p(1010,-74)} L${p(3000,-74)} L${p(3000,-1500)} L${p(-2000,-1500)} L${p(-2000,-74)} L${p(330,-74)} L${p(330,150)} L${p(-2000,150)}Z`);e.setAttribute('clip-path','url(#dlkc)')}else e.removeAttribute('clip-path')}}}
 /* çatıda Pofi'yi izleyen kamera */
-{const c0=cam0;cam0=t=>{const c=c0(t);if(t>=aR(173,.03)&&t<VAR-.2&&SHN(t).fix.z===.95){const f=u=>clamp(track('PA',u).x+260,560,1590);let x=0;for(let k=0;k<10;k++)x+=f(t-k*.05);return {...c,x:x/10}}return c}}
+{const c0=cam0;cam0=t=>{const c=c0(t);if(t>=aR(173,.03)&&t<VAR-.2&&SHN(t).fix.z===.95){const f=u=>clamp(track('PA',u).x+260,560,1540);let x=0;for(let k=0;k<10;k++)x+=f(t-k*.05);return {...c,x:x/10}}return c}}
 {const c0=CSt;CSt=(t,o)=>{const c=c0(t,o);return c}}
 const HAZ=/#temiz/.test(location.hash);
 drawCap=function(t){let cp=null;for(const l of L)for(const c of l.caps)if(t>=c[0]&&t<Math.min(c[1],l.e+.12))cp=[c[0],c[1],c[2],l.who];const cg=$('cap');if(!cp||HAZ){cg.style.display='none';return}cg.style.display='';const [l1,l2]=cp[2].split('|');const two=!!l2;$('capA').textContent=l1;$('capB').textContent=l2||'';
