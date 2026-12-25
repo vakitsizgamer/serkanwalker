@@ -157,6 +157,9 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 `projeler/tarz`: aynı karakterler altı ayrı malzemeyle, her biri 15 sn ve konuşmasız. `kit.py` ortak kit (`kars(ad,'pelus|jole|folyo|kagit|vinil')`), `film_<ad>.py` sahneler: pelus (ip çekilince küçülen Pofi), minik (dev kurabiye ve dev Mırmır), jole (kaydırakta birleşenler), balon (şişen Pıtır), deniz (yüzgeç ve balina), kagit (karton tiyatro).
 - `W=300 /opt/bl/bin/python film_x.py bak out.jpg sütun t..` önizleme; `./cek.sh` `sira.txt` sırasıyla çeker (720x1280, kare başına ~8,5 sn, kaldığı yerden sürer); `mix.py <ad>` ses; `./bitir.sh <ad>..` birleştirir ve 1080x1920'ye büyütür. `gor()` göz kapaklarını da açar: `poz`dan önce çağır.
 
+## 12 Kat (uzun 2D zombi bölümü, 25 Aralık 2026; sesler bekleniyor)
+`projeler/onikikat`: `senaryo.txt` (193 replik, 12 kat + final), `hesap.py` (`bloklar.md`, `KONUSMA_SIRASI.md`). motor2d, yatay 1920x1080, 11-13 dk. Ekranda kat numarası + 12:00'dan geri sayım; her katın rengi, mekânı ve zombi kuralı farklı. Kan yok. Zombiler ve Hırıltı Baba (telsizdeki ses, `telsiz.mp3`) kendi tasarımımız. İpuçları: pilot şapkası (3. kat), dolap arkasındaki yazı (5), Pıtır'ın yeşil kolu (4-9), uyuyan Mırmır'a dokunulmaması (6), kırmızı düğme (1 ve 12).
+
 ## "Kahramanlar" serisi (22 Aralık 2026, kullanıcı onayı)
 Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahne `src/part1.js`), Part 2 Fıstık kovalamacası (Zorgon altıncı taşı alır, kahramanlar küçülür), Part 3 minik kahramanlar güçlerini birleştirir. Her partta gerçek savaş ve bol efekt olur, sonunda "DEVAMI PART X'DE".
 - Kostümler `motor2d/src/kahraman.js` (Pofi kalkan, Hoppo Dayı şimşek çekici, Pıtır yeşil dev, Bıdık demir zırh; `KAHR` ile açılır), kötü karakter `zorgon.js` (`ZOR`, onaylı ölçek .62, uçan disk), set `set_sehir.js`.
