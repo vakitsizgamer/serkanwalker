@@ -144,6 +144,11 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 ## 3B özel bölüm (tek seferlik)
 `projeler/golge3d`: Blender (bpy 5.3.1, Cycles CPU, 6 örnek + gürültü temizleme) ile gerçek 3B Pofi & Pıtır. Yalnız kullanıcı isterse kullanılır; varsayılan üretim motor2d olarak kalır.
 
+## Oyun hamuru (stop-motion) testi (25 Aralık 2026, kullanıcı istedi; onay bekliyor)
+`projeler/hamur`: Blender ile hamur görünümü, konuşmasız 10 saniyelik dikey test (tahterevalli, parçaları karışan Pofi, Pıtır, Hoppo Dayı). Yalnız kullanıcı isterse kullanılır.
+- Kurulum: `python3 -m venv /opt/bl && /opt/bl/bin/pip install bpy numpy` (~1 GB). Ekran kartı yok; 1080x1920'de poz başına ~21 sn.
+- `hamur.py` malzeme (parmak izi, poz başına yüzey titremesi), yüz parçaları, karakterler (ölçüler `kupistan/src/karakter.js` ile aynı); `sahne.py` park seti; `film.py` saniyede 12 poz (`cek 1080 4`, kaldığı yerden sürer); `./bak.sh out.jpg sütun t..` önizleme; `mix.py` ses. Çıkış 24 fps, her poz iki kare.
+
 ## "Kahramanlar" serisi (22 Aralık 2026, kullanıcı onayı)
 Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahne `src/part1.js`), Part 2 Fıstık kovalamacası (Zorgon altıncı taşı alır, kahramanlar küçülür), Part 3 minik kahramanlar güçlerini birleştirir. Her partta gerçek savaş ve bol efekt olur, sonunda "DEVAMI PART X'DE".
 - Kostümler `motor2d/src/kahraman.js` (Pofi kalkan, Hoppo Dayı şimşek çekici, Pıtır yeşil dev, Bıdık demir zırh; `KAHR` ile açılır), kötü karakter `zorgon.js` (`ZOR`, onaylı ölçek .62, uçan disk), set `set_sehir.js`.

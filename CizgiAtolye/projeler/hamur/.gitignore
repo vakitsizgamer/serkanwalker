@@ -1,0 +1,6 @@
+po/
+*.log
+*.wav
+__pycache__/
+out*.mp4
+ham.mp4
