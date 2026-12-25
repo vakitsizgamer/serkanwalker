@@ -12,5 +12,5 @@ const HOP=id=>id==='PH'||id==='PC';const BIY=(id,t)=>id==='PC'||(id==='PH'&&(typ
 /* renkler: Hoppo daha koyu/mavi turkuaz, dev = çikolata */
 const RENK={PH:[['#3EC7B6','#38A9C4'],['#2DA594','#2B86A3'],['stroke-width="13"','stroke-width="21"']],
  PC:[['#3EC7B6','#8E4E2B'],['#2DA594','#6B3519'],['#FF8FA3','#C9824F'],['stroke-width="13"','stroke-width="21"'],['#FFF3DC','#FFE6BF'],['#9A6A3F','#6B3519'],['#7A4F2B','#4F2611'],['#33211A','#FFF1DC'],['#FF8FB8','#D9A066']]};
-{const r0=render;render=function(T){r0(T);for(const id in RENK){const g=$('slot_'+id);if(!g||g.style.display==='none')continue;let h=g.innerHTML;for(const [a,b] of RENK[id])h=h.split(a).join(b);g.innerHTML=h}}}
+{const r0=render;render=function(T){r0(T);if(typeof RENKZ!=='undefined')Object.assign(RENK,RENKZ(TNOW));for(const id in RENK){const g=$('slot_'+id);if(!g||g.style.display==='none')continue;let h=g.innerHTML;for(const [a,b] of RENK[id])h=h.split(a).join(b);g.innerHTML=h}}}
 {const c0=drawCap;drawCap=function(t){c0(t);for(const l of L)for(const c of l.caps)if(t>=c[0]&&t<c[1]&&'HK'.includes(l.who)){const nm=l.who==='H'?'HOPPO DAYI':'???',nw=nm.length*19+34,x=+$('capPill').getAttribute('x');$('capName').textContent=nm;$('capPill').setAttribute('fill',l.who==='H'?'#7FD0EE':'#E0A874');$('capPill').setAttribute('width',nw);$('capName').setAttribute('x',x+nw/2)}}}

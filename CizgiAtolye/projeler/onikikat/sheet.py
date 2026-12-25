@@ -3,7 +3,7 @@ import sys,json,io
 from playwright.sync_api import sync_playwright
 from PIL import Image,ImageDraw
 L=json.load(open('data.json'))['L'];a=sys.argv[2]
-if a.startswith('e:'):T=[(x,x) for x in a[2:].split(',')]
+if a.startswith('e:'):T=[(x,x) for x in a[2:].split('/')]
 elif a.startswith('t:'):T=[(x,float(x)) for x in a[2:].split(',')]
 else:
     p,q=map(int,a.split('-'));T=[(str(n),(L[n-1]['s']+L[n-1]['e'])/2+.1) for n in range(p,q+1)]
@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium');pg=b.new_page(viewport={'width':1920,'height':1080});E=[]
     pg.on('pageerror',lambda e:E.append(str(e)[:300]));pg.on('console',lambda m:E.append(m.text[:200]) if m.type in('error','warning') else None)
     pg.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/onikikat/index.html');I=[]
-    T=[(n,pg.evaluate(t.replace(';',',')) if isinstance(t,str) else t) for n,t in T]
+    T=[(n,pg.evaluate(t) if isinstance(t,str) else t) for n,t in T]
     for n,t in T:
         try:pg.evaluate(f'render({t})')
         except Exception as e:E.append(f'{n}@{t:.2f} '+str(e)[:260])

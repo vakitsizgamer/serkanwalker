@@ -1,0 +1,5 @@
+const YATAY=1;
+const CAST={PA:{rig:'pofi',x:330,scale:.9,amp:'P'},PH:{rig:'pofi',x:-20,scale:.95,amp:'H'},T:{rig:'pitir',x:700,scale:.95,amp:'T'},D:{rig:'dog',x:930},N:{rig:'dino',x:1500,hidden:t=>true},C:{rig:'cat',x:1120}};
+const TL={PA:[],PH:[],T:[],D:[],C:[],N:[]};const SHOTS=[{t:0,shot:'two',on:['PA'],fix:{x:540,z:.84,gs:1745}}];const USTA={size:30,obj:()=>[0,0,0],holds:[],points:[]};
+const RM=[t=>BN.lobi(t,{cat:1}),t=>BN.ofis(t)+BN.zm(300,230,.95,t,0,{kulak:1,goz:'kapali'})+BN.tel(-430,380,.9,t,1),t=>BN.oyun(t,{mak:4}),t=>BN.oyun(t,{isik:0}),t=>BN.kori(t,{ac:1}),t=>BN.guven(t,{dolap:0,vur:1,kilit:1}),t=>BN.guven(t,{dolap:-380,kapak:1}),t=>BN.sera(t),t=>BN.coken(t,{cat:1}),t=>BN.mutfak(t,{tit:1}),t=>BN.sinema(t,{isik:1}),t=>BN.lab(t),t=>BN.yayin(t)+BN.hir(1150,120,1,t,{}),t=>BN.cati(t)+BN.heli(1010,200,.9,t)+BN.depo(-430,200,.8,t),t=>BN.kabin(t,{kat:13,on13:1})+BN.arabaA(300,0,t)+BN.arabaO(300,0,t)+BN.zm(900,20,1,t,2,{norm:1,sevin:1}),t=>BN.coken(t,{yar:1})];
+const SCENE={room:t=>RM[Math.floor(t/2)%RM.length](t),fx:t=>'',overlay:()=>'',noCap:()=>true,shakes:[]};
