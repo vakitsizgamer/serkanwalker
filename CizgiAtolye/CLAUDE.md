@@ -150,8 +150,12 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 - `hamur.py` malzeme (parmak izi, poz başına yüzey titremesi), yüz parçaları, karakterler (ölçüler `kupistan/src/karakter.js` ile aynı); `sahne.py` park seti; `film.py` saniyede 12 poz (`cek 1080 4`, kaldığı yerden sürer); `./bak.sh out.jpg sütun t..` önizleme; `mix.py` ses. Çıkış 24 fps, her poz iki kare.
 - Bitmiş test: `videolar/TEST_Hamur_Tahterevalli.mp4` (10,25 sn; 123 poz yaklaşık 45 dk çekildi, 35 saniyelik Short yaklaşık 2,5 saat sürer).
 
-## Defter karalaması testi (25 Aralık 2026, kullanıcı istedi; onay bekliyor)
+## Defter karalaması testi (25 Aralık 2026; kullanıcı SEVMEDİ, yeniden önerme)
 `projeler/defter`: kareli deftere kalemle çizilmiş görünüm, konuşmasız 10,5 sn (dev silgi kovalar). `film.js` tek dosya: `cz()` titreyen çizgi + tarama boyama, `kar()` Pofi/Pıtır/Hoppo, `ufak()` Fıstık/Mırmır/Dino, `silgi()`, `IZ` ile gerçek silinme. `python3 render.py bak out.jpg sütun t..` önizleme, `cek` tüm pozlar (12 poz/sn, 126 poz 15 sn sürer), `mix.py` ses (`../hamur/mix.py` efektlerini kullanır). Bitmiş test: `videolar/TEST_Defter_Silgi.mp4`.
+
+## Altı tarz testi (26 Aralık 2026, kullanıcı istedi; onay bekliyor)
+`projeler/tarz`: aynı karakterler altı ayrı malzemeyle, her biri 15 sn ve konuşmasız. `kit.py` ortak kit (`kars(ad,'pelus|jole|folyo|kagit|vinil')`), `film_<ad>.py` sahneler: pelus (ip çekilince küçülen Pofi), minik (dev kurabiye ve dev Mırmır), jole (kaydırakta birleşenler), balon (şişen Pıtır), deniz (yüzgeç ve balina), kagit (karton tiyatro).
+- `W=300 /opt/bl/bin/python film_x.py bak out.jpg sütun t..` önizleme; `./cek.sh` `sira.txt` sırasıyla çeker (720x1280, kare başına ~8,5 sn, kaldığı yerden sürer); `mix.py <ad>` ses; `./bitir.sh <ad>..` birleştirir ve 1080x1920'ye büyütür. `gor()` göz kapaklarını da açar: `poz`dan önce çağır.
 
 ## "Kahramanlar" serisi (22 Aralık 2026, kullanıcı onayı)
 Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahne `src/part1.js`), Part 2 Fıstık kovalamacası (Zorgon altıncı taşı alır, kahramanlar küçülür), Part 3 minik kahramanlar güçlerini birleştirir. Her partta gerçek savaş ve bol efekt olur, sonunda "DEVAMI PART X'DE".
