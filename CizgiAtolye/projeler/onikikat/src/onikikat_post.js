@@ -2,7 +2,8 @@
 const KST={el:{}};SPK.Z='ZR';
 {const b1=bodyCommon;bodyCommon=(id,t,o,d)=>{const b=b1(id,t,o,d);let r=b.rot,x=b.px;for(let k=1;k<8;k++){const q=b1(id,t-k/60,o,d);r+=q.rot;x+=q.px-(o[id]?0:0)}b.rot=r/8;b.px=x/8;return b}}
 {const tr0=track,P_=(id,t)=>track(id,t);track=(id,t)=>OVR(id,t,tr0(id,t),P_)}
-{const d0=drawPofi;drawPofi=function(t,p,o){d0(t,p,o);KST.el[CUR]=['PhandL','PhandR'].map(i=>[+$(i).getAttribute('cx'),+$(i).getAttribute('cy')])}}
+{const d0=drawPofi;drawPofi=function(t,p,o){if(p.lid>.88&&p.eyes==='open')p={...p,eyes:'closed'};d0(t,p,o);KST.el[CUR]=['PhandL','PhandR'].map(i=>[+$(i).getAttribute('cx'),+$(i).getAttribute('cy')])}}
+{const d1=drawPitir;drawPitir=function(t,q,o){if(q.lid>.88&&q.eyes==='open')q={...q,eyes:'closed'};d1(t,q,o)}}
 /* zombi renkleri: Hoppo (RENKZ), Pıtır (nitelik), Dino (metin) */
 const HZK=t=>t>GIR-1&&t<ILC?1:0;
 const RENKZ=t=>{const k=HZK(t);return {PH:k?[['#3EC7B6','#93C46A'],['#2DA594','#6A9A48'],['#FFFFFF','#EDFFA0'],['stroke-width="13"','stroke-width="21"']]:[['#3EC7B6','#38A9C4'],['#2DA594','#2B86A3'],['stroke-width="13"','stroke-width="21"']]}};
@@ -21,7 +22,7 @@ const golge=t=>{const c=cam(t);const S=(e,id)=>{if(!e)return;const g=GOL(id,t),w
 {const r0=render;render=T=>{r0(T);golge(TNOW);boyaT(TNOW);
  /* camdan düşen/yükselen: delik kenarının arkasında kal */const cl=IC(T,[KIR,t8]);for(const [i,id] of [['slot_PH','PH'],['slotT','T']]){const e=$(i);if(cl){let c=$('dlkc');if(!c){c=el('clipPath',{id:'dlkc'},$('stage').querySelector('defs'));el('path',{id:'dlkp'},c)}const p=(x,y)=>scr(x,y,T).join(' ');$('dlkp').setAttribute('d',`M${p(-2000,2000)} L${p(3000,2000)} L${p(3000,150)} L${p(1010,150)} L${p(1010,-74)} L${p(3000,-74)} L${p(3000,-1500)} L${p(-2000,-1500)} L${p(-2000,-74)} L${p(330,-74)} L${p(330,150)} L${p(-2000,150)}Z`);e.setAttribute('clip-path','url(#dlkc)')}else e.removeAttribute('clip-path')}}}
 /* çatıda Pofi'yi izleyen kamera */
-{const c0=cam0;cam0=t=>{const c=c0(t);if(t>=aR(173,.03)&&t<VAR-.2&&SHN(t).fix.z===.95){const f=u=>clamp(track('PA',u).x+260,560,1540);let x=0;for(let k=0;k<10;k++)x+=f(t-k*.05);return {...c,x:x/10}}return c}}
+{const c0=cam0;cam0=t=>{const c=c0(t);if(t>=aR(173,.03)&&t<VAR-.2&&SHN(t).fix.z===.95){const f=u=>clamp(track('PA',u).x+195,560,1590);let x=0;for(let k=0;k<10;k++)x+=f(t-k*.05);return {...c,x:x/10}}return c}}
 {const c0=CSt;CSt=(t,o)=>{const c=c0(t,o);return c}}
 const HAZ=/#temiz/.test(location.hash);
 drawCap=function(t){let cp=null;for(const l of L)for(const c of l.caps)if(t>=c[0]&&t<Math.min(c[1],l.e+.12))cp=[c[0],c[1],c[2],l.who];const cg=$('cap');if(!cp||HAZ){cg.style.display='none';return}cg.style.display='';const [l1,l2]=cp[2].split('|');const two=!!l2;$('capA').textContent=l1;$('capB').textContent=l2||'';
