@@ -24,6 +24,7 @@ Reuse drawing functions freely, but change palette, layout or time of day so no 
 | mini-city street | herobase.js hbCity | 1600 | violet night, rainbow buildings, purple road, teal pavement | characters at scale 1.85 look city-sized; hopping buildings, cars, bakery, sky rift, cockpit (hbCockpit) | 31 |
 | cosmic nursery | nursery.js (nb), needs space.js + heroes.js + herobase.js | 1600 | violet striped wallpaper, pink/mint play mat, rainbow playpen, gold trim | giant baby (nbBaby, 8 expressions), galaxy window, toy shelf, playpen rail, night lamp, seesaw, blocks; bedtime set nbCot + nbQuilt | 32 |
 | snowy town square, New Year's night | fireworks.js (fw), needs space.js + xmas.js + winter.js + icepond.js | 1600 | violet-pink night sky, orange clock tower, multicolour houses, blue/indigo plaza | clock tower with moving hands, lantern garlands, cocoa stall, lit tree, giant rocket on a stand, endless sky with clouds and a sleeping moon | 33 |
+| toy shop + inside the snow globe | toyshop.js (ts), needs space.js + xmas.js + winter.js | 1600 | teal star wallpaper, pink wainscot, orange/yellow tiles; lilac village sky inside | toy shelves, winter windows, tall rack, ramp, soldiers, rocking horse, teddy; `tsInside` village is pure vector, so it works at any size inside `tsGlobe` | 34 |
 
 ## Wish list (not built yet)
 Beach, forest camp, desert, mountain cabin, bakery, laboratory, workshop, underwater, haunted house, dinosaur island, robot factory, miniature world, water park, city street at night.

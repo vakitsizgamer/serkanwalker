@@ -875,6 +875,36 @@
     ],
     "floor_check": "0 of 6127 rows over the limit (--shift 40: 2692 of 2723 fail, as intended); edge outliers only in the two snow-burst windows (34.4-35.2 s, 39-39.3 s), 34.5 s frames viewed: tiles still, snow passing in front"
    }
+  },
+  {
+   "n": 34,
+   "slug": "snow-globe",
+   "style": "2D characters; new toy shop and snow-globe village (toyshop.js)",
+   "why": "stand-alone; open question: who is holding the globe?; seamless loop",
+   "qa": "strict: 0 critical / 0 major, 53 minor; ignores for the giant Pip, tiny Grim and unseen waiting Grim have reasons in story.js",
+   "problems": [
+    "first render: hook 0.39x, music box 0.42x",
+    "tiny and giant characters had wrong outline widths",
+    "impact bursts covered the small globe"
+   ],
+   "fixes": [
+    "eight toys stream into the globe, camera punches in (hook 1.49x)",
+    "the whole shop dances to the music box (0.42x -> 0.86-1.04x)",
+    "whole character drawn through a scaled canvas",
+    "bursts scaled to the globe"
+   ],
+   "report": {
+    "duration": 41.5,
+    "lufs": -14.0,
+    "hook": 1.49,
+    "ending": 1.55,
+    "weakest": [
+     "6-8 s 0.57x",
+     "21-23 s 0.62x",
+     "34-36 s 0.66x"
+    ],
+    "floor_check": "0 of 6658 rows over the limit (--shift 40: all fail, as intended); edge outliers in the rolling chase (24-30.6 s): frames viewed at 25.6 s, tiles move smoothly, only one tile edge in view"
+   }
   }
  ]
 }

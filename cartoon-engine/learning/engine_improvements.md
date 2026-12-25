@@ -190,3 +190,10 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
 - NEW `engine/fireworks.js` (fw): town square, rocket, fuse spark, firework bursts, a face made of fireworks, hand props.
 - Clipped stripes must not reuse the current path for the outline (the last stripe gets the stroke): keep the shape in a Path2D.
 - A set layer may be skipped only when it is off screen for its own parallax factor, not at one camera height for all layers.
+
+## Episode 34 (Snow Globe)
+- NEW `engine/toyshop.js` (ts): shop, toys, vector village `tsInside`, `tsGlobe` / `tsGlass`, suction beam `tsBeam`, `tsSparks`.
+- Tiny / giant characters: draw through a canvas scaled by `scale` (see `actor` in the story), so outlines keep their proportion; `scale` alone only changes R.
+- Zoom into an object: interpolate 1/z, not position by time, so the target stays still on screen (`outerCam`). Scene in scene: two offscreen pictures (normal and wide) inside the clip circle.
+- A const used by the cue section must stand above it (story files run top to bottom).
+- floor_edges.py is unreliable when fewer than two tile edges are in view (zoom > 3): look at consecutive frames instead.

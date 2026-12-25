@@ -231,3 +231,9 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - The first render measured hook 0.49x: a small character looping in a still, wide frame is not a strong hook, even if he moves fast. Second version: an extra loop and a camera that follows him.
 - A quiet payoff (marshmallow) measured 0.22x over 3 s: shortened, and the ending got a chain of causes (pop, snowman crumbles, hat falls back).
 - `shots` with explicit x, y uses them as the frame CENTRE (`at` is ignored): for the floor line at 78 % use y = lane - 545 / z.
+
+- Ep 34 Snow Globe: one simple rule (star swallows what is in front of it) is shown in the first second and then used by Pip, Grim, from inside, and by accident. Each use changes who is trapped.
+- One big object moving is not enough for a hook (0.39x). A stream of eight toys plus a camera punch-in measured 1.49x.
+- A payoff where only one character moves is quiet (0.42x): let the set react too (horse rocks, teddy bounces on the present).
+- Seamless loop: the last act draws the first scene at time t - T_END, so frame N equals frame 0 by construction.
+- Weakest windows: 6-8 s (the third shot waits for Pip to hide, 0.57x), 21-23 s (0.62x).
