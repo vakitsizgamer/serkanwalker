@@ -1,206 +1,206 @@
 # 1. KAT - LOBİ
-P [screaming] Koşun! Kapıyı kapatın, geliyorlar!
-T [panicked] Yüz tane var! Yok, bin tane! Saymayı bıraktım!
-H [effort] Dolabı itin çocuklar! Cam fazla dayanmaz!
-P [scared] Bütün şehir zombi olmuş. Bir tek biz kaldık.
-Z [radio static, calm] Beni duyan var mı? Çatıda bir helikopter bekliyor.
-T [startled] Telsiz konuştu! Telsiz bizi görüyor!
-P [hopeful] Duyuyoruz! Sen kimsin?
-Z [calm] Bir dost. On iki kat, on iki dakika. Sonra helikopter gider.
-H [annoyed] On iki kat mı? Benim dizim ikinci katta istifa eder!
-T [curious] Burada kırmızı bir düğme var. Basayım mı?
-P [shouting] Pıtır, sakın basma!
-T [guilty] Bastım bile.
-H [panicked] Kapıyı açtın! Merdivene, çabuk!
+P|screaming|Koşun! Kapıyı kapatın, geliyorlar!
+T|panicked|Yüz tane var! Yok, bin tane! Saymayı bıraktım!
+H|effort|Dolabı itin çocuklar! Cam fazla dayanmaz!
+P|scared|Bütün şehir zombi olmuş. Bir tek biz kaldık.
+Z|radio static, calm|Beni duyan var mı? Çatıda bir helikopter bekliyor.
+T|startled|Telsiz konuştu! Telsiz bizi görüyor!
+P|hopeful|Duyuyoruz! Sen kimsin?
+Z|calm|Bir dost. On iki kat, on iki dakika. Sonra helikopter gider.
+H|annoyed|On iki kat mı? Benim dizim ikinci katta istifa eder!
+T|curious|Burada kırmızı bir düğme var. Basayım mı?
+P|shouting|Pıtır, sakın basma!
+T|guilty|Bastım bile.
+H|panicked|Kapıyı açtın! Merdivene, çabuk!
 # 2. KAT - OFİS
-P [whispering] Durun. İçerisi zombi dolu ama bize bakmıyorlar.
-H [whispering] Gözleri kapalı bunların. Uyuyorlar mı?
-P [whispering] Hayır. Kulakları kocaman. Bizi görmüyor, duyuyorlar.
-T [whispering] O zaman hiç ses çıkarmam. Taş gibi susarım.
-H [whispering] Pıtır, sen niye burnunu tutuyorsun?
-T [strained] Toz var. Hapşıracağım. Çok fena hapşıracağım.
-P [whispering, panicked] Tut! Kapıya on adım kaldı!
-T [strained] Ha... Ha... Geçti.
-H [relieved] Oh. Aferin sana evladım.
-T [loud sneeze] Hapşu!
-P [screaming] Koşun!
-H [nervous, whispering] Dur Pofi! Şu telefonu çaldıralım, sese gitsinler!
-P [excited] İşe yaradı! Hepsi telefona koşuyor!
-T [amused] Bir zombi telefonu açtı! Alo diyor!
-Z [calm] Güzel. On dakika kaldı. Sakın durmayın.
-P [suspicious] Burayı görüyor mu bu? Nereden biliyor durduğumuzu?
+P|whispering|Durun. İçerisi zombi dolu ama bize bakmıyorlar.
+H|whispering|Gözleri kapalı bunların. Uyuyorlar mı?
+P|whispering|Hayır. Kulakları kocaman. Bizi görmüyor, duyuyorlar.
+T|whispering|O zaman hiç ses çıkarmam. Taş gibi susarım.
+H|whispering|Pıtır, sen niye burnunu tutuyorsun?
+T|strained|Toz var. Hapşıracağım. Çok fena hapşıracağım.
+P|whispering, panicked|Tut! Kapıya on adım kaldı!
+T|strained|Ha... Ha... Geçti.
+H|relieved|Oh. Aferin sana evladım.
+T|loud sneeze|Hapşu!
+P|screaming|Koşun!
+H|nervous, whispering|Dur Pofi! Şu telefonu çaldıralım, sese gitsinler!
+P|excited|İşe yaradı! Hepsi telefona koşuyor!
+T|amused|Bir zombi telefonu açtı! Alo diyor!
+Z|calm|Güzel. On dakika kaldı. Sakın durmayın.
+P|suspicious|Burayı görüyor mu bu? Nereden biliyor durduğumuzu?
 # 3. KAT - OYUN SALONU
-T [amazed] Oyun salonu! Ben burada kalıyorum, siz gidin.
-P [nervous] Kıpırdama Pıtır. Arkandaki heykel değil.
-T [scared] Heykel değilse niye hareket etmiyor?
-H [thinking] Işık yanınca donuyorlar. Işık sönünce...
-P [scared] Işık sönünce koşuyorlar!
-T [panicked] Lamba niye göz kırpıyor? Lamba, yapma bunu!
-H [shouting] Söndü! Kimse kımıldamasın!
-P [scared] Yandı! Bu biraz önce kapıdaydı, şimdi burnumun dibinde!
-T [nervous] Benimkinin ağzı açık. Dişini fırçalamamış.
-P [determined] Makinelere jeton atın! Hepsinin ışığı yansın!
-H [frustrated] Jeton yok! Düğme atsam olur mu?
-T [proud] Düğme uzmanı geldi! Bas, bas, bas, bas!
-P [relieved] Bütün salon ışıl ışıl! Hepsi dondu!
-H [amused] Şunun şapkasını düzelteyim. Pilot şapkası bu.
-P [curious] Pilot mu? Bir pilotun burada ne işi var?
-T [excited] Asansör geldi! Yürümek bitti, yaşasın!
+T|amazed|Oyun salonu! Ben burada kalıyorum, siz gidin.
+P|nervous|Kıpırdama Pıtır. Arkandaki heykel değil.
+T|scared|Heykel değilse niye hareket etmiyor?
+H|thinking|Işık yanınca donuyorlar. Işık sönünce...
+P|scared|Işık sönünce koşuyorlar!
+T|panicked|Lamba niye göz kırpıyor? Lamba, yapma bunu!
+H|shouting|Söndü! Kimse kımıldamasın!
+P|scared|Yandı! Bu biraz önce kapıdaydı, şimdi burnumun dibinde!
+T|nervous|Benimkinin ağzı açık. Dişini fırçalamamış.
+P|determined|Makinelere jeton atın! Hepsinin ışığı yansın!
+H|frustrated|Jeton yok! Düğme atsam olur mu?
+T|proud|Düğme uzmanı geldi! Bas, bas, bas, bas!
+P|relieved|Bütün salon ışıl ışıl! Hepsi dondu!
+H|amused|Şunun şapkasını düzelteyim. Pilot şapkası bu.
+P|curious|Pilot mu? Bir pilotun burada ne işi var?
+T|excited|Asansör geldi! Yürümek bitti, yaşasın!
 # 4. KAT - ASANSÖR
-H [nervous] Asansörün içinde biri var. Arkası dönük.
-P [shocked] Dino? Dino, sen misin?
-T [heartbroken] Gözleri yeşil olmuş. Dino bizi tanımıyor.
-Z [cold] O artık sizden değil. Bırakın ve yukarı çıkın.
-P [firm] Hayır. Biz kimseyi bırakmayız.
-Z [cold] O zaman geç kalırsınız.
-H [determined] Getirin şu market arabasını! Dino bizimle geliyor!
-T [scared] Ya beni ısırırsa?
-P [warm] Dino havuç bile ısırmaz Pıtır. Fazla sert geliyor ona.
-H [effort] Emniyet kemerini taktım. Sepete de yastık koydum.
-T [startled] Ah! Kolum!
-P [worried] Ne oldu? İyi misin?
-T [nervous laugh] Hiç! Hiçbir şey olmadı! Arabaya çarptım!
-P [determined] Asansör bozuldu. Merdivenden devam, haydi!
+H|nervous|Asansörün içinde biri var. Arkası dönük.
+P|shocked|Dino? Dino, sen misin?
+T|heartbroken|Gözleri yeşil olmuş. Dino bizi tanımıyor.
+Z|cold|O artık sizden değil. Bırakın ve yukarı çıkın.
+P|firm|Hayır. Biz kimseyi bırakmayız.
+Z|cold|O zaman geç kalırsınız.
+H|determined|Getirin şu market arabasını! Dino bizimle geliyor!
+T|scared|Ya beni ısırırsa?
+P|warm|Dino havuç bile ısırmaz Pıtır. Fazla sert geliyor ona.
+H|effort|Emniyet kemerini taktım. Sepete de yastık koydum.
+T|startled|Ah! Kolum!
+P|worried|Ne oldu? İyi misin?
+T|nervous laugh|Hiç! Hiçbir şey olmadı! Arabaya çarptım!
+P|determined|Asansör bozuldu. Merdivenden devam, haydi!
 # 5. KAT - GÜVENLİ ODA
-P [amazed] Burada ışık var. Yemek var. Müzik çalıyor!
-T [excited] Kurabiye! Taze kurabiye! Hâlâ sıcak!
-H [suspicious] Sıcak mı? O zaman bunu biri yeni pişirmiş.
-P [nervous] Ama şehirde bizden başka kimse kalmadı.
-Z [friendly] Benden size küçük bir hediye. Yiyin, dinlenin.
-T [happy, mouth full] Ben bu telsizi çok sevdim.
-H [confused] Az önce durmayın diyordu. Şimdi dinlenin diyor.
-P [suspicious] Şu dolabın arkasında bir yazı var. Yardım edin.
-H [effort] Bir, iki, üç, it!
-P [whispering, scared] Sese güvenmeyin.
-T [scared] Hangi sese? Bir tane ses var zaten!
-H [whispering] Kapat şunu Pofi. Bizi dinliyor.
-Z [calm, chilling] Kapatmayın. Bensiz yolu bulamazsınız.
-P [scared] Kapı kilitlendi! Müzik de yükseliyor!
-H [panicked] Müzik zombileri çağırıyor! Bu oda bir tuzak!
-T [shouting] Havalandırma! Fıstık orayı kokluyor!
-P [urgent] Önce Dino, sonra dayı! Hızlı, hızlı!
+P|amazed|Burada ışık var. Yemek var. Müzik çalıyor!
+T|excited|Kurabiye! Taze kurabiye! Hâlâ sıcak!
+H|suspicious|Sıcak mı? O zaman bunu biri yeni pişirmiş.
+P|nervous|Ama şehirde bizden başka kimse kalmadı.
+Z|friendly|Benden size küçük bir hediye. Yiyin, dinlenin.
+T|happy, mouth full|Ben bu telsizi çok sevdim.
+H|confused|Az önce durmayın diyordu. Şimdi dinlenin diyor.
+P|suspicious|Şu dolabın arkasında bir yazı var. Yardım edin.
+H|effort|Bir, iki, üç, it!
+P|whispering, scared|Sese güvenmeyin.
+T|scared|Hangi sese? Bir tane ses var zaten!
+H|whispering|Kapat şunu Pofi. Bizi dinliyor.
+Z|calm, chilling|Kapatmayın. Bensiz yolu bulamazsınız.
+P|scared|Kapı kilitlendi! Müzik de yükseliyor!
+H|panicked|Müzik zombileri çağırıyor! Bu oda bir tuzak!
+T|shouting|Havalandırma! Fıstık orayı kokluyor!
+P|urgent|Önce Dino, sonra dayı! Hızlı, hızlı!
 # 6. KAT - SERA
-H [amazed] Vay be. Binanın içinde orman var.
-P [cautious] Çiçeklere dokunmayın. Bazıları kıpırdıyor.
-T [whispering, sad] Kolum yeşil olmuş. Söylersem beni bırakırlar mı?
-P [curious] Pıtır, bir şey mi dedin?
-T [nervous laugh] Yok! Çok yeşillik var burada dedim!
-H [suspicious] Sen terliyorsun evladım. Ateşin mi var?
-T [nervous] Ne ateşi? Sera sıcak, ondan!
-P [startled] Mırmır nerede? Mırmır!
-H [shocked] Zombilerin ortasında uyuyor! Yanından geçip gidiyorlar!
-P [confused] Ona neden dokunmuyorlar?
-T [thinking] Belki tadı kötüdür.
-H [whispering] Alın kediyi, sarmaşıktan yukarı çıkıyoruz.
-P [effort] Yedi dakika bile kalmadı. Tırmanın!
-T [weak] Pofi, ben biraz acıktım. Garip bir acıkma bu.
+H|amazed|Vay be. Binanın içinde orman var.
+P|cautious|Çiçeklere dokunmayın. Bazıları kıpırdıyor.
+T|whispering, sad|Kolum yeşil olmuş. Söylersem beni bırakırlar mı?
+P|curious|Pıtır, bir şey mi dedin?
+T|nervous laugh|Yok! Çok yeşillik var burada dedim!
+H|suspicious|Sen terliyorsun evladım. Ateşin mi var?
+T|nervous|Ne ateşi? Sera sıcak, ondan!
+P|startled|Mırmır nerede? Mırmır!
+H|shocked|Zombilerin ortasında uyuyor! Yanından geçip gidiyorlar!
+P|confused|Ona neden dokunmuyorlar?
+T|thinking|Belki tadı kötüdür.
+H|whispering|Alın kediyi, sarmaşıktan yukarı çıkıyoruz.
+P|effort|Yedi dakika bile kalmadı. Tırmanın!
+T|weak|Pofi, ben biraz acıktım. Garip bir acıkma bu.
 # 7. KAT - ÇÖKEN KAT
-P [nervous] Yerdeki çatlaklara basmayın. Tek tek geçelim.
-H [offended] Bana niye bakıyorsun? Ben kuş gibiyim!
-T [scared] Kuş çatırdadı! Kuş yeri kırıyor!
-P [screaming] Dayı! Pıtır!
-H [pained] İyiyiz! Bir kat aşağı düştük!
-P [desperate] Orada kalın, ip bulacağım!
-Z [soft, tempting] Bırak onları Pofi. Helikopterde bir kişilik yer var.
-P [angry] Adımı nereden biliyorsun?
-Z [soft] Ben hepinizin adını biliyorum. Yalnız gelirsen kurtulursun.
-P [firm] Yalnız kurtulmak, kurtulmak değildir!
-H [shouting] Pofi! Burada zombiler var, acele et!
-P [determined] Perdeleri bağladım! Tutun, çekiyorum!
-T [effort] Dayı çok ağır! Dayı, göbeğini içeri çek!
-H [effort] Çektim! İçeride yer kalmadı!
-P [relieved] Tuttum sizi! Bir daha ayrılmak yok.
+P|nervous|Yerdeki çatlaklara basmayın. Tek tek geçelim.
+H|offended|Bana niye bakıyorsun? Ben kuş gibiyim!
+T|scared|Kuş çatırdadı! Kuş yeri kırıyor!
+P|screaming|Dayı! Pıtır!
+H|pained|İyiyiz! Bir kat aşağı düştük!
+P|desperate|Orada kalın, ip bulacağım!
+Z|soft, tempting|Bırak onları Pofi. Helikopterde bir kişilik yer var.
+P|angry|Adımı nereden biliyorsun?
+Z|soft|Ben hepinizin adını biliyorum. Yalnız gelirsen kurtulursun.
+P|firm|Yalnız kurtulmak, kurtulmak değildir!
+H|shouting|Pofi! Burada zombiler var, acele et!
+P|determined|Perdeleri bağladım! Tutun, çekiyorum!
+T|effort|Dayı çok ağır! Dayı, göbeğini içeri çek!
+H|effort|Çektim! İçeride yer kalmadı!
+P|relieved|Tuttum sizi! Bir daha ayrılmak yok.
 # 8. KAT - MUTFAK
-H [happy] Mutfak! Nihayet benim uzmanlık alanım.
-P [nervous] Tencereler niye titriyor?
-T [terrified] Çünkü arkamızda kocaman bir şey var.
-P [screaming] Dev zombi! Aşçı olmuş, elinde kepçe var!
-H [brave] Kepçeye kepçe! Gel bakalım koca oğlan!
-T [amazed] Dayı kepçeyle dövüşüyor!
-P [shouting] Yere yağ döktüm! Dikkat, kayıyor!
-H [effort] Düştü ama yine kalkıyor! Kapıya koşun!
-P [panicked] Kilit kırık! Kapı kapanmıyor!
-H [serious] İçeriden biri tutarsa kapanır.
-P [scared] Dayı, hayır. Sakın.
-H [warm] Bana bak Pofi. Çocukları yukarı sen çıkaracaksın.
-T [crying] Dayı, seninle gelmek istiyorum!
-H [gentle] Ocakta çayım kaldı deyin, ben gelirim. Haydi, gidin!
-P [crying] Dayı!
+H|happy|Mutfak! Nihayet benim uzmanlık alanım.
+P|nervous|Tencereler niye titriyor?
+T|terrified|Çünkü arkamızda kocaman bir şey var.
+P|screaming|Dev zombi! Aşçı olmuş, elinde kepçe var!
+H|brave|Kepçeye kepçe! Gel bakalım koca oğlan!
+T|amazed|Dayı kepçeyle dövüşüyor!
+P|shouting|Yere yağ döktüm! Dikkat, kayıyor!
+H|effort|Düştü ama yine kalkıyor! Kapıya koşun!
+P|panicked|Kilit kırık! Kapı kapanmıyor!
+H|serious|İçeriden biri tutarsa kapanır.
+P|scared|Dayı, hayır. Sakın.
+H|warm|Bana bak Pofi. Çocukları yukarı sen çıkaracaksın.
+T|crying|Dayı, seninle gelmek istiyorum!
+H|gentle|Ocakta çayım kaldı deyin, ben gelirim. Haydi, gidin!
+P|crying|Dayı!
 # 9. KAT - SİNEMA
-T [sad] Dayının sesi kesildi.
-P [determined] Onu geri alacağız. Söz veriyorum.
-Z [cold] Dört dakika. Bir kişi eksildiniz.
-P [angry] Sen bunu istiyordun, değil mi?
-T [weak] Pofi, perdeye bakma.
-P [confused] Niye? Projektör açılmış, gölgelerimiz görünüyor.
-P [shocked] Pıtır. Senin gölgen niye öyle sallanıyor?
-T [crying] Dino beni çizdi. Dördüncü katta. Korktum, söyleyemedim.
-P [gentle] Neden sakladın?
-T [crying] Beni bırakırsın sandım.
-P [warm] Dino'yu bıraktım mı ben? Seni hiç bırakmam.
-T [weak, joking] O zaman biraz uzak dur. Kulağın çok lezzetli görünüyor.
-P [determined] Bir kat yukarıda laboratuvar var. Dayan Pıtır!
-T [groggy] Dayanıyorum. Beyin... Yani, börek. Börek diyecektim.
+T|sad|Dayının sesi kesildi.
+P|determined|Onu geri alacağız. Söz veriyorum.
+Z|cold|Dört dakika. Bir kişi eksildiniz.
+P|angry|Sen bunu istiyordun, değil mi?
+T|weak|Pofi, perdeye bakma.
+P|confused|Niye? Projektör açılmış, gölgelerimiz görünüyor.
+P|shocked|Pıtır. Senin gölgen niye öyle sallanıyor?
+T|crying|Dino beni çizdi. Dördüncü katta. Korktum, söyleyemedim.
+P|gentle|Neden sakladın?
+T|crying|Beni bırakırsın sandım.
+P|warm|Dino'yu bıraktım mı ben? Seni hiç bırakmam.
+T|weak, joking|O zaman biraz uzak dur. Kulağın çok lezzetli görünüyor.
+P|determined|Bir kat yukarıda laboratuvar var. Dayan Pıtır!
+T|groggy|Dayanıyorum. Beyin... Yani, börek. Börek diyecektim.
 # 10. KAT - LABORATUVAR
-P [hopeful] İşte ilaç! Ama şişede yalnız bir doz var.
-T [weak] Bir doz mu? Dino var, dayı var, ben varım.
-P [desperate] Sen iç Pıtır. Çabuk, vakit yok!
-T [weak, firm] Bana verirsen dayı ne olacak?
-P [crying] Bilmiyorum! Ama seni kaybedemem!
-T [gentle] Dur. Duvarda bir şey yazıyor. Sen oku, harfler dans ediyor.
-P [reading] Bir damla, bir depo suyu ilaca çevirir.
-P [excited] Su deposu! Pıtır, binanın su deposu çatıda!
-P [reading] Zombiler korkunun kokusunu alır. Korkmayanı fark etmezler.
-P [amazed] Mırmır! Mırmır hiçbir şeyden korkmuyor ki!
-T [groggy] Çünkü hep uyuyor. Akıllı kedi.
-P [worried] Pıtır? Gözün yeşil oldu. Bana bak!
-T [fading] Pofi... Düğmelere... Benim yerime de bas.
-P [crying] Hayır! Pıtır!
-T [zombie voice] Bö... rek...
-P [determined, crying] Sen de arabaya. Hepinizi yukarı çıkaracağım.
+P|hopeful|İşte ilaç! Ama şişede yalnız bir doz var.
+T|weak|Bir doz mu? Dino var, dayı var, ben varım.
+P|desperate|Sen iç Pıtır. Çabuk, vakit yok!
+T|weak, firm|Bana verirsen dayı ne olacak?
+P|crying|Bilmiyorum! Ama seni kaybedemem!
+T|gentle|Dur. Duvarda bir şey yazıyor. Sen oku, harfler dans ediyor.
+P|reading|Bir damla, bir depo suyu ilaca çevirir.
+P|excited|Su deposu! Pıtır, binanın su deposu çatıda!
+P|reading|Zombiler korkunun kokusunu alır. Korkmayanı fark etmezler.
+P|amazed|Mırmır! Mırmır hiçbir şeyden korkmuyor ki!
+T|groggy|Çünkü hep uyuyor. Akıllı kedi.
+P|worried|Pıtır? Gözün yeşil oldu. Bana bak!
+T|fading|Pofi... Düğmelere... Benim yerime de bas.
+P|crying|Hayır! Pıtır!
+T|zombie voice|Bö... rek...
+P|determined, crying|Sen de arabaya. Hepinizi yukarı çıkaracağım.
 # 11. KAT - YAYIN ODASI
-P [cautious] Bir mikrofon. Ekranlar. Bizi buradan izlemiş.
-Z [calm] Hoş geldin Pofi. Tek başına geldin demek.
-P [shocked] Sen de zombisin! Ama konuşuyorsun!
-Z [proud] Bana Hırıltı Baba derler. Konuşmayı öğrenen ilk zombi benim.
-P [angry] Çatıda helikopter yok, değil mi?
-Z [amused] Var tabii. Kartondan yaptım. Güzel boyadım ama.
-P [angry] Duvara o yazıyı kim yazdı?
-Z [amused] Pilot yazdı. Üçüncü katta şapkasını gördün.
-P [confused] Bunu neden yapıyorsun?
-Z [lonely] Çünkü burası çok sessizdi. Kalabalık bir aile istedim.
-P [firm] Aile zorla olmaz Hırıltı.
-Z [cold] Sen de katılınca anlarsın. İçeri al onu, Hoppo!
-P [heartbroken] Dayı? Dayı, benim, Pofi!
-H [zombie voice] Pooo... fiii...
-P [crying] Dayı, ocakta çayın kaldı!
-H [zombie voice, confused] Ça... ça... çay?
-P [shouting] Durdu! Hatırladı! Şimdi, çatıya!
+P|cautious|Bir mikrofon. Ekranlar. Bizi buradan izlemiş.
+Z|calm|Hoş geldin Pofi. Tek başına geldin demek.
+P|shocked|Sen de zombisin! Ama konuşuyorsun!
+Z|proud|Bana Hırıltı Baba derler. Konuşmayı öğrenen ilk zombi benim.
+P|angry|Çatıda helikopter yok, değil mi?
+Z|amused|Var tabii. Kartondan yaptım. Güzel boyadım ama.
+P|angry|Duvara o yazıyı kim yazdı?
+Z|amused|Pilot yazdı. Üçüncü katta şapkasını gördün.
+P|confused|Bunu neden yapıyorsun?
+Z|lonely|Çünkü burası çok sessizdi. Kalabalık bir aile istedim.
+P|firm|Aile zorla olmaz Hırıltı.
+Z|cold|Sen de katılınca anlarsın. İçeri al onu, Hoppo!
+P|heartbroken|Dayı? Dayı, benim, Pofi!
+H|zombie voice|Pooo... fiii...
+P|crying|Dayı, ocakta çayın kaldı!
+H|zombie voice, confused|Ça... ça... çay?
+P|shouting|Durdu! Hatırladı! Şimdi, çatıya!
 # 12. KAT - ÇATI
-P [breathless] Bir dakika kaldı. Depo karşıda. Arada yüzlerce zombi var.
-Z [shouting] Hepiniz yakalayın onu! Kokusunu alın!
-P [scared] Korkma Pofi. Korkma. Korkarsan görürler.
-P [calm, whispering] Mırmır gibi düşün. Yumuşak yastık. Ilık süt.
-Z [confused] Nerede? Nereye gitti? Neden görmüyorsunuz?
-P [whispering] Yürüyorum. Yanımdan geçiyorlar. Beni görmüyorlar.
-P [excited] Depoya geldim! İlaç suyun içinde!
-P [desperate] Musluk düğmesi karşı duvarda! Yetişemem!
-Z [laughing] On saniye Pofi. Aileye hoş geldin.
-P [realizing] Düğme kırmızı. Pıtır tam yanında duruyor.
-P [shouting] Pıtır! O kırmızı düğmeye sakın basma!
-T [zombie voice] Düğ... me?
-P [shouting] Sakın! Kesinlikle! Asla basma!
-T [zombie voice, gleeful] Bas... tım... bile!
-P [amazed] Yağmur! Bütün binaya ilaç yağıyor!
-T [confused] Niye ıslağım ben? Ağzımda neden terlik var?
-H [groggy] Çayım nerede benim?
-P [crying, laughing] Geri geldiniz! Hepiniz geri geldiniz!
-T [proud] Şehri ben kurtardım! Düğmeye basarak!
-Z [soft, crying] Ben de iyileştim. Şimdi yine yalnız mı kalacağım?
-H [warm] Gel buraya Hırıltı. Bizde çay hep fazla demlenir.
+P|breathless|Bir dakika kaldı. Depo karşıda. Arada yüzlerce zombi var.
+Z|shouting|Hepiniz yakalayın onu! Kokusunu alın!
+P|scared|Korkma Pofi. Korkma. Korkarsan görürler.
+P|calm, whispering|Mırmır gibi düşün. Yumuşak yastık. Ilık süt.
+Z|confused|Nerede? Nereye gitti? Neden görmüyorsunuz?
+P|whispering|Yürüyorum. Yanımdan geçiyorlar. Beni görmüyorlar.
+P|excited|Depoya geldim! İlaç suyun içinde!
+P|desperate|Musluk düğmesi karşı duvarda! Yetişemem!
+Z|laughing|On saniye Pofi. Aileye hoş geldin.
+P|realizing|Düğme kırmızı. Pıtır tam yanında duruyor.
+P|shouting|Pıtır! O kırmızı düğmeye sakın basma!
+T|zombie voice|Düğ... me?
+P|shouting|Sakın! Kesinlikle! Asla basma!
+T|zombie voice, gleeful|Bas... tım... bile!
+P|amazed|Yağmur! Bütün binaya ilaç yağıyor!
+T|confused|Niye ıslağım ben? Ağzımda neden terlik var?
+H|groggy|Çayım nerede benim?
+P|crying, laughing|Geri geldiniz! Hepiniz geri geldiniz!
+T|proud|Şehri ben kurtardım! Düğmeye basarak!
+Z|soft, crying|Ben de iyileştim. Şimdi yine yalnız mı kalacağım?
+H|warm|Gel buraya Hırıltı. Bizde çay hep fazla demlenir.
 # FİNAL - ASANSÖR
-T [happy] Asansör çalışıyor! Eve gidiyoruz!
-P [confused] Bir dakika. Bu bina on iki katlı değil miydi?
-H [nervous] Öyleydi. On üç niye yanıyor?
-P [scared] Pıtır, sen mi bastın?
-T [scared] Bu sefer ben basmadım.
+T|happy|Asansör çalışıyor! Eve gidiyoruz!
+P|confused|Bir dakika. Bu bina on iki katlı değil miydi?
+H|nervous|Öyleydi. On üç niye yanıyor?
+P|scared|Pıtır, sen mi bastın?
+T|scared|Bu sefer ben basmadım.

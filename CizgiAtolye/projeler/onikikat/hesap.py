@@ -7,7 +7,7 @@ def oku(yol):
         s=s.strip()
         if s.startswith('#'):k=s[2:]
         elif s:
-            m=re.match(r'(\w) (\[.*?\]) (.*)',s);L.append((k,)+m.groups())
+            w,e,t=s.split('|');L.append((k,w,f'[{e}]',t))
     return L
 if __name__=='__main__':
     L=oku('senaryo.txt');kel=lambda x:len(x[3].split());hrf=sum(len(x[3]) for x in L)
