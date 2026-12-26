@@ -106,3 +106,23 @@ Komik çizgi film serisi Pofi & Pıtır bu kez açık denizde bir salda! Etrafla
 Yüzgeci görünce sen kim sandın? Dürüst ol! 🦈👇
 ## tiktok
 O yüzgecin altından kim çıktı? 🌊🦈 #çizgifilm #animasyon #komik #deniz #pofi #pıtır #keşfet
+
+# 12 KAT FRAGMAN (Shorts, 37,1 sn, 1080x1920; İlgili video: 12 Kat)
+## başlık1
+Sakın Basma Pıtır! Kapıda Zombiler Bekliyor 🔴🧟
+## başlık2
+Pıtır'ın Kolu Yeşerdi, Kimseye Söylemedi! 🧟🤫
+## başlık3
+Pofi'nin Adını Bilen O Ses Kim? 📻😱
+## açıklama
+Komik çizgi film serisi Pofi & Pıtır'da 12 kat, 12 dakika ve her katta başka bir zombi! 🧟
+Pıtır kırmızı düğmeye bastı, kolu yeşerdi ve bunu herkesten saklıyor. Kurtulacak mı? Tam bölüm "12 Kat" kanalda! 🔴
+#çizgifilm #animasyon #komik #shorts #pofi #pıtır #zombi
+## etiketler
+çizgi film,cizgi film,komik çizgi film,animasyon,zombi,zombi çizgi film,komik zombi,zombi animasyon,12 kat,on iki kat,kırmızı düğme,sakın basma,fragman,pofi,pıtır,pofi pıtır,pofi pitir,hoppo dayı,mırmır,fıstık,dino,çizgi atölye,cizgi atolye,komik video,shorts,zombie cartoon,funny zombie,cartoon trailer
+## yorum
+Sence Pıtır sırrını Pofi'ye söylemeli mi? 🤫 Söylesin 👍 / Saklasın 🙊
+Tam bölüm kanalda: 12 KAT 🧟
+## tiktok
+Kolun yeşerse arkadaşına söyler miydin? 🧟🤫 #çizgifilm #animasyon #komik #zombi #pofi #pıtır #keşfet
+
