@@ -1,37 +1,39 @@
 # 12 KAT
 ## başlık1
-Pıtır Kırmızı Düğmeye Bastı! 🧟
+Pıtır Düğmeye Bastı, Zombiler İçeri Daldı! 🧟🔴
 ## başlık2
-Pofi 12 Katta 12 Dakika 🧟
+Pofi'nin Zombilerden Kaçmak İçin 12 Dakikası Var! 🧟⏱️
 ## başlık3
-Pıtır, Sakın Basma! 🔴
+Pofi ve Pıtır Zombi Dolu Kulede Mahsur Kaldı! 🧟🏢
 ## açıklama
-Komik çizgi film serisi Pofi & Pıtır bu kez zombilerle dolu 12 katlı bir binada! 🧟
-Çatıda bir helikopter bekliyor ve yalnız 12 dakika var. Her katta başka bir kural, başka bir zombi. Telsizdeki "dost" onları neden hep izliyor? Pıtır kırmızı düğmeye yine basacak mı?
+Komik çizgi film serisi Pofi & Pıtır'da bütün şehir zombi oldu, bir tek onlar kaldı! 🧟
+Çatıda bir helikopter bekliyor. Önlerinde 12 kat, ellerinde 12 dakika var. Her katta başka bir zombi, başka bir kural: biri sesini duyuyor, biri ışık sönünce koşuyor, biri kepçeyle kovalıyor! 😱
 
-⏱ Katlar
-0:00 1. Kat: Lobi
-0:50 2. Kat: Ofis
-1:49 3. Kat: Oyun Salonu
-2:50 4. Kat: Asansör
-3:40 5. Kat: Güvenli Oda
-4:44 6. Kat: Sera
-5:37 7. Kat: Çöken Kat
-6:32 8. Kat: Mutfak
-7:30 9. Kat: Sinema
-8:19 10. Kat: Laboratuvar
-9:19 11. Kat: Yayın Odası
-10:19 12. Kat: Çatı
-11:52 Final
+Telsizdeki "dost" onları neden hep izliyor? Dolabın arkasındaki yazıyı kim yazdı? Ve Pıtır o kırmızı düğmeye bir daha basacak mı? 🔴
 
-Yeni bölümler için abone ol! ♥
+⏱ KATLAR
+0:00 1. Kat: Sakın Basma!
+0:50 2. Kat: Sesini Duyan Zombiler
+1:49 3. Kat: Işık Sönünce Koşuyorlar
+2:50 4. Kat: Asansördeki Kim?
+3:40 5. Kat: Sıcak Kurabiye Tuzağı
+4:44 6. Kat: Pıtır'ın Sırrı
+5:37 7. Kat: Yer Çöküyor!
+6:32 8. Kat: Dev Aşçı Zombi
+7:30 9. Kat: Perdedeki Gölge
+8:19 10. Kat: Tek Doz İlaç
+9:19 11. Kat: Telsizin Sahibi
+10:19 12. Kat: Son Bir Dakika
+11:52 Asansörde Bir Terslik Var
+
+Yeni bölümü kaçırmamak için abone ol! ♥
 #çizgifilm #animasyon #komik #zombi #pofi #pıtır #çizgiatölye
 ## etiketler
-çizgi film,cizgi film,zombi çizgi film,zombi,zombili çizgi film,komik çizgi film,animasyon,komik animasyon,pofi,pıtır,pofi pıtır,pofi pitir,çizgi atölye,cizgi atolye,hoppo dayı,12 kat,zombi salgını,zombi kaçış,uzun çizgi film,türkçe çizgi film,2d animasyon,komik video,macera çizgi film,zombie cartoon,funny cartoon,turkish cartoon,zombie escape
+çizgi film,cizgi film,zombi çizgi film,zombi,zombili çizgi film,zombi animasyon,zombiden kaçış,zombi salgını,komik çizgi film,animasyon,komik animasyon,pofi,pıtır,pofi ve pıtır,pofi pitir,çizgi atölye,cizgi atolye,hoppo dayı,hırıltı baba,12 kat,sakın basma,kırmızı düğme,uzun çizgi film,türkçe çizgi film,2d animasyon,macera çizgi film,komik video,zombie cartoon,funny zombie,zombie escape,turkish cartoon
 ## yorum
-Asansörde 13. kat yanıyor ve bu sefer Pıtır basmadı! 😱 Sence 13. katta kim var? 👇
+Hangi katta yakalanırdın? 🧟 Ben 3. katta! Bir de şunu söyle: 13. kat düğmesine kim bastı? 😱👇
 ## tiktok
-Pıtır'a "sakın basma" dediler, bastı bile 🧟🔴 #çizgifilm #animasyon #komik #zombi #pofi #pıtır #keşfet
+Pıtır'a "sakın basma" dediler, bastı ve zombiler içeri daldı 🧟🔴 #çizgifilm #animasyon #komik #zombi #pofi #pıtır #keşfet
 
 # MİNYATÜR
 ## başlık1
