@@ -54,7 +54,7 @@ function handsHL(c,kind,t,o,dp=0){/* 60 kare ızgarasında kesin poz değişim a
  const now=handsLocal(c,kind,t,o),tr=.22,F=1/60,id=kind==='P'?(typeof CUR!=='undefined'?CUR:'P'):'T';
  const st=u=>kind==='P'?PS(u,POS(u)):TS(u,POS(u)),HS=u=>JSON.stringify(typeof handOf==='function'?handOf(id,u):st(u).H),key=HS(t);
  let j=1;while(j<14&&HS(t-j*F+1e-4)===key)j++;if(j>13)return {l:now,k:1};
- const t0=t-(j-1)*F,k=easeIO(clamp((t-t0+F)/tr));if(k>=1)return {l:now,k:1};
+ const t0=t-(j-1)*F;if(typeof BLKT==='function'&&t0<=BLKT(t)+F)return {l:now,k:1};/* sahne kesmesinden önceki poz yeni sahneye sarkmaz */const k=easeIO(clamp((t-t0+F)/tr));if(k>=1)return {l:now,k:1};
  const tp=t0-F+1e-4,c2=st(tp);let prev=null;if(dp<4){const q=handsHL(c2,kind,tp,POS(tp),dp+1);if(q.k<1)prev=q.l}
  if(!prev){c2.px=c.px;c2.py=c.py;c2.rot=c.rot;c2.sx=c.sx;c2.sy=c.sy;prev=handsLocal(c2,kind,t,o)}
  return {l:[0,1].map(q=>[lerp(prev[q][0],now[q][0],k),lerp(prev[q][1],now[q][1],k)]),k}}
