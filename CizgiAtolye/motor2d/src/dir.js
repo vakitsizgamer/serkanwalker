@@ -175,9 +175,9 @@ function BS(id,t,o){const d=DNA.bidik;const b=bodyCommon(id,t,o,d);const e=b.e;c
  return {x:b.px,y:b.py,s,rot:b.rot,sx:b.sx,sy:b.sy,hands,svg:bidikSVG({look,eyes,wide:e.wide>.5,brow:0,worry:e.tilt<-5,amp:ampOf(id,t),mouth:e.mouth==='sad'?'wavy':'smile',prop:t*3,hands,sweat:e.sweat,front:true,held:(SCENE.bidikHeld&&SCENE.bidikHeld(t))||''})}}
 function DS(t,o){const id='D';const d=DNA.dog;const b=bodyCommon(id,t,o,d);const e=b.e;const dx=b.g[0]-b.px;
  const sleep=e.name==='sleep';const happy=e.name==='happy'||e.name==='excited';const fo=faceOverride(id,t);
- let yaw=0;for(let k=0;k<8;k++){const tk=t-k/60,fk=faceOverride(id,tk);yaw+=(fk==='L'?-.6:fk==='R'?.6:clamp((gazeAt(id,tk,o)[0]-b.px)/70,-1,1)*.5)/8}/* köpek de tek karede dönmez */yaw+=b.ac.yaw;
+ let wS=0,wH=0;for(let k=0;k<14;k++){const n=emoAt(id,t-k/60).name;if(n==='sleep')wS+=1/14;else if(n==='happy'||n==='excited')wH+=1/14}/* kuyruk hızı duygu değişince sıçramadan karışır */let yaw=0;for(let k=0;k<8;k++){const tk=t-k/60,fk=faceOverride(id,tk);yaw+=(fk==='L'?-.6:fk==='R'?.6:clamp((gazeAt(id,tk,o)[0]-b.px)/70,-1,1)*.5)/8}/* köpek de tek karede dönmez */yaw+=b.ac.yaw;
  const mouth=tkv(id,'mouth',t,null).v||(sleep?'sleep':e.name==='surprise'||e.name==='fear'?'O':e.name==='sad'?'sad':'pant');
- return {S:b.S,px:b.px,py:b.py-130*b.S,rot:b.rot,sy:b.sy*(sleep?1+.03*sn_(t*2):1),yaw,tail:sn_(t*(sleep?2:happy?16:8))*24,earL:0,earR:0,
+ return {S:b.S,px:b.px,py:b.py-130*b.S,rot:b.rot,sy:b.sy*(sleep?1+.03*sn_(t*2):1),yaw,tail:(wS*sn_(t*2)+wH*sn_(t*16)+(1-wS-wH)*sn_(t*8))*24,earL:0,earR:0,
   eyes:sleep?'closed':(tkv(id,'eyes',t,'open').v),pup:[clamp(dx/40,-11,11),clamp((b.g[1]-b.py)/60,-6,6)],ps:e.wide>.5?.8:1,mouth}}
 function DinoS(id,t,o){const d=DNA.dino;const b=bodyCommon(id,t,o,d);const e=b.e;const dx=b.g[0]-b.px;
  const open=talking(id,t)||['surprise','excited','fear'].includes(e.name)||tkv(id,'mouth',t,null).v==='open';
