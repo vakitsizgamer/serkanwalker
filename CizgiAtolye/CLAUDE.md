@@ -267,7 +267,7 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - **Boşluk testi**: `bosluk_film.py 6,7 1.5` filmin gerçek kameralarından ve rastgele açılardan bakar; sonuna `kir` yazılırsa testin kendisi sınanır. Tüm ekranı kaplayan işaret, kameranın toprağın içinde kalmasıdır; kareye bakıp karar ver.
 
 ## Sıfır Dünyası (uzun isekai/RPG serisi, 26 Aralık 2026, kullanıcının "Zero World" belgesi)
-`projeler/sifirdunya`: 1. bölüm "Gerçekliğin Ötesindeki Dünya". **3D yapılmaz** (kullanıcı: "3D yapmayacağız"), motor2d, 1920x1080. 1920x1080, 60 fps, 12:53, 207 replik; 7 mp3 geldi (`ses/P1,P2,T1,T2,H,S,A.mp3`), film çekildi. Kapaklar `kapak.jpg` (ÇIKIŞ YOK!), `kapak2.jpg` (BU KİM?).
+`projeler/sifirdunya`: 1. bölüm "Gerçekliğin Ötesindeki Dünya". **3D yapılmaz** (kullanıcı: "3D yapmayacağız"), motor2d, 1920x1080, 60 fps, 12:53, 207 replik; 7 mp3 geldi (`ses/P1,P2,T1,T2,H,S,A.mp3`), film çekildi. Kapaklar `kapak.jpg` (ÇIKIŞ YOK!), `kapak2.jpg` (BU KİM?).
 - Önce `SERI_DEFTERI.md` okunur: sayılar, eşyalar, canavarlar, dünya kuralları ve cevaplanmamış sorular orada; bölümler arasında değişmez.
 - `senaryo.txt` → `python3 hesap.py` → `bloklar.md` (ElevenLabs) + `ZAMAN_CIZELGESI.md`. ElevenLabs "can" kelimesini tek başına İngilizce okuyabilir: ekli yazılır ("canınız", "canı").
 - Set `src/set_sifir.js` (`SF`), tanıtım kareleri `python3 kare.py gorsel 2`, Dino kartı `dino_kart.py`. Derlerken `motor2d/src/dino.js` `lib3d.js`'ten sonra yüklenir (`+dino.js`).
