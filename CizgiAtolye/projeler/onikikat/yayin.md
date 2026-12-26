@@ -5,6 +5,8 @@ Pıtır Düğmeye Bastı, Zombiler İçeri Daldı! 🧟🔴
 Pofi'nin Zombilerden Kaçmak İçin 12 Dakikası Var! 🧟⏱️
 ## başlık3
 Pıtır Düğmeye Bastı, 12 Kat Zombiden Kaçtılar! 🧟🔴
+## başlık (kapak3 ile)
+Pıtır 4. Katta Zombiye Dönüşmeye Başladı! 🧟😱
 ## başlık (kapak2 ile)
 12 Katlı Binada 13. Kat Yandı, Pofi Şokta! 😱🛗
 ## açıklama
