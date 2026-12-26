@@ -9,7 +9,12 @@ for(const w in DATA.VIS||{}){const v=DATA.VIS[w],N=v.length,on=i=>v[i]&&v[i]!=='
 {const b1=bodyCommon;bodyCommon=(id,t,o,d)=>{const b=b1(id,t,o,d);let r=b.rot,x=b.px;for(let k=1;k<8;k++){const q=b1(id,t-k/60,o,d);r+=q.rot;x+=q.px-(o[id]?0:0)}b.rot=r/8;b.px=x/8;return b}}
 {const tr0=track,P_=(id,t)=>track(id,t);track=(id,t)=>OVR(id,t,tr0(id,t),P_)}
 {const d0=drawPofi;drawPofi=function(t,p,o){if(p.lid>.88&&p.eyes==='open')p={...p,eyes:'closed'};d0(t,p,o);const tp=TERP[CUR];$('Psweat').setAttribute('transform',tp?`translate(${tp[0]-606} ${tp[1]-268}) rotate(${tp[2]} 606 268)`:'');KST.el[CUR]=['PhandL','PhandR'].map(i=>[+$(i).getAttribute('cx'),+$(i).getAttribute('cy')])}}
-{const d1=drawPitir;drawPitir=function(t,q,o){if(q.lid>.88&&q.eyes==='open')q={...q,eyes:'closed'};d1(t,q,o)}}
+{const d1=drawPitir;let KL=null,TR=null;drawPitir=function(t,q,o){if(q.lid>.88&&q.eyes==='open')q={...q,eyes:'closed'};TQN=q;d1(t,q,o);
+ /* burundaki mandal ve ağızdaki terlik yüzle birlikte döner */
+ if(!KL){KL=el('g',{id:'Tmandal'},$('Tfront'));KL.innerHTML=MNDL;TR=el('g',{id:'Tterlik'},$('Tfront'));TR.innerHTML=`<ellipse id="TtA" cx="0" cy="0" rx="42" ry="30" fill="#6B1A2A" stroke="${INK}" stroke-width="10"/><g transform="rotate(16)">${TERLIK}</g><path d="M-18 -28 L-18 -8 Q-9 -4 -1 -8 L-1 -28 M1 -28 L1 -8 Q9 -4 18 -8 L18 -28" fill="#FFF" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`}
+ const th=wrapA(q.yaw),k=t>=KR(aR(18,.02))-1e-6&&t<HAP,r=t>=tRs-1e-6&&t<PUL;KL.style.display=k?'':'none';TR.style.display=r?'':'none';
+ if(k)KL.setAttribute('transform',`translate(${400+190*Math.sin(th)} 497) rotate(-9) scale(${1.24*Math.min(1,YAY(RP(t,aR(18,.02),aR(18,.02)+.2))||.01)})`);
+ if(r)TR.setAttribute('transform',`translate(${TLA()} 545)`)}}
 /* zombi renkleri: Hoppo (RENKZ), Pıtır (nitelik), Dino (metin) */
 const HZK=t=>t>GIR-1&&t<ILC?1:0;
 const RENKZ=t=>{const k=HZK(t);return {PH:k?[['#3EC7B6','#93C46A'],['#2DA594','#6A9A48'],['#FFFFFF','#EDFFA0'],['stroke-width="13"','stroke-width="21"']]:[['#3EC7B6','#38A9C4'],['#2DA594','#2B86A3'],['stroke-width="13"','stroke-width="21"']]}};
@@ -25,7 +30,7 @@ const boyaT=t=>{if(!TEL_)TEL_=[...$('slotT').querySelectorAll('[fill],[stroke]')
 /* gölgeler: derinlikteki kişinin gölgesi ayağının altında; arabada/havada yok */
 const golge=t=>{const c=cam(t);const S=(e,id)=>{if(!e)return;const g=GOL(id,t),w=track(id,t);if(g===null){e.style.display='none';return}e.style.display='';const yer=g==='y'?w.y:g;e.setAttribute('cy',c.gs+4-yer*c.z);e.setAttribute('opacity',.36*(1-clamp((w.y-yer)/320)))};
  for(const id of ['PA','PH']){const s=$('slot_'+id);if(s&&s.style.display!=='none')S(s.querySelector('ellipse'),id)}S($('shT'),'T');S($('shD'),'D');const n=$('slotN').querySelector('ellipse');S(n,'N')};
-{const r0=render;render=T=>{r0(T);golge(TNOW);boyaT(TNOW);
+{const r0=render;render=T=>{boyaT(T);/* elde tutulan eşyanın üstüne kopyalanan el doğru renkte olsun */r0(T);golge(TNOW);boyaT(TNOW);
  {/* Mırmır birinin başındayken önde çizilir (şapkaya gömülü ya da havada durmaz) */const C=$('slotC'),B=IC(TNOW,[KED,KED+.35])||CKA.some(q=>TNOW>=q[0]&&TNOW<q[1]),P=C.parentNode;if(B){if(P.lastElementChild!==C)P.appendChild(C)}else if(P.lastElementChild===C)P.insertBefore(C,$('slotN'))}
  /* camdan düşen/yükselen: delik kenarının arkasında kal */const cl=IC(T,[KIR,t8]);for(const [i,id] of [['slot_PH','PH'],['slotT','T']]){const e=$(i);if(cl){let c=$('dlkc');if(!c){c=el('clipPath',{id:'dlkc'},$('stage').querySelector('defs'));el('path',{id:'dlkp'},c)}const p=(x,y)=>scr(x,y,T).join(' ');$('dlkp').setAttribute('d',`M${p(-2000,2000)} L${p(3000,2000)} L${p(3000,150)} L${p(1010,150)} L${p(1010,-74)} L${p(3000,-74)} L${p(3000,-1500)} L${p(-2000,-1500)} L${p(-2000,-74)} L${p(330,-74)} L${p(330,150)} L${p(-2000,150)}Z`);e.setAttribute('clip-path','url(#dlkc)')}else e.removeAttribute('clip-path')}
  /* mutfak kapısından çıkan: sağ sövenin arkasına girer; asansördeki Dino: yalnız kapı aralığından görünür */
