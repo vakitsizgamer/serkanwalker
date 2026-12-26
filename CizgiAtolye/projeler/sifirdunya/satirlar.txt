@@ -1,0 +1,207 @@
+1	1	T	startled	Pofi, sandviçim uçuyor!	+1.5
+2	1	P	calm	Sandviçler uçmaz Pıtır. Rüzgârdır o.	
+3	1	T	nervous	Rüzgâr yok ki. Bak, Fıstık da uçuyor!	
+4	1	H	shocked	Çaydanlığım! Çocuklar, tutun çaydanlığımı!	
+5	1	P	worried	Durun. Gökyüzü niye mora döndü?	+1.5
+6	1	T	amazed	Yukarıda kocaman bir halka var. Bize bakıyor sanki.	
+7	1	H	nervous	Ay erken çıkmıştır evladım. Eskiden de olurdu.	
+8	1	P	scared	Dayı, ay göz kırpmaz. O halka açılıyor!	
+9	1	T	panicked	Bizi içine çekiyor! Ağaca tutunun!	+2.5
+10	1	H	strained	Ağacı tuttum! Ama ağaç da geliyor!	
+11	1	P	screaming	Kimse kimseyi bırakmasın!	
+12	1	A	warm, mysterious	O gün gökyüzü üç arkadaşı, bir köpeği, bir dinozoru ve uyuyan bir kediyi yuttu. Geriye yarım bir sandviç kaldı.	+3.0
+13	2	T	screaming	Düşüyoruz! Altımızda hiçbir şey yok!	+1.5
+14	2	P	panicked	Var! Altımızda uçan adalar var!	
+15	2	H	shouting	Birine çarpacağız! Karnınızı içeri çekin!	
+16	2	T	confused	Karnımı çekince ne oluyor ki?	
+17	2	T	dizzy	Yaşıyor muyum? Pofi, beni çimdikle.	+3.0
+18	2	P	dizzy	Çimdikledim. Acıdı mı?	
+19	2	T	pained	Acıdı! Demek ki rüya değil.	
+20	2	H	amazed	Rüyaysa da uyandırmayın. İlk defa belim ağrımıyor.	
+21	2	P	amazed	Şuraya bakın. Şelale yukarı doğru akıyor!	+4.0
+22	2	T	excited	Balinalar uçuyor! Pofi, burada balinalar uçuyor!	
+23	2	P	nervous	Burası bizim dünyamız değil.	
+24	2	A	mysterious	Haklıydı. Burası Sıfır Dünyası. Burada her canlının bir seviyesi vardır. Biri hariç.	
+25	3	S	polite, emotionless	Yeni varlık algılandı. Hoş geldiniz.	+1.5
+26	3	P	startled	Kim konuştu? Önümde parlak bir pencere var!	
+27	3	T	curious	Ne penceresi? Ben bir şey göremiyorum.	
+28	3	P	amazed	İsim, Pofi. Seviye, bir. Canım, yüz. Sınıf, bilinmiyor.	
+29	3	S	polite, emotionless	Canınız sıfırlanırsa silinirsiniz. İyi eğlenceler.	
+30	3	P	shocked	Silinirsiniz mi dedi? Bir de iyi eğlenceler mi dedi?	
+31	3	H	proud	Bana da baksın bakalım. Ben kaç seviyeyim?	
+32	3	S	polite, emotionless	İsim, Hoppo. Seviye, bir. Sınıf, dayı.	
+33	3	H	offended	Altmış yıllık tecrübe, seviye bir mi?	
+34	3	S	polite, emotionless	Özel yetenek, nasihat. Dinleyen herkesi uyutur.	
+35	3	T	laughing	Sistem seni çok iyi tanıyor dayı!	
+36	3	S	polite, emotionless	Fıstık. Sınıf, sadık dost. Dino. Sınıf, belki ejderha.	
+37	3	S	slightly annoyed	Mırmır. Değerlendirilemedi. Kedi ilgilenmiyor.	
+38	3	T	excited	Sıra bende! Ben kesin büyücüyüm! Ya da şövalye!	+1.5
+39	3	S	hesitant, confused	İsim, Pıtır. Sınıf, tanımsız. Sistem erişimi, kısıtlı.	+1.5
+40	3	T	confused	Tanımsız ne demek? İyi bir şey mi?	
+41	3	S	polite, emotionless	Kayıt oluşturulamadı. Pıtır ismi daha önce alınmış.	
+42	3	T	offended	Kim almış? O isim benim!	
+43	3	P	amused	Belki burada başka bir Pıtır vardır.	
+44	3	H	nervous	Aman evladım. Bize bir tanesi zor yetiyor.	
+45	4	S	serious	Ana görev. İlk geceyi atlatın.	+1.0
+46	4	S	polite, emotionless	Gün batmadan güvenli bir yer bulun. Ödül, yüz deneyim puanı, üç can iksiri ve bilinmeyen bir eşya.	
+47	4	T	curious	Peki gün batınca ne oluyor?	
+48	4	S	polite, emotionless	Güvenli alanların dışındaki her şey sıfırlanır.	
+49	4	P	nervous	Sıfırlanır derken?	
+50	4	S	cheerful, polite	Silinir. Sabah baştan yazılır.	
+51	4	H	nervous	Biz de baştan yazılır mıyız?	
+52	4	S	cheerful, polite	Hayır. Siz sadece silinirsiniz.	
+53	4	P	determined	O zaman oyalanmak yok. Güneş batmadan bir yer bulacağız.	
+54	4	H	worried	Güneş şu mu? Niye asansör gibi iniyor o?	
+55	4	P	shouting	Koşun!	
+56	5	H	out of breath	Durun! Silahsız olmaz. Piknik sepetim burada!	+2.5
+57	5	P	confused	Dayı, sepette tepsi ile tahta kaşık var.	
+58	5	S	polite, emotionless	Çay tepsisi. Kalkan. Savunma, beş.	+1.2
+59	5	S	polite, emotionless	Tahta kaşık. Silah. Saldırı, beş. Nadirlik, sıradan.	
+60	5	P	disappointed	Herkes kılıç bulur. Ben kaşık buldum.	
+61	5	H	proud	Küçümseme onu. O kaşık kırk yıl mercimek karıştırdı.	
+62	5	T	excited	Ben de şu çatalı alayım!	
+63	5	S	hesitant	Eşya verilemedi. Kullanıcı bulunamadı.	
+64	5	T	sad	Çatal bile beni tanımıyor.	
+65	5	P	gentle	Sen yanımda dur Pıtır. Bir yolunu buluruz.	
+66	5	S	polite, emotionless	Yan görev. Dayı bir dakika sussun. Ödül, altın zırh.	
+67	5	T	excited	Altın zırh mı? Dayı, sakın konuşma!	
+68	5	H	proud	Bir dakika ne ki? Ben bir kere iki gün sustum. Bak anlatayım...	
+69	5	S	disappointed	Yan görev başarısız.	
+70	5	P	curious	Fıstık bir şey buldu. Bu bir hazine sandığı!	+1.5
+71	5	T	excited	Açalım! Hey, sandık kaçtı!	
+72	5	S	polite, emotionless	Utangaç Sandık. Biri bakarken açılmaz.	
+73	5	P	whispering	Herkes arkasını dönsün. Kimse bakmasın.	
+74	5	T	whispering	Açıldı mı? Bakabilir miyim? Azıcık bakayım.	+2.5
+75	5	S	excited	Tebrikler. Tek çorap. Nadirlik, efsanevi. Şans, artı beş.	
+76	5	H	shocked	Bu benim çorabım! Üç sene önce makinede kayboldu bu!	
+77	5	T	amazed	Demek kaybolan çoraplar buraya geliyor!	
+78	5	P	thoughtful	O zaman bizim dünyadan buraya başka şeyler de düşmüş.	
+79	5	T	nervous	Pofi? Şu kozalaklar demin ağaçta değil miydi?	
+80	5	P	whispering	Kıpırdamayın. Kozalakların dişleri var.	
+81	6	S	serious	Kozakap. Seviye, bir. Dört adet. Hepsi aç.	+1.5
+82	6	H	nervous	Kozalak acıkır mı hiç?	
+83	6	T	screaming	Acıkıyormuş! Antenimi ısırdı!	
+84	6	P	shouting	Bırak onu! Al sana kaşık!	
+85	6	S	polite, emotionless	Hasar, sıfır.	+1.5
+86	6	P	shocked	Sıfır mı? Bütün gücümle vurdum!	
+87	6	P	pained	Ah! Şimdi de beni ısırdı!	
+88	6	S	polite, emotionless	Canınız doksan. Seksen. Yetmiş.	
+89	6	P	annoyed	Saymayı bırak da yardım et!	
+90	6	H	shouting	Kabukları taş gibi! Ağaca çıkalım!	
+91	6	T	panicked	Dayı, onlar zaten ağaçtan indi!	
+92	6	T	focused	Bir dakika. Isırırken kabuğu açılıyor. Gördünüz mü?	+2.0
+93	6	T	determined	Kabuk açıkken içi yumuşacık! O an vuracaksın!	
+94	6	P	nervous	Ama kabuğu beni yemek için açıyor!	
+95	6	T	excited	O zaman esnesinler! Dayı, nasihat ver!	
+96	6	H	proud, clearing throat	Öhöm. Bakın çocuklar, bizim zamanımızda kozalaklar büyüklerine selam verirdi.	
+97	6	H	slow, monotone	Sabah beşte kalkardık. Otobüs yoktu. Zaten yol da yoktu.	
+98	6	S	sleepy	Nasihat etkili. Dört hedef uykuda.	+2.0
+99	6	T	whispering	Sistem bile uyudu!	
+100	6	P	yawning	Gerçekten etkiliymiş. Benim de gözlerim kapanıyor.	
+101	6	T	shouting	Pofi! Uyuma, vur!	
+102	6	P	battle cry	Kaşık fırtınası!	
+103	6	S	excited	Kritik vuruş! Otuz hasar! Kritik! Kritik! Kritik!	+3.0
+104	6	S	polite, emotionless	Dört Kozakap yenildi. Kırk deneyim puanı.	
+105	6	P	cheering	Kazandık! Sen fark ettin Pıtır, sen kurtardın bizi!	
+106	6	T	hopeful	Bana da puan geldi mi?	
+107	6	S	polite, emotionless	Kullanıcı bulunamadı.	
+108	6	T	sad, quiet	Tamam. Zaten önemli değil.	
+109	7	A	ominous	Güneş dağa değdi. Ve dünya silinmeye başladı.	+1.5
+110	7	T	shocked	Pofi! Ağaçlar sayılara dönüşüyor!	
+111	7	P	scared	Sıfırlama başladı! Arkanıza bakmadan koşun!	
+112	7	H	panicked	Baktım! Arkamızda yol kalmamış!	
+113	7	P	shouting	Fıstık bir koku aldı! Onu takip edin!	
+114	7	H	nervous	Bu köprü beni taşır mı?	+2.0
+115	7	T	panicked	Taşımasa da geç dayı! Arkası siliniyor!	
+116	7	H	out of breath	Bu benim hızlı hâlim! Yavaş hâlimi görme sen!	
+117	7	P	strained	Dino! Elini ver! Yakaladım seni!	+1.5
+118	7	T	hopeful	Orada! Taştan bir kule! Penceresinde ışık var!	
+119	7	S	polite, emotionless	Güvenli alan bulundu. Mesafe, elli adım.	
+120	7	P	relieved	Kurtulduk! Herkes içeri!	
+121	7	S	polite, emotionless	Küçük bir not. Kapının bir bekçisi var.	
+122	7	H	annoyed	O küçük notu baştan söylesene evladım!	
+123	8	S	serious	Kök Bekçi. Seviye, üç. Canı, yüz yirmi.	+3.0
+124	8	T	terrified	O ağaç değil miydi? Ağaç ayağa kalktı!	
+125	8	P	pleading	Lütfen bizi içeri al! Arkamız siliniyor!	
+126	8	H	confident	Durun, ben hallederim. Bak evladım, bizim zamanımızda...	
+127	8	S	polite, emotionless	Nasihat etkisiz. Köklerin kulağı yok.	
+128	8	H	offended	Dinlememek için güzel bahane.	
+129	8	P	determined	Arkama geçin!	
+130	8	P	strained	Çok ağır vuruyor! Kollarım titriyor!	+2.0
+131	8	T	shouting	Pofi, şu sütun çatlamış! Oraya çek onu!	
+132	8	P	taunting	Hey, kütük kafa! Buradayım! Vur da görelim!	
+133	8	S	excited	Altmış hasar. Kendi kendine vurdu.	+2.5
+134	8	P	effort	Bir! İki! Üç! Kaşığım çatladı!	
+135	8	S	urgent	Dikkat. Canınız, sekiz. Sıfırlama, on adım geride.	+2.0
+136	8	H	scared	Pofi, elin! Elin sayılara dönüşüyor!	
+137	8	P	weak	Kalkamıyorum. Pıtır, sen içeri koş.	
+138	8	T	trembling, determined	Hayır. Sensiz hiçbir yere gitmem.	
+139	8	T	screaming	Dur! Ona dokunma! Dur!	+1.5
+140	8	S	confused, glitching	Hata. Emir algılandı. Emri veren, bulunamadı.	+2.0
+141	8	H	whispering	Durdu. Koskoca dev durdu.	
+142	8	T	shaky	Pofi, şimdi! Göğsündeki ışığa vur!	
+143	8	P	battle cry	Bu kaşık arkadaşlarım için!	
+144	8	S	excited	Kritik vuruş! Kök Bekçi yenildi!	+2.5
+145	8	P	shouting	İçeri! Herkes içeri! Kapıyı kapatın!	
+146	9	A	warm	Kapı kapandı. Dışarıda dünya yok oldu. İçeride ise bir ışık doğdu.	+1.5
+147	9	S	triumphant	Tebrikler! Seviye atladınız!	
+148	9	P	amazed	Her yerim parlıyor! Yaralarım kapandı!	+3.0
+149	9	S	excited	Pofi. Seviye bir, artık seviye iki! Canı, yüz on! Üç nitelik puanı!	
+150	9	H	hopeful	Peki ya ben?	
+151	9	S	polite, emotionless	Hoppo. Seviye iki. Diz ağrısı, yüzde iki azaldı.	
+152	9	H	delighted	Vallahi hissettim! Sol dizimdi!	
+153	9	T	excited	Puanlarını güce ver Pofi! Dev gibi ol!	
+154	9	P	thoughtful	Hayır. Hepsini savunmaya veriyorum.	
+155	9	P	warm	Bugün kendim için değil, sizin için korktum.	
+156	9	S	soft	Yeni yetenek açıldı. Dost Kalkanı.	
+157	9	T	quiet, sad	Pofi, benim penceremde ne yazıyor? Doğruyu söyle.	+1.5
+158	9	P	hesitant	Seviyen yok. Sınıfın yok. Sadece soru işaretleri var.	
+159	9	T	sad	Yani ben burada hiç kimseyim.	
+160	9	P	gentle	O devi ben durdurmadım Pıtır. Sen durdurdun.	
+161	9	H	gentle	Sistem seni tanımıyorsa eksik olan sistemdir. Sen değilsin.	
+162	9	T	touched	Dayı, bu nasihatin hiç uyutmadı.	
+163	9	H	proud	Arada bir iyisi de çıkıyor işte.	
+164	10	H	curious	Şu taş nedir? Bekçinin içinden düştü.	
+165	10	P	curious	Avucum kadar. Üstünde kapalı bir göz var.	
+166	10	S	confused, then cold	Eşya adı, bilinmiyor. Açıklama, erişim engellendi.	
+167	10	T	curious	Bir de ben bakabilir miyim?	
+168	10	P	worried	Dikkat et. Sistem sana hiçbir eşyayı vermiyordu.	
+169	10	T	amazed	Tuttum! Pofi, bunu tutabiliyorum!	+1.5
+170	10	H	scared	Gözünü açtı! Çocuklar, taş bize bakıyor!	+1.5
+171	10	T	whispering	Bize değil. Duvara bakıyor.	
+172	11	H	amazed	Duvarda resimler var. Belki bin yıllık.	+2.5
+173	11	P	confused	Ama burada her gece her şey siliniyordu.	
+174	11	S	polite, emotionless	Güvenli alanlar silinmez. Bu kule hiç sıfırlanmadı.	
+175	11	P	curious	Bir şehir var. Bir savaş var. Dağ kadar bir gölge var.	
+176	11	T	nervous	Gölgenin önünde biri duruyor. Küçük, yuvarlak biri.	
+177	11	H	whispering	İki tane anteni var.	+1.5
+178	11	P	whispering	Bir tane de gözü.	
+179	11	T	scared, whispering	Pofi. Bu benim.	
+180	11	P	nervous	Olamaz. Sen dün akşam bizde mantı yiyordun.	
+181	11	S	glitching, hesitant	Kayıt bulundu. Kayıt gizli. Kayıt, siliniyor.	
+182	11	T	angry, scared	Dur, silme! Ne saklıyorsun benden?	
+183	11	H	startled	Bu ses ne? Tavan niye titriyor?	+2.5
+184	11	P	whispering	Ayak sesi. Dışarıda bir şey yürüyor.	
+185	11	T	whispering	Ama dışarısı silindi. Dışarıda hiçbir şey olamaz.	
+186	11	P	whispering	Ben de bu yüzden korkuyorum.	
+187	11	A	slow, mysterious	O gece hiç kimse uyumadı. Mırmır hariç.	+3.0
+188	12	S	cheerful	Günaydın. Ana görev tamamlandı.	+1.5
+189	12	S	cheerful	Yüz deneyim puanı ve üç can iksiri kazandınız.	
+190	12	P	curious	Bir de bilinmeyen eşya olacaktı.	
+191	12	S	polite, emotionless	O ödül zaten sizde.	
+192	12	H	suspicious	Taşı bulacağımızı baştan biliyormuş bu.	
+193	12	T	amazed	Pofi, orman gitmiş! Yerine deniz gelmiş!	+2.0
+194	12	P	amazed	Her şey baştan yazılmış. Dağlar bile yer değiştirmiş.	
+195	12	H	delighted	Çaydanlığım! Bakın, çaydanlığımı da yazmışlar!	
+196	12	T	curious	Şu ne peki? Ufukta siyah bir halka duruyor.	
+197	12	P	hopeful	Gökyüzündeki halkanın aynısı! Belki eve oradan döneriz!	
+198	12	S	alarmed	Uyarı. Yüksek seviyeli bir varlık sizi fark etti.	+2.0
+199	12	P	nervous	Kaçıncı seviye?	
+200	12	S	scared, glitching	Sayı ekrana sığmıyor.	
+201	12	H	nervous	Çocuklar, şu dağ demin orada mıydı?	
+202	12	T	whispering	Dayı, o dağ değil. Ayağa kalkıyor.	
+203	12	P	determined	Arkama geçin! Dost Kalkanı!	+3.5
+204	12	T	scared, confused	Pofi? Önümde bir pencere açıldı.	
+205	12	P	confused	Ne penceresi? Ben bir şey göremiyorum.	
+206	12	T	trembling	Üstünde benim adım yazıyor. Altında da diyor ki...	
+207	12	A	soft, chilling	Tekrar hoş geldin Pıtır. Seni çok bekledim.	+1.2

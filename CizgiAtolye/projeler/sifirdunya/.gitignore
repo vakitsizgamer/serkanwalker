@@ -2,5 +2,14 @@ gorsel/
 _kare_*.html
 *.wav
 fr/
+frd/
 teslim/
 __pycache__/
+ses/
+parca/
+parca.log
+r*.log
+index.html
+voice_*.wav
+liste.txt
+nul/
