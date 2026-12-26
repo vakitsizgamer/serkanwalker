@@ -187,6 +187,10 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 17. **Gergin yüz gülümsemez**: zorlanan (`effort`) ve endişeli (`nervous`) yüzün ağzı aşağı kıvrık ya da dişleri sıkılıdır. Kedi başın üstünde ÖNDE çizilir ve şapkaya değer (`HDH`).
 18. **Çekimden önce her kattan 4-5 tam boy kare** (`python3 tam.py <klasör> sn sn…`, 1920x1080) aç ve yalnız arka plana bakarak "bu neye bağlı, neyin önünde, neyin arkasında" diye sor; küçük kare sayfasında bu hatalar görünmüyor.
 19. **Yarım kalan çekim**: `render.py` var olan kareyi atlar. Çekim durdurulduysa yeniden başlamadan önce `fr/` boşaltılır, yoksa eski kareler filme karışır.
+20. **Başa binen (kedi vb.) başla birlikte hareket eder**: taşıyan zıplayınca, ezilince ya da eğilince üstündeki de aynı anda gider (`onikikat_post.js` içindeki `CSt` sarmalayıcısı, `bodyCommon` ile). Yoksa kedi yüze düşer ya da havada kalır.
+21. **Yüksekte duran karakterin altı boş olur**: merdivenin veya direğin dibinde başka biri durursa üstteki onun başında duruyor gibi görünür; o kişiyi nesnenin öbür yanına al.
+22. **Aynı kadrajla biten kesmede kimse kaybolmaz**: kayan kamera sonraki planın kadrajında durursa, kenarda yarım kalan eşya kesmede birden yok olur; kamerayı onu tamamen dışarıda bırakacak yere kadar götür.
+23. **Ele alınan eşya boyut değiştirmez**: masadaki boyu ile eldeki boyu farklıysa 0,5 sn'de yumuşak geçer; ışık, projektör ve tabela aç/kapa değil, kısılıp açılır.
 
 ## "Kahramanlar" serisi (22 Aralık 2026, kullanıcı onayı)
 Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahne `src/part1.js`), Part 2 Fıstık kovalamacası (Zorgon altıncı taşı alır, kahramanlar küçülür), Part 3 minik kahramanlar güçlerini birleştirir. Her partta gerçek savaş ve bol efekt olur, sonunda "DEVAMI PART X'DE".
