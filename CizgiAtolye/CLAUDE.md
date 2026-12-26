@@ -163,8 +163,8 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 - **Dosyalar**: `src/onikikat.js` (oyunculuk, yollar, kadraj), `src/onikikat_sahne.js` (zaman çizelgesi, çekimler, zombiler, efektler), setler `motor2d/src/set_bina.js` + `set_bina2.js` + `set_bina_zengin.js` (`ZENG(html)`, `zdef`, `BN.kalici()`: ortak gölge/ışık tanımları; `<!--DV-->` duvar, `<!--ZM-->` zemin eki).
 - **Ses**: `hizala.py` → `lines.py` (aralar `aralar.json`) → `../../motor2d/build_audio.py .`; `olay.py` + `mix_onikikat.py` → `mix.wav`; `sesqa.py`, `duyulur.py`.
 - **Önizleme**: `./bak.sh <önek> "t/t/t/t/t/t" …` (derler + kare sayfası), `yakin.py`, `buyut.py out.jpg "sn@ID"`, `tum.py <klasör> <adım> [a] [b]` (tüm film kare sayfaları), `zaman.py "ifade"` (zaman hesabı).
-- **Kontroller** (hepsi paralel, ~2 dk): `zel.py` (zombi elleri), `yer.py` (havada/duvarda/eşya içinde duran), `altyazi.py` (altyazı ve sayaç altında kalan), `cakis.py` (karakter çakışması), `pop.py` + `tara.py 0..3 4` (sıçrama, JS hatası).
-- **Çekim**: `./parca.sh 0 7` (8 parça, ~20 kare/sn) → `parcaqa.py k` → birleştir + `mix.wav`. Kapak `kapak/kapak.py` (`kapak.jpg`, `kapak2.jpg`).
+- **Kontroller** (hepsi paralel, ~2 dk): `zel.py` (zombi elleri), `yer.py` (havada/duvarda/eşya içinde duran), `altyazi.py` (altyazı ve sayaç altında kalan), `cakis.py` (karakter çakışması), `elkafa.py` (baş üstüne gelen el), `cekim.py` (yakın çekim kareleri), `pop.py` + `tara.py 0..3 4` (sıçrama, JS hatası).
+- **Çekim**: `./parca.sh 0 7` (8 parça, ~20 kare/sn) → `pq.sh k sayfa.jpg` (parça kontrolü + kare sayfası) → `birlestir.sh`. Kapak `kapak/kapak.py` (`kapak.jpg`, `kapak2.jpg`).
 
 ### Bu bölümde öğrenilenler (her 2D videoda uygula)
 1. **Hata yok**: kullanıcı tek örnek verince yalnız onu değil, aynı türden her şeyi tara ve düzelt; sormadan.
@@ -175,6 +175,10 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 6. **Efekt sırası**: toz bulutu (`tozB`, tek konturlu) karakterin ARKASINA ve ayak hizasına çizilir, yüzü kapatmaz.
 7. **Çizim düzeyi**: eşyada degrade + kalın kontur + parlama + gölge, duvarda desen, zeminde derz ve yansıma. Kahraman araç (helikopter) ekranda büyük ve ayrıntılı olur. Düz renkli basit kutu bırakma (kullanıcı: "çizimler aşırı çok basit").
 8. **Etkileşim ve fizik**: el tuttuğu nesneye değer, basılan düğmeye basılır; düşen hızlanır, ağır olan yavaş kalkar, her şey zemine oturur.
+9. **Başın arkası boş**: hiçbir eşya, tabela veya arka plan kişisi bir karakterin başının tam arkasına denk gelmez (şapkasının üstünde duruyor gibi görünür). `cekim.py <klasör>` her yakın çekimden bir kare verir, hepsine bak.
+10. **El başın üstünden geçmez**: karşı taraftaki nesneye uzanan el yay çizerek başın üstünden dolanır ya da nesne o elin tarafına konur. `elkafa.py 0..3 4` filmin bütününde ölçer.
+11. **Devrilen eşya kutudur**: yere yatınca üst yüzü ve kalınlığı görünür (`DLP`); toz arkasından ve yanlarından çıkar, üstüne köpük gibi oturmaz.
+12. **Yer değiştiren iki kişi**: biri havalanmadan öteki altına girmez; kadrajdan çıkan kişi tam çıkar, eli kenarda asılı kalmaz (`cakis.py` "kenar" satırları).
 
 ## "Kahramanlar" serisi (22 Aralık 2026, kullanıcı onayı)
 Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahne `src/part1.js`), Part 2 Fıstık kovalamacası (Zorgon altıncı taşı alır, kahramanlar küçülür), Part 3 minik kahramanlar güçlerini birleştirir. Her partta gerçek savaş ve bol efekt olur, sonunda "DEVAMI PART X'DE".
