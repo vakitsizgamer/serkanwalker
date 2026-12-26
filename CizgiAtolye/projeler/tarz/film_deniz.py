@@ -38,7 +38,7 @@ def kur(cam):
     for s in(-1,1):
         o=bos('goz',bal,(2.35*s,-2.98,-3.1));top((.72,.35,.8),mat('FBFAF5'),o,seg=28,ring=18);p=bos('pp',o,(0,-.3,0));top((.36,.12,.42),mat('1B1B1F'),p,seg=20,ring=12);top((.12,.06,.13),mat('FBFAF5'),p,(.12,-.1,.16),seg=12,ring=8);gp.append(p);k=top((.8,.44,.88),gv,o,(0,-.02,0),seg=28,ring=18);gk.append(k);fitil(yol3([(1.25*s,-3.35,-4.55),(.6*s,-3.62,-4.75),(0,-3.7,-4.8)]),.06,mat('1B1B1F'),bal) if 1 else 0;top((.45,.1,.28),mat('FF8FA3'),bal,(3.2*s,-2.75,-4.3),(0,0,.65*s),seg=18,ring=10);top((2.2,.9,.3),gv,bal,(5.8*s,-.2,-4.6),(0,.35*s,-.3*s),seg=24,ring=14)
     ms=mat('BDEFFF','jole');fis=bos('fis');R_=random.Random(9);kop=[]
-    for i in range(46):kop.append((top(R_.uniform(.28,.62),mat(('FFFFFF','CFF4FF')[i%2],r=.2),fis,seg=14,ring=10),R_.uniform(0,6.28),R_.uniform(0,1),R_.uniform(.2,1)))
+    for i in range(120):kop.append((top(R_.uniform(.28,.62),mat(('FFFFFF','CFF4FF')[i%2],r=.2),fis,seg=14,ring=10),R_.uniform(0,6.28),R_.uniform(0,1),R_.uniform(.2,1)))
     sac1=sac(46,.15,(-1.5,-1.6,1.0),('FFFFFF','BFF3FF','6FE3E0'),hiz=(4,9),r=(.06,.2),seed=2,sure=1.4)+sac(30,6.6,(.2,-2.7,.4),('FFFFFF','BFF3FF','6FE3E0'),hiz=(3,7),seed=5,sure=1.2)+sac(30,9.6,(0,-3,2),('FFFFFF','BFF3FF'),hiz=(3,8),r=(.08,.25),seed=6,sure=1.4)
     isl=bulut(2.35,.4,19.8,1.15,mat('FFFFFF','mat'))
 def poz(t,cam):
@@ -46,7 +46,7 @@ def poz(t,cam):
     z=yuk(0,-.2,t);ex=math.atan((yuk(1.6,0,t)-yuk(-1.6,0,t))/3.2);ey=math.atan((yuk(0,1.2,t)-yuk(0,-1.2,t))/2.4)
     # balina yukselir
     by=-9.5+K(t,[(8.4,0),(10.2,13.2),(10.9,12.7),(11.9,13.0)]);bal.location=(0,1.0,by+.1*math.sin(t*2));gor(bal,t>8.3)
-    if t>9.5:zb=by+.15;w=ss(9.5,10.2,t);z=mix(z,max(z,zb+.3),w);ex*=1-w;ey*=1-w;z=max(z,zb+.28)
+    if t>9.5:zb=by+.15;w=ss(9.5,10.2,t);z=mix(z,max(z,zb-.13),w);ex*=1-w;ey*=1-w;z=max(z,zb-.15)
     F_=12.1
     if t>F_:u=t-F_;zf=19.0*ss(0,1.55,u)+.0;z=z+zf-.25*math.sin(u*9)*(u>1.4)*.6;ex=.10*math.sin(t*7);ey=0
     git(sal_,(0,-.2,z+.12),(ey*.6,-ex,.0));yel.rotation_euler=(0,0,.12*math.sin(t*1.6));bpy.context.view_layer.update();Mx=sal_.matrix_world.copy();yer=lambda x,y,h=.36:tuple(Mx@Vector((x,y,h)))
@@ -77,11 +77,12 @@ def poz(t,cam):
     for k in gk:k.hide_render=ka_>.5
     for q in gp:q.location=(0,-.3,.28*ss(10.9,11.1,t))
     # fiskiye
-    for o,an,f,r_ in kop:
+    for i,(o,an,f,r_) in enumerate(kop):
         o.hide_render=t<F_
-        if t>=F_:h=z-.3-(by-.1);v=(f+t*.9*(.6+.4*r_))%1;rr=.55*r_+1.9*v**6;o.location=(rr*math.cos(an+t),1.0+rr*math.sin(an+t)*.8-1.0,by-.1+h*v);o.scale=(.6+1.1*v,)*3
+        if t>=F_:h=z-.3-(by-.1);v=(f+t*.9*(.6+.4*r_))%1;rr=.55*r_+1.9*v**6;o.location=(rr*math.cos(an+t),1.0+rr*math.sin(an+t)*.8-1.0,by-.1+max(.2,h-1.05)*v);o.scale=(.6+1.1*v,)*3
+        if i<16:h=z-.62;o.location=((i%6-2.5)*.72+.1*math.sin(t*6+i),-1.2+.95*(i//6)+.08*math.cos(t*5+i),h+.12*math.sin(t*8+an)-.12*(i//6));o.scale=((.95+.3*r_)*ss(F_,F_+.35,t)+.01,)*3
     sacoyna(sac1,t)
-    ufk(C,(2.85,-.95,23.35),-.3,1,gz=(-.8,.1),ag='gul',lid=t<13.9);ufk(N,(3.85,-.8,23.45),-.35,1,gz=(-.7,.0),ag=S(t,[(0,'gul'),(13.2,'o'),(14,'gul')]),lid=kirp(t,14.3),sq=.06*max(0,math.sin(t*12)))
+    ufk(C,(3.02,-.95,23.35),-.3,1,gz=(-.8,.1),ag='gul',lid=t<13.9);ufk(N,(3.95,-.8,23.45),-.35,1,gz=(-.7,.0),ag=S(t,[(0,'gul'),(13.2,'o'),(14,'gul')]),lid=kirp(t,14.3),sq=.06*max(0,math.sin(t*12)))
     isl.location=(3.5,.3,23.0)
     if t<8.4:q=ss(.4,2.2,t);zz=ss(5.2,6.2,t)*(1-ss(7.8,8.4,t));kamera(cam,(0,-19+2.2*zz,3.3-.5*zz),(0,0,3.3+.25*z-.6*zz),36,.04,(0,-1,1))
     elif t<F_:q=ss(8.6,10.5,t);kamera(cam,(0,-19-9.5*q,3.3+1.4*q),(0,0,3.4+.4*q+.15*math.sin(t*45)*(9.2<t<10.1)),36,.03,(0,-1,1))

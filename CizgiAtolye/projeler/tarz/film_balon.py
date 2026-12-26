@@ -38,9 +38,13 @@ def poz(t,cam):
     elif t<dus:u=(t-sonme)/(dus-sonme);x,z,rl=yolu(u);tx,tz=x,z;b=mix(2.5,.5,u);yk=1
     else:tx,tz,b=1.55,0,.5
     H_=hz
+    # derinlik: buyudukce geriye kayar, kimse kimsenin icinden gecmez
+    if t<sonme:ty=mix(-.2+max(0,b-.85)*.8,-.2,ss(5.7,7.6,t))
+    elif t<dus:ty=mix(-.2,1.1,ss(sonme,sonme+.3,t))-1.3*ss(dus-.6,dus-.1,t)
+    if t>=dus:v=min(1,(t-dus)/.24);x0,z0,_=yolu(1);tx=mix(x0,1.55,v);tz=z0*(1-v*v)+.9*math.sin(math.pi*v)
     # Pitir
     T.kok.scale=(b,)*3;ezik=.45*(t<PM[0])+(.35 if t>=dus else 0)
-    T.poz((tx,ty,tz),sq=ezik+(yayl(t,dus,.3) if t>dus else 0),rol=rl,gz=S(t,[(0,(-.8,.1)),(.6,(0,0)),(1.4,(-.8,-.2)),(3.2,(0,-.3)),(4.7,(.0,.3)),(5.6,(0,-.9)),(8.2,(.7,-.4)),(sonme,(0,.9)),(dus,(-.6,.6)),(13.6,(-.8,.5))]),ag=S(t,[(0,'uz'),(.45,'ac'),(3.2,'gul'),(4.0,'duz'),(4.7,'o'),(6.5,'ac'),(9.2,'o'),(dus,'uz'),(13.7,'gul')]),ky=S(t,[(0,-.03),(.45,.06),(4.7,.11),(dus,0)]),lid=kirp(t,1.2,2.9,7.7,9.0,dus,dus+.3,14.2),kol=S(t,[(0,(din,din)),(.45,(sal,sal)),(1.0,(din,din)),(3.2,((1.2,.05,.2),)*2),(sonme,(sal,sal)),(dus,(din,din))]))
+    T.poz((tx,ty,tz),sq=ezik+(yayl(t,dus+.24,.3) if t>dus+.24 else 0),rol=rl,gz=S(t,[(0,(-.8,.1)),(.6,(0,0)),(1.4,(-.8,-.2)),(3.2,(0,-.3)),(4.7,(.0,.3)),(5.6,(0,-.9)),(8.2,(.7,-.4)),(sonme,(0,.9)),(dus,(-.6,.6)),(13.6,(-.8,.5))]),ag=S(t,[(0,'uz'),(.45,'ac'),(3.2,'gul'),(4.0,'duz'),(4.7,'o'),(6.5,'ac'),(9.2,'o'),(dus,'uz'),(13.7,'gul')]),ky=S(t,[(0,-.03),(.45,.06),(4.7,.11),(dus,0)]),lid=kirp(t,1.2,2.9,7.7,9.0,dus,dus+.3,14.2),kol=S(t,[(0,(din,din)),(.45,(sal,sal)),(1.0,(din,din)),(3.2,((1.2,.05,.2),)*2),(sonme,(sal,sal)),(dus,(din,din))]))
     for i,x in enumerate(T.anl):x.rotation_euler=(0,(-1,1)[i]*(.1*math.sin(t*9)+(.5 if yk else 0)),0)
     # Pofi: ipe asilir, sonra kalkar
     pk=max(0,hz-1.6) if t<sonme else 0;ip_z=1.6
@@ -48,13 +52,14 @@ def poz(t,cam):
     if t<4.9:px,pz=K(t,[(0,2.72),(3.2,2.72),(3.6,2.95)]),0
     elif t<sonme:px,pz=mix(2.95,tx+.05,ss(5.4,6.6,t)),max(0,hz-2.75)
     elif t<dus:q=max(0,(t-sonme)/(dus-sonme)-.035);px,pz,_=yolu(q);pz-=2.2*(1-q)
-    else:px,pz=.15,0
+    else:v=min(1,(t-dus)/.22);x0,z0,_=yolu(.965);px,pz=mix(x0,.15,v),max(0,z0-.08)*(1-v*v)
     asi=t>6.9 and t<dus;kalk=5.6<=t<sonme
     kk=((.35,1.25,.7),(.35,1.25,.7)) if kalk or(t>=sonme and t<dus) else None
     ps=1
     if t>13.95:ps=1+.45*min(1,(t-13.95)/.14)*1+(.5*min(1,max(0,(t-14.5)/.14)))+.1*(yayl(t,14.08,1)+yayl(t,14.62,1))
     P.kok.scale=(ps*.9,)*3
-    P.poz((px,-.5 if t<dus else -.3,pz),sq=yayl(t,dus+.1,.35) if t>dus+.1 else 0,uz=.14*asi,rol=(.25*math.sin(t*3.5) if asi and t<sonme else .5*math.sin(t*14) if t>=sonme and t<dus else 0),gz=S(t,[(0,(-.9,0)),(2.4,(-.7,.4)),(4.0,(-.6,.8)),(5.6,(-.2,.95)),(7.1,(0,-.9)),(8.3,(0,.9)),(9.2,(-.1,.95)),(sonme,(0,0)),(dus,(.8,-.1)),(13.6,(-.8,0)),(13.95,(0,0)),(14.5,(0,-.6))]),ag=S(t,[(0,'gul'),(1.45,'ac'),(2.4,'o'),(4.0,'uz'),(5.6,'dis' if 0 else 'o'),(7.1,'uz'),(sonme,'ac'),(dus,'duz'),(13.4,'gul'),(13.6,'duz'),(13.95,'o')]),ky=S(t,[(0,0),(2.4,.08),(7.1,.12),(13.1,.0),(13.95,.12)]),ka=S(t,[(0,0),(4,.3),(13,0),(13.95,.3)]),lid=kirp(t,1.9,3.7,8.1,dus,13.3),kol=kk or S(t,[(0,(din,din)),(3.2,(kork,kork)),(5.0,((.8,.8,.8),(1.0,.8,.6))),(dus,(din,din)),(13.95,(sal,sal))]))
+    py=mix(-1.4,-.5,ss(7.8,9.2,t))-1.2*ss(sonme,sonme+.3,t)+1.4*ss(dus-.1,dus+.22,t)
+    P.poz((px,py,pz),sq=yayl(t,dus+.22,.35) if t>dus+.22 else 0,uz=.14*asi,rol=(.25*math.sin(t*3.5) if asi and t<sonme else .5*math.sin(t*14) if t>=sonme and t<dus else 0),gz=S(t,[(0,(-.9,0)),(2.4,(-.7,.4)),(4.0,(-.6,.8)),(5.6,(-.2,.95)),(7.1,(0,-.9)),(8.3,(0,.9)),(9.2,(-.1,.95)),(sonme,(0,0)),(dus,(.8,-.1)),(13.6,(-.8,0)),(13.95,(0,0)),(14.5,(0,-.6))]),ag=S(t,[(0,'gul'),(1.45,'ac'),(2.4,'o'),(4.0,'uz'),(5.6,'dis' if 0 else 'o'),(7.1,'uz'),(sonme,'ac'),(dus,'duz'),(13.4,'gul'),(13.6,'duz'),(13.95,'o')]),ky=S(t,[(0,0),(2.4,.08),(7.1,.12),(13.1,.0),(13.95,.12)]),ka=S(t,[(0,0),(4,.3),(13,0),(13.95,.3)]),lid=kirp(t,1.9,3.7,8.1,dus,13.3),kol=kk or S(t,[(0,(din,din)),(3.2,(kork,kork)),(5.0,((.8,.8,.8),(1.0,.8,.6))),(dus,(din,din)),(13.95,(sal,sal))]))
     # Hoppo: pompalar, sonra Pofi'ye tutunur
     bas=0
     for a in PM+(13.95,14.5):
@@ -62,20 +67,20 @@ def poz(t,cam):
         elif a<=t<a+.1:bas=0
         elif a-.6<=t<a-.35:bas=ss(a-.6,a-.35,t)
     pmp=t<5.1 or t>13.3
-    if t<6.6:hx,hzz=K(t,[(5.1,-2.0),(6.1,0.9)]),zipla(t,6.1,6.7,.8)
+    if t<7.05:hx,hzz=K(t,[(5.1,-2.0),(5.9,-1.25)]),0
     elif t<sonme:hx,hzz=px-.05,max(0,hz-5.1)
     elif t<dus:q=max(0,(t-sonme)/(dus-sonme)-.075);hx,hzz,_=yolu(q);hzz-=4.3*(1-q)
-    else:hx,hzz=-2.0,0
-    if 6.1<=t<6.9:hx=mix(.9,px-.05,ss(6.1,6.7,t))
-    ha=7.35<t<sonme;hy=-.75
+    else:v=min(1,(t-dus)/.42);x0,z0,_=yolu(.925);hx,hzz=mix(x0,-2.0,v),max(0,z0-.32)*(1-v)+2.3*math.sin(math.pi*v)
+    if 7.05<=t<7.6:hx=mix(-1.25,px-.05,ss(7.05,7.45,t))
+    ha=7.47<t<sonme;hy=K(t,[(5.1,-.75),(5.5,-2.2),(7.05,-2.2),(7.45,-1.5),(7.8,-1.5),(9.2,-.6),(sonme,-.6),(sonme+.3,-3.1),(dus-.1,-3.1),(dus+.42,-.75)])
     H.kok.scale=(.88,)*3
-    H.poz((hx,hy,hzz),sq=(.14*(1-bas) if pmp else 0)+(yayl(t,dus+.2,.3) if dus+.2<t<13.3 else 0),uz=.12*(ha),yaw=S(t,[(0,.35),(5.1,.2),(6.6,0),(13.3,.35)]),rol=(-.22*math.sin(t*3.5-.7) if ha else .5*math.sin(t*14-1) if sonme<=t<dus else .06*bas),gz=S(t,[(0,(.7,-.2)),(2.4,(.9,.2)),(4.8,(.8,.8)),(6.6,(.2,.95)),(7.6,(0,-.95)),(9.0,(.1,.9)),(sonme,(0,0)),(dus,(.9,0)),(13.3,(.8,-.1))]),ag=S(t,[(0,'gul'),(1.5,'ac'),(4.8,'o'),(5.6,'uz'),(7.6,'o'),(sonme,'ac'),(dus,'duz'),(13.3,'gul'),(13.95,'ac')]),ky=S(t,[(0,.0),(4.8,.12),(dus,0),(13.3,.03)]),lid=kirp(t,1.0,3.0,8.7,dus+.1,13.7),kol=(((.55,-.42+.6*bas,1.05),(.75,-.42+.6*bas,.95)) if pmp else ((.4,1.25,.7),)*2 if 6.3<t<dus else (sal,sal)))
+    H.poz((hx,hy,hzz),sq=(.14*(1-bas) if pmp else 0)+(yayl(t,dus+.42,.3) if dus+.42<t<13.3 else 0),uz=.12*(ha),yaw=S(t,[(0,.35),(5.1,.2),(6.6,0),(13.3,.35)]),rol=(-.22*math.sin(t*3.5-.7) if ha else .5*math.sin(t*14-1) if sonme<=t<dus else .06*bas),gz=S(t,[(0,(.7,-.2)),(2.4,(.9,.2)),(4.8,(.8,.8)),(6.6,(.2,.95)),(7.6,(0,-.95)),(9.0,(.1,.9)),(sonme,(0,0)),(dus,(.9,0)),(13.3,(.8,-.1))]),ag=S(t,[(0,'gul'),(1.5,'ac'),(4.8,'o'),(5.6,'uz'),(7.6,'o'),(sonme,'ac'),(dus,'duz'),(13.3,'gul'),(13.95,'ac')]),ky=S(t,[(0,.0),(4.8,.12),(dus,0),(13.3,.03)]),lid=kirp(t,1.0,3.0,8.7,dus+.1,13.7),kol=(((.55,-.42+.6*bas,1.05),(.75,-.42+.6*bas,.95)) if pmp else ((.4,1.25,.7),)*2 if 6.95<t<dus else (sal,sal)))
     kol_.location=(0,0,.75*bas*.8)
     # hortum: Pitir (kalkana dek), sonda Pofi
-    he=(1.25-.1,-.6,.12) if t<kal else (.15,-.9,.18) if t>13.35 else (.2,-1.4,.08);V,F=boru(hm.bez((-.85,-.75,.18),(-.2,-1.5,.05),he,12),.07,8);hm.degis(hort,V,F)
+    he=(1.15,ty-.4,.12) if t<kal else (.15,-.9,.18) if t>13.35 else (.2,-1.4,.08);V,F=boru(hm.bez((-.85,-.75,.18),(-.2,-1.5,.05),he,12),.07,8);hm.degis(hort,V,F)
     # ip
     if 4.95<t<dus:
-        a=Vector((tx,ty,tz+.05));e=Vector((px,-.75,pz+(1.95 if t>5.6 else 1.6)*.9));V,F=boru(hm.bez(a,(a+e)/2+Vector((.15*math.sin(t*3),0,0)),e,8),.035,6);hm.degis(ipT,V,F);ipT.hide_render=False
+        a=Vector((tx,ty,tz+.05));e=Vector((px,py-.25,pz+(1.95 if t>5.6 else 1.6)*.9));V,F=boru(hm.bez(a,(a+e)/2+Vector((.15*math.sin(t*3),0,0)),e,8),.035,6);hm.degis(ipT,V,F);ipT.hide_render=False
     else:ipT.hide_render=True
     ucu.hide_render=True
     for i,o in enumerate(ruz):

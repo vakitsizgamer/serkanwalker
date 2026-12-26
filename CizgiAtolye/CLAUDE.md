@@ -156,19 +156,25 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 ## Altı tarz testi (26 Aralık 2026, kullanıcı istedi; onay bekliyor)
 `projeler/tarz`: aynı karakterler altı ayrı malzemeyle, her biri 15 sn ve konuşmasız. `kit.py` ortak kit (`kars(ad,'pelus|jole|folyo|kagit|vinil')`), `film_<ad>.py` sahneler: pelus (ip çekilince küçülen Pofi), minik (dev kurabiye ve dev Mırmır), jole (kaydırakta birleşenler), balon (şişen Pıtır), deniz (yüzgeç ve balina), kagit (karton tiyatro).
 - `W=300 /opt/bl/bin/python film_x.py bak out.jpg sütun t..` önizleme; `./cek.sh` `sira.txt` sırasıyla çeker (720x1280, kare başına ~8,5 sn, kaldığı yerden sürer); `mix.py <ad>` ses; `./bitir.sh <ad>..` birleştirir ve 1080x1920'ye büyütür. `gor()` göz kapaklarını da açar: `poz`dan önce çağır.
+- **İç içe geçme**: 3B'de büyüyen/uçan karakter ötekinin içinden geçmesin diye derinlik (y) farkı ver; taşınan şey taşıyana değsin (sal balinanın sırtına, su sütunu sala).
 
-## 12 Kat (uzun 2D zombi bölümü, 25 Aralık 2026; sesler geldi, görünüm onayı bekleniyor)
-`projeler/onikikat`: `senaryo.txt` (193 replik, 12 kat + final), `hesap.py` (`bloklar.md`, `KONUSMA_SIRASI.md`). motor2d, yatay 1920x1080, 11-13 dk. Ekranda kat numarası + 12:00'dan geri sayım; her katın rengi, mekânı ve zombi kuralı farklı. Kan yok. Zombiler ve Hırıltı Baba (telsizdeki ses, `telsiz.mp3`) kendi tasarımımız. İpuçları: pilot şapkası (3. kat), dolap arkasındaki yazı (5), Pıtır'ın yeşil kolu (4-9), uyuyan Mırmır'a dokunulmaması (6), kırmızı düğme (1 ve 12).
+## 12 Kat (uzun 2D zombi bölümü, 26 Aralık 2026)
+`projeler/onikikat`: 1920x1080, 60 fps, 12:11, 193 replik. Ekranda kat numarası + 12:00'dan geri sayım; her katın rengi, mekânı ve zombi kuralı farklı. Kan yok; zombiler ve Hırıltı Baba kendi tasarımımız. İpuçları: pilot şapkası (3. kat), dolap arkasındaki yazı (5), Pıtır'ın yeşil kolu (4-9), uyuyan Mırmır'a dokunulmaması (6), kırmızı düğme (1 ve 12).
+- **Dosyalar**: `src/onikikat.js` (oyunculuk, yollar, kadraj), `src/onikikat_sahne.js` (zaman çizelgesi, çekimler, zombiler, efektler), setler `motor2d/src/set_bina.js` + `set_bina2.js` + `set_bina_zengin.js` (`ZENG(html)`, `zdef`, `BN.kalici()`: ortak gölge/ışık tanımları; `<!--DV-->` duvar, `<!--ZM-->` zemin eki).
+- **Ses**: `hizala.py` → `lines.py` (aralar `aralar.json`) → `../../motor2d/build_audio.py .`; `olay.py` + `mix_onikikat.py` → `mix.wav`; `sesqa.py`, `duyulur.py`.
+- **Önizleme**: `./bak.sh <önek> "t/t/t/t/t/t" …` (derler + kare sayfası), `yakin.py`, `buyut.py out.jpg "sn@ID"`, `tum.py <klasör> <adım> [a] [b]` (tüm film kare sayfaları), `zaman.py "ifade"` (zaman hesabı).
+- **Kontroller** (hepsi paralel, ~2 dk): `zel.py` (zombi elleri), `yer.py` (havada/duvarda/eşya içinde duran), `altyazi.py` (altyazı ve sayaç altında kalan), `cakis.py` (karakter çakışması), `pop.py` + `tara.py 0..3 4` (sıçrama, JS hatası).
+- **Çekim**: `./parca.sh 0 7` (8 parça, ~20 kare/sn) → `parcaqa.py k` → birleştir + `mix.wav`. Kapak `kapak/kapak.py` (`kapak.jpg`, `kapak2.jpg`).
 
-- Ses: 7 mp3 `ses/`, `hizala.py` (faster_whisper + sessizlik; 193/193 replik doğrulandı) → `lines.py` (aralar `aralar.json`) → `../../motor2d/build_audio.py .`. Set ve zombiler `motor2d/src/set_bina.js` (`BN`); deneme sahnesi `src/deneme.js`, tek kare `python3 tek.py out.jpg sn`.
-
-### 12 Kat için kullanıcının kuralları (25 Aralık 2026, kendi sözü; teslimden önce tek tek kontrol et)
-1. **Hata yok**: tarama + göz kontrolü; bulunan hata sorulmadan düzeltilir.
-2. **Üst üste binme yok**: karakter, zombi, eşya, altyazı ve sayaç birbirini kapatmaz (sürü bilinçli olarak arka planda).
-3. **Etkileşim doğru**: el tuttuğu nesneye değer, nesne elden kopmaz; basılan düğmeye gerçekten basılır; bakan kişi doğru yere bakar.
-4. **Fizik doğru**: her şey zemine oturur; düşen hızlanır, çarpan durur, ağır olan yavaş kalkar; hiçbir şey havada kalmaz, içinden geçmez.
-5. **Arka plan sade ve basit olamaz**: her kat ayrı mekân, katmanlı ve dolu, fonda ince hareket var.
-6. **Kaliteli çizgi film**: her dakika yeni merak, duyguya uygun yüz, ses hızına dokunulmaz.
+### Bu bölümde öğrenilenler (her 2D videoda uygula)
+1. **Hata yok**: kullanıcı tek örnek verince yalnız onu değil, aynı türden her şeyi tara ve düzelt; sormadan.
+2. **Havada durma**: kişi, eşyanın arkasında/önünde olduğunu zemin derinliğiyle göstermeli. Bir karakter dolabın, sepetin veya zombinin tam arkasında durursa "üstünde duruyor" gibi görünür: yana kaydır ya da kesmede yer değiştir.
+3. **Zombiler simetrik**: iki kulak, iki göz, iki kol eşit; kollar omuzdan yumuşak iner, eller yuvarlak ve ağzın/gövdenin önüne gelmez. Yön değişimi sürekli (`yon`), aniden dönmez.
+4. **Kenar**: arka plandaki kişi kadrajda yarım kalmaz (`KNR` gizler); giren/çıkan yürüyen hariç.
+5. **Altyazı payı**: ayak ve gölge isim etiketine değmez (yakın çekimde `gs` ≤ 1772); üstteki sayaç yüz kapatmaz.
+6. **Efekt sırası**: toz bulutu (`tozB`, tek konturlu) karakterin ARKASINA ve ayak hizasına çizilir, yüzü kapatmaz.
+7. **Çizim düzeyi**: eşyada degrade + kalın kontur + parlama + gölge, duvarda desen, zeminde derz ve yansıma. Kahraman araç (helikopter) ekranda büyük ve ayrıntılı olur. Düz renkli basit kutu bırakma (kullanıcı: "çizimler aşırı çok basit").
+8. **Etkileşim ve fizik**: el tuttuğu nesneye değer, basılan düğmeye basılır; düşen hızlanır, ağır olan yavaş kalkar, her şey zemine oturur.
 
 ## "Kahramanlar" serisi (22 Aralık 2026, kullanıcı onayı)
 Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahne `src/part1.js`), Part 2 Fıstık kovalamacası (Zorgon altıncı taşı alır, kahramanlar küçülür), Part 3 minik kahramanlar güçlerini birleştirir. Her partta gerçek savaş ve bol efekt olur, sonunda "DEVAMI PART X'DE".
