@@ -15,7 +15,7 @@ Peki sistem neden bir tek Pıtır'ı tanımıyor? Bu ismi ondan önce kim aldı?
 0:00 Uçan Sandviç
 0:52 Gökyüzünden Düştüler
 1:41 Seviyen Kaç?
-3:29 Efsanevi Tahta Kaşık
+3:29 Silahı Kaşık Çıktı!
 4:21 Sandığın İçinde Ne Var?
 5:03 Kozalakların Dişi Var!
 6:39 Dünya Siliniyor, Koş!
