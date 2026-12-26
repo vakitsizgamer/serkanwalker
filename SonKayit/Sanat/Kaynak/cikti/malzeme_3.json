@@ -1,0 +1,82 @@
+{
+ "drawer_cabinet": {
+  "base": "Esya/drawer_cabinet_renk.jpg",
+  "normal": "Esya/drawer_cabinet_normal.jpg",
+  "mask": "Esya/drawer_cabinet_maske.png",
+  "source": "Poly Haven, drawer_cabinet"
+ },
+ "folding_wooden_stool": {
+  "base": "Esya/folding_wooden_stool_renk.jpg",
+  "normal": "Esya/folding_wooden_stool_normal.jpg",
+  "mask": "Esya/folding_wooden_stool_maske.png",
+  "source": "Poly Haven, folding_wooden_stool"
+ },
+ "boombox": {
+  "base": "Esya/boombox_renk.jpg",
+  "normal": "Esya/boombox_normal.jpg",
+  "mask": "Esya/boombox_maske.png",
+  "source": "Poly Haven, boombox"
+ },
+ "boombox_speakers": {
+  "base": "Esya/boombox_speakers_renk.jpg",
+  "mask": "Esya/boombox_speakers_maske.png",
+  "source": "Poly Haven, boombox"
+ },
+ "power_box_01": {
+  "base": "Esya/power_box_01_renk.jpg",
+  "normal": "Esya/power_box_01_normal.jpg",
+  "mask": "Esya/power_box_01_maske.png",
+  "source": "Poly Haven, power_box_01"
+ },
+ "painted_wooden_chair_02": {
+  "base": "Esya/painted_wooden_chair_02_renk.jpg",
+  "normal": "Esya/painted_wooden_chair_02_normal.jpg",
+  "mask": "Esya/painted_wooden_chair_02_maske.png",
+  "source": "Poly Haven, painted_wooden_chair_02"
+ },
+ "hanging_picture_frame_01_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, hanging_picture_frame_01"
+ },
+ "hanging_picture_frame_01_artwork": {
+  "base": "Esya/hanging_picture_frame_01_artwork_renk.jpg",
+  "mask": "Esya/hanging_picture_frame_01_artwork_maske.png",
+  "source": "Poly Haven, hanging_picture_frame_01"
+ },
+ "hanging_picture_frame_01": {
+  "base": "Esya/hanging_picture_frame_01_renk.jpg",
+  "normal": "Esya/hanging_picture_frame_01_normal.jpg",
+  "mask": "Esya/hanging_picture_frame_01_maske.png",
+  "source": "Poly Haven, hanging_picture_frame_01"
+ },
+ "metal_trash_can_rust": {
+  "base": "Esya/metal_trash_can_rust_renk.jpg",
+  "normal": "Esya/metal_trash_can_rust_normal.jpg",
+  "mask": "Esya/metal_trash_can_rust_maske.png",
+  "source": "Poly Haven, metal_trash_can"
+ },
+ "metal_tool_chest": {
+  "base": "Esya/metal_tool_chest_renk.jpg",
+  "normal": "Esya/metal_tool_chest_normal.jpg",
+  "mask": "Esya/metal_tool_chest_maske.png",
+  "source": "Poly Haven, metal_tool_chest"
+ },
+ "industrial_storage_cart": {
+  "base": "Esya/industrial_storage_cart_renk.jpg",
+  "normal": "Esya/industrial_storage_cart_normal.jpg",
+  "mask": "Esya/industrial_storage_cart_maske.png",
+  "source": "Poly Haven, industrial_storage_cart"
+ },
+ "binder_notebook": {
+  "base": "Esya/binder_notebook_renk.jpg",
+  "normal": "Esya/binder_notebook_normal.jpg",
+  "mask": "Esya/binder_notebook_maske.png",
+  "source": "Poly Haven, binder_notebook"
+ }
+}

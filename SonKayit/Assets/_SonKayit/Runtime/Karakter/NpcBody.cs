@@ -24,7 +24,7 @@ namespace SonKayit
         private ActivitySpot _spot;
         private string _handledAction = "", _handledPlace = "";
         private bool _settled;
-        private float _stuck, _stepDistance, _nextGlance;
+        private float _stuck, _stepDistance, _nextGlance, _stay;
         private Transform _player;
 
         public string MindId => _mindId;
@@ -54,7 +54,7 @@ namespace SonKayit
             _mind = model.World.Mind(_mindId);
             Performer.Bind(_mind.Emotions);
             // Start where the mind already is, so nobody walks in from nowhere after loading.
-            ActivitySpot s = ActivitySpot.Best(this, _mind.Place, _mind.Intent?.ActionId ?? "rutin");
+            ActivitySpot s = ActivitySpot.Best(this, _mind.Place, Activity(_mind.Intent));
             Vector3 at = s != null ? s.Approach : PlaceVolume.Find(_mind.Place)?.transform.position ?? transform.position;
             if (NavMesh.SamplePosition(at, out NavMeshHit hit, 3f, NavMesh.AllAreas)) _agent.Warp(hit.position);
         }
@@ -70,14 +70,17 @@ namespace SonKayit
             ReportPlace();
             if (InTalk) { FacePlayer(dt); return; }
             NpcIntent intent = _mind.Intent;
-            if (intent != null && (intent.ActionId != _handledAction || intent.Place != _handledPlace)) Follow(intent);
+            if (intent != null && (Activity(intent) != _handledAction || intent.Place != _handledPlace)) Follow(intent);
             if (!_settled) Travel(dt);
             else Idle(dt);
         }
 
+        /// <summary>Every routine shares the action "rutin", so what the character does there is told by its description.</summary>
+        private static string Activity(NpcIntent intent) => intent == null ? "rutin" : intent.ActionId == "rutin" ? intent.Description : intent.ActionId;
+
         private void Follow(NpcIntent intent)
         {
-            _handledAction = intent.ActionId;
+            _handledAction = Activity(intent);
             _handledPlace = intent.Place;
             StandUp();
             string place = SceneHas(intent.Place) ? intent.Place : _mind.Place;
@@ -88,7 +91,7 @@ namespace SonKayit
                 Go(_player.position + away * 1.5f);
                 return;
             }
-            _spot = ActivitySpot.Best(this, place, intent.ActionId);
+            _spot = ActivitySpot.Best(this, place, _handledAction);
             if (_spot != null) { _spot.User = this; Go(_spot.Approach); }
             else if (PlaceVolume.Find(place) is PlaceVolume v) Go(v.transform.position);
         }
@@ -113,6 +116,7 @@ namespace SonKayit
         private void Settle()
         {
             _settled = true;
+            _stay = Random.Range(7f, 16f);
             if (_spot == null) return;
             if (_spot.Pose != BodyPose.Stand)
             {
@@ -139,7 +143,14 @@ namespace SonKayit
             if (_spot != null && _spot.Pose == BodyPose.Stand) TurnTo(_spot.transform.rotation, dt);
             string animation = _mind.Intent?.Animation ?? "";
             float distance = Vector3.Distance(_player.position, transform.position);
-            if (_mind.Intent?.ActionId == "uyu") { Performer.LookAhead(); return; }
+            if (_spot != null && _spot.Pose == BodyPose.Lie) { Performer.LookAhead(); return; }
+            // Pacing: when an activity has several spots, move on to the next one after a while.
+            if (_spot != null && _spot.Pose == BodyPose.Stand && (_stay -= dt) <= 0f)
+            {
+                ActivitySpot next = ActivitySpot.Next(_spot, this, _handledAction);
+                if (next != null) { Release(); _spot = next; next.User = this; Go(next.Approach); return; }
+                _stay = 30f;
+            }
             if (distance < 3.2f && _mind.Place == GameApp.Instance.Model.World.PlayerPlace) Performer.LookAt(_player.position + Vector3.up * 1.6f);
             else Performer.LookAhead();
             _nextGlance -= dt;

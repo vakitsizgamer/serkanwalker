@@ -1,0 +1,145 @@
+{
+ "Esya/kanepe": {
+  "size": [
+   1.976,
+   1.139,
+   0.868
+  ],
+  "triangles": [
+   2715,
+   452
+  ],
+  "materials": [
+   "vintage_day_bed"
+  ]
+ },
+ "Esya/bant": {
+  "size": [
+   0.045,
+   0.025,
+   0.045
+  ],
+  "triangles": [
+   499,
+   200
+  ],
+  "materials": [
+   "medical_tape"
+  ]
+ },
+ "Esya/teyp": {
+  "size": [
+   0.099,
+   0.132,
+   0.04
+  ],
+  "triangles": [
+   3000,
+   500
+  ],
+  "materials": [
+   "portable_cassette_player",
+   "portable_cassette_player_glass"
+  ]
+ },
+ "Esya/tavan_lambasi": {
+  "size": [
+   1.167,
+   0.75,
+   0.315
+  ],
+  "triangles": [
+   4500,
+   749
+  ],
+  "materials": [
+   "caged_hanging_light"
+  ]
+ },
+ "Esya/kamera": {
+  "size": [
+   0.171,
+   0.286,
+   0.554
+  ],
+  "triangles": [
+   3500,
+   583
+  ],
+  "materials": [
+   "security_camera_01",
+   "security_camera_01_glass"
+  ]
+ },
+ "Esya/su_isitici": {
+  "size": [
+   0.323,
+   0.306,
+   0.248
+  ],
+  "triangles": [
+   3500,
+   582
+  ],
+  "materials": [
+   "vintage_electric_kettle",
+   "vintage_electric_kettle_glass"
+  ]
+ },
+ "Esya/tekerlekli_sandalye": {
+  "size": [
+   0.824,
+   1.115,
+   1.094
+  ],
+  "triangles": [
+   9000,
+   1499
+  ],
+  "materials": [
+   "lambert1"
+  ]
+ },
+ "Esya/gaz_maskesi": {
+  "size": [
+   0.212,
+   1.128,
+   0.31
+  ],
+  "triangles": [
+   5000,
+   832
+  ],
+  "materials": [
+   "old_gas_mask"
+  ]
+ },
+ "Esya/sehpa": {
+  "size": [
+   1.8,
+   0.549,
+   0.698
+  ],
+  "triangles": [
+   952,
+   200
+  ],
+  "materials": [
+   "WoodenTable_01"
+  ]
+ },
+ "Esya/duvar_rafi": {
+  "size": [
+   0.511,
+   1.125,
+   0.368
+  ],
+  "triangles": [
+   524,
+   200
+  ],
+  "materials": [
+   "painted_wooden_shelves"
+  ]
+ }
+}

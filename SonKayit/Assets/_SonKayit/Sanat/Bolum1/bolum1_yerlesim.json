@@ -1,0 +1,5082 @@
+{
+ "models": [
+  {
+   "name": "b1_koridor",
+   "model": "Bolum1/b1_koridor",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh",
+   "surface": "beton"
+  },
+  {
+   "name": "b1_uyanis",
+   "model": "Bolum1/b1_uyanis",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh",
+   "surface": "fayans"
+  },
+  {
+   "name": "b1_klinik",
+   "model": "Bolum1/b1_klinik",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh",
+   "surface": "fayans"
+  },
+  {
+   "name": "b1_hasan",
+   "model": "Bolum1/b1_hasan",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh",
+   "surface": "linolyum"
+  },
+  {
+   "name": "b1_vardiya",
+   "model": "Bolum1/b1_vardiya",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh",
+   "surface": "linolyum"
+  },
+  {
+   "name": "b1_yemekhane",
+   "model": "Bolum1/b1_yemekhane",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh",
+   "surface": "linolyum"
+  },
+  {
+   "name": "b1_asansor",
+   "model": "Bolum1/b1_asansor",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh",
+   "surface": "beton"
+  },
+  {
+   "name": "kapi_kasa_7",
+   "model": "Ozel/kapi_kasa",
+   "position": [
+    -1.8,
+    0,
+    26
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh"
+  },
+  {
+   "name": "kapi_tasiyici",
+   "model": "Ozel/kapi_kanat",
+   "position": [
+    -1.72,
+    0,
+    25.5
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh",
+   "story": [
+    {
+     "when": "bayrak.odadan_cikti",
+     "mode": "Turn",
+     "amount": [
+      0,
+      -104,
+      0
+     ],
+     "seconds": 1.6,
+     "sound": "kapi_agir"
+    }
+   ],
+   "blocks": true
+  },
+  {
+   "name": "tabela_tasiyici_9",
+   "model": "Ozel/tabela_tasiyici",
+   "position": [
+    -1.6,
+    1.72,
+    26.98
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kapi_kasa_10",
+   "model": "Ozel/kapi_kasa",
+   "position": [
+    1.8,
+    0,
+    22
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh"
+  },
+  {
+   "name": "kapi_klinik",
+   "model": "Ozel/kapi_kanat_cam",
+   "position": [
+    1.72,
+    0,
+    22.5
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh",
+   "story": [
+    {
+     "when": "bayrak.klinik_kapisi_acik",
+     "mode": "Turn",
+     "amount": [
+      0,
+      -104,
+      0
+     ],
+     "seconds": 1.4,
+     "sound": "kapi_agir"
+    }
+   ],
+   "blocks": true
+  },
+  {
+   "name": "tabela_klinik_12",
+   "model": "Ozel/tabela_klinik",
+   "position": [
+    1.6,
+    1.72,
+    22.98
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kapi_kasa_13",
+   "model": "Ozel/kapi_kasa",
+   "position": [
+    -1.8,
+    0,
+    15
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh"
+  },
+  {
+   "name": "kapi_hasan",
+   "model": "Ozel/kapi_kanat",
+   "position": [
+    -1.72,
+    0,
+    14.5
+   ],
+   "rotation": [
+    0,
+    -6,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh"
+  },
+  {
+   "name": "tabela_hasan_15",
+   "model": "Ozel/tabela_hasan",
+   "position": [
+    -1.6,
+    1.72,
+    15.98
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kapi_kasa_16",
+   "model": "Ozel/kapi_kasa",
+   "position": [
+    1.8,
+    0,
+    11
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh"
+  },
+  {
+   "name": "kapi_vardiya",
+   "model": "Ozel/kapi_kanat",
+   "position": [
+    1.72,
+    0,
+    11.5
+   ],
+   "rotation": [
+    0,
+    -186,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh"
+  },
+  {
+   "name": "tabela_vardiya_18",
+   "model": "Ozel/tabela_vardiya",
+   "position": [
+    1.6,
+    1.72,
+    11.98
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kapi_kasa_19",
+   "model": "Ozel/kapi_kasa",
+   "position": [
+    -1.8,
+    0,
+    6
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh"
+  },
+  {
+   "name": "kapi_yemekhane",
+   "model": "Ozel/kapi_kanat",
+   "position": [
+    -1.72,
+    0,
+    5.5
+   ],
+   "rotation": [
+    0,
+    -6,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh"
+  },
+  {
+   "name": "tabela_yemekhane_21",
+   "model": "Ozel/tabela_yemekhane",
+   "position": [
+    -1.6,
+    1.72,
+    6.98
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "yangin_kasa_22",
+   "model": "Ozel/yangin_kasa",
+   "position": [
+    0,
+    0,
+    -0.2
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh"
+  },
+  {
+   "name": "yangin_kapisi",
+   "model": "Ozel/yangin_kanat",
+   "position": [
+    0.65,
+    0,
+    -0.12
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh",
+   "story": [
+    {
+     "when": "bayrak.yangin_kapisi_acik",
+     "mode": "Turn",
+     "amount": [
+      0,
+      100,
+      0
+     ],
+     "seconds": 2.2,
+     "sound": "kapi_agir"
+    }
+   ],
+   "blocks": true
+  },
+  {
+   "name": "tabela_asansor_24",
+   "model": "Ozel/tabela_asansor",
+   "position": [
+    -1.18,
+    1.72,
+    0.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "yangin_levhasi_25",
+   "model": "Ozel/yangin_levhasi",
+   "position": [
+    1.2,
+    1.72,
+    0.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "yatak_demir_26",
+   "model": "Esya/yatak_demir",
+   "position": [
+    -6.85,
+    0,
+    27.2
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "yatak_ortusu_dagin_27",
+   "model": "Ozel/yatak_ortusu_dagin",
+   "position": [
+    -6.85,
+    0.5,
+    27.2
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "konsol",
+   "model": "Ozel/okuyucu_konsol",
+   "position": [
+    -7.55,
+    0,
+    25.3
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "kristal_1",
+   "model": "Ozel/kristal_kucuk",
+   "position": [
+    -7.59,
+    0.9,
+    25.13
+   ],
+   "rotation": [
+    0,
+    25,
+    0
+   ],
+   "scale": 1,
+   "solid": "none",
+   "story": [
+    {
+     "when": "kayit.1.okundu",
+     "mode": "Bleach",
+     "amount": [
+      0,
+      0,
+      0
+     ],
+     "seconds": 4,
+     "sound": ""
+    }
+   ]
+  },
+  {
+   "name": "serum_askisi_30",
+   "model": "Ozel/serum_askisi",
+   "position": [
+    -7.6,
+    0,
+    26.35
+   ],
+   "rotation": [
+    0,
+    20,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "tabure_metal_31",
+   "model": "Esya/tabure_metal",
+   "position": [
+    -5.45,
+    0,
+    27.55
+   ],
+   "rotation": [
+    0,
+    15,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "dosya_ayakucu",
+   "model": "Ozel/dosya",
+   "position": [
+    -5.45,
+    0.725,
+    27.55
+   ],
+   "rotation": [
+    0,
+    100,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kaset_yatak",
+   "model": "Esya/kaset",
+   "position": [
+    -6.5,
+    0.014,
+    26.95
+   ],
+   "rotation": [
+    90,
+    35,
+    0
+   ],
+   "scale": 1,
+   "solid": "none",
+   "story": [
+    {
+     "when": "bayrak.kullanildi.kaset_yatak",
+     "mode": "Hide",
+     "amount": [
+      0,
+      0,
+      0
+     ],
+     "seconds": 0.0,
+     "sound": ""
+    }
+   ]
+  },
+  {
+   "name": "boyali_dolap_34",
+   "model": "Esya/boyali_dolap",
+   "position": [
+    -5.2,
+    0,
+    23.95
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "ecza_kutusu_35",
+   "model": "Esya/ecza_kutusu",
+   "position": [
+    -5.4,
+    1.19,
+    23.9
+   ],
+   "rotation": [
+    0,
+    8,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "sandalye_beyaz_36",
+   "model": "Esya/sandalye_beyaz",
+   "position": [
+    -3.5,
+    0,
+    27.9
+   ],
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "cop_kovasi_37",
+   "model": "Esya/cop_kovasi",
+   "position": [
+    -2.5,
+    0,
+    28.0
+   ],
+   "rotation": [
+    0,
+    30,
+    0
+   ],
+   "scale": 0.62,
+   "solid": "box"
+  },
+  {
+   "name": "paravan_38",
+   "model": "Ozel/paravan",
+   "position": [
+    -5.0,
+    0,
+    25.35
+   ],
+   "rotation": [
+    0,
+    74,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "ayna_izi_39",
+   "model": "Ozel/ayna_izi",
+   "position": [
+    -3.6,
+    1.62,
+    23.562
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "saat_40",
+   "model": "Esya/saat",
+   "position": [
+    -4.6,
+    2.08,
+    28.5
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "levha_41",
+   "model": "Ozel/levha",
+   "position": [
+    -2.0,
+    1.72,
+    24.55
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kamera_42",
+   "model": "Esya/kamera",
+   "position": [
+    -2.0,
+    2.2,
+    28.0
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "takvim_43",
+   "model": "Ozel/takvim",
+   "position": [
+    -6.0,
+    1.75,
+    28.5
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "floresan_44",
+   "model": "Ozel/floresan",
+   "position": [
+    -5,
+    2.88,
+    26.4
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "hoparlor_45",
+   "model": "Ozel/hoparlor",
+   "position": [
+    -4.0,
+    2.94,
+    25.4
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "duvar_lambasi_46",
+   "model": "Esya/duvar_lambasi",
+   "position": [
+    -8.0,
+    2.1,
+    27.2
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kemer_3.6",
+   "model": "Bolum1/kemer_koridor",
+   "position": [
+    0,
+    0,
+    3.6
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kemer_8.6",
+   "model": "Bolum1/kemer_koridor",
+   "position": [
+    0,
+    0,
+    8.6
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kemer_13.2",
+   "model": "Bolum1/kemer_koridor",
+   "position": [
+    0,
+    0,
+    13.2
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kemer_17.6",
+   "model": "Bolum1/kemer_koridor",
+   "position": [
+    0,
+    0,
+    17.6
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kemer_20.2",
+   "model": "Bolum1/kemer_koridor",
+   "position": [
+    0,
+    0,
+    20.2
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kemer_24.2",
+   "model": "Bolum1/kemer_koridor",
+   "position": [
+    0,
+    0,
+    24.2
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "tesisat_0",
+   "model": "Bolum1/tesisat",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "tesisat_10",
+   "model": "Bolum1/tesisat",
+   "position": [
+    0,
+    0,
+    10
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "tesisat_18",
+   "model": "Bolum1/tesisat",
+   "position": [
+    0,
+    0,
+    18
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "gocuk",
+   "model": "Ozel/gocuk",
+   "position": [
+    0,
+    0,
+    30
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh"
+  },
+  {
+   "name": "tuz_blok_2_57",
+   "model": "Ozel/tuz_blok_2",
+   "position": [
+    -0.9,
+    0,
+    26.9
+   ],
+   "rotation": [
+    0,
+    20,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "tuz_blok_3_58",
+   "model": "Ozel/tuz_blok_3",
+   "position": [
+    0.6,
+    0,
+    26.6
+   ],
+   "rotation": [
+    0,
+    80,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "tuz_blok_3_59",
+   "model": "Ozel/tuz_blok_3",
+   "position": [
+    1.1,
+    0,
+    25.6
+   ],
+   "rotation": [
+    0,
+    10,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "tuz_blok_3_60",
+   "model": "Ozel/tuz_blok_3",
+   "position": [
+    -0.2,
+    0,
+    27.1
+   ],
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "tuz_blok_1_61",
+   "model": "Ozel/tuz_blok_1",
+   "position": [
+    1.2,
+    0,
+    27.2
+   ],
+   "rotation": [
+    0,
+    40,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "tuz_blok_1_62",
+   "model": "Ozel/tuz_blok_1",
+   "position": [
+    -1.2,
+    0,
+    28.0
+   ],
+   "rotation": [
+    0,
+    100,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "duvar_lambasi_63",
+   "model": "Esya/duvar_lambasi",
+   "position": [
+    -1.6,
+    1.98,
+    23.7
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "duvar_lambasi_64",
+   "model": "Esya/duvar_lambasi",
+   "position": [
+    1.6,
+    1.98,
+    19.0
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "duvar_lambasi_65",
+   "model": "Esya/duvar_lambasi",
+   "position": [
+    -1.6,
+    1.98,
+    12.2
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "duvar_lambasi_66",
+   "model": "Esya/duvar_lambasi",
+   "position": [
+    1.6,
+    1.98,
+    7.2
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "duvar_lambasi_67",
+   "model": "Esya/duvar_lambasi",
+   "position": [
+    -1.6,
+    1.98,
+    2.4
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "telsiz_kutusu_68",
+   "model": "Ozel/telsiz_kutusu",
+   "position": [
+    1.6,
+    1.62,
+    25.4
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "telsiz",
+   "model": "Ozel/telsiz",
+   "position": [
+    1.555,
+    1.51,
+    25.4
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none",
+   "story": [
+    {
+     "when": "bayrak.telsiz_var",
+     "mode": "Hide",
+     "amount": [
+      0,
+      0,
+      0
+     ],
+     "seconds": 0.0,
+     "sound": ""
+    }
+   ]
+  },
+  {
+   "name": "elektrik_70",
+   "model": "Ozel/elektrik",
+   "position": [
+    1.6,
+    1.62,
+    24.9
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "tus_takimi_71",
+   "model": "Ozel/tus_takimi",
+   "position": [
+    1.6,
+    1.42,
+    21.18
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "not_kapi_72",
+   "model": "Ozel/not_kapi",
+   "position": [
+    1.6,
+    1.56,
+    20.75
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "saat_73",
+   "model": "Esya/saat",
+   "position": [
+    -1.6,
+    1.95,
+    19.6
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kamera_74",
+   "model": "Esya/kamera",
+   "position": [
+    1.6,
+    2.2,
+    14.2
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kamera_75",
+   "model": "Esya/kamera",
+   "position": [
+    1.6,
+    2.2,
+    1.0
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "ok_asansor_76",
+   "model": "Ozel/ok_asansor",
+   "position": [
+    -1.6,
+    1.72,
+    17.0
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "ok_klinik_77",
+   "model": "Ozel/ok_klinik",
+   "position": [
+    -1.6,
+    1.72,
+    18.3
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "yangin_tupu_78",
+   "model": "Ozel/yangin_tupu",
+   "position": [
+    1.538,
+    0.55,
+    12.6
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "yangin_tupu_79",
+   "model": "Ozel/yangin_tupu",
+   "position": [
+    -1.538,
+    0.55,
+    22.6
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "tekerlekli_sandalye_80",
+   "model": "Esya/tekerlekli_sandalye",
+   "position": [
+    1.05,
+    0,
+    17.7
+   ],
+   "rotation": [
+    0,
+    250,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "sehpa_81",
+   "model": "Esya/sehpa",
+   "position": [
+    -1.2,
+    0,
+    9.6
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 0.95,
+   "solid": "box"
+  },
+  {
+   "name": "koli_82",
+   "model": "Esya/koli",
+   "position": [
+    1.2,
+    0,
+    4.4
+   ],
+   "rotation": [
+    0,
+    12,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "koli_83",
+   "model": "Esya/koli",
+   "position": [
+    1.22,
+    0,
+    4.95
+   ],
+   "rotation": [
+    0,
+    80,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "koli_84",
+   "model": "Esya/koli",
+   "position": [
+    1.2,
+    0.345,
+    4.6
+   ],
+   "rotation": [
+    0,
+    30,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "bidon_85",
+   "model": "Esya/bidon",
+   "position": [
+    -1.3,
+    0,
+    24.9
+   ],
+   "rotation": [
+    0,
+    100,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "cop_kovasi_86",
+   "model": "Esya/cop_kovasi",
+   "position": [
+    1.25,
+    0,
+    9.3
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.62,
+   "solid": "box"
+  },
+  {
+   "name": "sandalye_beyaz_87",
+   "model": "Esya/sandalye_beyaz",
+   "position": [
+    -1.2,
+    0,
+    20.6
+   ],
+   "rotation": [
+    0,
+    84,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "hoparlor_88",
+   "model": "Ozel/hoparlor",
+   "position": [
+    0,
+    2.89,
+    22.6
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "hoparlor_89",
+   "model": "Ozel/hoparlor",
+   "position": [
+    0,
+    2.89,
+    13.6
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "hoparlor_90",
+   "model": "Ozel/hoparlor",
+   "position": [
+    0,
+    2.89,
+    4.2
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "yatak_demir_91",
+   "model": "Esya/yatak_demir",
+   "position": [
+    4.0,
+    0,
+    24.35
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "yatak_ortusu_duz_92",
+   "model": "Ozel/yatak_ortusu_duz",
+   "position": [
+    4.0,
+    0.5,
+    24.35
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "yatak_demir_93",
+   "model": "Esya/yatak_demir",
+   "position": [
+    6.3,
+    0,
+    24.35
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "yatak_ortusu_duz_94",
+   "model": "Ozel/yatak_ortusu_duz",
+   "position": [
+    6.3,
+    0.5,
+    24.35
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "yatak_demir_95",
+   "model": "Esya/yatak_demir",
+   "position": [
+    4.0,
+    0,
+    19.65
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "yatak_ortusu_duz_96",
+   "model": "Ozel/yatak_ortusu_duz",
+   "position": [
+    4.0,
+    0.5,
+    19.65
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "yatak_demir_97",
+   "model": "Esya/yatak_demir",
+   "position": [
+    6.3,
+    0,
+    19.65
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "yatak_ortusu_duz_98",
+   "model": "Ozel/yatak_ortusu_duz",
+   "position": [
+    6.3,
+    0.5,
+    19.65
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "paravan_99",
+   "model": "Ozel/paravan",
+   "position": [
+    5.15,
+    0,
+    24.3
+   ],
+   "rotation": [
+    0,
+    84,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "paravan_100",
+   "model": "Ozel/paravan",
+   "position": [
+    5.15,
+    0,
+    19.7
+   ],
+   "rotation": [
+    0,
+    96,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "serum_askisi_101",
+   "model": "Ozel/serum_askisi",
+   "position": [
+    3.3,
+    0,
+    25.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "serum_askisi_102",
+   "model": "Ozel/serum_askisi",
+   "position": [
+    7.0,
+    0,
+    19.0
+   ],
+   "rotation": [
+    0,
+    40,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "tabure_metal_103",
+   "model": "Esya/tabure_metal",
+   "position": [
+    3.2,
+    0,
+    20.6
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "konsol_2",
+   "model": "Ozel/okuyucu_konsol",
+   "position": [
+    9.35,
+    0,
+    23.2
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "tuz_blok_1_105",
+   "model": "Ozel/tuz_blok_1",
+   "position": [
+    9.0,
+    0.02,
+    21.75
+   ],
+   "rotation": [
+    0,
+    30,
+    0
+   ],
+   "scale": 1.5,
+   "solid": "box"
+  },
+  {
+   "name": "kristal_2",
+   "model": "Ozel/kristal_buyuk",
+   "position": [
+    9.0,
+    0.5,
+    21.75
+   ],
+   "rotation": [
+    0,
+    12,
+    0
+   ],
+   "scale": 1,
+   "solid": "none",
+   "story": [
+    {
+     "when": "kayit.2.okundu",
+     "mode": "Bleach",
+     "amount": [
+      0,
+      0,
+      0
+     ],
+     "seconds": 4,
+     "sound": ""
+    }
+   ]
+  },
+  {
+   "name": "sigorta_kutusu_107",
+   "model": "Esya/sigorta_kutusu",
+   "position": [
+    8.6,
+    1.35,
+    18.562
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "elektrik_108",
+   "model": "Ozel/elektrik",
+   "position": [
+    8.05,
+    1.45,
+    18.562
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "sigorta",
+   "model": "Ozel/sigorta",
+   "position": [
+    8.56,
+    1.33,
+    18.68
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none",
+   "story": [
+    {
+     "when": "bayrak.kullanildi.sigorta_dolabi",
+     "mode": "Hide",
+     "amount": [
+      0,
+      0,
+      0
+     ],
+     "seconds": 0.0,
+     "sound": ""
+    }
+   ]
+  },
+  {
+   "name": "ilac_dolabi",
+   "model": "Esya/boyali_dolap",
+   "position": [
+    8.4,
+    0,
+    25.08
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "ecza_kutusu_111",
+   "model": "Esya/ecza_kutusu",
+   "position": [
+    8.15,
+    1.19,
+    25.05
+   ],
+   "rotation": [
+    0,
+    176,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "ecza_kutusu_112",
+   "model": "Esya/ecza_kutusu",
+   "position": [
+    8.75,
+    1.19,
+    25.1
+   ],
+   "rotation": [
+    0,
+    186,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "bant_113",
+   "model": "Esya/bant",
+   "position": [
+    8.5,
+    1.19,
+    24.95
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kalp_114",
+   "model": "Ozel/kalp",
+   "position": [
+    8.2,
+    1.24,
+    24.85
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "servis_arabasi_115",
+   "model": "Esya/servis_arabasi",
+   "position": [
+    7.55,
+    0,
+    21.0
+   ],
+   "rotation": [
+    0,
+    100,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "celik_raf_116",
+   "model": "Esya/celik_raf",
+   "position": [
+    9.65,
+    0,
+    19.6
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "koli_117",
+   "model": "Esya/koli",
+   "position": [
+    9.62,
+    1.0,
+    19.4
+   ],
+   "rotation": [
+    0,
+    95,
+    0
+   ],
+   "scale": 0.8,
+   "solid": "none"
+  },
+  {
+   "name": "tekerlekli_sandalye_118",
+   "model": "Esya/tekerlekli_sandalye",
+   "position": [
+    2.8,
+    0,
+    24.9
+   ],
+   "rotation": [
+    0,
+    140,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "cop_kovasi_119",
+   "model": "Esya/cop_kovasi",
+   "position": [
+    2.5,
+    0,
+    19.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.6,
+   "solid": "box"
+  },
+  {
+   "name": "floresan_120",
+   "model": "Ozel/floresan",
+   "position": [
+    4.2,
+    3.08,
+    22
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "floresan_121",
+   "model": "Ozel/floresan",
+   "position": [
+    7.2,
+    3.08,
+    22
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "hoparlor_122",
+   "model": "Ozel/hoparlor",
+   "position": [
+    5.6,
+    3.14,
+    22
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "saat_123",
+   "model": "Esya/saat",
+   "position": [
+    5.15,
+    2.15,
+    25.5
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kamera_124",
+   "model": "Esya/kamera",
+   "position": [
+    2.0,
+    2.25,
+    19.2
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "yatak_demir_125",
+   "model": "Esya/yatak_demir",
+   "position": [
+    -6.4,
+    0,
+    16.15
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "yatak_ortusu_duz_126",
+   "model": "Ozel/yatak_ortusu_duz",
+   "position": [
+    -6.4,
+    0.5,
+    16.15
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "masa_metal_127",
+   "model": "Esya/masa_metal",
+   "position": [
+    -4.7,
+    0,
+    13.3
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.82,
+   "solid": "box"
+  },
+  {
+   "name": "radyo",
+   "model": "Esya/alici_radyo",
+   "position": [
+    -4.95,
+    0.647,
+    13.2
+   ],
+   "rotation": [
+    0,
+    184,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "vidalar_129",
+   "model": "Ozel/vidalar",
+   "position": [
+    -4.35,
+    0.648,
+    13.42
+   ],
+   "rotation": [
+    0,
+    6,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "cerceve",
+   "model": "Esya/cerceve_ayakli",
+   "position": [
+    -5.35,
+    0.647,
+    13.35
+   ],
+   "rotation": [
+    0,
+    40,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "gemici_feneri_131",
+   "model": "Esya/gemici_feneri",
+   "position": [
+    -4.05,
+    0.647,
+    13.15
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "cay_bardagi_bos_132",
+   "model": "Ozel/cay_bardagi_bos",
+   "position": [
+    -4.05,
+    0.647,
+    13.5
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "hasan_sandalye",
+   "model": "Esya/sandalye_mavi",
+   "position": [
+    -4.7,
+    0,
+    14.05
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "sedir",
+   "model": "Ozel/tuz_sedir",
+   "position": [
+    -3.45,
+    0,
+    16.95
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "tugla",
+   "model": "Ozel/tuz_tugla",
+   "position": [
+    -3.27,
+    0.15,
+    16.735
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "none",
+   "story": [
+    {
+     "when": "bayrak.bolme_acildi",
+     "mode": "Hide",
+     "amount": [
+      0,
+      0,
+      0
+     ],
+     "seconds": 0.0,
+     "sound": "kagit"
+    }
+   ]
+  },
+  {
+   "name": "tugla_yerde",
+   "model": "Ozel/tuz_tugla",
+   "position": [
+    -3.0,
+    0,
+    16.35
+   ],
+   "rotation": [
+    0,
+    214,
+    0
+   ],
+   "scale": 1,
+   "solid": "none",
+   "story": [
+    {
+     "when": "bayrak.bolme_acildi",
+     "mode": "Show",
+     "amount": [
+      0,
+      0,
+      0
+     ],
+     "seconds": 0.0,
+     "sound": ""
+    }
+   ]
+  },
+  {
+   "name": "duvar_rafi_137",
+   "model": "Esya/duvar_rafi",
+   "position": [
+    -7.0,
+    1.4,
+    13.9
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 0.8,
+   "solid": "none"
+  },
+  {
+   "name": "kitaplar_138",
+   "model": "Esya/kitaplar",
+   "position": [
+    -6.6,
+    0.0,
+    13.05
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "ilac_karti_139",
+   "model": "Ozel/ilac_karti",
+   "position": [
+    -7.0,
+    1.45,
+    15.0
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "takvim_140",
+   "model": "Ozel/takvim",
+   "position": [
+    -3.0,
+    1.6,
+    12.75
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "fotograf_141",
+   "model": "Ozel/fotograf",
+   "position": [
+    -7.0,
+    1.5,
+    15.35
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "cerceve_duvar_142",
+   "model": "Esya/cerceve_duvar",
+   "position": [
+    -5.3,
+    1.75,
+    17.25
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 0.55,
+   "solid": "none"
+  },
+  {
+   "name": "kamera_143",
+   "model": "Esya/kamera",
+   "position": [
+    -2.0,
+    2.12,
+    13.2
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "masa_yuvarlak_144",
+   "model": "Esya/masa_yuvarlak",
+   "position": [
+    -2.75,
+    0,
+    13.6
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.72,
+   "solid": "box"
+  },
+  {
+   "name": "cay_bardagi_bos_145",
+   "model": "Ozel/cay_bardagi_bos",
+   "position": [
+    -2.8,
+    0.534,
+    13.7
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "floresan_146",
+   "model": "Ozel/floresan",
+   "position": [
+    -4.5,
+    2.68,
+    15.3
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "hoparlor_147",
+   "model": "Ozel/hoparlor",
+   "position": [
+    -5.3,
+    2.74,
+    15.3
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "terlikler_148",
+   "model": "Ozel/terlikler",
+   "position": [
+    -5.75,
+    0,
+    15.7
+   ],
+   "rotation": [
+    0,
+    95,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "dolap_21",
+   "model": "Ozel/dolap_21",
+   "position": [
+    6.68,
+    0,
+    12.9
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "dolap_22",
+   "model": "Ozel/dolap_22",
+   "position": [
+    6.68,
+    0,
+    12.5
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "dolap_23",
+   "model": "Ozel/dolap_23",
+   "position": [
+    6.68,
+    0,
+    12.1
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "dolap_24",
+   "model": "Ozel/dolap_24",
+   "position": [
+    6.68,
+    0,
+    11.7
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "mantar_pano_153",
+   "model": "Ozel/mantar_pano",
+   "position": [
+    4.2,
+    1.86,
+    13.5
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "cizelge",
+   "model": "Ozel/cizelge",
+   "position": [
+    4.0,
+    1.88,
+    13.47
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "elektrik_155",
+   "model": "Ozel/elektrik",
+   "position": [
+    4.62,
+    1.8,
+    13.47
+   ],
+   "rotation": [
+    0,
+    184,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "masa_metal_156",
+   "model": "Esya/masa_metal",
+   "position": [
+    3.6,
+    0,
+    9.25
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "sandalye_beyaz_157",
+   "model": "Esya/sandalye_beyaz",
+   "position": [
+    3.7,
+    0,
+    10.0
+   ],
+   "rotation": [
+    0,
+    190,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "radyo_kaset_158",
+   "model": "Esya/radyo_kaset",
+   "position": [
+    3.0,
+    0.789,
+    9.1
+   ],
+   "rotation": [
+    0,
+    12,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "dosya_altligi_159",
+   "model": "Esya/dosya_altligi",
+   "position": [
+    3.9,
+    0.789,
+    9.35
+   ],
+   "rotation": [
+    0,
+    20,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "gemici_feneri_160",
+   "model": "Esya/gemici_feneri",
+   "position": [
+    4.35,
+    0.789,
+    9.1
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "alet_sandigi_161",
+   "model": "Esya/alet_sandigi",
+   "position": [
+    6.5,
+    0.0,
+    9.2
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "koli_162",
+   "model": "Esya/koli",
+   "position": [
+    6.4,
+    0,
+    9.9
+   ],
+   "rotation": [
+    0,
+    10,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "koli_163",
+   "model": "Esya/koli",
+   "position": [
+    6.55,
+    0,
+    10.35
+   ],
+   "rotation": [
+    0,
+    70,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "cop_kovasi_164",
+   "model": "Esya/cop_kovasi",
+   "position": [
+    2.5,
+    0,
+    9.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.6,
+   "solid": "box"
+  },
+  {
+   "name": "gaz_maskesi_165",
+   "model": "Esya/gaz_maskesi",
+   "position": [
+    6.62,
+    0,
+    8.75
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 0.9,
+   "solid": "none"
+  },
+  {
+   "name": "floresan_166",
+   "model": "Ozel/floresan",
+   "position": [
+    4.5,
+    2.68,
+    11.2
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "hoparlor_167",
+   "model": "Ozel/hoparlor",
+   "position": [
+    5.4,
+    2.74,
+    11
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "sehpa_168",
+   "model": "Esya/sehpa",
+   "position": [
+    5.55,
+    0,
+    12.1
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 0.7,
+   "solid": "box"
+  },
+  {
+   "name": "cekmeceli_raf_169",
+   "model": "Esya/cekmeceli_raf",
+   "position": [
+    2.75,
+    0,
+    13.1
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 0.9,
+   "solid": "box"
+  },
+  {
+   "name": "el_feneri_170",
+   "model": "Esya/el_feneri",
+   "position": [
+    4.0,
+    0.789,
+    8.95
+   ],
+   "rotation": [
+    0,
+    110,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "masa_yemek_171",
+   "model": "Esya/masa_yemek",
+   "position": [
+    -4.6,
+    0,
+    4.7
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "masa_yemek_172",
+   "model": "Esya/masa_yemek",
+   "position": [
+    -4.6,
+    0,
+    7.4
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "masa_yemek_173",
+   "model": "Esya/masa_yemek",
+   "position": [
+    -7.4,
+    0,
+    7.4
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "sandalye_1",
+   "model": "Esya/sandalye_mavi",
+   "position": [
+    -5.1,
+    0,
+    4.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "sandalye_2",
+   "model": "Esya/sandalye_mavi",
+   "position": [
+    -4.1,
+    0,
+    4.02
+   ],
+   "rotation": [
+    0,
+    6,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "sandalye_3",
+   "model": "Esya/sandalye_mavi",
+   "position": [
+    -4.6,
+    0,
+    5.45
+   ],
+   "rotation": [
+    0,
+    184,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "sandalye_4",
+   "model": "Esya/sandalye_mavi",
+   "position": [
+    -5.05,
+    0,
+    6.7
+   ],
+   "rotation": [
+    0,
+    2,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "sandalye_5",
+   "model": "Esya/sandalye_mavi",
+   "position": [
+    -4.15,
+    0,
+    8.12
+   ],
+   "rotation": [
+    0,
+    176,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "sandalye_6",
+   "model": "Esya/sandalye_mavi",
+   "position": [
+    -7.9,
+    0,
+    6.68
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "sandalye_7",
+   "model": "Esya/sandalye_mavi",
+   "position": [
+    -6.9,
+    0,
+    6.72
+   ],
+   "rotation": [
+    0,
+    -8,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "sandalye_8",
+   "model": "Esya/sandalye_mavi",
+   "position": [
+    -7.4,
+    0,
+    8.13
+   ],
+   "rotation": [
+    0,
+    182,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "sandalye_9",
+   "model": "Esya/sandalye_mavi",
+   "position": [
+    -6.6,
+    0,
+    5.0
+   ],
+   "rotation": [
+    0,
+    118,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "tezgah_183",
+   "model": "Ozel/tezgah",
+   "position": [
+    -9.6,
+    0,
+    5.6
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "su_isitici_184",
+   "model": "Esya/su_isitici",
+   "position": [
+    -9.65,
+    0.915,
+    6.3
+   ],
+   "rotation": [
+    0,
+    70,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "cay_bardagi_185",
+   "model": "Ozel/cay_bardagi",
+   "position": [
+    -4.35,
+    0.763,
+    4.75
+   ],
+   "rotation": [
+    0,
+    20,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "cay_bardagi_186",
+   "model": "Ozel/cay_bardagi",
+   "position": [
+    -4.9,
+    0.763,
+    4.6
+   ],
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "cay_bardagi_bos_187",
+   "model": "Ozel/cay_bardagi_bos",
+   "position": [
+    -9.45,
+    0.915,
+    5.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "cay_bardagi_bos_188",
+   "model": "Ozel/cay_bardagi_bos",
+   "position": [
+    -9.6,
+    0.915,
+    4.85
+   ],
+   "rotation": [
+    0,
+    50,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "celik_raf_189",
+   "model": "Esya/celik_raf",
+   "position": [
+    -9.65,
+    0,
+    8.2
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "koli_190",
+   "model": "Esya/koli",
+   "position": [
+    -9.62,
+    0.0,
+    8.2
+   ],
+   "rotation": [
+    0,
+    88,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "cop_kovasi_191",
+   "model": "Esya/cop_kovasi",
+   "position": [
+    -9.6,
+    0,
+    3.9
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 0.62,
+   "solid": "box"
+  },
+  {
+   "name": "boyali_dolap_192",
+   "model": "Esya/boyali_dolap",
+   "position": [
+    -8.0,
+    0,
+    3.42
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "servis_arabasi_193",
+   "model": "Esya/servis_arabasi",
+   "position": [
+    -2.7,
+    0,
+    8.3
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "saat_194",
+   "model": "Esya/saat",
+   "position": [
+    -10.0,
+    2.05,
+    6.6
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kamera_195",
+   "model": "Esya/kamera",
+   "position": [
+    -2.0,
+    2.2,
+    8.6
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "floresan_196",
+   "model": "Ozel/floresan",
+   "position": [
+    -4.6,
+    2.98,
+    6
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "floresan_197",
+   "model": "Ozel/floresan",
+   "position": [
+    -7.6,
+    2.98,
+    6
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "hoparlor_198",
+   "model": "Ozel/hoparlor",
+   "position": [
+    -6.6,
+    3.04,
+    5.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "duvar_lambasi_199",
+   "model": "Esya/duvar_lambasi",
+   "position": [
+    -6.2,
+    2.05,
+    3.0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "asansor_kasa_200",
+   "model": "Ozel/asansor_kasa",
+   "position": [
+    0,
+    0,
+    -6.1
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh"
+  },
+  {
+   "name": "kabin",
+   "model": "Ozel/asansor_kabin",
+   "position": [
+    0,
+    0,
+    -6.36
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh"
+  },
+  {
+   "name": "saft",
+   "model": "Bolum1/saft",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "asansor_kapi_sol",
+   "model": "Ozel/asansor_kapi",
+   "position": [
+    -0.85,
+    0,
+    -6.02
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh",
+   "story": [
+    {
+     "when": "bayrak.asansor_calisiyor",
+     "mode": "Slide",
+     "amount": [
+      0.72,
+      0,
+      0
+     ],
+     "seconds": 2.4,
+     "sound": "kabin_kapi"
+    }
+   ],
+   "blocks": true
+  },
+  {
+   "name": "asansor_kapi_sag",
+   "model": "Ozel/asansor_kapi",
+   "position": [
+    0.85,
+    0,
+    -6.02
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "mesh",
+   "story": [
+    {
+     "when": "bayrak.asansor_calisiyor",
+     "mode": "Slide",
+     "amount": [
+      0.72,
+      0,
+      0
+     ],
+     "seconds": 2.4,
+     "sound": "kabin_kapi"
+    }
+   ],
+   "blocks": true
+  },
+  {
+   "name": "kemer_a-1.9",
+   "model": "Bolum1/kemer_asansor",
+   "position": [
+    0,
+    0,
+    -1.9
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kemer_a-4.4",
+   "model": "Bolum1/kemer_asansor",
+   "position": [
+    0,
+    0,
+    -4.4
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "asansor_panosu",
+   "model": "Esya/asansor_panosu",
+   "position": [
+    1.75,
+    0,
+    -5.62
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "elektrik_208",
+   "model": "Ozel/elektrik",
+   "position": [
+    1.75,
+    1.45,
+    -5.9
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "derinlik_209",
+   "model": "Ozel/derinlik",
+   "position": [
+    -1.85,
+    1.75,
+    -5.9
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "duvar_lambasi_210",
+   "model": "Esya/duvar_lambasi",
+   "position": [
+    -3.0,
+    2.1,
+    -3.2
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "duvar_lambasi_211",
+   "model": "Esya/duvar_lambasi",
+   "position": [
+    3.0,
+    2.1,
+    -1.3
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "zeynep_defteri",
+   "model": "Esya/defter",
+   "position": [
+    -1.05,
+    0.002,
+    -0.85
+   ],
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "zeynep_terlikleri",
+   "model": "Ozel/terlikler",
+   "position": [
+    -1.5,
+    0,
+    -0.75
+   ],
+   "rotation": [
+    0,
+    176,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kuru_cicek_214",
+   "model": "Ozel/kuru_cicek",
+   "position": [
+    -1.72,
+    0,
+    -0.95
+   ],
+   "rotation": [
+    0,
+    40,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "hoparlor_215",
+   "model": "Ozel/hoparlor",
+   "position": [
+    0.9,
+    3.34,
+    -3.1
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "tavan_lambasi_216",
+   "model": "Esya/tavan_lambasi",
+   "position": [
+    -0.7,
+    3.35,
+    -3.1
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "servis_arabasi_217",
+   "model": "Esya/servis_arabasi",
+   "position": [
+    2.45,
+    0,
+    -3.2
+   ],
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "alet_sandigi_218",
+   "model": "Esya/alet_sandigi",
+   "position": [
+    2.45,
+    1.06,
+    -3.3
+   ],
+   "rotation": [
+    0,
+    -86,
+    0
+   ],
+   "scale": 0.8,
+   "solid": "none"
+  },
+  {
+   "name": "bidon_219",
+   "model": "Esya/bidon",
+   "position": [
+    2.5,
+    0,
+    -4.3
+   ],
+   "rotation": [
+    0,
+    70,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "koli_220",
+   "model": "Esya/koli",
+   "position": [
+    -2.5,
+    0,
+    -4.9
+   ],
+   "rotation": [
+    0,
+    20,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "koli_221",
+   "model": "Esya/koli",
+   "position": [
+    -2.45,
+    0,
+    -4.4
+   ],
+   "rotation": [
+    0,
+    75,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "tuz_blok_2_222",
+   "model": "Ozel/tuz_blok_2",
+   "position": [
+    -2.4,
+    0,
+    -1.4
+   ],
+   "rotation": [
+    0,
+    30,
+    0
+   ],
+   "scale": 1,
+   "solid": "box"
+  },
+  {
+   "name": "tuz_blok_3_223",
+   "model": "Ozel/tuz_blok_3",
+   "position": [
+    -2.1,
+    0,
+    -1.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  },
+  {
+   "name": "kamera_224",
+   "model": "Esya/kamera",
+   "position": [
+    2.3,
+    2.3,
+    -0.4
+   ],
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": 1,
+   "solid": "none"
+  }
+ ],
+ "lights": [
+  {
+   "name": "kristal_isigi_0",
+   "position": [
+    -7.4,
+    1.15,
+    25.13
+   ],
+   "color": [
+    0.5,
+    0.24,
+    1
+   ],
+   "intensity": 0.9,
+   "range": 3.2,
+   "nerves": 0,
+   "shadows": false,
+   "story": [
+    {
+     "when": "!kayit.1.okundu",
+     "mode": "Light",
+     "amount": [
+      0,
+      0,
+      0
+     ],
+     "seconds": 4,
+     "sound": ""
+    }
+   ]
+  },
+  {
+   "name": "isik_1",
+   "position": [
+    -5,
+    2.7,
+    26.4
+   ],
+   "color": [
+    0.86,
+    0.95,
+    1
+   ],
+   "intensity": 2.2,
+   "range": 9,
+   "nerves": 0.35,
+   "shadows": true
+  },
+  {
+   "name": "isik_2",
+   "position": [
+    -7.72,
+    2.1,
+    27.2
+   ],
+   "color": [
+    1,
+    0.7,
+    0.34
+   ],
+   "intensity": 0.7,
+   "range": 7,
+   "nerves": 0.5,
+   "shadows": false
+  },
+  {
+   "name": "isik_3",
+   "position": [
+    -1.32,
+    1.98,
+    23.7
+   ],
+   "color": [
+    1,
+    0.7,
+    0.34
+   ],
+   "intensity": 1.6,
+   "range": 7,
+   "nerves": 0.6,
+   "shadows": true
+  },
+  {
+   "name": "isik_4",
+   "position": [
+    1.32,
+    1.98,
+    19.0
+   ],
+   "color": [
+    1,
+    0.7,
+    0.34
+   ],
+   "intensity": 1.5,
+   "range": 7,
+   "nerves": 0.4,
+   "shadows": false
+  },
+  {
+   "name": "isik_5",
+   "position": [
+    -1.32,
+    1.98,
+    12.2
+   ],
+   "color": [
+    1,
+    0.7,
+    0.34
+   ],
+   "intensity": 1.6,
+   "range": 7,
+   "nerves": 0.5,
+   "shadows": true
+  },
+  {
+   "name": "isik_6",
+   "position": [
+    1.32,
+    1.98,
+    7.2
+   ],
+   "color": [
+    1,
+    0.7,
+    0.34
+   ],
+   "intensity": 1.4,
+   "range": 7,
+   "nerves": 0.8,
+   "shadows": false
+  },
+  {
+   "name": "isik_7",
+   "position": [
+    -1.32,
+    1.98,
+    2.4
+   ],
+   "color": [
+    1,
+    0.7,
+    0.34
+   ],
+   "intensity": 1.5,
+   "range": 7,
+   "nerves": 0.4,
+   "shadows": true
+  },
+  {
+   "name": "kristal_isigi_8",
+   "position": [
+    8.75,
+    1.15,
+    21.75
+   ],
+   "color": [
+    0.5,
+    0.24,
+    1
+   ],
+   "intensity": 2.6,
+   "range": 6,
+   "nerves": 0,
+   "shadows": true,
+   "story": [
+    {
+     "when": "!kayit.2.okundu",
+     "mode": "Light",
+     "amount": [
+      0,
+      0,
+      0
+     ],
+     "seconds": 4,
+     "sound": ""
+    }
+   ]
+  },
+  {
+   "name": "isik_9",
+   "position": [
+    4.2,
+    2.9,
+    22
+   ],
+   "color": [
+    0.86,
+    0.95,
+    1
+   ],
+   "intensity": 2.4,
+   "range": 9,
+   "nerves": 0.5,
+   "shadows": true
+  },
+  {
+   "name": "isik_10",
+   "position": [
+    7.2,
+    2.9,
+    22
+   ],
+   "color": [
+    0.86,
+    0.95,
+    1
+   ],
+   "intensity": 1.4,
+   "range": 9,
+   "nerves": 0.9,
+   "shadows": false
+  },
+  {
+   "name": "fener_11",
+   "position": [
+    -4.05,
+    0.847,
+    13.2
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "intensity": 0.8,
+   "range": 4.2,
+   "nerves": 0.1,
+   "shadows": false
+  },
+  {
+   "name": "isik_12",
+   "position": [
+    -4.5,
+    2.5,
+    15.3
+   ],
+   "color": [
+    1,
+    0.9,
+    0.74
+   ],
+   "intensity": 1.5,
+   "range": 9,
+   "nerves": 0.5,
+   "shadows": true
+  },
+  {
+   "name": "fener_13",
+   "position": [
+    4.3,
+    1.0,
+    9.15
+   ],
+   "color": [
+    1,
+    0.8,
+    0.55
+   ],
+   "intensity": 0.9,
+   "range": 5,
+   "nerves": 0.1,
+   "shadows": true
+  },
+  {
+   "name": "isik_14",
+   "position": [
+    4.5,
+    2.5,
+    11.2
+   ],
+   "color": [
+    0.86,
+    0.95,
+    1
+   ],
+   "intensity": 1.5,
+   "range": 9,
+   "nerves": 0.8,
+   "shadows": true
+  },
+  {
+   "name": "isik_15",
+   "position": [
+    -4.6,
+    2.8,
+    6
+   ],
+   "color": [
+    1,
+    0.93,
+    0.8
+   ],
+   "intensity": 2.0,
+   "range": 9,
+   "nerves": 0.5,
+   "shadows": true
+  },
+  {
+   "name": "isik_16",
+   "position": [
+    -7.6,
+    2.8,
+    6
+   ],
+   "color": [
+    1,
+    0.93,
+    0.8
+   ],
+   "intensity": 1.3,
+   "range": 9,
+   "nerves": 0.9,
+   "shadows": false
+  },
+  {
+   "name": "isik_17",
+   "position": [
+    -6.2,
+    2.05,
+    3.28
+   ],
+   "color": [
+    1,
+    0.7,
+    0.34
+   ],
+   "intensity": 0.8,
+   "range": 7,
+   "nerves": 0.5,
+   "shadows": false
+  },
+  {
+   "name": "kabin_isigi_18",
+   "position": [
+    0,
+    2.15,
+    -7.1
+   ],
+   "color": [
+    1,
+    0.7,
+    0.34
+   ],
+   "intensity": 1.6,
+   "range": 4,
+   "nerves": 0.2,
+   "shadows": false,
+   "story": [
+    {
+     "when": "bayrak.asansor_calisiyor",
+     "mode": "Light",
+     "amount": [
+      0,
+      0,
+      0
+     ],
+     "seconds": 1.2,
+     "sound": ""
+    }
+   ]
+  },
+  {
+   "name": "isik_19",
+   "position": [
+    -2.72,
+    2.1,
+    -3.2
+   ],
+   "color": [
+    1,
+    0.7,
+    0.34
+   ],
+   "intensity": 1.3,
+   "range": 7,
+   "nerves": 0.9,
+   "shadows": true
+  },
+  {
+   "name": "isik_20",
+   "position": [
+    2.72,
+    2.1,
+    -1.3
+   ],
+   "color": [
+    1,
+    0.7,
+    0.34
+   ],
+   "intensity": 0.9,
+   "range": 7,
+   "nerves": 0.6,
+   "shadows": false
+  },
+  {
+   "name": "isik_21",
+   "position": [
+    -0.7,
+    2.5,
+    -3.1
+   ],
+   "color": [
+    0.95,
+    1,
+    0.82
+   ],
+   "intensity": 1.5,
+   "range": 8,
+   "nerves": 1,
+   "shadows": true
+  }
+ ],
+ "interactables": [
+  {
+   "ids": [
+    "dosya_ayakucu"
+   ],
+   "position": [
+    -5.45,
+    0.74,
+    27.55
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "levha"
+   ],
+   "position": [
+    -2.1,
+    1.7,
+    24.55
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "kristal_1"
+   ],
+   "position": [
+    -7.55,
+    1,
+    25.15
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "ayna_yeri"
+   ],
+   "position": [
+    -3.6,
+    1.6,
+    23.6
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "saat_oda"
+   ],
+   "position": [
+    -4.6,
+    2.05,
+    28.4
+   ],
+   "reach": 2.2
+  },
+  {
+   "ids": [
+    "kaset_yatak"
+   ],
+   "position": [
+    -6.4,
+    0.35,
+    26.8
+   ],
+   "reach": 1.6
+  },
+  {
+   "ids": [
+    "kapi_oda"
+   ],
+   "position": [
+    -2.05,
+    1.1,
+    26.0
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "saat_koridor"
+   ],
+   "position": [
+    -1.5,
+    1.95,
+    19.6
+   ],
+   "reach": 2.1
+  },
+  {
+   "ids": [
+    "gocuk"
+   ],
+   "position": [
+    0,
+    1.2,
+    27.6
+   ],
+   "reach": 2.2
+  },
+  {
+   "ids": [
+    "telsiz_kutusu"
+   ],
+   "position": [
+    1.5,
+    1.55,
+    25.4
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "klinik_notu"
+   ],
+   "position": [
+    1.55,
+    1.56,
+    20.75
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "klinik_tuslari"
+   ],
+   "position": [
+    1.55,
+    1.42,
+    21.18
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "klinik_cami"
+   ],
+   "position": [
+    1.65,
+    1.5,
+    22.0
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "sigorta_dolabi"
+   ],
+   "position": [
+    8.6,
+    1.35,
+    18.75
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "kristal_2_bak"
+   ],
+   "position": [
+    9.0,
+    0.9,
+    21.75
+   ],
+   "reach": 3.2
+  },
+  {
+   "ids": [
+    "kristal_2",
+    "kristal_2_beyaz"
+   ],
+   "position": [
+    9.0,
+    0.8,
+    21.75
+   ],
+   "reach": 1.9
+  },
+  {
+   "ids": [
+    "ilac_dolabi"
+   ],
+   "position": [
+    8.4,
+    1.0,
+    24.8
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "klinik_yataklari"
+   ],
+   "position": [
+    5.2,
+    0.8,
+    22.6
+   ],
+   "reach": 1.8
+  },
+  {
+   "ids": [
+    "hasan_ilac_karti"
+   ],
+   "position": [
+    -6.9,
+    1.45,
+    15.0
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "hasan_fotografi"
+   ],
+   "position": [
+    -5.35,
+    0.767,
+    13.35
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "hasan_radyosu"
+   ],
+   "position": [
+    -4.75,
+    0.797,
+    13.3
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "gizli_bolme"
+   ],
+   "position": [
+    -3.27,
+    0.3,
+    16.7
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "vardiya_tahtasi"
+   ],
+   "position": [
+    4.1,
+    1.8,
+    13.35
+   ],
+   "reach": 1.9
+  },
+  {
+   "ids": [
+    "dolaplar"
+   ],
+   "position": [
+    6.4,
+    1.5,
+    12.7
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "zeynep_dolabi"
+   ],
+   "position": [
+    6.4,
+    1.3,
+    12.1
+   ],
+   "reach": 1.5
+  },
+  {
+   "ids": [
+    "sokulmus_dolaplar"
+   ],
+   "position": [
+    6.5,
+    0.8,
+    10.95
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "cay"
+   ],
+   "position": [
+    -4.35,
+    0.85,
+    4.75
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "sandalyeler"
+   ],
+   "position": [
+    -7.4,
+    0.8,
+    6.9
+   ],
+   "reach": 1.9
+  },
+  {
+   "ids": [
+    "yemekhane_hoparloru"
+   ],
+   "position": [
+    -6.6,
+    2.4,
+    5.0
+   ],
+   "reach": 1.6
+  },
+  {
+   "ids": [
+    "yangin_kapisi"
+   ],
+   "position": [
+    0,
+    1.1,
+    0.1
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "zeynep_defteri"
+   ],
+   "position": [
+    -1.05,
+    0.1,
+    -0.85
+   ],
+   "reach": 1.5
+  },
+  {
+   "ids": [
+    "zeynep_terlikleri"
+   ],
+   "position": [
+    -1.55,
+    0.1,
+    -0.78
+   ],
+   "reach": 1.4
+  },
+  {
+   "ids": [
+    "asansor_panosu"
+   ],
+   "position": [
+    1.75,
+    0.95,
+    -5.35
+   ],
+   "reach": 1.7
+  },
+  {
+   "ids": [
+    "asansor_kabini"
+   ],
+   "position": [
+    0,
+    1.2,
+    -6.3
+   ],
+   "reach": 1.7
+  }
+ ],
+ "places": [
+  {
+   "id": "b1_koridor",
+   "center": [
+    0.0,
+    1.6,
+    15.0
+   ],
+   "size": [
+    3.6,
+    3.6,
+    30
+   ],
+   "ambience": "b1_koridor"
+  },
+  {
+   "id": "b1_uyanis",
+   "center": [
+    -5.0,
+    1.6,
+    26.0
+   ],
+   "size": [
+    6.4,
+    3.6,
+    5.399999999999999
+   ],
+   "ambience": "b1_uyanis"
+  },
+  {
+   "id": "b1_klinik",
+   "center": [
+    6.0,
+    1.6,
+    22.0
+   ],
+   "size": [
+    8.4,
+    3.6,
+    7.399999999999999
+   ],
+   "ambience": "b1_klinik"
+  },
+  {
+   "id": "b1_hasan",
+   "center": [
+    -4.5,
+    1.6,
+    15.0
+   ],
+   "size": [
+    5.4,
+    3.6,
+    4.899999999999999
+   ],
+   "ambience": "b1_hasan"
+  },
+  {
+   "id": "b1_vardiya",
+   "center": [
+    4.5,
+    1.6,
+    11.0
+   ],
+   "size": [
+    5.4,
+    3.6,
+    5.399999999999999
+   ],
+   "ambience": "b1_vardiya"
+  },
+  {
+   "id": "b1_yemekhane",
+   "center": [
+    -6.0,
+    1.6,
+    6.0
+   ],
+   "size": [
+    8.4,
+    3.6,
+    6.3999999999999995
+   ],
+   "ambience": "b1_yemekhane"
+  },
+  {
+   "id": "b1_asansor",
+   "center": [
+    0.0,
+    1.6,
+    -4.35
+   ],
+   "size": [
+    6.4,
+    3.6,
+    8.3
+   ],
+   "ambience": "b1_asansor"
+  }
+ ],
+ "spots": [
+  {
+   "place": "b1_hasan",
+   "owner": "hasan",
+   "actions": [
+    "uyur"
+   ],
+   "pose": "Lie",
+   "position": [
+    -6.4,
+    0.63,
+    16.15
+   ],
+   "yaw": 180,
+   "approach": [
+    -0.95,
+    -0.63,
+    0
+   ]
+  },
+  {
+   "place": "b1_hasan",
+   "owner": "hasan",
+   "actions": [
+    "radyoyu kurcalar"
+   ],
+   "pose": "Sit",
+   "position": [
+    -4.7,
+    0,
+    14.0
+   ],
+   "yaw": 180,
+   "approach": [
+    0.62,
+    0,
+    0
+   ]
+  },
+  {
+   "place": "b1_hasan",
+   "owner": "hasan",
+   "actions": [
+    "hoparlörle konuşur"
+   ],
+   "pose": "Stand",
+   "position": [
+    -5.2,
+    0,
+    15.2
+   ],
+   "yaw": 60,
+   "approach": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "place": "b1_hasan",
+   "owner": "hasan",
+   "actions": [],
+   "pose": "Stand",
+   "position": [
+    -4.2,
+    0,
+    15.6
+   ],
+   "yaw": 120,
+   "approach": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "place": "b1_yemekhane",
+   "owner": "hasan",
+   "actions": [
+    "çay içer"
+   ],
+   "pose": "Sit",
+   "position": [
+    -6.6,
+    0,
+    5.0
+   ],
+   "yaw": 118,
+   "approach": [
+    0,
+    0,
+    0.62
+   ]
+  },
+  {
+   "place": "b1_yemekhane",
+   "owner": "hasan",
+   "actions": [],
+   "pose": "Stand",
+   "position": [
+    -3.2,
+    0,
+    5.6
+   ],
+   "yaw": 270,
+   "approach": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "place": "b1_koridor",
+   "owner": "hasan",
+   "actions": [
+    "duvara dokunarak yürür"
+   ],
+   "pose": "Stand",
+   "position": [
+    -1.05,
+    0,
+    3.0
+   ],
+   "yaw": 0,
+   "approach": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "place": "b1_koridor",
+   "owner": "hasan",
+   "actions": [
+    "duvara dokunarak yürür"
+   ],
+   "pose": "Stand",
+   "position": [
+    -1.05,
+    0,
+    9.0
+   ],
+   "yaw": 0,
+   "approach": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "place": "b1_koridor",
+   "owner": "hasan",
+   "actions": [
+    "duvara dokunarak yürür"
+   ],
+   "pose": "Stand",
+   "position": [
+    -1.05,
+    0,
+    13.2
+   ],
+   "yaw": 0,
+   "approach": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "place": "b1_koridor",
+   "owner": "hasan",
+   "actions": [
+    "duvara dokunarak yürür"
+   ],
+   "pose": "Stand",
+   "position": [
+    -1.05,
+    0,
+    17.4
+   ],
+   "yaw": 0,
+   "approach": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "place": "b1_koridor",
+   "owner": "hasan",
+   "actions": [],
+   "pose": "Stand",
+   "position": [
+    0.6,
+    0,
+    16.4
+   ],
+   "yaw": 200,
+   "approach": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "sounds": [
+  {
+   "id": "hoparlor",
+   "position": [
+    -4.0,
+    2.8,
+    25.4
+   ]
+  },
+  {
+   "id": "hoparlor",
+   "position": [
+    0,
+    2.75,
+    22.6
+   ]
+  },
+  {
+   "id": "hoparlor",
+   "position": [
+    0,
+    2.75,
+    13.6
+   ]
+  },
+  {
+   "id": "hoparlor",
+   "position": [
+    0,
+    2.75,
+    4.2
+   ]
+  },
+  {
+   "id": "hoparlor",
+   "position": [
+    5.6,
+    3.0,
+    22
+   ]
+  },
+  {
+   "id": "hoparlor",
+   "position": [
+    -5.3,
+    2.6,
+    15.3
+   ]
+  },
+  {
+   "id": "hoparlor",
+   "position": [
+    5.4,
+    2.6,
+    11
+   ]
+  },
+  {
+   "id": "hoparlor",
+   "position": [
+    -6.6,
+    2.9,
+    5.0
+   ]
+  },
+  {
+   "id": "asansor",
+   "position": [
+    0,
+    1.6,
+    -7
+   ]
+  },
+  {
+   "id": "hoparlor",
+   "position": [
+    0.9,
+    3.2,
+    -3.1
+   ]
+  }
+ ],
+ "probes": [
+  {
+   "position": [
+    0.0,
+    1.5,
+    5
+   ],
+   "size": [
+    4.2,
+    4,
+    10
+   ]
+  },
+  {
+   "position": [
+    0.0,
+    1.5,
+    15
+   ],
+   "size": [
+    4.2,
+    4,
+    10
+   ]
+  },
+  {
+   "position": [
+    0.0,
+    1.5,
+    25
+   ],
+   "size": [
+    4.2,
+    4,
+    10
+   ]
+  },
+  {
+   "position": [
+    -5.0,
+    1.5,
+    26.0
+   ],
+   "size": [
+    7,
+    4,
+    5.6
+   ]
+  },
+  {
+   "position": [
+    6.0,
+    1.5,
+    22.0
+   ],
+   "size": [
+    9,
+    4,
+    7.6
+   ]
+  },
+  {
+   "position": [
+    -4.5,
+    1.5,
+    15.0
+   ],
+   "size": [
+    6,
+    4,
+    5.1
+   ]
+  },
+  {
+   "position": [
+    4.5,
+    1.5,
+    11.0
+   ],
+   "size": [
+    6,
+    4,
+    5.6
+   ]
+  },
+  {
+   "position": [
+    -6.0,
+    1.5,
+    6.0
+   ],
+   "size": [
+    9,
+    4,
+    6.6
+   ]
+  },
+  {
+   "position": [
+    0.0,
+    1.5,
+    -3.1500000000000004
+   ],
+   "size": [
+    7,
+    4,
+    6.1
+   ]
+  }
+ ],
+ "people": [
+  {
+   "mind": "hasan",
+   "model": "Karakter/Hasan",
+   "position": [
+    -5.2,
+    0,
+    15.2
+   ],
+   "yaw": 60,
+   "speed": 0.62
+  }
+ ],
+ "start": {
+  "position": [
+   -6.0,
+   0,
+   26.0
+  ],
+  "yaw": 250
+ }
+}

@@ -1,0 +1,652 @@
+{
+ "old_bed_frame": {
+  "base": "Esya/old_bed_frame_renk.jpg",
+  "normal": "Esya/old_bed_frame_normal.jpg",
+  "mask": "Esya/old_bed_frame_maske.png",
+  "source": "Poly Haven, old_bed_frame"
+ },
+ "medical_box": {
+  "base": "Esya/medical_box_renk.jpg",
+  "normal": "Esya/medical_box_normal.jpg",
+  "mask": "Esya/medical_box_maske.png",
+  "source": "Poly Haven, medical_box"
+ },
+ "metal_stool_01": {
+  "base": "Esya/metal_stool_01_renk.jpg",
+  "normal": "Esya/metal_stool_01_normal.jpg",
+  "mask": "Esya/metal_stool_01_maske.png",
+  "source": "Poly Haven, metal_stool_01"
+ },
+ "vintage_radio_transceiver": {
+  "base": "Esya/vintage_radio_transceiver_renk.jpg",
+  "normal": "Esya/vintage_radio_transceiver_normal.jpg",
+  "mask": "Esya/vintage_radio_transceiver_maske.png",
+  "source": "Poly Haven, vintage_radio_transceiver"
+ },
+ "vintage_radio_transceiver_accessories": {
+  "base": "Esya/vintage_radio_transceiver_accessories_renk.jpg",
+  "normal": "Esya/vintage_radio_transceiver_accessories_normal.jpg",
+  "mask": "Esya/vintage_radio_transceiver_accessories_maske.png",
+  "source": "Poly Haven, vintage_radio_transceiver"
+ },
+ "utility_box_01": {
+  "base": "Esya/utility_box_01_renk.jpg",
+  "normal": "Esya/utility_box_01_normal.jpg",
+  "mask": "Esya/utility_box_01_maske.png",
+  "source": "Poly Haven, utility_box_01"
+ },
+ "painted_wooden_chair_01": {
+  "base": "Esya/painted_wooden_chair_01_renk.jpg",
+  "normal": "Esya/painted_wooden_chair_01_normal.jpg",
+  "mask": "Esya/painted_wooden_chair_01_maske.png",
+  "source": "Poly Haven, painted_wooden_chair_01"
+ },
+ "clipboard": {
+  "base": "Esya/clipboard_renk.jpg",
+  "normal": "Esya/clipboard_normal.jpg",
+  "mask": "Esya/clipboard_maske.png",
+  "source": "Poly Haven, clipboard"
+ },
+ "cardboard_box_01": {
+  "base": "Esya/cardboard_box_01_renk.jpg",
+  "normal": "Esya/cardboard_box_01_normal.jpg",
+  "mask": "Esya/cardboard_box_01_maske.png",
+  "source": "Poly Haven, cardboard_box_01"
+ },
+ "vintage_flashlight": {
+  "base": "Esya/vintage_flashlight_renk.jpg",
+  "normal": "Esya/vintage_flashlight_normal.jpg",
+  "mask": "Esya/vintage_flashlight_maske.png",
+  "source": "Poly Haven, vintage_flashlight"
+ },
+ "vintage_flashlight_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, vintage_flashlight",
+  "transparent": true
+ },
+ "round_wooden_table_01": {
+  "base": "Esya/round_wooden_table_01_renk.jpg",
+  "normal": "Esya/round_wooden_table_01_normal.jpg",
+  "mask": "Esya/round_wooden_table_01_maske.png",
+  "source": "Poly Haven, round_wooden_table_01"
+ },
+ "wall_clock": {
+  "base": "Esya/wall_clock_renk.jpg",
+  "normal": "Esya/wall_clock_normal.jpg",
+  "mask": "Esya/wall_clock_maske.png",
+  "source": "Poly Haven, wall_clock"
+ },
+ "wall_clock_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, wall_clock",
+  "transparent": true
+ },
+ "vintage_day_bed": {
+  "base": "Esya/vintage_day_bed_renk.jpg",
+  "normal": "Esya/vintage_day_bed_normal.jpg",
+  "mask": "Esya/vintage_day_bed_maske.png",
+  "source": "Poly Haven, vintage_day_bed"
+ },
+ "medical_tape": {
+  "base": "Esya/medical_tape_renk.jpg",
+  "normal": "Esya/medical_tape_normal.jpg",
+  "mask": "Esya/medical_tape_maske.png",
+  "source": "Poly Haven, medical_tape"
+ },
+ "portable_cassette_player": {
+  "base": "Esya/portable_cassette_player_renk.jpg",
+  "normal": "Esya/portable_cassette_player_normal.jpg",
+  "mask": "Esya/portable_cassette_player_maske.png",
+  "source": "Poly Haven, portable_cassette_player"
+ },
+ "portable_cassette_player_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, portable_cassette_player",
+  "transparent": true
+ },
+ "caged_hanging_light": {
+  "base": "Esya/caged_hanging_light_renk.jpg",
+  "normal": "Esya/caged_hanging_light_normal.jpg",
+  "mask": "Esya/caged_hanging_light_maske.png",
+  "source": "Poly Haven, caged_hanging_light"
+ },
+ "security_camera_01": {
+  "base": "Esya/security_camera_01_renk.jpg",
+  "normal": "Esya/security_camera_01_normal.jpg",
+  "mask": "Esya/security_camera_01_maske.png",
+  "source": "Poly Haven, security_camera_01"
+ },
+ "security_camera_01_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, security_camera_01",
+  "transparent": true
+ },
+ "vintage_electric_kettle": {
+  "base": "Esya/vintage_electric_kettle_renk.jpg",
+  "normal": "Esya/vintage_electric_kettle_normal.jpg",
+  "mask": "Esya/vintage_electric_kettle_maske.png",
+  "source": "Poly Haven, vintage_electric_kettle"
+ },
+ "vintage_electric_kettle_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, vintage_electric_kettle",
+  "transparent": true
+ },
+ "lambert1": {
+  "base": "Esya/lambert1_renk.jpg",
+  "normal": "Esya/lambert1_normal.jpg",
+  "mask": "Esya/lambert1_maske.png",
+  "source": "Poly Haven, wheelchair_01"
+ },
+ "old_gas_mask": {
+  "base": "Esya/old_gas_mask_renk.jpg",
+  "normal": "Esya/old_gas_mask_normal.jpg",
+  "mask": "Esya/old_gas_mask_maske.png",
+  "source": "Poly Haven, old_gas_mask"
+ },
+ "WoodenTable_01": {
+  "base": "Esya/WoodenTable_01_renk.jpg",
+  "normal": "Esya/WoodenTable_01_normal.jpg",
+  "mask": "Esya/WoodenTable_01_maske.png",
+  "source": "Poly Haven, WoodenTable_01"
+ },
+ "painted_wooden_shelves": {
+  "base": "Esya/painted_wooden_shelves_renk.jpg",
+  "normal": "Esya/painted_wooden_shelves_normal.jpg",
+  "mask": "Esya/painted_wooden_shelves_maske.png",
+  "source": "Poly Haven, painted_wooden_shelves"
+ },
+ "metal_office_desk": {
+  "base": "Esya/metal_office_desk_renk.jpg",
+  "normal": "Esya/metal_office_desk_normal.jpg",
+  "mask": "Esya/metal_office_desk_maske.png",
+  "source": "Poly Haven, metal_office_desk"
+ },
+ "steel_frame_shelves_01": {
+  "base": "Esya/steel_frame_shelves_01_renk.jpg",
+  "normal": "Esya/steel_frame_shelves_01_normal.jpg",
+  "mask": "Esya/steel_frame_shelves_01_maske.png",
+  "source": "Poly Haven, steel_frame_shelves_01"
+ },
+ "industrial_wall_lamp": {
+  "base": "Esya/industrial_wall_lamp_renk.jpg",
+  "normal": "Esya/industrial_wall_lamp_normal.jpg",
+  "mask": "Esya/industrial_wall_lamp_maske.png",
+  "glowMap": "Esya/industrial_wall_lamp_isik.jpg",
+  "glow": [
+   1,
+   1,
+   1
+  ],
+  "source": "Poly Haven, industrial_wall_lamp"
+ },
+ "industrial_wall_lamp_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, industrial_wall_lamp",
+  "transparent": true
+ },
+ "painted_wooden_table": {
+  "base": "Esya/painted_wooden_table_renk.jpg",
+  "normal": "Esya/painted_wooden_table_normal.jpg",
+  "mask": "Esya/painted_wooden_table_maske.png",
+  "source": "Poly Haven, painted_wooden_table"
+ },
+ "standing_picture_frame_01_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, standing_picture_frame_01",
+  "transparent": true
+ },
+ "standing_picture_frame_01_artwork": {
+  "base": "Esya/standing_picture_frame_01_artwork_renk.jpg",
+  "normal": "Esya/standing_picture_frame_01_artwork_normal.jpg",
+  "mask": "Esya/standing_picture_frame_01_artwork_maske.png",
+  "source": "Poly Haven, standing_picture_frame_01"
+ },
+ "standing_picture_frame_01": {
+  "base": "Esya/standing_picture_frame_01_renk.jpg",
+  "normal": "Esya/standing_picture_frame_01_normal.jpg",
+  "mask": "Esya/standing_picture_frame_01_maske.png",
+  "source": "Poly Haven, standing_picture_frame_01"
+ },
+ "Lantern_01_brass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, Lantern_01",
+  "transparent": true
+ },
+ "Lantern_01_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, Lantern_01",
+  "transparent": true
+ },
+ "painted_wooden_cabinet": {
+  "base": "Esya/painted_wooden_cabinet_renk.jpg",
+  "normal": "Esya/painted_wooden_cabinet_normal.jpg",
+  "mask": "Esya/painted_wooden_cabinet_maske.png",
+  "source": "Poly Haven, painted_wooden_cabinet"
+ },
+ "book_encyclopedia_set_01_cover": {
+  "base": "Esya/book_encyclopedia_set_01_cover_renk.jpg",
+  "normal": "Esya/book_encyclopedia_set_01_cover_normal.jpg",
+  "mask": "Esya/book_encyclopedia_set_01_cover_maske.png",
+  "source": "Poly Haven, book_encyclopedia_set_01"
+ },
+ "book_encyclopedia_set_01_paper": {
+  "base": "Esya/book_encyclopedia_set_01_paper_renk.jpg",
+  "normal": "Esya/book_encyclopedia_set_01_paper_normal.jpg",
+  "mask": "Esya/book_encyclopedia_set_01_paper_maske.png",
+  "source": "Poly Haven, book_encyclopedia_set_01"
+ },
+ "metal_jerrycan": {
+  "base": "Esya/metal_jerrycan_renk.jpg",
+  "normal": "Esya/metal_jerrycan_normal.jpg",
+  "mask": "Esya/metal_jerrycan_maske.png",
+  "source": "Poly Haven, metal_jerrycan"
+ },
+ "drawer_cabinet": {
+  "base": "Esya/drawer_cabinet_renk.jpg",
+  "normal": "Esya/drawer_cabinet_normal.jpg",
+  "mask": "Esya/drawer_cabinet_maske.png",
+  "source": "Poly Haven, drawer_cabinet"
+ },
+ "folding_wooden_stool": {
+  "base": "Esya/folding_wooden_stool_renk.jpg",
+  "normal": "Esya/folding_wooden_stool_normal.jpg",
+  "mask": "Esya/folding_wooden_stool_maske.png",
+  "source": "Poly Haven, folding_wooden_stool"
+ },
+ "boombox": {
+  "base": "Esya/boombox_renk.jpg",
+  "normal": "Esya/boombox_normal.jpg",
+  "mask": "Esya/boombox_maske.png",
+  "source": "Poly Haven, boombox"
+ },
+ "boombox_speakers": {
+  "base": "Esya/boombox_speakers_renk.jpg",
+  "mask": "Esya/boombox_speakers_maske.png",
+  "source": "Poly Haven, boombox"
+ },
+ "power_box_01": {
+  "base": "Esya/power_box_01_renk.jpg",
+  "normal": "Esya/power_box_01_normal.jpg",
+  "mask": "Esya/power_box_01_maske.png",
+  "source": "Poly Haven, power_box_01"
+ },
+ "painted_wooden_chair_02": {
+  "base": "Esya/painted_wooden_chair_02_renk.jpg",
+  "normal": "Esya/painted_wooden_chair_02_normal.jpg",
+  "mask": "Esya/painted_wooden_chair_02_maske.png",
+  "source": "Poly Haven, painted_wooden_chair_02"
+ },
+ "hanging_picture_frame_01_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, hanging_picture_frame_01",
+  "transparent": true
+ },
+ "hanging_picture_frame_01_artwork": {
+  "base": "Esya/hanging_picture_frame_01_artwork_renk.jpg",
+  "mask": "Esya/hanging_picture_frame_01_artwork_maske.png",
+  "source": "Poly Haven, hanging_picture_frame_01"
+ },
+ "hanging_picture_frame_01": {
+  "base": "Esya/hanging_picture_frame_01_renk.jpg",
+  "normal": "Esya/hanging_picture_frame_01_normal.jpg",
+  "mask": "Esya/hanging_picture_frame_01_maske.png",
+  "source": "Poly Haven, hanging_picture_frame_01"
+ },
+ "metal_trash_can_rust": {
+  "base": "Esya/metal_trash_can_rust_renk.jpg",
+  "normal": "Esya/metal_trash_can_rust_normal.jpg",
+  "mask": "Esya/metal_trash_can_rust_maske.png",
+  "source": "Poly Haven, metal_trash_can"
+ },
+ "metal_tool_chest": {
+  "base": "Esya/metal_tool_chest_renk.jpg",
+  "normal": "Esya/metal_tool_chest_normal.jpg",
+  "mask": "Esya/metal_tool_chest_maske.png",
+  "source": "Poly Haven, metal_tool_chest"
+ },
+ "industrial_storage_cart": {
+  "base": "Esya/industrial_storage_cart_renk.jpg",
+  "normal": "Esya/industrial_storage_cart_normal.jpg",
+  "mask": "Esya/industrial_storage_cart_maske.png",
+  "source": "Poly Haven, industrial_storage_cart"
+ },
+ "binder_notebook": {
+  "base": "Esya/binder_notebook_renk.jpg",
+  "normal": "Esya/binder_notebook_normal.jpg",
+  "mask": "Esya/binder_notebook_maske.png",
+  "source": "Poly Haven, binder_notebook"
+ },
+ "battaniye": {
+  "base": "battaniye_renk.jpg",
+  "normal": "battaniye_normal.jpg",
+  "mask": "battaniye_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "beton": {
+  "base": "beton_renk.jpg",
+  "normal": "beton_normal.jpg",
+  "mask": "beton_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "boya_mavi": {
+  "base": "boya_mavi_renk.jpg",
+  "normal": "boya_mavi_normal.jpg",
+  "mask": "boya_mavi_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "boya_yesil": {
+  "base": "boya_yesil_renk.jpg",
+  "normal": "boya_yesil_normal.jpg",
+  "mask": "boya_yesil_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "celik_ciplak": {
+  "base": "celik_ciplak_renk.jpg",
+  "normal": "celik_ciplak_normal.jpg",
+  "mask": "celik_ciplak_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "celik_kirmizi": {
+  "base": "celik_kirmizi_renk.jpg",
+  "normal": "celik_kirmizi_normal.jpg",
+  "mask": "celik_kirmizi_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "celik_krem": {
+  "base": "celik_krem_renk.jpg",
+  "normal": "celik_krem_normal.jpg",
+  "mask": "celik_krem_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "celik_kurum": {
+  "base": "celik_kurum_renk.jpg",
+  "normal": "celik_kurum_normal.jpg",
+  "mask": "celik_kurum_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "celik_yesil": {
+  "base": "celik_yesil_renk.jpg",
+  "normal": "celik_yesil_normal.jpg",
+  "mask": "celik_yesil_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "karo_duvar": {
+  "base": "karo_duvar_renk.jpg",
+  "normal": "karo_duvar_normal.jpg",
+  "mask": "karo_duvar_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "karo_zemin": {
+  "base": "karo_zemin_renk.jpg",
+  "normal": "karo_zemin_normal.jpg",
+  "mask": "karo_zemin_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "kaucuk": {
+  "base": "kaucuk_renk.jpg",
+  "normal": "kaucuk_normal.jpg",
+  "mask": "kaucuk_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "kumas": {
+  "base": "kumas_renk.jpg",
+  "normal": "kumas_normal.jpg",
+  "mask": "kumas_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "musamba": {
+  "base": "musamba_renk.jpg",
+  "normal": "musamba_normal.jpg",
+  "mask": "musamba_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "tuz_duvar": {
+  "base": "tuz_duvar_renk.jpg",
+  "normal": "tuz_duvar_normal.jpg",
+  "mask": "tuz_duvar_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "tuz_zemin": {
+  "base": "tuz_zemin_renk.jpg",
+  "normal": "tuz_zemin_normal.jpg",
+  "mask": "tuz_zemin_maske.png",
+  "source": "Poly Haven, işlenmiş"
+ },
+ "etiketler": {
+  "base": "etiketler_renk.png",
+  "smooth": 0.25,
+  "cutout": 0.5,
+  "source": "özgün"
+ },
+ "plastik_siyah": {
+  "color": [
+   0.03,
+   0.03,
+   0.035
+  ],
+  "smooth": 0.45,
+  "source": "özgün"
+ },
+ "plastik_krem": {
+  "color": [
+   0.62,
+   0.59,
+   0.5
+  ],
+  "smooth": 0.4,
+  "source": "özgün"
+ },
+ "krom": {
+  "color": [
+   0.72,
+   0.73,
+   0.75
+  ],
+  "metal": 1,
+  "smooth": 0.75,
+  "source": "özgün"
+ },
+ "lastik": {
+  "color": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "smooth": 0.15,
+  "source": "özgün"
+ },
+ "cam": {
+  "color": [
+   0.75,
+   0.85,
+   0.85,
+   0.18
+  ],
+  "smooth": 0.95,
+  "source": "özgün",
+  "transparent": true
+ },
+ "cay": {
+  "color": [
+   0.42,
+   0.11,
+   0.03,
+   0.85
+  ],
+  "smooth": 0.9,
+  "source": "özgün",
+  "transparent": true
+ },
+ "pirinc": {
+  "color": [
+   0.7,
+   0.5,
+   0.22
+  ],
+  "metal": 1,
+  "smooth": 0.6,
+  "source": "özgün"
+ },
+ "kuru_ot": {
+  "color": [
+   0.42,
+   0.34,
+   0.2
+  ],
+  "smooth": 0.1,
+  "source": "özgün"
+ },
+ "terlik": {
+  "color": [
+   0.8,
+   0.8,
+   0.76
+  ],
+  "smooth": 0.3,
+  "source": "özgün"
+ },
+ "halit_mor": {
+  "color": [
+   0.42,
+   0.2,
+   0.85,
+   0.82
+  ],
+  "smooth": 0.93,
+  "glow": [
+   0.34,
+   0.12,
+   0.95
+  ],
+  "source": "özgün",
+  "transparent": true
+ },
+ "halit_beyaz": {
+  "color": [
+   0.93,
+   0.93,
+   0.9,
+   0.9
+  ],
+  "smooth": 0.8,
+  "source": "özgün",
+  "transparent": true
+ },
+ "isik_sari": {
+  "color": [
+   1,
+   0.72,
+   0.3
+  ],
+  "smooth": 0.5,
+  "glow": [
+   3.2,
+   1.9,
+   0.55
+  ],
+  "source": "özgün"
+ },
+ "isik_beyaz": {
+  "color": [
+   0.9,
+   0.97,
+   1
+  ],
+  "smooth": 0.5,
+  "glow": [
+   2.6,
+   3,
+   3.1
+  ],
+  "source": "özgün"
+ },
+ "isik_kirmizi": {
+  "color": [
+   0.9,
+   0.1,
+   0.05
+  ],
+  "smooth": 0.5,
+  "glow": [
+   2.6,
+   0.15,
+   0.06
+  ],
+  "source": "özgün"
+ },
+ "isik_yesil": {
+  "color": [
+   0.1,
+   0.8,
+   0.2
+  ],
+  "smooth": 0.5,
+  "glow": [
+   0.1,
+   1.6,
+   0.3
+  ],
+  "source": "özgün"
+ }
+}

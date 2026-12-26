@@ -41,6 +41,18 @@ namespace SonKayit
             return (named ? 2f : 0.5f) + (_owner.Length > 0 ? 1f : 0f);
         }
 
+        /// <summary>The next spot in the scene for the same activity, or null if this is the only one.</summary>
+        public static ActivitySpot Next(ActivitySpot now, NpcBody who, string action)
+        {
+            int from = All.IndexOf(now);
+            for (int i = 1; i < All.Count; i++)
+            {
+                ActivitySpot s = All[(from + i) % All.Count];
+                if (s._placeId == now._placeId && System.Array.IndexOf(s._actions, action) >= 0 && s.Fit(who, action) > 0f) return s;
+            }
+            return null;
+        }
+
         public static ActivitySpot Best(NpcBody who, string place, string action)
         {
             ActivitySpot best = null;

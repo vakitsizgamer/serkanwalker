@@ -1,0 +1,188 @@
+{
+ "Bolum1/b1_koridor": {
+  "size": [
+   4.0,
+   3.254,
+   30.543
+  ],
+  "triangles": [
+   12162,
+   36,
+   256,
+   1668
+  ],
+  "materials": [
+   "beton",
+   "boya_yesil",
+   "celik_ciplak",
+   "tuz_duvar",
+   "tuz_zemin"
+  ]
+ },
+ "Bolum1/b1_uyanis": {
+  "size": [
+   6.246,
+   3.259,
+   5.325
+  ],
+  "triangles": [
+   4608,
+   8,
+   80,
+   144
+  ],
+  "materials": [
+   "celik_ciplak",
+   "karo_duvar",
+   "karo_zemin",
+   "tuz_duvar",
+   "tuz_zemin"
+  ]
+ },
+ "Bolum1/b1_klinik": {
+  "size": [
+   8.261,
+   3.442,
+   7.283
+  ],
+  "triangles": [
+   7068,
+   18,
+   104
+  ],
+  "materials": [
+   "celik_ciplak",
+   "karo_duvar",
+   "karo_zemin",
+   "tuz_duvar"
+  ]
+ },
+ "Bolum1/b1_hasan": {
+  "size": [
+   5.267,
+   3.016,
+   4.819
+  ],
+  "triangles": [
+   3608,
+   8,
+   64
+  ],
+  "materials": [
+   "boya_mavi",
+   "celik_ciplak",
+   "musamba",
+   "tuz_duvar"
+  ]
+ },
+ "Bolum1/b1_vardiya": {
+  "size": [
+   5.282,
+   3.032,
+   5.269
+  ],
+  "triangles": [
+   3976,
+   8,
+   64
+  ],
+  "materials": [
+   "boya_yesil",
+   "celik_ciplak",
+   "kaucuk",
+   "tuz_duvar"
+  ]
+ },
+ "Bolum1/b1_yemekhane": {
+  "size": [
+   8.312,
+   3.342,
+   6.282
+  ],
+  "triangles": [
+   6312,
+   12,
+   104,
+   216
+  ],
+  "materials": [
+   "boya_mavi",
+   "celik_ciplak",
+   "musamba",
+   "tuz_duvar",
+   "tuz_zemin"
+  ]
+ },
+ "Bolum1/b1_asansor": {
+  "size": [
+   6.308,
+   3.638,
+   6.089
+  ],
+  "triangles": [
+   4892,
+   10,
+   948
+  ],
+  "materials": [
+   "beton",
+   "tuz_duvar",
+   "tuz_zemin"
+  ]
+ },
+ "Bolum1/kemer_koridor": {
+  "size": [
+   3.14,
+   2.954,
+   0.2
+  ],
+  "triangles": [
+   576
+  ],
+  "materials": [
+   "celik_ciplak"
+  ]
+ },
+ "Bolum1/kemer_asansor": {
+  "size": [
+   5.94,
+   3.405,
+   0.2
+  ],
+  "triangles": [
+   984
+  ],
+  "materials": [
+   "celik_ciplak"
+  ]
+ },
+ "Bolum1/tesisat": {
+  "size": [
+   2.562,
+   0.65,
+   10.001
+  ],
+  "triangles": [
+   2476
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_kirmizi",
+   "krom",
+   "lastik"
+  ]
+ },
+ "Bolum1/saft": {
+  "size": [
+   2.3,
+   8.0,
+   2.04
+  ],
+  "triangles": [
+   8
+  ],
+  "materials": [
+   "tuz_duvar"
+  ]
+ }
+}

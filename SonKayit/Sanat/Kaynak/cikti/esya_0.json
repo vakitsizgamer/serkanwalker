@@ -1,0 +1,159 @@
+{
+ "Esya/yatak_demir": {
+  "size": [
+   0.912,
+   1.206,
+   2.002
+  ],
+  "triangles": [
+   9000,
+   1500
+  ],
+  "materials": [
+   "old_bed_frame"
+  ]
+ },
+ "Esya/ecza_kutusu": {
+  "size": [
+   0.525,
+   0.1,
+   0.351
+  ],
+  "triangles": [
+   2499,
+   416
+  ],
+  "materials": [
+   "medical_box"
+  ]
+ },
+ "Esya/tabure_metal": {
+  "size": [
+   0.287,
+   0.72,
+   0.29
+  ],
+  "triangles": [
+   4000,
+   666
+  ],
+  "materials": [
+   "metal_stool_01"
+  ]
+ },
+ "Esya/alici_radyo": {
+  "size": [
+   0.574,
+   0.44,
+   0.418
+  ],
+  "triangles": [
+   11000,
+   1833
+  ],
+  "materials": [
+   "vintage_radio_transceiver",
+   "vintage_radio_transceiver_accessories"
+  ]
+ },
+ "Esya/asansor_panosu": {
+  "size": [
+   0.52,
+   1.12,
+   0.432
+  ],
+  "triangles": [
+   4404,
+   734
+  ],
+  "materials": [
+   "utility_box_01"
+  ]
+ },
+ "Esya/sandalye_beyaz": {
+  "size": [
+   0.432,
+   0.957,
+   0.54
+  ],
+  "triangles": [
+   724,
+   200
+  ],
+  "materials": [
+   "painted_wooden_chair_01"
+  ]
+ },
+ "Esya/dosya_altligi": {
+  "size": [
+   0.228,
+   0.043,
+   0.337
+  ],
+  "triangles": [
+   2000,
+   333
+  ],
+  "materials": [
+   "clipboard"
+  ]
+ },
+ "Esya/koli": {
+  "size": [
+   0.387,
+   0.342,
+   0.516
+  ],
+  "triangles": [
+   2500,
+   415
+  ],
+  "materials": [
+   "cardboard_box_01"
+  ]
+ },
+ "Esya/el_feneri": {
+  "size": [
+   0.097,
+   0.146,
+   0.306
+  ],
+  "triangles": [
+   3000,
+   500
+  ],
+  "materials": [
+   "vintage_flashlight",
+   "vintage_flashlight_glass"
+  ]
+ },
+ "Esya/masa_yuvarlak": {
+  "size": [
+   1.034,
+   0.74,
+   1.031
+  ],
+  "triangles": [
+   4000,
+   666
+  ],
+  "materials": [
+   "round_wooden_table_01"
+  ]
+ },
+ "Esya/saat": {
+  "size": [
+   0.321,
+   0.33,
+   0.047
+  ],
+  "triangles": [
+   3000,
+   500
+  ],
+  "materials": [
+   "wall_clock",
+   "wall_clock_glass"
+  ]
+ }
+}

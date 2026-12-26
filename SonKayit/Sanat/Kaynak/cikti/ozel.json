@@ -1,0 +1,878 @@
+{
+ "Ozel/kapi_kasa": {
+  "size": [
+   1.25,
+   2.23,
+   0.56
+  ],
+  "triangles": [
+   1080
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_krem"
+  ]
+ },
+ "Ozel/yangin_kasa": {
+  "size": [
+   1.55,
+   2.28,
+   0.56
+  ],
+  "triangles": [
+   1080
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_kirmizi"
+  ]
+ },
+ "Ozel/asansor_kasa": {
+  "size": [
+   1.95,
+   2.43,
+   0.4
+  ],
+  "triangles": [
+   1080
+  ],
+  "materials": [
+   "celik_ciplak"
+  ]
+ },
+ "Ozel/kapi_kanat": {
+  "size": [
+   1.001,
+   2.08,
+   0.158
+  ],
+  "triangles": [
+   1276
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_yesil",
+   "krom"
+  ]
+ },
+ "Ozel/kapi_kanat_cam": {
+  "size": [
+   1.001,
+   2.08,
+   0.158
+  ],
+  "triangles": [
+   1720
+  ],
+  "materials": [
+   "cam",
+   "celik_ciplak",
+   "celik_krem",
+   "krom"
+  ]
+ },
+ "Ozel/yangin_kanat": {
+  "size": [
+   1.301,
+   2.13,
+   0.228
+  ],
+  "triangles": [
+   660
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_kirmizi",
+   "celik_kurum"
+  ]
+ },
+ "Ozel/dolap_21": {
+  "size": [
+   0.38,
+   1.85,
+   0.512
+  ],
+  "triangles": [
+   500
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_yesil",
+   "etiketler",
+   "pirinc",
+   "plastik_siyah"
+  ]
+ },
+ "Ozel/dolap_22": {
+  "size": [
+   0.38,
+   1.85,
+   0.512
+  ],
+  "triangles": [
+   500
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_yesil",
+   "etiketler",
+   "pirinc",
+   "plastik_siyah"
+  ]
+ },
+ "Ozel/dolap_23": {
+  "size": [
+   0.38,
+   1.85,
+   0.512
+  ],
+  "triangles": [
+   502
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_yesil",
+   "etiketler",
+   "pirinc",
+   "plastik_siyah"
+  ]
+ },
+ "Ozel/dolap_24": {
+  "size": [
+   0.38,
+   1.85,
+   0.505
+  ],
+  "triangles": [
+   448
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_yesil",
+   "etiketler",
+   "plastik_siyah"
+  ]
+ },
+ "Ozel/tus_takimi": {
+  "size": [
+   0.13,
+   0.21,
+   0.044
+  ],
+  "triangles": [
+   1524
+  ],
+  "materials": [
+   "celik_ciplak",
+   "isik_kirmizi",
+   "plastik_krem",
+   "plastik_siyah"
+  ]
+ },
+ "Ozel/okuyucu_konsol": {
+  "size": [
+   1.291,
+   1.4,
+   0.814
+  ],
+  "triangles": [
+   1236
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_krem",
+   "halit_mor",
+   "isik_kirmizi",
+   "isik_yesil",
+   "krom",
+   "lastik",
+   "plastik_krem",
+   "plastik_siyah"
+  ]
+ },
+ "Ozel/kristal_kucuk": {
+  "size": [
+   0.123,
+   0.096,
+   0.139
+  ],
+  "triangles": [
+   1188
+  ],
+  "materials": [
+   "halit_mor"
+  ]
+ },
+ "Ozel/kristal_buyuk": {
+  "size": [
+   0.519,
+   0.417,
+   0.537
+  ],
+  "triangles": [
+   2052
+  ],
+  "materials": [
+   "halit_mor"
+  ]
+ },
+ "Ozel/hoparlor": {
+  "size": [
+   0.32,
+   0.502,
+   0.32
+  ],
+  "triangles": [
+   174
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler",
+   "isik_kirmizi",
+   "plastik_krem"
+  ]
+ },
+ "Ozel/asansor_kabin": {
+  "size": [
+   1.66,
+   2.4,
+   1.7
+  ],
+  "triangles": [
+   828
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_krem",
+   "celik_yesil",
+   "isik_sari",
+   "krom",
+   "plastik_krem"
+  ]
+ },
+ "Ozel/asansor_kapi": {
+  "size": [
+   0.84,
+   2.22,
+   0.034
+  ],
+  "triangles": [
+   1524
+  ],
+  "materials": [
+   "celik_ciplak",
+   "krom"
+  ]
+ },
+ "Ozel/telsiz": {
+  "size": [
+   0.086,
+   0.33,
+   0.042
+  ],
+  "triangles": [
+   380
+  ],
+  "materials": [
+   "celik_yesil",
+   "isik_sari",
+   "lastik",
+   "plastik_siyah"
+  ]
+ },
+ "Ozel/telsiz_kutusu": {
+  "size": [
+   0.505,
+   0.38,
+   0.325
+  ],
+  "triangles": [
+   660
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_kirmizi"
+  ]
+ },
+ "Ozel/yatak_ortusu_duz": {
+  "size": [
+   0.963,
+   0.289,
+   1.9
+  ],
+  "triangles": [
+   11024,
+   1200
+  ],
+  "materials": [
+   "battaniye",
+   "krom",
+   "kumas",
+   "lastik"
+  ]
+ },
+ "Ozel/yatak_ortusu_dagin": {
+  "size": [
+   0.93,
+   0.354,
+   1.9
+  ],
+  "triangles": [
+   9680,
+   1200
+  ],
+  "materials": [
+   "battaniye",
+   "kumas"
+  ]
+ },
+ "Ozel/cay_bardagi": {
+  "size": [
+   0.108,
+   0.096,
+   0.108
+  ],
+  "triangles": [
+   976
+  ],
+  "materials": [
+   "cam",
+   "cay",
+   "krom",
+   "kumas"
+  ]
+ },
+ "Ozel/cay_bardagi_bos": {
+  "size": [
+   0.108,
+   0.096,
+   0.108
+  ],
+  "triangles": [
+   784
+  ],
+  "materials": [
+   "cam",
+   "krom",
+   "kumas"
+  ]
+ },
+ "Ozel/terlikler": {
+  "size": [
+   0.24,
+   0.076,
+   0.25
+  ],
+  "triangles": [
+   368
+  ],
+  "materials": [
+   "terlik"
+  ]
+ },
+ "Ozel/kuru_cicek": {
+  "size": [
+   0.208,
+   0.011,
+   0.047
+  ],
+  "triangles": [
+   168
+  ],
+  "materials": [
+   "kuru_ot"
+  ]
+ },
+ "Ozel/tuz_blok_1": {
+  "size": [
+   0.602,
+   0.332,
+   0.556
+  ],
+  "triangles": [
+   128
+  ],
+  "materials": [
+   "tuz_zemin"
+  ]
+ },
+ "Ozel/tuz_blok_2": {
+  "size": [
+   0.423,
+   0.225,
+   0.42
+  ],
+  "triangles": [
+   128
+  ],
+  "materials": [
+   "tuz_zemin"
+  ]
+ },
+ "Ozel/tuz_blok_3": {
+  "size": [
+   0.179,
+   0.123,
+   0.179
+  ],
+  "triangles": [
+   128
+  ],
+  "materials": [
+   "tuz_zemin"
+  ]
+ },
+ "Ozel/tuz_parcasi": {
+  "size": [
+   0.072,
+   0.046,
+   0.053
+  ],
+  "triangles": [
+   128
+  ],
+  "materials": [
+   "tuz_zemin"
+  ]
+ },
+ "Ozel/gocuk": {
+  "size": [
+   3.955,
+   3.579,
+   3.308
+  ],
+  "triangles": [
+   18688,
+   4998
+  ],
+  "materials": [
+   "tuz_zemin"
+  ]
+ },
+ "Ozel/tuz_sedir": {
+  "size": [
+   1.796,
+   0.477,
+   0.44
+  ],
+  "triangles": [
+   1740
+  ],
+  "materials": [
+   "battaniye",
+   "tuz_zemin"
+  ]
+ },
+ "Ozel/tuz_tugla": {
+  "size": [
+   0.345,
+   0.14,
+   0.16
+  ],
+  "triangles": [
+   108
+  ],
+  "materials": [
+   "tuz_zemin"
+  ]
+ },
+ "Ozel/levha": {
+  "size": [
+   0.56,
+   0.42,
+   0.007
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler"
+  ]
+ },
+ "Ozel/cizelge": {
+  "size": [
+   0.42,
+   0.54,
+   0.003
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "etiketler",
+   "kumas"
+  ]
+ },
+ "Ozel/ilac_karti": {
+  "size": [
+   0.15,
+   0.2,
+   0.003
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "etiketler",
+   "kumas"
+  ]
+ },
+ "Ozel/not_kapi": {
+  "size": [
+   0.15,
+   0.133,
+   0.003
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "etiketler",
+   "kumas"
+  ]
+ },
+ "Ozel/dosya": {
+  "size": [
+   0.23,
+   0.009,
+   0.3
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "etiketler",
+   "plastik_krem"
+  ]
+ },
+ "Ozel/fotograf": {
+  "size": [
+   0.15,
+   0.195,
+   0.003
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "etiketler",
+   "kumas"
+  ]
+ },
+ "Ozel/takvim": {
+  "size": [
+   0.27,
+   0.36,
+   0.003
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "etiketler",
+   "kumas"
+  ]
+ },
+ "Ozel/ayna_izi": {
+  "size": [
+   0.42,
+   0.56,
+   0.001
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "etiketler",
+   "kumas"
+  ]
+ },
+ "Ozel/elektrik": {
+  "size": [
+   0.16,
+   0.16,
+   0.004
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler"
+  ]
+ },
+ "Ozel/derinlik": {
+  "size": [
+   0.6,
+   0.6,
+   0.005
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler"
+  ]
+ },
+ "Ozel/yangin_levhasi": {
+  "size": [
+   0.56,
+   0.24,
+   0.005
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler"
+  ]
+ },
+ "Ozel/kalp": {
+  "size": [
+   0.05,
+   0.05,
+   0.003
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "etiketler",
+   "kumas"
+  ]
+ },
+ "Ozel/tabela_klinik": {
+  "size": [
+   0.56,
+   0.14,
+   0.007
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler"
+  ]
+ },
+ "Ozel/tabela_tasiyici": {
+  "size": [
+   0.56,
+   0.14,
+   0.007
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler"
+  ]
+ },
+ "Ozel/tabela_vardiya": {
+  "size": [
+   0.56,
+   0.14,
+   0.007
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler"
+  ]
+ },
+ "Ozel/tabela_yemekhane": {
+  "size": [
+   0.56,
+   0.14,
+   0.007
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler"
+  ]
+ },
+ "Ozel/tabela_asansor": {
+  "size": [
+   0.56,
+   0.14,
+   0.007
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler"
+  ]
+ },
+ "Ozel/tabela_hasan": {
+  "size": [
+   0.56,
+   0.14,
+   0.007
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler"
+  ]
+ },
+ "Ozel/ok_asansor": {
+  "size": [
+   0.56,
+   0.14,
+   0.007
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler"
+  ]
+ },
+ "Ozel/ok_klinik": {
+  "size": [
+   0.56,
+   0.14,
+   0.007
+  ],
+  "triangles": [
+   14
+  ],
+  "materials": [
+   "celik_ciplak",
+   "etiketler"
+  ]
+ },
+ "Ozel/mantar_pano": {
+  "size": [
+   1.24,
+   0.84,
+   0.028
+  ],
+  "triangles": [
+   444
+  ],
+  "materials": [
+   "celik_ciplak",
+   "kuru_ot"
+  ]
+ },
+ "Ozel/vidalar": {
+  "size": [
+   0.3,
+   0.023,
+   0.24
+  ],
+  "triangles": [
+   1544
+  ],
+  "materials": [
+   "celik_ciplak",
+   "kumas",
+   "pirinc",
+   "plastik_siyah"
+  ]
+ },
+ "Ozel/sigorta": {
+  "size": [
+   0.038,
+   0.07,
+   0.037
+  ],
+  "triangles": [
+   268
+  ],
+  "materials": [
+   "kumas",
+   "pirinc"
+  ]
+ },
+ "Ozel/yangin_tupu": {
+  "size": [
+   0.192,
+   0.583,
+   0.15
+  ],
+  "triangles": [
+   576
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_kirmizi",
+   "lastik",
+   "plastik_siyah"
+  ]
+ },
+ "Ozel/paravan": {
+  "size": [
+   1.826,
+   1.664,
+   0.146
+  ],
+  "triangles": [
+   612
+  ],
+  "materials": [
+   "krom",
+   "kumas"
+  ]
+ },
+ "Ozel/serum_askisi": {
+  "size": [
+   0.518,
+   1.902,
+   0.54
+  ],
+  "triangles": [
+   672
+  ],
+  "materials": [
+   "cam",
+   "krom",
+   "plastik_siyah"
+  ]
+ },
+ "Ozel/floresan": {
+  "size": [
+   1.24,
+   0.538,
+   0.16
+  ],
+  "triangles": [
+   236
+  ],
+  "materials": [
+   "celik_ciplak",
+   "isik_beyaz",
+   "plastik_krem"
+  ]
+ },
+ "Ozel/tezgah": {
+  "size": [
+   2.26,
+   1.191,
+   0.64
+  ],
+  "triangles": [
+   1156
+  ],
+  "materials": [
+   "celik_ciplak",
+   "celik_krem",
+   "krom"
+  ]
+ }
+}

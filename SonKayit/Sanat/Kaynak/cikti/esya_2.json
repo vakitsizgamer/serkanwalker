@@ -1,0 +1,147 @@
+{
+ "Esya/masa_metal": {
+  "size": [
+   2.001,
+   0.789,
+   0.948
+  ],
+  "triangles": [
+   6000,
+   1000
+  ],
+  "materials": [
+   "metal_office_desk"
+  ]
+ },
+ "Esya/celik_raf": {
+  "size": [
+   1.027,
+   2.002,
+   0.469
+  ],
+  "triangles": [
+   4348,
+   724
+  ],
+  "materials": [
+   "steel_frame_shelves_01"
+  ]
+ },
+ "Esya/kaset": {
+  "size": [
+   0.063,
+   0.099,
+   0.012
+  ],
+  "triangles": [
+   700,
+   200
+  ],
+  "materials": [
+   "portable_cassette_player"
+  ]
+ },
+ "Esya/duvar_lambasi": {
+  "size": [
+   0.274,
+   0.432,
+   0.14
+  ],
+  "triangles": [
+   2499,
+   416
+  ],
+  "materials": [
+   "industrial_wall_lamp",
+   "industrial_wall_lamp_glass"
+  ]
+ },
+ "Esya/masa_yemek": {
+  "size": [
+   1.923,
+   0.763,
+   0.91
+  ],
+  "triangles": [
+   600,
+   200
+  ],
+  "materials": [
+   "painted_wooden_table"
+  ]
+ },
+ "Esya/cerceve_ayakli": {
+  "size": [
+   0.1,
+   0.25,
+   0.201
+  ],
+  "triangles": [
+   1634,
+   272
+  ],
+  "materials": [
+   "standing_picture_frame_01",
+   "standing_picture_frame_01_artwork",
+   "standing_picture_frame_01_glass"
+  ]
+ },
+ "Esya/gemici_feneri": {
+  "size": [
+   0.123,
+   0.294,
+   0.097
+  ],
+  "triangles": [
+   5000,
+   831
+  ],
+  "materials": [
+   "Lantern_01_brass",
+   "Lantern_01_glass"
+  ]
+ },
+ "Esya/boyali_dolap": {
+  "size": [
+   1.195,
+   1.193,
+   0.62
+  ],
+  "triangles": [
+   2227,
+   371
+  ],
+  "materials": [
+   "painted_wooden_cabinet"
+  ]
+ },
+ "Esya/kitaplar": {
+  "size": [
+   0.554,
+   0.237,
+   0.164
+  ],
+  "triangles": [
+   4000,
+   665
+  ],
+  "materials": [
+   "book_encyclopedia_set_01_cover",
+   "book_encyclopedia_set_01_paper"
+  ]
+ },
+ "Esya/bidon": {
+  "size": [
+   0.35,
+   0.455,
+   0.172
+  ],
+  "triangles": [
+   3499,
+   583
+  ],
+  "materials": [
+   "metal_jerrycan"
+  ]
+ }
+}

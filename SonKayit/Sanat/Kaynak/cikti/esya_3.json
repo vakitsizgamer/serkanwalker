@@ -1,0 +1,145 @@
+{
+ "Esya/cekmeceli_raf": {
+  "size": [
+   1.154,
+   1.881,
+   0.49
+  ],
+  "triangles": [
+   6000,
+   1627
+  ],
+  "materials": [
+   "drawer_cabinet"
+  ]
+ },
+ "Esya/tabure_katlanir": {
+  "size": [
+   0.527,
+   0.442,
+   0.547
+  ],
+  "triangles": [
+   2500,
+   416
+  ],
+  "materials": [
+   "folding_wooden_stool"
+  ]
+ },
+ "Esya/radyo_kaset": {
+  "size": [
+   0.723,
+   0.47,
+   0.189
+  ],
+  "triangles": [
+   5000,
+   832
+  ],
+  "materials": [
+   "boombox",
+   "boombox_speakers"
+  ]
+ },
+ "Esya/sigorta_kutusu": {
+  "size": [
+   0.461,
+   0.504,
+   0.399
+  ],
+  "triangles": [
+   6000,
+   1000
+  ],
+  "materials": [
+   "power_box_01"
+  ]
+ },
+ "Esya/sandalye_mavi": {
+  "size": [
+   0.481,
+   0.95,
+   0.5
+  ],
+  "triangles": [
+   1246,
+   207
+  ],
+  "materials": [
+   "painted_wooden_chair_02"
+  ]
+ },
+ "Esya/cerceve_duvar": {
+  "size": [
+   0.594,
+   0.841,
+   0.016
+  ],
+  "triangles": [
+   2586,
+   431
+  ],
+  "materials": [
+   "hanging_picture_frame_01",
+   "hanging_picture_frame_01_artwork",
+   "hanging_picture_frame_01_glass"
+  ]
+ },
+ "Esya/cop_kovasi": {
+  "size": [
+   0.646,
+   0.907,
+   0.556
+  ],
+  "triangles": [
+   3999,
+   666
+  ],
+  "materials": [
+   "metal_trash_can_rust"
+  ]
+ },
+ "Esya/alet_sandigi": {
+  "size": [
+   0.689,
+   0.652,
+   0.409
+  ],
+  "triangles": [
+   5000,
+   832
+  ],
+  "materials": [
+   "metal_tool_chest"
+  ]
+ },
+ "Esya/servis_arabasi": {
+  "size": [
+   1.222,
+   1.054,
+   0.84
+  ],
+  "triangles": [
+   6999,
+   1166
+  ],
+  "materials": [
+   "industrial_storage_cart"
+  ]
+ },
+ "Esya/defter": {
+  "size": [
+   0.365,
+   0.018,
+   0.2
+  ],
+  "triangles": [
+   2999,
+   500
+  ],
+  "materials": [
+   "binder_notebook"
+  ]
+ }
+}

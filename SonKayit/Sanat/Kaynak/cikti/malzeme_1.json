@@ -1,0 +1,92 @@
+{
+ "vintage_day_bed": {
+  "base": "Esya/vintage_day_bed_renk.jpg",
+  "normal": "Esya/vintage_day_bed_normal.jpg",
+  "mask": "Esya/vintage_day_bed_maske.png",
+  "source": "Poly Haven, vintage_day_bed"
+ },
+ "medical_tape": {
+  "base": "Esya/medical_tape_renk.jpg",
+  "normal": "Esya/medical_tape_normal.jpg",
+  "mask": "Esya/medical_tape_maske.png",
+  "source": "Poly Haven, medical_tape"
+ },
+ "portable_cassette_player": {
+  "base": "Esya/portable_cassette_player_renk.jpg",
+  "normal": "Esya/portable_cassette_player_normal.jpg",
+  "mask": "Esya/portable_cassette_player_maske.png",
+  "source": "Poly Haven, portable_cassette_player"
+ },
+ "portable_cassette_player_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, portable_cassette_player"
+ },
+ "caged_hanging_light": {
+  "base": "Esya/caged_hanging_light_renk.jpg",
+  "normal": "Esya/caged_hanging_light_normal.jpg",
+  "mask": "Esya/caged_hanging_light_maske.png",
+  "source": "Poly Haven, caged_hanging_light"
+ },
+ "security_camera_01": {
+  "base": "Esya/security_camera_01_renk.jpg",
+  "normal": "Esya/security_camera_01_normal.jpg",
+  "mask": "Esya/security_camera_01_maske.png",
+  "source": "Poly Haven, security_camera_01"
+ },
+ "security_camera_01_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, security_camera_01"
+ },
+ "vintage_electric_kettle": {
+  "base": "Esya/vintage_electric_kettle_renk.jpg",
+  "normal": "Esya/vintage_electric_kettle_normal.jpg",
+  "mask": "Esya/vintage_electric_kettle_maske.png",
+  "source": "Poly Haven, vintage_electric_kettle"
+ },
+ "vintage_electric_kettle_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, vintage_electric_kettle"
+ },
+ "lambert1": {
+  "base": "Esya/lambert1_renk.jpg",
+  "normal": "Esya/lambert1_normal.jpg",
+  "mask": "Esya/lambert1_maske.png",
+  "source": "Poly Haven, wheelchair_01"
+ },
+ "old_gas_mask": {
+  "base": "Esya/old_gas_mask_renk.jpg",
+  "normal": "Esya/old_gas_mask_normal.jpg",
+  "mask": "Esya/old_gas_mask_maske.png",
+  "source": "Poly Haven, old_gas_mask"
+ },
+ "WoodenTable_01": {
+  "base": "Esya/WoodenTable_01_renk.jpg",
+  "normal": "Esya/WoodenTable_01_normal.jpg",
+  "mask": "Esya/WoodenTable_01_maske.png",
+  "source": "Poly Haven, WoodenTable_01"
+ },
+ "painted_wooden_shelves": {
+  "base": "Esya/painted_wooden_shelves_renk.jpg",
+  "normal": "Esya/painted_wooden_shelves_normal.jpg",
+  "mask": "Esya/painted_wooden_shelves_maske.png",
+  "source": "Poly Haven, painted_wooden_shelves"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "old_bed_frame": {
+  "base": "Esya/old_bed_frame_renk.jpg",
+  "normal": "Esya/old_bed_frame_normal.jpg",
+  "mask": "Esya/old_bed_frame_maske.png",
+  "source": "Poly Haven, old_bed_frame"
+ },
+ "medical_box": {
+  "base": "Esya/medical_box_renk.jpg",
+  "normal": "Esya/medical_box_normal.jpg",
+  "mask": "Esya/medical_box_maske.png",
+  "source": "Poly Haven, medical_box"
+ },
+ "metal_stool_01": {
+  "base": "Esya/metal_stool_01_renk.jpg",
+  "normal": "Esya/metal_stool_01_normal.jpg",
+  "mask": "Esya/metal_stool_01_maske.png",
+  "source": "Poly Haven, metal_stool_01"
+ },
+ "vintage_radio_transceiver": {
+  "base": "Esya/vintage_radio_transceiver_renk.jpg",
+  "normal": "Esya/vintage_radio_transceiver_normal.jpg",
+  "mask": "Esya/vintage_radio_transceiver_maske.png",
+  "source": "Poly Haven, vintage_radio_transceiver"
+ },
+ "vintage_radio_transceiver_accessories": {
+  "base": "Esya/vintage_radio_transceiver_accessories_renk.jpg",
+  "normal": "Esya/vintage_radio_transceiver_accessories_normal.jpg",
+  "mask": "Esya/vintage_radio_transceiver_accessories_maske.png",
+  "source": "Poly Haven, vintage_radio_transceiver"
+ },
+ "utility_box_01": {
+  "base": "Esya/utility_box_01_renk.jpg",
+  "normal": "Esya/utility_box_01_normal.jpg",
+  "mask": "Esya/utility_box_01_maske.png",
+  "source": "Poly Haven, utility_box_01"
+ },
+ "painted_wooden_chair_01": {
+  "base": "Esya/painted_wooden_chair_01_renk.jpg",
+  "normal": "Esya/painted_wooden_chair_01_normal.jpg",
+  "mask": "Esya/painted_wooden_chair_01_maske.png",
+  "source": "Poly Haven, painted_wooden_chair_01"
+ },
+ "clipboard": {
+  "base": "Esya/clipboard_renk.jpg",
+  "normal": "Esya/clipboard_normal.jpg",
+  "mask": "Esya/clipboard_maske.png",
+  "source": "Poly Haven, clipboard"
+ },
+ "cardboard_box_01": {
+  "base": "Esya/cardboard_box_01_renk.jpg",
+  "normal": "Esya/cardboard_box_01_normal.jpg",
+  "mask": "Esya/cardboard_box_01_maske.png",
+  "source": "Poly Haven, cardboard_box_01"
+ },
+ "vintage_flashlight": {
+  "base": "Esya/vintage_flashlight_renk.jpg",
+  "normal": "Esya/vintage_flashlight_normal.jpg",
+  "mask": "Esya/vintage_flashlight_maske.png",
+  "source": "Poly Haven, vintage_flashlight"
+ },
+ "vintage_flashlight_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, vintage_flashlight"
+ },
+ "round_wooden_table_01": {
+  "base": "Esya/round_wooden_table_01_renk.jpg",
+  "normal": "Esya/round_wooden_table_01_normal.jpg",
+  "mask": "Esya/round_wooden_table_01_maske.png",
+  "source": "Poly Haven, round_wooden_table_01"
+ },
+ "wall_clock": {
+  "base": "Esya/wall_clock_renk.jpg",
+  "normal": "Esya/wall_clock_normal.jpg",
+  "mask": "Esya/wall_clock_maske.png",
+  "source": "Poly Haven, wall_clock"
+ },
+ "wall_clock_glass": {
+  "color": [
+   0.8,
+   0.85,
+   0.85,
+   0.16
+  ],
+  "smooth": 0.95,
+  "source": "Poly Haven, wall_clock"
+ }
+}
