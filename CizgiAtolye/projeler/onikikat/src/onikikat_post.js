@@ -1,5 +1,11 @@
 /* 12 KAT: motor üstü bağlar (dir.js + usta.js'den sonra) */
 const KST={el:{}};SPK.Z='ZR';
+/* dudak: 0,1 sn'den kısa susmalar kapalı dudak (A) olur, tek başına kalan şekil silinir; Pıtır'da A gerçekten kapalı dudak çizer */
+for(const w in DATA.VIS||{}){const v=DATA.VIS[w],N=v.length,on=i=>v[i]&&v[i]!=='X';for(let i=1;i<N;i++)if(!on(i)&&on(i-1)){let j=i;while(j<N&&!on(j))j++;if(j<N&&j-i<=3)for(let k=i;k<j;k++)v[k]='A';i=j}
+ for(let i=1;i<N-1;i++)if(on(i)&&!on(i-1)&&!on(i+1))v[i]='X'}
+{const a0=amp;amp=(w,t)=>{const a=a0(w,t);return a>0&&a<.13?.13:a}}
+/* göz kırpma ya tam olur ya hiç: 6 kareden kısa kalacaksa başlamaz */
+{const b0=blinkAt,b=(id,u)=>b0(id,u,emoAt(id,u));blinkAt=(id,t,e)=>{if(!b0(id,t,e))return false;let n=1;for(let k=1;k<7&&b(id,t-k/60);k++)n++;for(let k=1;k<7&&b(id,t+k/60);k++)n++;return n>=6}}
 {const b1=bodyCommon;bodyCommon=(id,t,o,d)=>{const b=b1(id,t,o,d);let r=b.rot,x=b.px;for(let k=1;k<8;k++){const q=b1(id,t-k/60,o,d);r+=q.rot;x+=q.px-(o[id]?0:0)}b.rot=r/8;b.px=x/8;return b}}
 {const tr0=track,P_=(id,t)=>track(id,t);track=(id,t)=>OVR(id,t,tr0(id,t),P_)}
 {const d0=drawPofi;drawPofi=function(t,p,o){if(p.lid>.88&&p.eyes==='open')p={...p,eyes:'closed'};d0(t,p,o);KST.el[CUR]=['PhandL','PhandR'].map(i=>[+$(i).getAttribute('cx'),+$(i).getAttribute('cy')])}}
@@ -24,8 +30,10 @@ const golge=t=>{const c=cam(t);const S=(e,id)=>{if(!e)return;const g=GOL(id,t),w
 /* çatıda Pofi'yi izleyen kamera */
 {const c0=cam0;cam0=t=>{const c=c0(t);if(t>=aR(173,.03)&&t<VAR-.2&&SHN(t).fix.z===.95){const f=u=>clamp(track('PA',u).x+195,560,1590);let x=0;for(let k=0;k<10;k++)x+=f(t-k*.05);return {...c,x:x/10}}return c}}
 {const c0=CSt;CSt=(t,o)=>{const c=c0(t,o);return c}}
+/* kat değişimine denk gelen tutuşlar: kesmeden önceki son karede el bırakmaz, sonraki ilk karede zaten tutuyordur */
+for(const p of USTA.points)for(const b of BLK){if(Math.abs(p.t0-b.t)<.035){p.t0=b.t-.0005;p.in=1e-5}if(Math.abs(p.t1-b.t)<.035){p.t1=b.t-.0004;p.out=1e-5}}
 const HAZ=/#temiz/.test(location.hash);
-drawCap=function(t){let cp=null;for(const l of L)for(const c of l.caps)if(t>=c[0]&&t<Math.min(c[1],l.e+.12))cp=[c[0],c[1],c[2],l.who];const cg=$('cap');if(!cp||HAZ){cg.style.display='none';return}cg.style.display='';const [l1,l2]=cp[2].split('|');const two=!!l2;$('capA').textContent=l1;$('capB').textContent=l2||'';
+drawCap=function(t){let cp=null;for(const l of L)for(const c of l.caps)if(t>=c[0]&&t<Math.min(c[1],l.e+.12)&&!(t>l.e-.03&&SHN(t).t>l.e-.1))cp=[c[0],c[1],c[2],l.who];const cg=$('cap');if(!cp||HAZ){cg.style.display='none';return}cg.style.display='';const [l1,l2]=cp[2].split('|');const two=!!l2;$('capA').textContent=l1;$('capB').textContent=l2||'';
  for(const e of ['capA','capB'])$(e).setAttribute('font-size',46);const h=two?138:82,top=1896-h;$('capA').setAttribute('y',top+58);$('capB').setAttribute('y',top+112);const w=Math.max($('capA').getComputedTextLength(),two?$('capB').getComputedTextLength():0)+64;
  $('capBox').setAttribute('x',540-w/2);$('capBox').setAttribute('y',top);$('capBox').setAttribute('width',w);$('capBox').setAttribute('height',h);const z=t<sA(152)-.3?'TELSİZ':t<sA(154)-.3?'???':'HIRILTI BABA',nm={P:'POFİ',T:'PITIR',H:'HOPPO DAYI',Z:z}[cp[3]],col={P:'#5FE3CF',T:'#FF9EC4',H:'#7FD0EE',Z:'#C6E87A'}[cp[3]];$('capName').textContent=nm;const nw=nm.length*19+34;
  $('capPill').setAttribute('x',540-w/2+22);$('capPill').setAttribute('y',top-26);$('capPill').setAttribute('width',nw);$('capPill').setAttribute('fill',col);$('capName').setAttribute('x',540-w/2+22+nw/2);$('capName').setAttribute('y',top+3);cg.removeAttribute('transform');cg.setAttribute('opacity',clamp((t-cp[0])/.08))};

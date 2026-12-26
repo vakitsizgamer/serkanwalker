@@ -41,15 +41,15 @@ const EMO_T=.22;/* duygu geçiş süresi (sn) */
 /* ---------- 3. BEDEN OYUNCULUĞU kalıpları (hazırlık → hareket → yerleşme) ---------- */
 const sn_=Math.sin,PI=Math.PI;
 const ACTS={
- jump:{d:.65,f:u=>{if(u<.2){const a=easeOut(u/.2);return {sy:1-.12*a,sx:1+.08*a}}if(u<.7){const b=(u-.2)/.5;return {dy:sn_(b*PI)*95,sy:1+.1*(1-b),sx:1-.05*(1-b)}}const c=(u-.7)/.3;return {sy:1-.1*sn_(c*PI),sx:1+.07*sn_(c*PI)}}},
- hop:{d:.4,f:u=>{if(u<.2)return {sy:1-.07*sn_(u/.2*PI/2)};const b=(u-.2)/.8;return {dy:sn_(b*PI)*38,sy:1+.05*sn_(b*PI)}}},
+ jump:{d:.65,f:u=>{if(u<.2){const a=easeOut(u/.2);return {sy:1-.12*a,sx:1+.08*a}}if(u<.7){const b=(u-.2)/.5,q=easeIO(clamp(b/.22));return {dy:sn_(b*PI)*95,sy:lerp(.88,1+.1*(1-b),q),sx:lerp(1.08,1-.05*(1-b),q)}}const c=(u-.7)/.3;return {sy:1-.1*sn_(c*PI),sx:1+.07*sn_(c*PI)}}},
+ hop:{d:.4,f:u=>{if(u<.2)return {sy:1-.07*sn_(u/.2*PI/2)};const b=(u-.2)/.8;return {dy:sn_(b*PI)*38,sy:1+.05*sn_(b*PI)-.07*(1-easeIO(clamp(b/.25)))}}},
  flinch:{d:.4,f:(u,s)=>({dx:-s*20*sn_(u*PI),sy:1-.08*sn_(u*PI),sx:1+.05*sn_(u*PI),rot:-s*5*sn_(u*PI)})},
  nod:{d:.55,f:u=>({sy:1-.045*Math.abs(sn_(u*2*PI)),dy:-4*Math.abs(sn_(u*2*PI))})},
  shakeNo:{d:.6,f:u=>({yaw:.32*sn_(u*4*PI)*(1-u)})},
  sigh:{d:1.0,f:u=>({sy:u<.4?1+.04*sn_(u/.4*PI/2):1.04-.09*sn_((u-.4)/.6*PI/2)+(u>.9?.05*(u-.9)/.1:0)})},
  shiver:{d:.8,f:(u,s,t)=>({dx:sn_(t*70)*5*(1-u)})},
  stomp:{d:.45,f:u=>({dy:u<.5?sn_(u*2*PI/2)*22:0,sy:u>.5?1-.08*sn_((u-.5)*2*PI):1})},
- bounce:{d:.9,f:u=>({dy:Math.abs(sn_(u*3*PI))*30*(1-u),sy:1-.05*Math.abs(Math.cos(u*3*PI))*(1-u)})},
+ bounce:{d:.9,f:u=>({dy:Math.abs(sn_(u*3*PI))*30*(1-u),sy:1-.05*Math.abs(Math.cos(u*3*PI))*(1-u)*clamp(u/.08)})},
  land:{d:.45,f:u=>({sy:1-.2*sn_(u*PI)*(1-u*.5),sx:1+.14*sn_(u*PI)*(1-u*.5)})},
  wobble:{d:1.2,f:u=>({rot:9*sn_(u*5*PI)*(1-u)})},
  lookAround:{d:1.0,f:u=>({yaw:.5*sn_(u*2*PI)})}};
@@ -59,7 +59,7 @@ function tkeys(id,f){const k=id+'.'+f;if(_kc[k])return _kc[k];return _kc[k]=(TL[
 function tkv(id,f,t,def){let cur=null,prev=null;for(const e of tkeys(id,f)){if(e.t<=t){prev=cur;cur=e}else break}return {v:cur?cur[f]:def,pv:prev?prev[f]:def,t0:cur?cur.t:-1e9,e:cur}}
 /* ---------- konum (x, y) ve yürüme/zıplama geçişleri: {t, x, dur, move:'walk'|'hop'|'slide'} ---------- */
 function moveAxis(id,f,t,base){let v=base,pv=base,t0=-1e9,dur=0,mv='walk';for(const e of tkeys(id,f)){if(e.t<=t){pv=v;v=e[f];t0=e.t;dur=e.dur||.5;mv=e.move||(f==='y'?'slide':'walk')}else break}
- const u=clamp((t-t0)/Math.max(dur,1e-3));if(u>=1)return {v,dy:0,u:1,dir:0};
+ const u=clamp((t-t0)/Math.max(dur,1e-6));if(u>=1)return {v,dy:0,u:1,dir:0};
  let dy=0;if(mv==='hop')dy=sn_(u*PI)*(e_hop(id));if(mv==='walk'){const n=Math.max(1,Math.min(Math.round(Math.abs(v-pv)/70),Math.round(dur*7)));dy=Math.abs(sn_(u*PI*n))*12}
  return {v:lerp(pv,v,mv==='lin'?u:mv==='fall'?u*u:(mv==='rise'?easeOut(u):easeIO(u))),dy,u,dir:Math.sign(v-pv),mv}}
 const e_hop=id=>CAST[id].hopH||140;
@@ -122,13 +122,20 @@ function autoLook(id,t){const s=speakerAt(t);if(s&&s!==id)return s;
  if(s===id)return last||nearestMain(id,t);return last||nearestMain(id,t)}
 function autoSwitch(t){let tc=-1e9;for(const l of L){for(const b of [l.s-.12,l.e+.08])if(b<=t&&b>tc)tc=b}return tc}
 function tgtPoint(id,v,t,o){if(v==null||v==='SPK')v=autoLook(id,t);if(v==null)return [540,820];if(Array.isArray(v))return scr(v[0],v[1],t);return faceOf(o,v)}
-function gazeAt(id,t,o){const k=tkv(id,'look',t,'SPK');let cur=tgtPoint(id,k.v,t,o);let t0=k.t0,pv=k.pv;
+function gazeRaw(id,t,o,dp){const k=tkv(id,'look',t,'SPK');let cur=tgtPoint(id,k.v,t,o);let t0=k.t0,pv=k.pv;
  if(k.v==='SPK'||k.v==null){const tc=autoSwitch(t);if(tc>t0){t0=tc;pv='__auto'}}
- const u=easeOut(clamp((t-t0)/.14));if(u<1){const prev=pv==='__auto'?tgtPoint(id,autoLook(id,t0-1e-3),t,o):tgtPoint(id,pv,t,o);cur=[lerp(prev[0],cur[0],u),lerp(prev[1],cur[1],u)]}
- /* mikro-sakkad: canlılık */const n=Math.floor(t/.8);const h=RND2(n*7+id.charCodeAt(0)+(id.charCodeAt(1)||0));
- return [cur[0]+(h-.5)*30,cur[1]+(RND2(n*3+5)-.5)*20]}
+ const u=easeOut(clamp((t-t0)/.14));if(u<1){let prev=pv==='__auto'?tgtPoint(id,autoLook(id,t0-1e-3),t,o):tgtPoint(id,pv,t,o);if(dp<4){const q=gazeRaw(id,t0-1e-4,o,dp+1);if(q[2]<1)prev=q}cur=[lerp(prev[0],cur[0],u),lerp(prev[1],cur[1],u)]}
+ return [cur[0],cur[1],u]}
+/* bakış 5 kareye yayılır: kendiliğinden hedef değişiminde (konuşan, olay) göz ve gövde tek karede sıçramaz */
+const GZM=new WeakMap();
+function gazeAt(id,t,o){let m=GZM.get(o);if(!m)GZM.set(o,m={});const kk=id+t.toFixed(5);if(m[kk])return m[kk];const cur=[0,0];for(let k=0;k<5;k++){const hk='r'+id+(t-k/60).toFixed(5),q=m[hk]||(m[hk]=gazeRaw(id,t-k/60,o,0));cur[0]+=q[0]/5;cur[1]+=q[1]/5}
+
+ /* mikro-sakkad: canlılık */const n=Math.floor(t/.8),sk=easeIO(clamp((t/.8-n)/.1)),ic=id.charCodeAt(0)+(id.charCodeAt(1)||0);const h=lerp(RND2((n-1)*7+ic),RND2(n*7+ic),sk),h2=lerp(RND2((n-1)*3+5),RND2(n*3+5),sk);
+ return m[kk]=[cur[0]+(h-.5)*30,cur[1]+(h2-.5)*20]}
 /* ---------- 5. DUYGU ---------- */
-function emoAt(id,t){const k=tkv(id,'emo',t,CAST[id].emo||'neutral');const a=EMO[k.v]||EMO.neutral,b=EMO[k.pv]||EMO.neutral;const u=easeIO(clamp((t-k.t0)/EMO_T));
+/* kesintisiz geçiş: önceki duygu yarımken yenisi gelirse, o anki YARIM halden devam eder (tek karelik zıplama olmaz) */
+const EMOB=s=>({...s,body:{lean:s.lean,sy:s.sy,sx:s.sx,bob:s.bob,bobF:s.bobF,shake:s.shake,tilt:s.htilt}});
+function emoAt(id,t,dp=0){const k=tkv(id,'emo',t,CAST[id].emo||'neutral');const u=easeIO(clamp((t-k.t0)/EMO_T));const a=EMO[k.v]||EMO.neutral;let b=EMO[k.pv]||EMO.neutral;if(u<1&&dp<5){const p=tkv(id,'emo',k.t0-1e-4,CAST[id].emo||'neutral');if(k.t0-1e-4-p.t0<EMO_T)b=EMOB(emoAt(id,k.t0-1e-4,dp+1))}
  const n=f=>lerp(b[f]||0,a[f]||0,u);const bd=(f,def)=>lerp((b.body||{})[f]??def,(a.body||{})[f]??def,u);const pick=u>.5?a:b;
  return {name:k.v,brow:n('brow'),tilt:n('tilt'),lid:n('lid'),wide:n('wide'),asym:n('asym'),sweat:!!pick.sweat,mouth:pick.mouth||'smile',
   lean:bd('lean',0),sy:bd('sy',1),sx:bd('sx',1),bob:bd('bob',0),bobF:(a.body||{}).bobF||6,shake:bd('shake',0),htilt:bd('tilt',0)}}
@@ -142,11 +149,12 @@ function actsAt(id,t,dir){const r={dx:0,dy:0,sx:1,sy:1,rot:0,yaw:0};for(const e 
 function handOf(id,t){const v=tkv(id,'H',t,'rest').v;return typeof v==='string'?{m:v}:v}
 function faceOverride(id,t){return tkv(id,'face',t,null).v}
 /* ---------- karakter durumları ---------- */
-function bodyCommon(id,t,o,d){const f=o[id];const e=emoAt(id,t);const g=gazeAt(id,t,o);const sgn=Math.sign(g[0]-f.x)||1;const ac=actsAt(id,t,sgn);
+function bodyCommon(id,t,o,d){const f=o[id];const e=emoAt(id,t);const g=gazeAt(id,t,o);const sgn=clamp((g[0]-f.x)/90,-1,1);/* bakış gövdenin önünden geçerken gövde tek karede ters eğilmesin */const ac=actsAt(id,t,sgn);
  const tk=talking(id,t)?1:0;const k=CAST[id].scale||1;const S=d.base*k*f.s;
  const bob=Math.abs(sn_(t*e.bobF))*e.bob*d.h*(1-tk);const sh=sn_(t*47)*e.shake*3;
  return {f,e,g,sgn,ac,S,px:f.x+(ac.dx+sh)*f.s*k,py:f.y-(ac.dy+bob)*f.s*k,rot:e.lean*sgn+ac.rot+e.htilt,sx:e.sx*ac.sx,sy:e.sy*ac.sy*(1+.01*sn_(t*2.6+id.length))}}
-function yawFrom(id,t,o,d,base){const fo=faceOverride(id,t);if(fo==='L')return -d.yawK*1.3;if(fo==='R')return d.yawK*1.3;if(fo==='F')return 0;if(fo==='B')return PI;
+function yawFrom(id,t,o,d,base){let s=0;for(let k=0;k<6;k++)s+=yawRaw(id,t-k/60,o,d,base);return s/6}/* dönüş 0,1 sn'ye yayılır */
+function yawRaw(id,t,o,d,base){const fo=faceOverride(id,t);if(fo==='L')return -d.yawK*1.3;if(fo==='R')return d.yawK*1.3;if(fo==='F')return 0;if(fo==='B')return PI;
  const gl=gazeAt(id,t-.1,o);return clamp((gl[0]-o[id].x)/d.yawD,-1,1)*d.yawK}
 function PS(t,o){const id=CUR;const d=DNA.pofi;const b=bodyCommon(id,t,o,d);const e=b.e;
  const c={S:b.S,px:b.px,py:b.py,rot:b.rot,sx:b.sx,sy:b.sy,yaw:yawFrom(id,t,o,d)+b.ac.yaw};

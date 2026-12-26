@@ -50,11 +50,15 @@ function handsLocal(c,kind,t,o){const P=kind==='P';const sh=P?[[232,450],[572,45
   case 'count':return [rest[0],[640,330+Math.abs(Math.sin(t*8))*30]];
  }return rest}
 const HB={P:{prev:null,cur:null,t0:0,key:''},T:{prev:null,cur:null,t0:0,key:''}};
-function handsW(c,kind,t,o){/* time-based blending without state: sample pose 0.22s ago and blend */
- const now=handsLocal(c,kind,t,o);const tr=.22;
- const key=JSON.stringify(c.H);let t0=t;for(let dt=1/30;dt<=tr+1e-6;dt+=1/30){const o2=POS(t-dt);const c2=kind==='P'?PS(t-dt,o2):TS(t-dt,o2);if(JSON.stringify(c2.H)!==key){t0=t-dt+1/30;break}t0=t-dt}
- let res=now;if(t-t0<tr){const o2=POS(t0-1/30);const c2=kind==='P'?PS(t0-1/30,o2):TS(t0-1/30,o2);c2.px=c.px;c2.py=c.py;c2.rot=c.rot;c2.sx=c.sx;c2.sy=c.sy;const prev=handsLocal(c2,kind,t,o);const k=easeIO(clamp((t-t0)/tr));res=[0,1].map(j=>[lerp(prev[j][0],now[j][0],k),lerp(prev[j][1],now[j][1],k)])}
- return res.map(l=>toW(c,l))}
+function handsHL(c,kind,t,o,dp=0){/* 60 kare ızgarasında kesin poz değişim anı; önceki geçiş yarımsa o anki yarım yerden devam eder */
+ const now=handsLocal(c,kind,t,o),tr=.22,F=1/60,id=kind==='P'?(typeof CUR!=='undefined'?CUR:'P'):'T';
+ const st=u=>kind==='P'?PS(u,POS(u)):TS(u,POS(u)),HS=u=>JSON.stringify(typeof handOf==='function'?handOf(id,u):st(u).H),key=HS(t);
+ let j=1;while(j<14&&HS(t-j*F+1e-4)===key)j++;if(j>13)return {l:now,k:1};
+ const t0=t-(j-1)*F,k=easeIO(clamp((t-t0+F)/tr));if(k>=1)return {l:now,k:1};
+ const tp=t0-F+1e-4,c2=st(tp);let prev=null;if(dp<4){const q=handsHL(c2,kind,tp,POS(tp),dp+1);if(q.k<1)prev=q.l}
+ if(!prev){c2.px=c.px;c2.py=c.py;c2.rot=c.rot;c2.sx=c.sx;c2.sy=c.sy;prev=handsLocal(c2,kind,t,o)}
+ return {l:[0,1].map(q=>[lerp(prev[q][0],now[q][0],k),lerp(prev[q][1],now[q][1],k)]),k}}
+function handsW(c,kind,t,o){return handsHL(c,kind,t,o).l.map(l=>toW(c,l))}
 /* ===== draw characters ===== */
 function tf(c){return `translate(${c.px} ${c.py}) rotate(${c.rot}) scale(${c.S*c.sx} ${c.S*c.sy}) translate(-400 -668)`}
 function drawPofi(t,p,o){$('Ppofi').setAttribute('transform',tf(p));
