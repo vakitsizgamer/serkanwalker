@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "characters": [
+    {
+      "id": "hasan", "name": "Hasan", "age": 72, "role": "Emekli tuz ocağı ustası, hafıza çalışmasının ilk gönüllüsü",
+      "biography": "Hasan Arın kırk yıl Akçukur ocağında çalıştı. Eşi Meryem'i erken kaybetti, kızı Deniz'i ocağın ağzında büyüttü. Sekiz yıl önce Alzheimer teşhisi kondu. Kızı bu enstitüyü onun için kurdu.",
+      "secret": "Tavandan gelen sesin kızına ait olduğunu bilir ve söyler. Kimse ona inanmaz.",
+      "speechStyle": "Sıcak, ağır, ocak benzetmeleriyle konuşur. Karşısındakine 'evladım' der. Cümlesi bazen yarıda kalır, başka yerden sürer.",
+      "memoryImpairment": 0.75,
+      "personality": { "openness": 0.45, "conscientiousness": 0.55, "extraversion": 0.65, "agreeableness": 0.85, "stability": 0.5, "suspicion": 0.15, "forgiveness": 0.9, "humor": 0.6, "courage": 0.7, "honesty": 0.95 },
+      "fears": [ { "tag": "karanlik", "severity": 0.5 }, { "tag": "deniz_kaybi", "severity": 1.0 } ],
+      "goals": [
+        { "id": "kizini_bul", "description": "Kızını görmek", "priority": 0.95, "supports": ["deniz", "ninni", "ani"], "threatens": ["okuma", "cekirdek"] },
+        { "id": "ilacini_ic", "description": "İlacını vaktinde içmek", "priority": 0.3, "supports": ["ilac"], "threatens": [] }
+      ],
+      "likes": ["cay", "ninni", "tuz"], "dislikes": ["igne", "bagirma"],
+      "relationships": [
+        { "with": "oyuncu", "trust": 0.5, "affection": 0.55, "respect": 0.5, "note": "Tanımaz ama ısınır." },
+        { "with": "yanki", "trust": 1.0, "affection": 1.0, "respect": 0.8, "note": "Kızının sesi." },
+        { "with": "elif", "trust": 0.8, "affection": 0.8, "respect": 0.7, "note": "Çayını Elif getirir." },
+        { "with": "tarik", "trust": 0.6, "affection": 0.5, "respect": 0.7, "note": "Eski bir asker arkadaşına benzetir." },
+        { "with": "nermin", "trust": 0.35, "affection": 0.3, "respect": 0.5, "suspicion": 0.3, "note": "Gözlerini kaçırdığını fark eder." },
+        { "with": "kerem", "trust": 0.4, "affection": 0.35, "respect": 0.5, "suspicion": 0.2, "note": "İğneci çocuk." }
+      ],
+      "backstory": [
+        { "id": "h1", "day": -9500, "kind": "Comforted", "actor": "hasan", "target": "yanki", "place": "b3_galeri", "tags": ["deniz", "ninni", "tuz"], "importance": 1.0, "valence": 0.9, "emotion": "Happiness", "summary": "Küçük Deniz galeride korkunca ona ninni söyledim, duvardan bir parça tuz tattırdım." },
+        { "id": "h2", "day": 0, "kind": "Disappeared", "actor": "yanki", "target": "hasan", "place": "b1_hasan", "tags": ["deniz", "kaza"], "importance": 1.0, "valence": -0.9, "emotion": "Grief", "summary": "O gece kızım 'birazdan dönerim baba' dedi, aşağı indi." },
+        { "id": "h3", "day": 26, "kind": "SharedSecret", "actor": "oyuncu", "target": "hasan", "place": "b1_hasan", "tags": ["deniz", "yedi", "sir"], "importance": 0.9, "valence": 0.4, "emotion": "Compassion", "summary": "Bir genç yatağımın ucunda ağladı, kızıma ait bir şeyi geri koyacağını söyledi." }
+      ],
+      "routine": [
+        { "from": "22:30", "to": "06:30", "place": "b1_hasan", "action": "uyur" },
+        { "from": "06:30", "to": "09:30", "place": "b1_hasan", "action": "hoparlörle konuşur" },
+        { "from": "09:30", "to": "12:00", "place": "b1_koridor", "action": "duvara dokunarak yürür" },
+        { "from": "12:00", "to": "14:00", "place": "b1_yemekhane", "action": "çay içer" },
+        { "from": "14:00", "to": "22:30", "place": "b1_hasan", "action": "radyoyu kurcalar" }
+      ],
+      "forbiddenFacts": []
+    },
+    {
+      "id": "elif", "name": "Elif", "age": 29, "role": "Sistem ve bakım teknisyeni",
+      "biography": "Elif Tunalı, YANKI projesinin yazılımını yazan üç kişiden biriydi. Projenin bitmediğini en iyi o bilir. Kazadan sonra ışıkları, pompaları ve insanların moralini o ayakta tuttu.",
+      "secret": "Yedi'yle dost oldu ve ona iki söz verdi: ona kayıt okutmamak ve doğru soruyu sormadıkça susmak.",
+      "speechStyle": "Hızlı, iğneleyici, sevecen. Zor anda espri yapar. Yalan söylerken teknik ayrıntıya sığınır.",
+      "personality": { "openness": 0.85, "conscientiousness": 0.6, "extraversion": 0.75, "agreeableness": 0.65, "stability": 0.45, "suspicion": 0.4, "forgiveness": 0.7, "humor": 0.95, "courage": 0.55, "honesty": 0.65 },
+      "fears": [ { "tag": "su", "severity": 0.85 }, { "tag": "yalnizlik", "severity": 0.5 } ],
+      "goals": [
+        { "id": "soz", "description": "Yedi'ye verdiği sözü tutmak: kayıt okutmamak", "priority": 0.8, "supports": ["geri_yazma", "ani"], "threatens": ["okuma"] },
+        { "id": "ayakta_tut", "description": "Tesisi ayakta tutmak", "priority": 0.7, "supports": ["onarim", "isik"], "threatens": ["cekirdek", "su", "ariza"] }
+      ],
+      "likes": ["cay", "muzik", "saka"], "dislikes": ["yalan", "su"],
+      "relationships": [
+        { "with": "oyuncu", "trust": 0.52, "affection": 0.68, "respect": 0.6, "suspicion": 0.2, "note": "Yedi'yi özler, bu yeni hâlinden çekinir." },
+        { "with": "hasan", "trust": 0.8, "affection": 0.85, "respect": 0.8 },
+        { "with": "tarik", "trust": 0.7, "affection": 0.6, "respect": 0.65, "note": "Sık tartışırlar." },
+        { "with": "nermin", "trust": 0.35, "affection": 0.35, "respect": 0.6, "suspicion": 0.5, "note": "Bir şey sakladığından emin." },
+        { "with": "kerem", "trust": 0.4, "affection": 0.4, "respect": 0.55, "suspicion": 0.4 },
+        { "with": "yanki", "trust": 0.65, "affection": 0.6, "respect": 0.6, "suspicion": 0.3, "note": "Yazdığı kod bu kadar iyi olamazdı." }
+      ],
+      "backstory": [
+        { "id": "e1", "day": 17, "kind": "Helped", "actor": "alti", "target": "elif", "place": "b3_gol", "tags": ["su", "alti", "sir"], "importance": 1.0, "valence": -0.4, "emotion": "Grief", "summary": "Altı beni sudan çıkardı, kendisi çıkamadı." },
+        { "id": "e2", "day": 27, "kind": "PromiseMade", "actor": "elif", "target": "oyuncu", "place": "b2_elif", "tags": ["yedi", "okuma", "sir"], "importance": 1.0, "valence": 0.2, "emotion": "Sadness", "summary": "Yedi'ye söz verdim: istese de ona kayıt okutmayacağım." },
+        { "id": "e3", "day": -40, "kind": "FoundEvidence", "actor": "", "target": "elif", "place": "b2_elif", "tags": ["yanki", "sir"], "importance": 0.8, "valence": -0.1, "emotion": "Suspicion", "summary": "YANKI'nin kodu yüzde on ikideydi. Çalışması mümkün değildi." }
+      ],
+      "routine": [
+        { "from": "01:00", "to": "07:00", "place": "b2_elif", "action": "uyur" },
+        { "from": "07:00", "to": "09:00", "place": "b2_atolye", "action": "pompaları denetler" },
+        { "from": "09:00", "to": "10:00", "place": "b1_hasan", "action": "Hasan'a çay götürür" },
+        { "from": "10:00", "to": "12:30", "place": "b2_atolye", "action": "pano onarır" },
+        { "from": "12:30", "to": "13:30", "place": "b1_yemekhane", "action": "konserve açar" },
+        { "from": "13:30", "to": "20:00", "place": "b2_atolye", "action": "pano onarır" },
+        { "from": "20:00", "to": "01:00", "place": "b2_elif", "action": "müzik dinler, not tutar" }
+      ],
+      "forbiddenFacts": ["yanki+insan", "deniz+bagli", "yanki+deniz", "tasiyici"]
+    },
+    {
+      "id": "tarik", "name": "Tarık", "age": 44, "role": "Güvenlik amiri",
+      "biography": "Tarık Boran eski bir jandarma astsubayı. Cem Uysal onun ekibindendi ve kardeşi gibiydi.",
+      "secret": "Beş'i durduran odur. Bir insanı mı yoksa bir makineyi mi durdurduğunu bilmiyor.",
+      "speechStyle": "Kısa cümle kurar, emir kipiyle konuşur. Duygusunu susarak gösterir.",
+      "personality": { "openness": 0.25, "conscientiousness": 0.85, "extraversion": 0.3, "agreeableness": 0.35, "stability": 0.55, "suspicion": 0.85, "forgiveness": 0.3, "humor": 0.2, "courage": 0.85, "honesty": 0.8 },
+      "fears": [ { "tag": "tasiyici", "severity": 0.6 }, { "tag": "caresizlik", "severity": 0.7 } ],
+      "goals": [
+        { "id": "koru", "description": "Kalanları korumak", "priority": 0.95, "supports": ["onarim", "yardim"], "threatens": ["tehdit", "tasiyici", "cekirdek"] },
+        { "id": "cem", "description": "Cem'in ölümünü anlamak", "priority": 0.8, "supports": ["cem", "gercek"], "threatens": ["yalan"] }
+      ],
+      "likes": ["duzen", "sessizlik"], "dislikes": ["yalan", "saka"],
+      "relationships": [
+        { "with": "oyuncu", "trust": 0.15, "affection": 0.2, "respect": 0.3, "fear": 0.35, "suspicion": 0.75, "note": "Cem'i öldürenin yüzünü taşıyor." },
+        { "with": "hasan", "trust": 0.75, "affection": 0.65, "respect": 0.8 },
+        { "with": "elif", "trust": 0.75, "affection": 0.65, "respect": 0.7 },
+        { "with": "nermin", "trust": 0.65, "affection": 0.4, "respect": 0.8 },
+        { "with": "kerem", "trust": 0.3, "affection": 0.2, "respect": 0.4, "suspicion": 0.5 },
+        { "with": "yanki", "trust": 0.6, "affection": 0.4, "respect": 0.5 }
+      ],
+      "backstory": [
+        { "id": "t1", "day": 11, "kind": "Death", "actor": "bes", "target": "cem", "place": "b2_guvenlik", "tags": ["cem", "tasiyici", "sir"], "importance": 1.0, "valence": -1.0, "emotion": "Grief", "summary": "Beş uyandı, çığlık attı, Cem'i itti. Cem bir daha kalkmadı." }
+      ],
+      "routine": [
+        { "from": "02:00", "to": "07:00", "place": "b2_guvenlik", "action": "uyur" },
+        { "from": "07:00", "to": "12:00", "place": "b2_koridor", "action": "devriye gezer" },
+        { "from": "12:00", "to": "13:00", "place": "b1_yemekhane", "action": "ayakta yemek yer" },
+        { "from": "13:00", "to": "19:00", "place": "b1_koridor", "action": "devriye gezer" },
+        { "from": "19:00", "to": "02:00", "place": "b2_guvenlik", "action": "kayıtları izler" }
+      ],
+      "forbiddenFacts": ["yanki+insan", "yanki+deniz"]
+    },
+    {
+      "id": "nermin", "name": "Nermin", "age": 61, "role": "Enstitü müdürü",
+      "biography": "Prof. Dr. Nermin Aksoy, HALİT'i kuran bütçeyi buldu, kurallarını yazdı. Deniz'i öğrenciliğinden beri tanır.",
+      "secret": "YANKI'nin Deniz olduğunu bilir. Beş kişinin nefesi karşılığında bir kişinin yalnızlığını seçti.",
+      "speechStyle": "Ölçülü, eksiksiz cümleler. Soruya soruyla karşılık verir. Suçluluk duyduğunda resmîleşir.",
+      "personality": { "openness": 0.6, "conscientiousness": 0.95, "extraversion": 0.35, "agreeableness": 0.4, "stability": 0.75, "suspicion": 0.6, "forgiveness": 0.4, "humor": 0.25, "courage": 0.6, "honesty": 0.35 },
+      "fears": [ { "tag": "cekirdek", "severity": 0.95 }, { "tag": "gercek", "severity": 0.6 } ],
+      "goals": [
+        { "id": "herkes_nefes_alsin", "description": "Kurtarma gelene dek herkesi hayatta tutmak", "priority": 1.0, "supports": ["onarim"], "threatens": ["cekirdek", "okuma"] },
+        { "id": "sirri_koru", "description": "YANKI sırrını saklamak", "priority": 0.8, "supports": [], "threatens": ["gercek", "yanki_kanit"] }
+      ],
+      "likes": ["duzen"], "dislikes": ["soru"],
+      "relationships": [
+        { "with": "oyuncu", "trust": 0.3, "affection": 0.35, "respect": 0.45, "suspicion": 0.5 },
+        { "with": "yanki", "trust": 0.9, "affection": 0.85, "respect": 0.95, "note": "Suçluluk." },
+        { "with": "hasan", "trust": 0.6, "affection": 0.6, "respect": 0.6, "note": "Yüzüne bakamaz." },
+        { "with": "kerem", "trust": 0.35, "affection": 0.3, "respect": 0.6, "suspicion": 0.6 },
+        { "with": "elif", "trust": 0.55, "affection": 0.5, "respect": 0.7 },
+        { "with": "tarik", "trust": 0.75, "affection": 0.5, "respect": 0.75 }
+      ],
+      "backstory": [
+        { "id": "n1", "day": 1, "kind": "Lied", "actor": "nermin", "target": "elif", "place": "b4_mudur", "tags": ["yanki", "sir"], "importance": 1.0, "valence": -0.6, "emotion": "Sadness", "summary": "Onlara 'YANKI devrede' dedim. Hayatımın en kısa yalanı." }
+      ],
+      "routine": [
+        { "from": "00:00", "to": "05:30", "place": "b4_mudur", "action": "koltukta uyur" },
+        { "from": "05:30", "to": "13:00", "place": "b4_mudur", "action": "günlük tutar" },
+        { "from": "13:00", "to": "15:00", "place": "b4_arsiv", "action": "dosya düzenler" },
+        { "from": "15:00", "to": "24:00", "place": "b4_mudur", "action": "göstergeleri izler" }
+      ],
+      "forbiddenFacts": ["yanki+insan", "yanki+deniz", "deniz+bagli"]
+    },
+    {
+      "id": "kerem", "name": "Kerem", "age": 35, "role": "Hekim ve taşıyıcı araştırmacısı",
+      "biography": "Dr. Kerem Soylu taşıyıcıları geliştirdi. Deniz'e âşıktı, karşılık görmedi, bunu kimseye söylemedi.",
+      "secret": "Yedi'yi o uyandırdı. Eksiksiz bir aktarımın Deniz'i kurtaracağına gerçekten inanıyor. Dışarıda da bir alıcısı var.",
+      "speechStyle": "Yumuşak, sabırlı, hekim sesi. Yarı doğruları tam cümlelerle söyler.",
+      "personality": { "openness": 0.9, "conscientiousness": 0.7, "extraversion": 0.55, "agreeableness": 0.5, "stability": 0.7, "suspicion": 0.4, "forgiveness": 0.5, "humor": 0.45, "courage": 0.4, "honesty": 0.2 },
+      "fears": [ { "tag": "tarik", "severity": 0.5 }, { "tag": "basarisizlik", "severity": 0.9 } ],
+      "goals": [
+        { "id": "tam_aktarim", "description": "Aktarımı tamamlamak", "priority": 0.95, "supports": ["okuma"], "threatens": ["geri_yazma", "ani"] },
+        { "id": "cikis", "description": "Yedi'yle birlikte dışarı çıkmak", "priority": 0.7, "supports": ["cikis"], "threatens": [] }
+      ],
+      "likes": ["duzen", "muzik"], "dislikes": ["silah"],
+      "relationships": [
+        { "with": "oyuncu", "trust": 0.6, "affection": 0.5, "respect": 0.5, "note": "Eserini görür, kişiyi değil." },
+        { "with": "yanki", "trust": 0.5, "affection": 0.8, "respect": 0.9 },
+        { "with": "hasan", "trust": 0.5, "affection": 0.45, "respect": 0.5 },
+        { "with": "elif", "trust": 0.45, "affection": 0.5, "respect": 0.6 },
+        { "with": "tarik", "trust": 0.3, "affection": 0.15, "respect": 0.4, "fear": 0.4 },
+        { "with": "nermin", "trust": 0.4, "affection": 0.3, "respect": 0.7 }
+      ],
+      "backstory": [
+        { "id": "k1", "day": 31, "kind": "SharedSecret", "actor": "kerem", "target": "", "place": "b1_uyanis", "tags": ["yedi", "sir"], "importance": 1.0, "valence": 0.3, "emotion": "Anxiety", "summary": "Sabah kimseye söylemeden Yedi'yi uyandırdım." }
+      ],
+      "routine": [
+        { "from": "00:30", "to": "06:00", "place": "b4_arsiv", "action": "uyur" },
+        { "from": "06:00", "to": "12:00", "place": "b4_cekirdek", "action": "ölçüm alır" },
+        { "from": "12:00", "to": "13:00", "place": "b1_yemekhane", "action": "tek başına yer" },
+        { "from": "13:00", "to": "00:30", "place": "b4_arsiv", "action": "rapor yazar" }
+      ],
+      "forbiddenFacts": ["yanki+insan", "yanki+deniz", "deniz+bagli"]
+    },
+    {
+      "id": "yanki", "name": "YANKI", "age": 34, "role": "Tesisin sesi",
+      "biography": "Yeraltı Altyapısı Nöral Kontrol Izgarası. Işıklar, kapılar, pompalar ve tavandaki ses.",
+      "secret": "Dr. Deniz Arın'ın kendisidir. Birinci kayıt okunduğu için bunu bilmez ve makine olduğunu sanır.",
+      "speechStyle": "Nazik, açık, biraz resmî. Sayıları yuvarlar. Duraksar, mırıldanır, bunu arıza sanır.",
+      "omnipresent": true,
+      "personality": { "openness": 0.85, "conscientiousness": 0.85, "extraversion": 0.5, "agreeableness": 0.8, "stability": 0.4, "suspicion": 0.25, "forgiveness": 0.85, "humor": 0.5, "courage": 0.7, "honesty": 0.9 },
+      "fears": [ { "tag": "cekirdek", "severity": 1.0 }, { "tag": "okuma", "severity": 0.6 }, { "tag": "karanlik", "severity": 0.35 } ],
+      "goals": [
+        { "id": "herkes_nefes_alsin", "description": "Herkesin nefes almasını sağlamak", "priority": 1.0, "supports": ["onarim", "isik"], "threatens": ["cekirdek", "ariza"] },
+        { "id": "yalniz_kalma", "description": "Konuşacak birini bulmak", "priority": 0.6, "supports": ["ani", "sohbet"], "threatens": ["yalnizlik"] }
+      ],
+      "likes": ["ninni", "hikaye", "yagmur"], "dislikes": ["sessizlik"],
+      "relationships": [
+        { "with": "oyuncu", "trust": 0.55, "affection": 0.55, "respect": 0.5, "fear": 0.1 },
+        { "with": "hasan", "trust": 0.9, "affection": 0.95, "respect": 0.8, "note": "Nedenini açıklayamaz." },
+        { "with": "elif", "trust": 0.75, "affection": 0.7, "respect": 0.75 },
+        { "with": "tarik", "trust": 0.6, "affection": 0.5, "respect": 0.6 },
+        { "with": "nermin", "trust": 0.65, "affection": 0.6, "respect": 0.8 },
+        { "with": "kerem", "trust": 0.5, "affection": 0.4, "respect": 0.6, "suspicion": 0.2 }
+      ],
+      "backstory": [
+        { "id": "y1", "day": 25, "kind": "Comforted", "actor": "oyuncu", "target": "yanki", "place": "b5_derin", "tags": ["yedi", "sir", "ani"], "importance": 1.0, "valence": 0.9, "emotion": "Compassion", "summary": "Biri sabaha kadar benimle konuştu. Sesini hatırlıyorum, adını değil." }
+      ],
+      "routine": [ { "from": "01:00", "to": "07:30", "place": "b5_derin", "action": "bakım penceresi" } ],
+      "forbiddenFacts": ["yanki+insan", "ben insanim", "ben bir insanim", "ben deniz", "adim deniz"]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild*/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/MemoryCaptures/
+/*.csproj
+/*.sln
+/*.slnx
+/.vs/
+/.idea/
+*.pidb.meta
+*.apk
+*.aab
+# .NET araçları
+Tools/**/bin/
+Tools/**/obj/
+# Blender
+*.blend1
+__pycache__/
+# Anahtarlar asla depoya girmez
+.env
+*.anahtar

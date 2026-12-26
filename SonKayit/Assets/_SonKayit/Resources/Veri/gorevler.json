@@ -1,0 +1,12 @@
+[
+  { "id": "b1_uyanis", "title": "İsim", "chapter": 1, "startWhen": "bolum >= 1",
+    "objectives": [
+      { "id": "b1_oda", "text": "Odadan çık", "showWhen": "kayit.1.okundu", "doneWhen": "bayrak.odadan_cikti", "hints": ["Kapı kilitli değil, yalnızca ağır.", "Kapıya yaklaş ve etkileşim tuşunu basılı tut."] },
+      { "id": "b1_ses", "text": "Konuşan yaşlı adamı bul", "showWhen": "bayrak.odadan_cikti", "doneWhen": "bayrak.hasan_tanisti", "hints": ["Koridorda ses, ışığı yanan odadan geliyor."] },
+      { "id": "b1_kod", "text": "Klinik kapısının kodunu bul", "showWhen": "bayrak.hasan_tanisti", "doneWhen": "bayrak.klinik_kapisi_acik", "hints": ["Kapının yanındaki notu oku.", "Nöbetçinin kim olduğunu vardiya çizelgesi, dolap numarasını vardiya odasındaki dolaplar söyler.", "Hasan'ın ilaç saatlerini Hasan'a sor ya da ilaç kartına bak."] },
+      { "id": "b1_sigorta", "text": "Asansöre elektrik ver", "showWhen": "bayrak.klinik_kapisi_acik", "doneWhen": "bayrak.asansor_calisiyor", "hints": ["Klinikteki pano dolabında yedek sigorta var."] },
+      { "id": "b1_in", "text": "Asansörle Elif'e in", "showWhen": "bayrak.asansor_calisiyor", "doneWhen": "bayrak.b1_bitti", "hints": ["Asansör koridorun sonunda."] },
+      { "id": "b1_kaset", "text": "Yatağının altındaki kasedi dinle", "optional": true, "showWhen": "bilgi.uyandirilmayacakti", "doneWhen": "bilgi.kendi_sesim" },
+      { "id": "b1_soz", "text": "Hasan'a verdiğin sözü tut: Deniz'i ara", "optional": true, "showWhen": "bayrak.hasana_soz", "doneWhen": "bilgi.yanki_insan" }
+    ] }
+]
