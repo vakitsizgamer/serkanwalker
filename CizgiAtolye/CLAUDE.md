@@ -164,7 +164,7 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 - **Ses**: `hizala.py` → `lines.py` (aralar `aralar.json`) → `../../motor2d/build_audio.py .`; `olay.py` + `mix_onikikat.py` → `mix.wav`; `sesqa.py`, `duyulur.py`.
 - **Önizleme**: `./bak.sh <önek> "t/t/t/t/t/t" …` (derler + kare sayfası), `yakin.py`, `buyut.py out.jpg "sn@ID"`, `tum.py <klasör> <adım> [a] [b]` (tüm film kare sayfaları), `zaman.py "ifade"` (zaman hesabı).
 - **Kontroller** (hepsi paralel, ~2 dk): `zel.py` (zombi elleri), `yer.py` (havada/duvarda/eşya içinde duran), `altyazi.py` (altyazı ve sayaç altında kalan), `cakis.py` (karakter çakışması), `elkafa.py` (baş üstüne gelen el), `cekim.py` (yakın çekim kareleri), `pop.py` + `tara.py 0..3 4` (sıçrama, JS hatası).
-- **Kare kare süreklilik**: çekimden önce `el.py 0..3 4` (el, göz, ağız, eğim, dönüş; `*` kesmedeki satır, sayılmaz) ve `tekdurum.py 0..3 4` (konum, kamera, görünürlük); çekimden sonra her parçada `tekkare.py k 8` (tek karelik parlama) ve `kesme.py k out.jpg` (kesmeden sonra tek kare görünen şey).
+- **Kare kare süreklilik**: çekimden önce `el.py 0..3 4` (el, göz, ağız, eğim, dönüş; `*` kesmedeki satır, sayılmaz) ve `tekdurum.py 0..3 4` (konum, kamera, görünürlük); çekimden sonra her parçada `tekkare.py k 8` (tek karelik parlama) ve `kesme.py k out.jpg` (kesmeden sonra tek kare görünen şey), `ani.py k out.jpg` (çekim ortasında tek karede beliren, kaybolan ya da büyüyen şey).
 - **Çekim**: `./parca.sh 0 7` (8 parça, ~20 kare/sn) → `pq.sh k sayfa.jpg` (parça kontrolü + kare sayfası) → `birlestir.sh`. Kapak `kapak/kapak.py` (`kapak.jpg`, `kapak2.jpg`).
 
 ### Bu bölümde öğrenilenler (her 2D videoda uygula)
@@ -181,6 +181,7 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 11. **Devrilen eşya kutudur**: yere yatınca üst yüzü ve kalınlığı görünür (`DLP`); toz arkasından ve yanlarından çıkar, üstüne köpük gibi oturmaz.
 12. **Yer değiştiren iki kişi**: biri havalanmadan öteki altına girmez; kadrajdan çıkan kişi tam çıkar, eli kenarda asılı kalmaz (`cakis.py` "kenar" satırları).
 13. **Tek karelik sıçrama yok**: her geçiş (el, bakış, duygu, dönüş) önceki geçiş bitmeden başlarsa o anki yarım hâlden sürer (`motor2d` artık böyle). Kesmeyle aynı ana denk gelen el tutuşu, ışık, altyazı ve balon kesmeden önceki son karede bitmez, sonraki ilk karede zaten yerindedir. İp çekme gibi tekrarlı hareketler aç/kapa değil, yumuşak ağırlıkla başlar ve biter.
+14. **Yan kişi ve eşya da sıçramaz**: arka plandaki zombinin pozu (durma/koşma/uzanma) tek karede değişmez, `W:WZ(t,f)` ile 0,2 sn'de karışır. Eşya, balon, tabela, fıskiye birden belirmez ya da yok olmaz: büyür, kayar, düşer ya da kapının/kenarın arkasına girer (`BLN`, `PERDE`, kapı kırpması). Kesmede yeri değişen kalabalık, kesmeden önceki yerinden ve boyundan devam eder. Hızlı yanıp sönen ekran/ışık yok (saniyede en çok 1 kez).
 
 ## "Kahramanlar" serisi (22 Aralık 2026, kullanıcı onayı)
 Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahne `src/part1.js`), Part 2 Fıstık kovalamacası (Zorgon altıncı taşı alır, kahramanlar küçülür), Part 3 minik kahramanlar güçlerini birleştirir. Her partta gerçek savaş ve bol efekt olur, sonunda "DEVAMI PART X'DE".
