@@ -1,0 +1,48 @@
+# SIFIR DÜNYASI — seri defteri (her bölümden önce oku; sayılar değişmez)
+
+Kaynak: kullanıcının "Zero World" belgesi (26 Aralık 2026). Kullanıcı kararı: **3D yok, kanalın 2D tarzı (motor2d)**. Başroller Pofi ile Pıtır; Hoppo Dayı, Fıstık, Mırmır, Dino her bölümde vardır. Marka, bilinen anime/oyun adı ve yaratığı kullanılmaz.
+
+## Dünya kuralları
+- Gökteki **halka** (sıfır biçimli, göz gibi açılan) geçittir. Sıfır Dünyası'nda her canlının seviyesi vardır.
+- Güneş çok hızlı iner. Gün batınca güvenli alanların dışındaki her şey **sıfırlanır** (sayılara dağılır), sabah başka biçimde yeniden yazılır. Ziyaretçiler yeniden yazılmaz, silinir.
+- Güvenli alanlar (taş kule gibi) hiç sıfırlanmaz; eski izler yalnız oralarda kalır.
+- Can sıfırlanırsa ziyaretçi silinir. Bizim dünyadan kaybolan küçük şeyler (tek çoraplar) buraya düşer.
+- **Sistem** herkese pencere açar; Pıtır pencereleri göremez, sistem eşyası alamaz, puan kazanamaz. Sistemin sesini herkes duyar.
+
+## Seviye kuralı
+Sonraki seviye için gereken deneyim = seviye × 100. Her seviye: en çok can +10, en çok mana +5, 3 nitelik puanı, can ve mana dolar. Vuruş = silah + güç. Açık kabuğa/çekirdeğe vuruş kritik (×3).
+
+| Karakter | Bölüm başı | Bölüm sonu |
+|---|---|---|
+| Pofi | Sv 1, can 100, mana 50, güç/savunma/çeviklik/zekâ/şans 5, sınıf bilinmiyor | **Sv 2**, can 110, mana 55, savunma 8, deneyim 100/200, yetenek: Dost Kalkanı (arkadaşının önündeyken güçlenir) |
+| Hoppo Dayı | Sv 1, can 80, mana 60, savunma 8, zekâ 7, güç 3, çeviklik 2, şans 5, sınıf Dayı, yetenek Nasihat (10 mana, dinleyeni uyutur; kulağı olmayana işlemez) | **Sv 2**, can 90, mana 65, 3 puan harcanmadı, şans 10 (efsanevi çorapla), deneyim 100/200 |
+| Pıtır | tanımsız; erişim kısıtlı; "bu isim daha önce alınmış" | değişmedi; son anda kendi penceresi açıldı |
+| Fıstık / Dino / Mırmır | sadık dost / belki ejderha / değerlendirilemedi ("kedi ilgilenmiyor") | aynı |
+
+## Pofi'nin canı (1. bölüm)
+100 → üç ısırık → 70 → dev −25 → 45 → −25 → 20 → savrulma −12 → **8** → seviye atlama 110.
+
+## Eşyalar
+| Eşya | Tür | Değer | Nadirlik | Kimde |
+|---|---|---|---|---|
+| Çay Tepsisi | kalkan | savunma 5 | sıradan | Pofi |
+| Tahta Kaşık | silah | saldırı 5 (çatladı) | sıradan | Pofi |
+| Tek Çorap | aksesuar | şans +5 | efsanevi | Hoppo Dayı |
+| Küçük Can İksiri ×3 | iksir | can +30 | sıradan | ortak çanta |
+| Bilinmeyen Taş | görev | üstünde kapalı göz; "erişim engellendi" | sınıflandırılamadı | Pıtır (yalnız onda açılıyor) |
+
+## Canavarlar
+- **Kozakap**: Sv 1, can 30, ısırık 10, deneyim 10. Kabuğu kapalıyken hasar 0; ısırırken ya da esnerken açılır.
+- **Utangaç Sandık**: zararsız, biri bakarken açılmaz.
+- **Kök Bekçi**: Sv 3, can 120, vuruş 25, deneyim 60. Göğsündeki kehribar zayıf noktası. Can hesabı: sütun 60 + üç vuruş 30 + kritik 30.
+
+## Görevler
+- Ana görev "İlk Geceyi Atlat": 100 deneyim, 3 can iksiri, bilinmeyen eşya → tamamlandı.
+- Yan görev "Dayı bir dakika sussun" (altın zırh) → başarısız.
+- Deneyim: 4 Kozakap 40 + Kök Bekçi 60 = 100 (seviye 2), görev +100.
+
+## Cevaplanmamış sorular (ele verme)
+1. "Pıtır ismi daha önce alınmış": kim aldı? 2. Kök Bekçi, Pıtır'ın "Dur!" emrine neden uydu? 3. Duvar resmindeki iki antenli, tek gözlü kişi kim? 4. Gece silinmiş dünyada yürüyen neydi? 5. Taş neden yalnız Pıtır'ın elinde açıldı? 6. Sistem taşı bulacaklarını nasıl biliyordu? 7. Karaltı kim? **Anlatıcının sesi karaltının sesidir** (yalnız son replikte anlaşılır).
+
+## Görünüş
+Set `src/set_sifir.js` (tepe, uçan adalar, orman, kule, halka, Kozakap, Kök Bekçi, pencereler). Tanıtım kareleri `python3 kare.py gorsel 2`. Mavi pencere = normal, kırmızı = hata/uyarı, altın = görev/ödül. Yeni Dino: `motor2d/src/dino.js`.

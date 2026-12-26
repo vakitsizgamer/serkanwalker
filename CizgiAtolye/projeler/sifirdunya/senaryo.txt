@@ -1,0 +1,264 @@
+# 1. PİKNİK (bizim dünya, güneşli tepe)
++1.5|Sandviç Pıtır'ın elinden kalkar, havada döner
+T|startled|Pofi, sandviçim uçuyor!
+P|calm|Sandviçler uçmaz Pıtır. Rüzgârdır o.
+T|nervous|Rüzgâr yok ki. Bak, Fıstık da uçuyor!
+H|shocked|Çaydanlığım! Çocuklar, tutun çaydanlığımı!
++1.5|Örtü, bardaklar, Fıstık havada; uzaktaki lambalar yanıp söner
+P|worried|Durun. Gökyüzü niye mora döndü?
+T|amazed|Yukarıda kocaman bir halka var. Bize bakıyor sanki.
+H|nervous|Ay erken çıkmıştır evladım. Eskiden de olurdu.
+P|scared|Dayı, ay göz kırpmaz. O halka açılıyor!
++2.5|Halka göz gibi açılır, geçit döner, rüzgâr başlar
+T|panicked|Bizi içine çekiyor! Ağaca tutunun!
+H|strained|Ağacı tuttum! Ama ağaç da geliyor!
+P|screaming|Kimse kimseyi bırakmasın!
++3|Hepsi ağaçla birlikte geçide girer; tepede yarım sandviç kalır
+A|warm, mysterious|O gün gökyüzü üç arkadaşı, bir köpeği, bir dinozoru ve uyuyan bir kediyi yuttu. Geriye yarım bir sandviç kaldı.
+# 2. DÜŞÜŞ (uçan adalar)
++1.5|Bulutların arasından düşerler
+T|screaming|Düşüyoruz! Altımızda hiçbir şey yok!
+P|panicked|Var! Altımızda uçan adalar var!
+H|shouting|Birine çarpacağız! Karnınızı içeri çekin!
+T|confused|Karnımı çekince ne oluyor ki?
++3|Dev bir çiçeğin yaprağına düşüp üç kez zıplarlar, çimene inerler
+T|dizzy|Yaşıyor muyum? Pofi, beni çimdikle.
+P|dizzy|Çimdikledim. Acıdı mı?
+T|pained|Acıdı! Demek ki rüya değil.
+H|amazed|Rüyaysa da uyandırmayın. İlk defa belim ağrımıyor.
++4|Kamera açılır: uçan adalar, dev orman, eski kuleler
+P|amazed|Şuraya bakın. Şelale yukarı doğru akıyor!
+T|excited|Balinalar uçuyor! Pofi, burada balinalar uçuyor!
+P|nervous|Burası bizim dünyamız değil.
+A|mysterious|Haklıydı. Burası Sıfır Dünyası. Burada her canlının bir seviyesi vardır. Biri hariç.
+# 3. SİSTEM (çiçek tepesi)
++1.5|Pofi'nin önünde ışıklı pencere açılır, Pofi geri sıçrar
+S|polite, emotionless|Yeni varlık algılandı. Hoş geldiniz.
+P|startled|Kim konuştu? Önümde parlak bir pencere var!
+T|curious|Ne penceresi? Ben bir şey göremiyorum.
+P|amazed|İsim, Pofi. Seviye, bir. Canım, yüz. Sınıf, bilinmiyor.
+S|polite, emotionless|Canınız sıfırlanırsa silinirsiniz. İyi eğlenceler.
+P|shocked|Silinirsiniz mi dedi? Bir de iyi eğlenceler mi dedi?
+H|proud|Bana da baksın bakalım. Ben kaç seviyeyim?
+S|polite, emotionless|İsim, Hoppo. Seviye, bir. Sınıf, dayı.
+H|offended|Altmış yıllık tecrübe, seviye bir mi?
+S|polite, emotionless|Özel yetenek, nasihat. Dinleyen herkesi uyutur.
+T|laughing|Sistem seni çok iyi tanıyor dayı!
+S|polite, emotionless|Fıstık. Sınıf, sadık dost. Dino. Sınıf, belki ejderha.
+S|slightly annoyed|Mırmır. Değerlendirilemedi. Kedi ilgilenmiyor.
++1.5|Mırmır pencereye sırtını döner, uyur
+T|excited|Sıra bende! Ben kesin büyücüyüm! Ya da şövalye!
++1.5|Pencere titrer, harfler karışır, kırmızıya döner
+S|hesitant, confused|İsim, Pıtır. Sınıf, tanımsız. Sistem erişimi, kısıtlı.
+T|confused|Tanımsız ne demek? İyi bir şey mi?
+S|polite, emotionless|Kayıt oluşturulamadı. Pıtır ismi daha önce alınmış.
+T|offended|Kim almış? O isim benim!
+P|amused|Belki burada başka bir Pıtır vardır.
+H|nervous|Aman evladım. Bize bir tanesi zor yetiyor.
+# 4. İLK GÖREV (çiçek tepesi, güneş hızla iniyor)
++1|Gökyüzüne altın renkli görev yazısı açılır
+S|serious|Ana görev. İlk geceyi atlatın.
+S|polite, emotionless|Gün batmadan güvenli bir yer bulun. Ödül, yüz deneyim puanı, üç can iksiri ve bilinmeyen bir eşya.
+T|curious|Peki gün batınca ne oluyor?
+S|polite, emotionless|Güvenli alanların dışındaki her şey sıfırlanır.
+P|nervous|Sıfırlanır derken?
+S|cheerful, polite|Silinir. Sabah baştan yazılır.
+H|nervous|Biz de baştan yazılır mıyız?
+S|cheerful, polite|Hayır. Siz sadece silinirsiniz.
+P|determined|O zaman oyalanmak yok. Güneş batmadan bir yer bulacağız.
+H|worried|Güneş şu mu? Niye asansör gibi iniyor o?
+P|shouting|Koşun!
++2.5|Tepeden aşağı koşarlar, uçan balina üstlerinden geçer
+# 5. MIRILTI ORMANI (parlayan dev orman)
+H|out of breath|Durun! Silahsız olmaz. Piknik sepetim burada!
+P|confused|Dayı, sepette tepsi ile tahta kaşık var.
++1.2|Tepsi ve kaşık ışıkla Pofi'nin ellerine oturur
+S|polite, emotionless|Çay tepsisi. Kalkan. Savunma, beş.
+S|polite, emotionless|Tahta kaşık. Silah. Saldırı, beş. Nadirlik, sıradan.
+P|disappointed|Herkes kılıç bulur. Ben kaşık buldum.
+H|proud|Küçümseme onu. O kaşık kırk yıl mercimek karıştırdı.
+T|excited|Ben de şu çatalı alayım!
+S|hesitant|Eşya verilemedi. Kullanıcı bulunamadı.
+T|sad|Çatal bile beni tanımıyor.
+P|gentle|Sen yanımda dur Pıtır. Bir yolunu buluruz.
+S|polite, emotionless|Yan görev. Dayı bir dakika sussun. Ödül, altın zırh.
+T|excited|Altın zırh mı? Dayı, sakın konuşma!
+H|proud|Bir dakika ne ki? Ben bir kere iki gün sustum. Bak anlatayım...
+S|disappointed|Yan görev başarısız.
++1.5|Altın zırh belirir ve üzgünce kaybolur; Fıstık havlayıp çalılığa koşar
+P|curious|Fıstık bir şey buldu. Bu bir hazine sandığı!
+T|excited|Açalım! Hey, sandık kaçtı!
+S|polite, emotionless|Utangaç Sandık. Biri bakarken açılmaz.
+P|whispering|Herkes arkasını dönsün. Kimse bakmasın.
++2.5|Üçü sırtını döner, sandık parmak ucunda yaklaşır, kapağı açılır
+T|whispering|Açıldı mı? Bakabilir miyim? Azıcık bakayım.
+S|excited|Tebrikler. Tek çorap. Nadirlik, efsanevi. Şans, artı beş.
+H|shocked|Bu benim çorabım! Üç sene önce makinede kayboldu bu!
+T|amazed|Demek kaybolan çoraplar buraya geliyor!
+P|thoughtful|O zaman bizim dünyadan buraya başka şeyler de düşmüş.
+T|nervous|Pofi? Şu kozalaklar demin ağaçta değil miydi?
+P|whispering|Kıpırdamayın. Kozalakların dişleri var.
+# 6. İLK SAVAŞ (orman açıklığı)
++1.5|Dört Kozakap gözlerini açar, çevrelerini sarar
+S|serious|Kozakap. Seviye, bir. Dört adet. Hepsi aç.
+H|nervous|Kozalak acıkır mı hiç?
+T|screaming|Acıkıyormuş! Antenimi ısırdı!
+P|shouting|Bırak onu! Al sana kaşık!
++1.5|Pofi gerilir, vurur; Kozakap kabuğunu kapatır, kaşık zıplar
+S|polite, emotionless|Hasar, sıfır.
+P|shocked|Sıfır mı? Bütün gücümle vurdum!
+P|pained|Ah! Şimdi de beni ısırdı!
+S|polite, emotionless|Canınız doksan. Seksen. Yetmiş.
+P|annoyed|Saymayı bırak da yardım et!
+H|shouting|Kabukları taş gibi! Ağaca çıkalım!
+T|panicked|Dayı, onlar zaten ağaçtan indi!
++2|Kütüğün arkasına saklanırlar; Pıtır bir Kozakap'ı izler
+T|focused|Bir dakika. Isırırken kabuğu açılıyor. Gördünüz mü?
+T|determined|Kabuk açıkken içi yumuşacık! O an vuracaksın!
+P|nervous|Ama kabuğu beni yemek için açıyor!
+T|excited|O zaman esnesinler! Dayı, nasihat ver!
+H|proud, clearing throat|Öhöm. Bakın çocuklar, bizim zamanımızda kozalaklar büyüklerine selam verirdi.
+H|slow, monotone|Sabah beşte kalkardık. Otobüs yoktu. Zaten yol da yoktu.
++2|Kozakaplar sırayla esner, kabukları çiçek gibi açılır
+S|sleepy|Nasihat etkili. Dört hedef uykuda.
+T|whispering|Sistem bile uyudu!
+P|yawning|Gerçekten etkiliymiş. Benim de gözlerim kapanıyor.
+T|shouting|Pofi! Uyuma, vur!
+P|battle cry|Kaşık fırtınası!
++3|Pofi döne döne dört Kozakap'a vurur, hepsi ışıklı sayılara dağılır
+S|excited|Kritik vuruş! Otuz hasar! Kritik! Kritik! Kritik!
+S|polite, emotionless|Dört Kozakap yenildi. Kırk deneyim puanı.
+P|cheering|Kazandık! Sen fark ettin Pıtır, sen kurtardın bizi!
+T|hopeful|Bana da puan geldi mi?
+S|polite, emotionless|Kullanıcı bulunamadı.
+T|sad, quiet|Tamam. Zaten önemli değil.
+# 7. SIFIRLAMA (gün batımı, halat köprü)
++1.5|Güneş dağa değer, ufuk çizgi çizgi silinir
+A|ominous|Güneş dağa değdi. Ve dünya silinmeye başladı.
+T|shocked|Pofi! Ağaçlar sayılara dönüşüyor!
+P|scared|Sıfırlama başladı! Arkanıza bakmadan koşun!
+H|panicked|Baktım! Arkamızda yol kalmamış!
+P|shouting|Fıstık bir koku aldı! Onu takip edin!
++2|Uçurum, sallanan halat köprü
+H|nervous|Bu köprü beni taşır mı?
+T|panicked|Taşımasa da geç dayı! Arkası siliniyor!
+H|out of breath|Bu benim hızlı hâlim! Yavaş hâlimi görme sen!
++1.5|Son tahta silinir, Dino boşlukta kalır
+P|strained|Dino! Elini ver! Yakaladım seni!
+T|hopeful|Orada! Taştan bir kule! Penceresinde ışık var!
+S|polite, emotionless|Güvenli alan bulundu. Mesafe, elli adım.
+P|relieved|Kurtulduk! Herkes içeri!
+S|polite, emotionless|Küçük bir not. Kapının bir bekçisi var.
+H|annoyed|O küçük notu baştan söylesene evladım!
+# 8. KÖK BEKÇİ (kulenin kapısı)
++3|Kapının yanındaki dev ağaç kökleri kıpırdar, ayağa kalkar
+S|serious|Kök Bekçi. Seviye, üç. Canı, yüz yirmi.
+T|terrified|O ağaç değil miydi? Ağaç ayağa kalktı!
+P|pleading|Lütfen bizi içeri al! Arkamız siliniyor!
+H|confident|Durun, ben hallederim. Bak evladım, bizim zamanımızda...
+S|polite, emotionless|Nasihat etkisiz. Köklerin kulağı yok.
+H|offended|Dinlememek için güzel bahane.
+P|determined|Arkama geçin!
++2|Dev kolunu kaldırır, vurur; Pofi tepsiyle karşılar, geriye kayar
+P|strained|Çok ağır vuruyor! Kollarım titriyor!
+T|shouting|Pofi, şu sütun çatlamış! Oraya çek onu!
+P|taunting|Hey, kütük kafa! Buradayım! Vur da görelim!
++2.5|Pofi son anda yana kaçar, dev sütuna vurur, taşlar devin üstüne yıkılır
+S|excited|Altmış hasar. Kendi kendine vurdu.
+P|effort|Bir! İki! Üç! Kaşığım çatladı!
++2|Dev, Pofi'yi köküyle savurur; Pofi yuvarlanıp duvara çarpar
+S|urgent|Dikkat. Canınız, sekiz. Sıfırlama, on adım geride.
+H|scared|Pofi, elin! Elin sayılara dönüşüyor!
+P|weak|Kalkamıyorum. Pıtır, sen içeri koş.
+T|trembling, determined|Hayır. Sensiz hiçbir yere gitmem.
++1.5|Dev kolunu kaldırır; Pıtır, Pofi'nin önüne atlar
+T|screaming|Dur! Ona dokunma! Dur!
++2|Her ses kesilir. Dev, kolu havada donar
+S|confused, glitching|Hata. Emir algılandı. Emri veren, bulunamadı.
+H|whispering|Durdu. Koskoca dev durdu.
+T|shaky|Pofi, şimdi! Göğsündeki ışığa vur!
+P|battle cry|Bu kaşık arkadaşlarım için!
++2.5|Pofi zıplar, ışığa vurur; dev yapraklara dağılır
+S|excited|Kritik vuruş! Kök Bekçi yenildi!
+P|shouting|İçeri! Herkes içeri! Kapıyı kapatın!
+# 9. SEVİYE ATLAMA (kulenin içi, ateş başı)
++1.5|Kapı kapanır, dışarısı bembeyaz olur; Pofi'nin çevresinde ışık halkası
+A|warm|Kapı kapandı. Dışarıda dünya yok oldu. İçeride ise bir ışık doğdu.
+S|triumphant|Tebrikler! Seviye atladınız!
++3|Altın halkalar, Pofi havaya kalkar, sayılar döner
+P|amazed|Her yerim parlıyor! Yaralarım kapandı!
+S|excited|Pofi. Seviye bir, artık seviye iki! Canı, yüz on! Üç nitelik puanı!
+H|hopeful|Peki ya ben?
+S|polite, emotionless|Hoppo. Seviye iki. Diz ağrısı, yüzde iki azaldı.
+H|delighted|Vallahi hissettim! Sol dizimdi!
+T|excited|Puanlarını güce ver Pofi! Dev gibi ol!
+P|thoughtful|Hayır. Hepsini savunmaya veriyorum.
+P|warm|Bugün kendim için değil, sizin için korktum.
+S|soft|Yeni yetenek açıldı. Dost Kalkanı.
++1.5|Sessizlik, ateş çıtırtısı; Pıtır kenarda oturur
+T|quiet, sad|Pofi, benim penceremde ne yazıyor? Doğruyu söyle.
+P|hesitant|Seviyen yok. Sınıfın yok. Sadece soru işaretleri var.
+T|sad|Yani ben burada hiç kimseyim.
+P|gentle|O devi ben durdurmadım Pıtır. Sen durdurdun.
+H|gentle|Sistem seni tanımıyorsa eksik olan sistemdir. Sen değilsin.
+T|touched|Dayı, bu nasihatin hiç uyutmadı.
+H|proud|Arada bir iyisi de çıkıyor işte.
+# 10. BİLİNMEYEN EŞYA (kulenin içi)
+H|curious|Şu taş nedir? Bekçinin içinden düştü.
+P|curious|Avucum kadar. Üstünde kapalı bir göz var.
+S|confused, then cold|Eşya adı, bilinmiyor. Açıklama, erişim engellendi.
+T|curious|Bir de ben bakabilir miyim?
+P|worried|Dikkat et. Sistem sana hiçbir eşyayı vermiyordu.
++1.5|Pıtır taşı alır; taş elinde kalır, hafifçe ışır
+T|amazed|Tuttum! Pofi, bunu tutabiliyorum!
++1.5|Taştaki göz yavaşça açılır
+H|scared|Gözünü açtı! Çocuklar, taş bize bakıyor!
+T|whispering|Bize değil. Duvara bakıyor.
++2.5|Taştan çıkan ışık duvarda gezer, eski resimler tek tek belirir
+# 11. DUVARDAKİ SIR (kulenin içi, gece)
+H|amazed|Duvarda resimler var. Belki bin yıllık.
+P|confused|Ama burada her gece her şey siliniyordu.
+S|polite, emotionless|Güvenli alanlar silinmez. Bu kule hiç sıfırlanmadı.
+P|curious|Bir şehir var. Bir savaş var. Dağ kadar bir gölge var.
+T|nervous|Gölgenin önünde biri duruyor. Küçük, yuvarlak biri.
++1.5|Işık resme yaklaşır
+H|whispering|İki tane anteni var.
+P|whispering|Bir tane de gözü.
+T|scared, whispering|Pofi. Bu benim.
+P|nervous|Olamaz. Sen dün akşam bizde mantı yiyordun.
+S|glitching, hesitant|Kayıt bulundu. Kayıt gizli. Kayıt, siliniyor.
+T|angry, scared|Dur, silme! Ne saklıyorsun benden?
++2.5|GÜM. Tavandan toz dökülür. GÜM.
+H|startled|Bu ses ne? Tavan niye titriyor?
+P|whispering|Ayak sesi. Dışarıda bir şey yürüyor.
+T|whispering|Ama dışarısı silindi. Dışarıda hiçbir şey olamaz.
+P|whispering|Ben de bu yüzden korkuyorum.
++3|Pencereden dev bir gölge geçer, ateş söner gibi olur, sesler uzaklaşır
+A|slow, mysterious|O gece hiç kimse uyumadı. Mırmır hariç.
+# 12. SABAH VE KAPANIŞ (yeniden yazılmış dünya)
++1.5|Gün ışığı kapının altından girer
+S|cheerful|Günaydın. Ana görev tamamlandı.
+S|cheerful|Yüz deneyim puanı ve üç can iksiri kazandınız.
+P|curious|Bir de bilinmeyen eşya olacaktı.
+S|polite, emotionless|O ödül zaten sizde.
+H|suspicious|Taşı bulacağımızı baştan biliyormuş bu.
++2|Pıtır kapıyı açar; karşıda bambaşka bir dünya
+T|amazed|Pofi, orman gitmiş! Yerine deniz gelmiş!
+P|amazed|Her şey baştan yazılmış. Dağlar bile yer değiştirmiş.
+H|delighted|Çaydanlığım! Bakın, çaydanlığımı da yazmışlar!
+T|curious|Şu ne peki? Ufukta siyah bir halka duruyor.
+P|hopeful|Gökyüzündeki halkanın aynısı! Belki eve oradan döneriz!
++2|Halka yanar. Rüzgâr durur. Kuşlar kaçar
+S|alarmed|Uyarı. Yüksek seviyeli bir varlık sizi fark etti.
+P|nervous|Kaçıncı seviye?
+S|scared, glitching|Sayı ekrana sığmıyor.
+H|nervous|Çocuklar, şu dağ demin orada mıydı?
+T|whispering|Dayı, o dağ değil. Ayağa kalkıyor.
++3.5|Dağların arkasında dev bir karaltı yükselir, güneşi kapatır
+P|determined|Arkama geçin! Dost Kalkanı!
+T|scared, confused|Pofi? Önümde bir pencere açıldı.
+P|confused|Ne penceresi? Ben bir şey göremiyorum.
+T|trembling|Üstünde benim adım yazıyor. Altında da diyor ki...
++1.2|Bütün sesler kesilir, karaltı eğilir
+A|soft, chilling|Tekrar hoş geldin Pıtır. Seni çok bekledim.
++2.5|Kara ekran, tek bir kalp atışı, bölüm adı
