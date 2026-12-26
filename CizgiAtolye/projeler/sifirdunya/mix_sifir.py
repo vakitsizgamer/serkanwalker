@@ -94,7 +94,7 @@ for w in WN:
     else:pencere(w['a'],w['kr'],w['mor'])
 # 1 PİKNİK
 kus(0,HA0,.1);fx(pop(.5),UCS);fx(slide_up(.4,.7),UCS+.03);fx(whoosh(.35,.5),UCS);fx(slide_up(.3,.8),UCF);fx(bark(.3),UCF+.15);fx(bark(.3),UCF+.6);fx(clank(.6),UCC);fx(slide_up(.3,.7),UCC+.05);fx(tin(147,.6,2.2),HA0);fx(ruzgar(KAPH-HA0+.6,.3),HA0);fx(ruzgar(GIRC-VAK+.6,.55),VAK)
-fx(tin(1760,.3,.9),s(6)-.1);fx(tin(220,.4,1.6),AYK);fx(zap(.6,.3),AYA);fx(boom(.9),AYA);fx(sparkle(.3),AYA+.15);fx(whoosh(.9,.9),VAK-.1);fx(boom(.7),VAK);fx(boing(.4),VAK+.35);fx(thud(1),VAK+1.7);fx(slide_up(.25,.6),NVA);fx(gicir(1.1,.8),SOK-1.0);fx(kirik(1),SOK);fx(boom(1.4),SOK);st('hit',SOK,.3)
+fx(tin(1760,.3,.9),s(6)-.1);fx(tin(220,.4,1.6),AYK);fx(zap(.6,.3),AYA);fx(boom(.9),AYA);fx(sparkle(.3),AYA+.15);fx(whoosh(.9,.9),VAK-.1);fx(boom(.7),VAK);fx(boing(.4),VAK+.35);fx(whoosh(.4,.6),VAK+.35);fx(thud(1),VAK+2.12);fx(slide_up(.25,.6),NVA);fx(gicir(1.1,.8),SOK-1.0);fx(kirik(1),SOK);fx(boom(1.4),SOK);st('hit',SOK,.3)
 [(fx(zip_(.45),g-.22),fx(pop(.9),g),fx(tin(q,.35,.8),g+.03)) for g,q in ((GIRH,392),(GIRD,523),(GIRN,587),(GIRC,659))];fx(meow(.12),GIRC-.45);fx(boom(1.5),KAPH);fx(tin(2093,.3,1.6),KAPH+.05);fx(slide_down(.3,.7),YSA);fx(thud(.8),YSB);fx(squeak(.25),YSB+.05)
 # 2 DÜŞÜŞ
 fx(ruzgar(tB-t2+.2,.6),t2);fx(slide_down(.35,1.1),t2+.05);[fx(whoosh(.35,.6),t2+1.4+i*1.9) for i in range(int((tB-t2-1.5)/1.9))]
