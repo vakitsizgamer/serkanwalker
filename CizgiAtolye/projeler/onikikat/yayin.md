@@ -4,7 +4,9 @@ Pıtır Düğmeye Bastı, Zombiler İçeri Daldı! 🧟🔴
 ## başlık2
 Pofi'nin Zombilerden Kaçmak İçin 12 Dakikası Var! 🧟⏱️
 ## başlık3
-Pofi ve Pıtır Zombi Dolu Kulede Mahsur Kaldı! 🧟🏢
+Pıtır Düğmeye Bastı, 12 Kat Zombiden Kaçtılar! 🧟🔴
+## başlık (kapak2 ile)
+12 Katlı Binada 13. Kat Yandı, Pofi Şokta! 😱🛗
 ## açıklama
 Komik çizgi film serisi Pofi & Pıtır'da bütün şehir zombi oldu, bir tek onlar kaldı! 🧟
 Çatıda bir helikopter bekliyor. Önlerinde 12 kat, ellerinde 12 dakika var. Her katta başka bir zombi, başka bir kural: biri sesini duyuyor, biri ışık sönünce koşuyor, biri kepçeyle kovalıyor! 😱
