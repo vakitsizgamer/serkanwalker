@@ -201,3 +201,7 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
 - gelato.js (ep 35, new file, opt-in): shop, hill town, sky and frozen beach plus `gtSun` face rig.
 - After changing a prop, patch every shot in which that prop is visible, not only the shot that was edited.
 - Blending orange to blue passes through khaki: switch the colour within 1-2 frames on a sound, or go through white.
+
+- outbreak.js (ep 36, new file, opt-in): zombie-able props with one `z` value; `zbFace` can turn any object into a character.
+- Zombie Grim is an overlay drawn through `s.front` (green tint + spiral eyes): the character spec is untouched.
+- Avoid a colour flash while the camera also moves over tiles: the floor check cannot match colours and the eye reads a flicker.

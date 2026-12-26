@@ -242,3 +242,8 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - Hook: three thrown scoops 0.71x; twelve scoops, stacked cones and a pull-back from 1.6 to 1.04 measured 1.37x.
 - A big calm face in the sky is flat (0.57x): slowly turning light rays, a chewing squash and a closer shot brought it to about 1x.
 - Weakest windows: 5-7 s (straw gag and dry bite) and 33-36 s (Pip offers ice cream), both 0.64x: quiet comedy beats.
+
+- Ep 36 Zombie Outbreak: one rule (bitten = zombie) escalates by SIZE and KIND of victim: bunny, lamp, car, door, sofa, Grim, house. The planks that lock the door become its teeth: the defence turns into the threat.
+- The cure is planted early (tooth pictures, toothbrush cup) and used small, giant, then on Grim, and it is also his punishment.
+- A long beam into a mouth is flat (0.65x) until foam splashes out of it and the holder bounces (0.95x).
+- Weakest windows: 14-16 s (sofa brushing, 0.71x) and 29-32 s (zombie Grim rises, a deliberate suspense pause, 0.67x). Hook 1.03x: fine, below eps 34-35.

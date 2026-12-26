@@ -935,6 +935,35 @@
     ],
     "floor_check": "0 of 5375 rows over the limit (0-16.8 s); edge outliers at 13.4 s viewed: the flying lever, tiles still"
    }
+  },
+  {
+   "n": 36,
+   "slug": "zombie-outbreak",
+   "style": "2D characters; new street (night to morning), living room, dentist (outbreak.js)",
+   "why": "stand-alone; open question: what cures a zombie?",
+   "qa": "strict: 0 critical / 0 major, 69 minor; ignores have reasons in story.js",
+   "problems": [
+    "first render: 22-25 s 0.65x, 29-31 s 0.60x",
+    "green flash and camera pull-back made 36 floor rows fail at 0.6-1.2 s",
+    "zombie-tooth shape used for the clean smile left it dark"
+   ],
+   "fixes": [
+    "splashing toothpaste, closer camera, higher jumps (22-24 s 0.88-0.95x)",
+    "flash removed: 0 floor rows over the limit",
+    "full white teeth when clean"
+   ],
+   "report": {
+    "duration": 41.4,
+    "lufs": -14.0,
+    "hook": 1.03,
+    "ending": 0.87,
+    "weakest": [
+     "14-16 s 0.71x",
+     "29-31 s 0.67x",
+     "30-32 s 0.68x"
+    ],
+    "floor_check": "0 of 2829 rows (street 0-8.35 s), 0 of 3360 (room 8.45-18 s); --shift 40 fails as intended; street after 18.9 s not measured, only viewed"
+   }
   }
  ]
 }
