@@ -35,6 +35,8 @@ namespace SonKayit.Core
         /// <summary>Where the words are spoken. YANKI speaks through the room the player is in.</summary>
         private string Scene => _mind.Profile.Omnipresent ? _world.PlayerPlace : _mind.Place;
         public NpcMind Mind => _mind;
+        /// <summary>The player's bag, for lines that hand something over. May be null in tools without a bag.</summary>
+        public Inventory Items { get; set; }
         public ParsedUtterance LastHeard { get; private set; }
 
         /// <summary>Raised for "bayrak", "bilgi" and other story effects so missions can react.</summary>
@@ -292,14 +294,10 @@ namespace SonKayit.Core
             string[] p = effect.Split(':');
             switch (p[0])
             {
-                case "bayrak": _story.Set(p[1], p.Length < 3 || p[2] != "0"); break;
-                case "sayac": _story.Add(p[1], Number(p[2])); break;
-                case "guven": _mind.ToPlayer.AdjustTrust(Number(p[1]), _mind.Profile.Personality, "replik", _world.Now); break;
-                case "duygu": _mind.Emotions.Stimulate((Emotion)Enum.Parse(typeof(Emotion), p[1]), Number(p[2])); break;
+                case "guven": _mind.ToPlayer.AdjustTrust(StoryEffects.Number(p[1]), _mind.Profile.Personality, "replik", _world.Now); break;
+                case "duygu": _mind.Emotions.Stimulate((Emotion)Enum.Parse(typeof(Emotion), p[1]), StoryEffects.Number(p[2])); break;
                 case "konu": Topic = p[1]; break;
-                case "bilgi": _story.Learn(p[1]); break;
                 case "soz": _world.Promises.Make(p[1], NpcMind.Player, _mind.Id, p[2], _world.Now); break;
-                case "soz_tut": { WorldEvent e = _world.Promises.Settle(p[1], true, _world.Now); if (e != null) _world.Raise(e); break; }
                 case "bitir": End(); break;
                 case "anlat":
                     if (_story.TellEngram(int.Parse(p[1], CultureInfo.InvariantCulture)))
@@ -309,12 +307,12 @@ namespace SonKayit.Core
                             Summary = $"Oyuncu, {TurkishText.Inflect(_mind.Profile.Name, TurkishCase.Dative)} {p[1]} numaralı anıyı kendi sözleriyle anlattı."
                         });
                     break;
-                default: throw new FormatException("Bilinmeyen diyalog etkisi: " + effect);
+                default:
+                    if (StoryEffects.TryApply(effect, _story, _world, Items)) break;
+                    throw new FormatException("Bilinmeyen diyalog etkisi: " + effect);
             }
             EffectApplied?.Invoke(effect);
         }
-
-        private static float Number(string s) => float.Parse(s, CultureInfo.InvariantCulture);
 
         // ---- IVariables: what "When" conditions can see ------------------------------------------------------------
         public bool TryRead(string name, out float value)

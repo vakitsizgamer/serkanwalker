@@ -1,0 +1,56 @@
+[
+  { "id": "acilis", "when": "bolum == 1", "blocking": true, "steps": [
+      {"wait": 2.0, "cue": "karanlik"},
+      {"speaker": "yanki", "tone": "sicak", "text": "Merhaba. Ben De…"},
+      {"wait": 0.2, "cue": "cizirti"},
+      {"wait": 0.8, "cue": "okuyucu_yak"},
+      {"wait": 2.6, "cue": "kristal_solar", "effects": ["kayit_oku:1"]},
+      {"speaker": "ani", "tone": "fisilti", "wait": 0.6, "text": "Benim adım Deniz."},
+      {"speaker": "yanki", "tone": "tedirgin", "wait": 2.2, "text": "Sistem adım YANKI. Özür dilerim, bir an… Yerimi kaybettim."},
+      {"wait": 0.5, "cue": "goz_ac"},
+      {"speaker": "yanki", "tone": "nazik", "wait": 1.5, "text": "Göstergem nabzını bulamıyor. Elektrot gevşemiş olmalı. Acele etmeden kalk."},
+      {"speaker": "oyuncu", "tone": "kisik", "wait": 1.0, "text": "Deniz. Adım Deniz. Gerisi yok."},
+      {"speaker": "yanki", "tone": "nazik", "wait": 1.2, "text": "Kapı kilitli değil. Yalnızca ağır."}
+    ] },
+  { "id": "hasan_ses", "when": "bayrak.odadan_cikti && !bayrak.hasan_tanisti", "steps": [
+      {"speaker": "hasan", "tone": "neseli", "wait": 2.0, "text": "Ondan sonra bütün gün anahtarı aradım. Gülme kızım."},
+      {"speaker": "yanki", "tone": "sicak", "wait": 0.5, "text": "Gülmüyorum efendim. Buldunuz mu peki?"},
+      {"speaker": "hasan", "tone": "neseli", "wait": 0.6, "text": "Buldum. Cebimdeymiş."}
+    ] },
+  { "id": "telsiz_ilk", "when": "bayrak.telsiz_var", "blocking": true, "steps": [
+      {"wait": 1.0, "cue": "telsiz_cizirti", "talk": "elif"}
+    ] },
+  { "id": "kapi_kodu", "when": "bayrak.klinik_kapisi_acik", "steps": [
+      {"speaker": "oyuncu", "tone": "kisik", "wait": 0.8, "text": "Zeynep'in dolabı, Hasan'ın son ilacı. Kapı hâlâ onları hatırlıyor."}
+    ] },
+  { "id": "kristal_uyarisi", "when": "bayrak.kristal2_goruldu && !kayit.2.okundu", "steps": [
+      {"speaker": "yanki", "tone": "endiseli", "wait": 1.4, "text": "Işığı tutmadan önce bir dakika. Nedenini sorarsan cevabım yok. Yalnızca… İstemiyorum."}
+    ] },
+  { "id": "kayit_2", "when": "kayit.2.okundu", "blocking": true, "steps": [
+      {"cue": "ani_basla"},
+      {"wait": 0.6, "cue": "kristal_solar"},
+      {"speaker": "ani", "tone": "fisilti", "wait": 1.4, "text": "Yedi yaşındayım. Babamın omzundayım. Karanlık kocaman, onun feneri küçücük."},
+      {"speaker": "ani", "tone": "fisilti", "wait": 0.8, "text": "Duvardan bir parça kırıyor. 'Tat,' diyor. 'Deniz bu. Kurumuş deniz.'"},
+      {"speaker": "ani", "tone": "fisilti", "wait": 0.8, "text": "Duvarda gizli bir yerimiz var. Yalnızca ikimiz biliyoruz."},
+      {"wait": 1.0, "cue": "ani_bitir"},
+      {"speaker": "yanki", "tone": "tedirgin", "wait": 1.6, "text": "Üç numaralı odada biri kalıyor. Sesini tanıyorum. Adı… Bir saniye."},
+      {"speaker": "oyuncu", "tone": "kisik", "wait": 1.2, "text": "Hasan."},
+      {"speaker": "yanki", "tone": "resmi", "wait": 0.9, "text": "Hasan Bey. Evet. Teşekkür ederim."}
+    ] },
+  { "id": "asansor_geldi", "when": "bayrak.asansor_calisiyor", "steps": [
+      {"wait": 0.6, "cue": "asansor_gel"},
+      {"speaker": "elif", "tone": "heyecanli", "wait": 2.0, "when": "bayrak.telsiz_var", "text": "Panomda ışık yandı! Koşma sakın, o kabin nazlıdır."},
+      {"speaker": "yanki", "tone": "nazik", "wait": 2.0, "when": "!bayrak.telsiz_var", "text": "Asansör yeniden hatta. Aşağıda seni bekleyen biri var sanırım."}
+    ] },
+  { "id": "kapanis", "when": "bayrak.asansore_bindi", "blocking": true, "steps": [
+      {"wait": 1.0, "cue": "asansor_in"},
+      {"speaker": "kaset", "wait": 2.5, "when": "!bilgi.kendi_sesim", "text": "Bunu dinliyorsan yine uyanmışsın demektir. Özür dilerim. Uyanmayalım istemiştim."},
+      {"speaker": "kaset", "wait": 0.9, "when": "!bilgi.kendi_sesim", "text": "Sana kim olduğunu söylersem inanmazsın. Ben de inanmamıştım."},
+      {"speaker": "kaset", "wait": 0.9, "when": "!bilgi.kendi_sesim", "text": "Mor olana ışık tutma. Ne kadar eksik hissedersen hisset. Ve ona iyi davran. O bilmiyor."},
+      {"speaker": "kaset", "wait": 2.5, "when": "bilgi.kendi_sesim", "text": "İkinci kaset. Demek yatağın altına baktın. Ben de bakmıştım."},
+      {"speaker": "kaset", "wait": 0.9, "when": "bilgi.kendi_sesim", "text": "Aşağıda sana seni tanıyormuş gibi bakacaklar. Şaşırma. Tanıyorlar."},
+      {"speaker": "kaset", "wait": 0.9, "when": "bilgi.kendi_sesim", "text": "Senden tek bir şey istiyorum: Bu sefer acele etme."},
+      {"speaker": "oyuncu", "tone": "fisilti", "wait": 1.6, "text": "Bu… Benim sesim."},
+      {"wait": 1.0, "cue": "bolum_sonu", "effects": ["bilgi:kendi_sesim", "bilgi:o_bilmiyor", "bayrak:b1_bitti"]}
+    ] }
+]

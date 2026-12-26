@@ -65,14 +65,16 @@ namespace SonKayit.Tests
         public void EveryFactAConditionWaitsForCanBeLearned()
         {
             var produced = new HashSet<string>(C.Items.SelectMany(i => i.Teaches).Select(t => "bilgi." + t));
-            foreach (string e in Lines.SelectMany(l => l.Effects).Concat(Replies.SelectMany(r => r.Effects)))
+            foreach (string e in Lines.SelectMany(l => l.Effects).Concat(Replies.SelectMany(r => r.Effects))
+                         .Concat(C.Interactions.SelectMany(i => i.Effects)).Concat(C.Scenes.SelectMany(x => x.Steps).SelectMany(x => x.Effects)))
             {
                 string[] p = e.Split(':');
                 if (p[0] == "bilgi" || p[0] == "bayrak") produced.Add(p[0] + "." + p[1]);
             }
-            // Set by scene code: see Docs/05_Teknik_Mimari.md, "Sahne bayrakları".
-            produced.UnionWith(new[] { "bayrak.odadan_cikti", "bayrak.klinik_kapisi_acik", "bayrak.asansor_calisiyor", "bayrak.b1_bitti", "bilgi.yanki_insan", "sayac.kod_hatasi" });
+            // "yanki_insan" is learned in Chapter 5, which is not written as data yet. "kod_hatasi" is counted by GameModel.
+            produced.UnionWith(new[] { "bilgi.yanki_insan", "sayac.kod_hatasi" });
             var names = Lines.Select(l => l.When).Concat(Replies.Select(r => r.When)).Concat(C.Missions.SelectMany(m => m.Objectives).SelectMany(o => new[] { o.ShowWhen, o.DoneWhen }))
+                .Concat(C.Interactions.Select(i => i.When)).Concat(C.Scenes.Select(x => x.When)).Concat(C.Scenes.SelectMany(x => x.Steps).Select(x => x.When))
                 .SelectMany(w => Condition.Parse(w).Names).Where(n => n.StartsWith("bilgi.") || n.StartsWith("bayrak.") || n.StartsWith("sayac.")).Distinct();
             CollectionAssert.IsEmpty(names.Where(n => !produced.Contains(n)).ToList(), "Hiçbir yerde kazanılmayan bilgiye bağlı koşul var");
         }
@@ -122,7 +124,9 @@ namespace SonKayit.Tests
         {
             var all = Lines.Select(l => (l.Id, l.Text)).Concat(Replies.Select(r => ("yanıt", r.Text)))
                 .Concat(C.Items.Select(i => (i.Id, i.Name + ". " + i.Description + " " + i.Body)))
-                .Concat(C.Missions.SelectMany(m => m.Objectives).SelectMany(o => o.Hints.Concat(new[] { o.Text }).Select(t => (o.Id, t))));
+                .Concat(C.Missions.SelectMany(m => m.Objectives).SelectMany(o => o.Hints.Concat(new[] { o.Text }).Select(t => (o.Id, t))))
+                .Concat(C.Interactions.SelectMany(i => new[] { i.Prompt, i.Blocked, i.Thought, i.Again }.Select(t => (i.Id, t))))
+                .Concat(C.Scenes.SelectMany(x => x.Steps.Select(t => (x.Id, t.Text)))).Where(x => x.Item2.Length > 0);
             // Common mistakes: joined question particle, "ki/de" errors, missing Turkish letters, frequent misspellings.
             string[] wrong = { @"\bherşey", @"\bbirşey", @"\bhiçbirşey", @"\byanlız", @"\byalnış", @"\bherkez", @"\bşuan\b", @"\bbirgün\b", @"\btabi\b", @"\bdeğilmi\b", @"\bvarmı\b", @"\byokmu\b", @"\biyimi(sin)?\b", @"\borjinal", @"\bkapali\b", @"\bgec\b", @"\bdogru\b", @"\bsoyle", @"\bdegil\b", @"\bicin\b", @"\bhersey", @"  ", @"\s[,.!?]", @",,", @"\.\.\.", "â€" };
             foreach ((string id, string text) in all)
@@ -133,6 +137,47 @@ namespace SonKayit.Tests
                 Assert.IsTrue(".!?…".Contains(l.Text.Last()), l.Id + " noktalama ile bitmiyor");
                 Assert.IsTrue(char.IsUpper(l.Text.First(ch => char.IsLetter(ch))), l.Id + " küçük harfle başlıyor");
             }
+        }
+
+        [Test]
+        public void EveryEffectInTheDataCanBeApplied()
+        {
+            var ownedByConversation = new HashSet<string> { "guven", "duygu", "konu", "soz", "bitir", "anlat" };
+            var g = new GameModel(C, QualityProfile.PcHigh(), 3);
+            foreach (string e in Lines.SelectMany(l => l.Effects).Concat(Replies.SelectMany(r => r.Effects))
+                         .Concat(C.Interactions.SelectMany(i => i.Effects)).Concat(C.Scenes.SelectMany(x => x.Steps).SelectMany(x => x.Effects)))
+            {
+                string[] p = e.Split(':');
+                if (!ownedByConversation.Contains(p[0])) Assert.DoesNotThrow(() => g.Apply(e), e);
+                else if (p[0] == "duygu") Assert.IsTrue(Enum.TryParse(p[1], out Emotion _), e);
+                if (p[0] == "duygu" || p[0] == "guven") StoryEffects.Number(p[p.Length - 1]);
+                if (p[0] == "soz") Assert.AreEqual(3, p.Length, e);
+            }
+        }
+
+        [Test]
+        public void InteractionsAndScenesReferToRealThings()
+        {
+            var places = new HashSet<string>(C.World.Places.Select(p => p.Id));
+            var items = new HashSet<string>(C.Items.Select(i => i.Id));
+            CollectionAssert.AllItemsAreUnique(C.Interactions.Select(i => i.Id));
+            foreach (InteractionDefinition i in C.Interactions)
+            {
+                Assert.IsTrue(places.Contains(i.Place), i.Id);
+                Assert.IsNotEmpty(i.Prompt, i.Id);
+                Assert.IsTrue(i.Item.Length == 0 || items.Contains(i.Item), i.Id);
+                Assert.IsTrue(i.Needs.Length == 0 || items.Contains(i.Needs) && i.Blocked.Length > 0, i.Id);
+            }
+            foreach (SceneScript s in C.Scenes)
+                foreach (SceneStep t in s.Steps)
+                {
+                    Assert.IsTrue(t.Cue.Length == 0 || SceneCues.All.Contains(t.Cue), s.Id + ": " + t.Cue);
+                    Assert.IsTrue(t.Talk.Length == 0 || C.Dialogue.ContainsKey(t.Talk), s.Id);
+                    Assert.LessOrEqual(t.Text.Length, 170, s.Id);
+                    Assert.IsTrue(t.Text.Length == 0 || new[] { "yanki", "elif", "hasan", "oyuncu", "ani", "kaset" }.Contains(t.Speaker), s.Id);
+                }
+            var needed = C.Interactions.Select(i => i.Needs).Where(n => n.Length > 0);
+            foreach (string n in needed) Assert.IsTrue(C.Interactions.Any(i => i.Item == n && i.Takes), n + " hiçbir yerden alınamıyor");
         }
     }
 }

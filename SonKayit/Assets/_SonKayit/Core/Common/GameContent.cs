@@ -14,6 +14,8 @@ namespace SonKayit.Core
         public LanguageData Language;
         public List<ItemDefinition> Items;
         public List<MissionDefinition> Missions;
+        public List<InteractionDefinition> Interactions;
+        public List<SceneScript> Scenes;
         public Dictionary<string, DialogueFile> Dialogue = new Dictionary<string, DialogueFile>();
 
         /// <param name="read">Returns the text of "karakterler", "dunya" and so on, without extension.</param>
@@ -25,7 +27,9 @@ namespace SonKayit.Core
                 World = Parse<WorldData>(read, "dunya"),
                 Language = Parse<LanguageData>(read, "dil"),
                 Items = Parse<List<ItemDefinition>>(read, "esyalar"),
-                Missions = Parse<List<MissionDefinition>>(read, "gorevler")
+                Missions = Parse<List<MissionDefinition>>(read, "gorevler"),
+                Interactions = Parse<List<InteractionDefinition>>(read, "etkilesimler"),
+                Scenes = Parse<List<SceneScript>>(read, "sahneler")
             };
             foreach (string s in Speakers) c.Dialogue[s] = Parse<DialogueFile>(read, "diyalog_" + s);
             return c;

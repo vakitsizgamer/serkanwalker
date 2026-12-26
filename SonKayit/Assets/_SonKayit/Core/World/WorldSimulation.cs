@@ -25,6 +25,7 @@ namespace SonKayit.Core
         public string PlayerPlace = "";
         public List<string> DarkPlaces = new List<string>();
         public Dictionary<string, float> Danger = new Dictionary<string, float>();
+        public List<string> ClosedLinks = new List<string>();
         public List<MindState> Minds = new List<MindState>();
         public List<Relationship> Relationships = new List<Relationship>();
         public List<Promise> Promises = new List<Promise>();
@@ -59,6 +60,8 @@ namespace SonKayit.Core
         public string PlayerPlace { get; set; } = "";
         public HashSet<string> DarkPlaces { get; } = new HashSet<string>();
         public Dictionary<string, float> Danger { get; } = new Dictionary<string, float>();
+        /// <summary>Passages nobody can use now, such as a lift without power.</summary>
+        public HashSet<string> ClosedLinks { get; } = new HashSet<string>();
         public IReadOnlyCollection<ActionDefinition> Actions => _actions.Values;
         public IReadOnlyCollection<PlaceDefinition> Places => _places.Values;
 
@@ -86,6 +89,14 @@ namespace SonKayit.Core
         public NpcMind Mind(string id) => Minds.Find(m => m.Id == id) ?? throw new KeyNotFoundException("Zihin bulunamadı: " + id);
         public ActionDefinition Action(string id) => _actions[id];
         public PlaceDefinition Place(string id) => _places.TryGetValue(id, out PlaceDefinition p) ? p : null;
+        private static string LinkKey(string a, string b) => string.CompareOrdinal(a, b) < 0 ? a + "|" + b : b + "|" + a;
+        public bool IsLinkOpen(string a, string b) => !ClosedLinks.Contains(LinkKey(a, b));
+        public void SetLinkOpen(string a, string b, bool open)
+        {
+            if (!AreAdjacent(a, b)) throw new ArgumentException($"Komşu değiller: {a}, {b}");
+            if (open) ClosedLinks.Remove(LinkKey(a, b)); else ClosedLinks.Add(LinkKey(a, b));
+        }
+
         public bool AreAdjacent(string a, string b) => a.Length > 0 && b.Length > 0 && _places.TryGetValue(a, out PlaceDefinition p) && p.Links.Contains(b);
         public IEnumerable<NpcMind> OthersAt(string place, string except) => Minds.Where(m => m.Place == place && m.Id != except);
         public bool IsDark(string place) => DarkPlaces.Contains(place);
@@ -182,6 +193,7 @@ namespace SonKayit.Core
                 if (!_places.TryGetValue(current, out PlaceDefinition def)) continue;
                 foreach (string link in def.Links)
                 {
+                    if (!IsLinkOpen(current, link)) continue;
                     float c = cost[current] + 1f + PerceivedDanger(m, link) * 6f;
                     if (cost.TryGetValue(link, out float known) && known <= c) continue;
                     cost[link] = c;
@@ -212,7 +224,7 @@ namespace SonKayit.Core
                     return _noise.Count == 0 ? m.Place
                         : _noise.OrderByDescending(n => n.Value.time).Select(n => n.Key).First();
                 case "en_guvenli":
-                    return _places.Values.Where(p => p.Id == m.Place || p.Links.Contains(m.Place))
+                    return _places.Values.Where(p => p.Id == m.Place || p.Links.Contains(m.Place) && IsLinkOpen(p.Id, m.Place))
                         .OrderBy(p => Math.Max(PerceivedDanger(m, p.Id), DangerAt(p.Id)) + (IsDark(p.Id) ? 0.2f : 0f) + (p.Tags.Contains("siginak") ? -0.5f : 0f))
                         .ThenBy(p => p.Id, StringComparer.Ordinal).First().Id;
                 default: return a.Where;
@@ -262,7 +274,7 @@ namespace SonKayit.Core
 
         public WorldState Export() => new WorldState
         {
-            Now = Now, PlayerPlace = PlayerPlace, DarkPlaces = DarkPlaces.ToList(), Danger = new Dictionary<string, float>(Danger),
+            Now = Now, PlayerPlace = PlayerPlace, DarkPlaces = DarkPlaces.ToList(), Danger = new Dictionary<string, float>(Danger), ClosedLinks = ClosedLinks.ToList(),
             Minds = Minds.Select(m => m.Export()).ToList(), Relationships = Social.All.ToList(),
             Promises = Promises.Items, PlayerModel = PlayerModel.Counts, RngState = _rng.State
         };
@@ -273,6 +285,8 @@ namespace SonKayit.Core
             PlayerPlace = s.PlayerPlace;
             DarkPlaces.Clear();
             foreach (string d in s.DarkPlaces) DarkPlaces.Add(d);
+            ClosedLinks.Clear();
+            foreach (string l in s.ClosedLinks) ClosedLinks.Add(l);
             Danger.Clear();
             foreach (KeyValuePair<string, float> d in s.Danger) Danger[d.Key] = d.Value;
             Social.Import(s.Relationships);

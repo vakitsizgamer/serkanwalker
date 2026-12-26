@@ -1,6 +1,7 @@
 {
   "speaker": "hasan",
   "commonReplies": [
+    { "text": "Bunu duvarda buldum. Tanıyor musun?", "intent": "anlat", "topic": "tuz", "when": "bayrak.bolme_acildi && !bayrak.hasana_tuz", "effects": ["bayrak:hasana_tuz", "esya:-tuz_parcasi", "guven:+0.12"] },
     { "text": "Yukarıdaki ses kim?", "intent": "soru_kim", "topic": "yanki", "when": "!bilgi.hasan_yanki_deniz" },
     { "text": "Zeynep Hemşire'yi tanır mıydın?", "intent": "soru_kim", "topic": "zeynep", "when": "bilgi.kod_kurali && !bilgi.kod_dolap" },
     { "text": "İlacını en son ne zaman içtin?", "intent": "soru_zaman", "topic": "ilac", "when": "bilgi.kod_kurali && !bilgi.kod_saat" },
@@ -26,6 +27,11 @@
     { "id": "hasan.yanki.baba_gitti", "on": ["soru_ne", "soru_kim", "konu"], "topic": "yanki", "when": "!yanki.bilir.2", "weight": 2.5, "tone": "kirik", "gesture": "bas_eg", "pause": 1.6, "text": "Dün bana 'Hasan Bey' dedi. Hasan Bey… Ben ona ne yaptım?", "effects": ["duygu:Grief:0.6"] },
 
     { "id": "hasan.deniz.ne", "on": ["soru_ne", "soru_kim", "konu"], "topic": "deniz", "tone": "sicak", "text": "Yedi yaşında ocağa indirdim onu. Korktu. Duvardan bir parça kırdım, 'Tat,' dedim. 'Deniz bu. Kurumuş deniz.' Adını o gün sevdi.", "effects": ["bilgi:deniz_adi_tuz"] },
+    { "id": "hasan.tuz.verildi", "on": ["anlat"], "topic": "tuz", "when": "bayrak.hasana_tuz", "weight": 3, "once": true, "tone": "sarsilmis", "gesture": "ele_al", "pause": 2.6, "text": "Bu… Bu onun. Isırdı da yüzünü buruşturdu. O bölmeyi yalnızca ikimiz bilirdik. Sen nereden bildin evladım?", "effects": ["duygu:Happiness:0.4", "duygu:Grief:0.3", "duygu:Trust:0.4", "konu:deniz"],
+      "replies": [
+        { "text": "Bilmiyorum. Hatırladım.", "intent": "itiraf", "topic": "ben" },
+        { "text": "Biri bana anlattı.", "intent": "konu", "topic": "deniz" }
+      ] },
     { "id": "hasan.deniz.nerede", "on": ["soru_nerede"], "topic": "deniz", "tone": "tedirgin", "pause": 1.0, "text": "'Birazdan dönerim baba,' dedi, aşağı indi. Merdivenin sesi hâlâ kulağımda. Kaç basamaktı… Saymıştım.", "effects": ["duygu:Anxiety:0.3"] },
     { "id": "hasan.deniz.soru", "on": ["takip"], "when": "!bayrak.hasan_kizini_sordu && tur >= 2", "weight": 3, "once": true, "tone": "umutlu", "gesture": "oyuncuya_bak", "text": "Sen aşağıdan mı geldin? Kızımı gördün mü?", "effects": ["bayrak:hasan_kizini_sordu", "konu:deniz"],
       "replies": [
