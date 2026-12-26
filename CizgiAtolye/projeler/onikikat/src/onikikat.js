@@ -5,7 +5,7 @@ const RP=(t,a,b)=>clamp((t-a)/(b-a)),IC=(t,...W)=>W.some(a=>t>=a[0]&&t<a[1]),DI=
 /* ---------- bölümler ---------- */
 const t2=aR(14,.74),t3=aR(30,.66),t4=aR(46,.4),t5=aR(60,.5),t6=aR(77,.62),tV=aR(84,.45),tW=aR(88,.05),tY=aR(89,.98),t7=aR(91,.66),t8=aR(106,.45),tK=aR(114,.72),tM=aR(120,.76),t9=aR(121,.62),t10=aR(135,.45),t11=aR(151,.6),t12=aR(168,.5),tR=aR(183,.2),tR2=KR(tR+1.35),tR3=KR(tR+2.7),tRs=KR(tR+4.1),tF=aR(189,.55);
 /* ---------- olaylar ---------- */
-const KPA=sA(1)+.9,SLAM=KPA+.62,DIT=eA(3)+.45,DIS=DIT+2.4,RAD=aR(5,.15),RAL=eA(6)+.55,BAS1=aR(12,.6),KAC=BAS1+.35,TOP=sA(13)+.25,KOS1=sA(13)+.7,
+const KPA=sA(1)+.9,SLAM=KPA+.62,DIT=eA(3)+.45,DIS=DIT+2.1,RAD=aR(5,.15),RAL=eA(6)+.55,BAS1=aR(12,.6),KAC=BAS1+.35,TOP=sA(13)+.25,KOS1=sA(13)+.7,
  HAP=sA(23)+.1,UYN=aR(24,.35),HUC=aR(25,.05),CEV=sA(26)-1.75,TEL=CEV+.45,ALO=aR(27,.55),
  KIP=aR(31,.35),SON=aR(36,.2),YAN=aR(37,.6),SO2=aR(39,.1),YA2=aR(39,.75),BSL=eA(41)-1.7,BIT=aR(42,.92),SAP=sA(43)+.9,DNG=aR(45,.35),
  AC4=aR(46,.72),DON=aR(48,.15),HOP4=aR(55,.4),DYK=HOP4+.72,KEM=aR(55,.86),KOL=aR(56,.8),BOZ=aR(59,.15),
@@ -17,7 +17,7 @@ const KPA=sA(1)+.9,SLAM=KPA+.62,DIT=eA(3)+.45,DIS=DIT+2.4,RAD=aR(5,.15),RAL=eA(6
 const p0=(PH,PA,T,D,N=-3000,C=-3000)=>({PH:[PH,0],PA:[PA,0],T:[T,0],D:[D,0],N:[N,0],C:[C,0]}),W0={x:540,z:.84,gs:1745},W5={x:516,z:.84,gs:1745};
 const BLK=[{t:-1,pos:p0(-40,330,1000,640),W:W0,k:1},{t:t2,pos:p0(-390,-60,240,420),W:W0,k:2},{t:t3,pos:p0(-40,-400,560,800),W:W0,k:3},{t:t4,pos:p0(370,0,1440,-230),W:W0,k:4},
  {t:t5,pos:p0(-417,330,800,1250),W:W5,k:5},{t:t6,pos:p0(-417,330,650,880),W:W5,k:6},{t:tV,pos:p0(-417,330,650,880),W:{x:1500,z:.9,gs:1745},k:6},{t:tW,pos:p0(-417,330,650,880),W:W5,k:6},{t:tY,pos:p0(1390,740,1060,380),W:W0,k:6},
- {t:t7,pos:p0(-140,1170,190,1800),W:{x:760,z:.86,gs:1745},k:7},{t:t8,pos:p0(1060,-113,690,1340),W:{x:412,z:.74,gs:1750},k:8},{t:tK,pos:p0(1640,507,1332,1144),W:{x:720,z:.84,gs:1745},k:8},{t:tM,pos:p0(-3000,420,800,1040),W:W0,k:8},
+ {t:t7,pos:p0(-140,1170,190,1800),W:{x:760,z:.86,gs:1745},k:7},{t:t8,pos:p0(1060,-113,690,1340),W:{x:412,z:.74,gs:1750},k:8},{t:tK,pos:p0(1640,507,1386,1168),W:{x:712,z:.775,gs:1745},k:8},{t:tM,pos:p0(-3000,420,800,1040),W:W0,k:8},
  {t:t9,pos:p0(-3000,-403,430,680),W:W0,k:9},{t:t10,pos:p0(-3000,-403,480,250),W:W0,k:10},{t:t11,pos:p0(-900,-403,-3000,330),W:W5,k:11},{t:t12,pos:p0(349,1290,-3000,1035),W:{x:612,z:.785,gs:1745},k:12},
  {t:tR,pos:p0(-3000,-3000,-3000,-3000),W:W0,k:2},{t:tR2,pos:p0(-3000,-3000,-3000,-3000),W:W0,k:3},{t:tR3,pos:p0(-3000,-3000,-3000,-3000),W:W0,k:8},{t:tRs,pos:p0(349,1160,0,1400),W:{x:590,z:.8,gs:1745},k:12},{t:tF,pos:p0(-350,20,390,640,820),W:{x:540,z:.79,gs:1745},k:12}];
 const blkAt=t=>{let b=BLK[0];for(const q of BLK)if(t>=q.t-1e-9)b=q;return b};
@@ -33,7 +33,7 @@ const ITER=t=>IC(t,[aR(56,.1),t5],[t5,t5+1.7],[t6,t6+1.7],[TCK+.02,IP5-.05],[eA(
 const NOO=t=>t<BIN?0:YVS(RP(t,BIN+.1,BIN+.4));const BINT=t=>IC(t,[BIN+.62,aR(177,.0)]);/* Pıtır arabada */
 /* ---------- konum bağları (nesneye/kişiye binme): saf işlev ---------- */
 const CKA=[[-1,t5,'PH'],[KED+.35,tY,'PA'],[t11,tF,'PA'],[tF,1e9,'PH']];/* Mırmır kimin başında */
-const HDH={PH:326,PA:272};
+const HDH={PH:332,PA:268};
 function OVR(id,t,w,P_){const a=AX(t);
  if(id===ITER(t)&&a)return {...w,x:a[0]-233-(id==='PH'?178:160),y:a[1]+Math.abs(Q(t*10))*10*clamp(Math.abs((AX(t+.02)||a)[0]-(AX(t-.02)||a)[0])/16)};
  if(id==='PH'){if(t<SLAM+.35&&t>.3)return {...w,x:540-330-KAPI(t)*290-190,y:200};if(IC(t,[DIT-.05,DIS+.12]))return {...w,x:DLX(t)-112-186,y:196+Math.abs(Q(t*9))*8};if(IC(t,[IT5-.35,IT6+.1]))return {...w,x:DOLX(t)-172-190,y:288};
@@ -126,7 +126,7 @@ GIRS(t9,['T','D'],1.5,1100);EX(['PA','T'],{t:t9+1.2,emo:'sad',look:[540,40]});EX
 GIRS(t10,['T','D'],1.5,1100);EX('PA',{t:t10+1.65,x:-290,dur:.01+0});TL.PA.pop();EX('PA',{t:t10+1.62,y:290,dur:.3},{t:t10+2.4,y:170,dur:.45},{t:t10+1.75,x:860,dur:1.2,look:'SSE',emo:'awe'},{t:SIS+.5,y:0,dur:.4},{t:sA(136)+.5,look:'T'});EX('T',{t:t10+1.6,look:'SSE'},{t:sA(136)-.1,look:'SSE'},{t:SIS+.9,look:'PA'});EX('PA',{t:SIS-.4,look:'SSE'},{t:SIS+.4,look:'T',emo:'nervous'},{t:sA(137)-.1,look:'T'},{t:sA(141)-.1,look:'TAH'},{t:sA(142)-.1,look:'T',emo:'excited'},{t:sA(142)-.25,act:'jump'},{t:sA(143)-.1,look:'TAH'},{t:sA(144)-.1,look:'C'},{t:sA(146)-.1,look:'T',emo:'fear'},{t:DNS+.1,look:'T',emo:'shock'});EX('T',{t:sA(140)-.1,look:'TAH',H:{m:'point',tg:'TAH',len:280}},{t:sA(140)+2.1,look:'PA',H:'rest',emo:'disappointed'},{t:sA(144),look:'C'},{t:sA(146),look:'CAM',emo:'disappointed'},{t:sA(147)-.1,look:'PA',emo:'disappointed'},{t:eA(147)+.1,emo:'sleep',H:'rest'},{t:DNS,act:'shiver',emo:'sleep'},{t:DNS+.75,emo:'deadpan',look:'PA',H:{m:'point',tg:'PA',len:280}});
 EX('T',{t:eA(149),H:{m:'point',tg:'PA',len:280},emo:'deadpan',look:'PA'},{t:aR(151,.04),x:560,dur:BIN-aR(151,.04)-.05,look:'PA',H:'rest',emo:'deadpan'},{t:BIN+.64,x:0,dur:.001,H:'rest'});EX('PA',{t:aR(151,.02),x:700,dur:.01});TL.PA.pop();EX('PA',{t:aR(151,.0),y:170,dur:.3},{t:BIN-.85,y:0,dur:.3},{t:aR(151,.03),x:-403,dur:BIN-.6-aR(151,.03),look:'T',emo:'fear'},{t:BIN-.5,emo:'effort',look:'T'},{t:BIN+.7,emo:'relief',look:'T'},{t:aR(151,.5),look:'SAG',emo:'focus'});EX('D',{t:aR(151,.02),x:1300,dur:1,look:'T',emo:'fear'},{t:aR(151,.4),x:2300,dur:1});
 /* ---- 11 YAYIN ODASI ---- */
-GIRS(t11,['D'],1.5,1100);EX('PA',{t:t11+1.75,x:-330,dur:.01+0});TL.PA.pop();EX('D',{t:t11+1.6,look:'ZR'});EX('PA',{t:t11+1.72,y:222,dur:.3},{t:t11+2.65,y:0,dur:.45},{t:t11+1.85,x:375,dur:1,look:[320,760],emo:'surprise'},{t:sA(151)+.8,look:[320,800]},{t:DNK,look:'ZR',emo:'shock',act:'recoil'},{t:sA(155)-.1,emo:'anger',look:'ZR'},{t:sA(159)-.1,emo:'confusion',look:'ZR'});EX('D',{t:t11+1.8,x:655,dur:.8});EX('T',{t:t11+.1,emo:'deadpan',look:'PA'});
+EX('PA',{t:sA(154)+.55,emo:'suspicion'},{t:sA(156)+1.1,emo:'shock'},{t:sA(158)+.6,emo:'surprise'},{t:sA(160)+.6,emo:'sad'},{t:sA(176)+.6,emo:'fear'});EX('T',{t:tK+.06,emo:'fear'});/* kötü haberde gülümsemez */GIRS(t11,['D'],1.5,1100);EX('PA',{t:t11+1.75,x:-330,dur:.01+0});TL.PA.pop();EX('D',{t:t11+1.6,look:'ZR'});EX('PA',{t:t11+1.72,y:222,dur:.3},{t:t11+2.65,y:0,dur:.45},{t:t11+1.85,x:375,dur:1,look:[320,760],emo:'surprise'},{t:sA(151)+.8,look:[320,800]},{t:DNK,look:'ZR',emo:'shock',act:'recoil'},{t:sA(155)-.1,emo:'anger',look:'ZR'},{t:sA(159)-.1,emo:'confusion',look:'ZR'});EX('D',{t:t11+1.8,x:655,dur:.8});EX('T',{t:t11+.1,emo:'deadpan',look:'PA'});
 EX('PH',{t:GIR,x:-900,dur:.001},{t:GIR+.02,x:-421,dur:1.4,emo:'deadpan',look:'PA',H:{m:'both',tg:'PA'}},{t:sA(164)-.1,emo:'deadpan',look:'PA',H:{m:'both',tg:'PA'}});EX('PA',{t:GIR+.5,look:'PH',emo:'shock',act:'recoil'},{t:GIR+.6,x:560,dur:.5},{t:sA(163)-.1,look:'PH',emo:'sad'});EX('D',{t:GIR+.5,x:860,dur:.5,look:'PH'});
 EX('PH',{t:aR(166,.1),H:'cup',emo:'confusion',look:'CAM'},{t:DRD,act:'wobble'},{t:sA(166)-.1,emo:'confusion',look:'GOK_',H:'cup'},{t:sA(167),look:'PA',emo:'deadpan',H:'rest'});EX('PA',{t:sA(167)-.12,emo:'excited',look:'PH'},{t:sA(167)+1,look:'SAG'},{t:eA(167)-1.1,x:2300,dur:1.7},{t:sA(167)+1.0-.95,x:-243,dur:.01});TL.PA.pop();EX('D',{t:eA(167)-1.2,x:2300,dur:1.4});
 /* ---- 12 ÇATI ---- */
