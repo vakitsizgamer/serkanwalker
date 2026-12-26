@@ -73,8 +73,9 @@ namespace SonKayit.Tests
             }
             // "yanki_insan" is learned in Chapter 5, which is not written as data yet. "kod_hatasi" is counted by GameModel.
             produced.UnionWith(new[] { "bilgi.yanki_insan", "sayac.kod_hatasi" });
+            produced.UnionWith(C.Interactions.Select(i => "bayrak.kullanildi." + i.Id));
             var names = Lines.Select(l => l.When).Concat(Replies.Select(r => r.When)).Concat(C.Missions.SelectMany(m => m.Objectives).SelectMany(o => new[] { o.ShowWhen, o.DoneWhen }))
-                .Concat(C.Interactions.Select(i => i.When)).Concat(C.Scenes.Select(x => x.When)).Concat(C.Scenes.SelectMany(x => x.Steps).Select(x => x.When))
+                .Concat(C.Interactions.Select(i => i.When)).Concat(C.Scenes.Select(x => x.When)).Concat(C.Achievements.Select(x => x.When)).Concat(C.Scenes.SelectMany(x => x.Steps).Select(x => x.When))
                 .SelectMany(w => Condition.Parse(w).Names).Where(n => n.StartsWith("bilgi.") || n.StartsWith("bayrak.") || n.StartsWith("sayac.")).Distinct();
             CollectionAssert.IsEmpty(names.Where(n => !produced.Contains(n)).ToList(), "Hiçbir yerde kazanılmayan bilgiye bağlı koşul var");
         }
@@ -126,7 +127,8 @@ namespace SonKayit.Tests
                 .Concat(C.Items.Select(i => (i.Id, i.Name + ". " + i.Description + " " + i.Body)))
                 .Concat(C.Missions.SelectMany(m => m.Objectives).SelectMany(o => o.Hints.Concat(new[] { o.Text }).Select(t => (o.Id, t))))
                 .Concat(C.Interactions.SelectMany(i => new[] { i.Prompt, i.Blocked, i.Thought, i.Again }.Select(t => (i.Id, t))))
-                .Concat(C.Scenes.SelectMany(x => x.Steps.Select(t => (x.Id, t.Text)))).Where(x => x.Item2.Length > 0);
+                .Concat(C.Scenes.SelectMany(x => x.Steps.Select(t => (x.Id, t.Text))))
+                .Concat(C.Achievements.Select(x => (x.Id, x.Title + ". " + x.Description))).Where(x => x.Item2.Length > 0);
             // Common mistakes: joined question particle, "ki/de" errors, missing Turkish letters, frequent misspellings.
             string[] wrong = { @"\bherşey", @"\bbirşey", @"\bhiçbirşey", @"\byanlız", @"\byalnış", @"\bherkez", @"\bşuan\b", @"\bbirgün\b", @"\btabi\b", @"\bdeğilmi\b", @"\bvarmı\b", @"\byokmu\b", @"\biyimi(sin)?\b", @"\borjinal", @"\bkapali\b", @"\bgec\b", @"\bdogru\b", @"\bsoyle", @"\bdegil\b", @"\bicin\b", @"\bhersey", @"  ", @"\s[,.!?]", @",,", @"\.\.\.", "â€" };
             foreach ((string id, string text) in all)

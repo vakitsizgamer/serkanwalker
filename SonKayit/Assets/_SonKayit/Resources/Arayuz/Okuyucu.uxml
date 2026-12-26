@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="SonKayit.uss" />
+    <ui:VisualElement name="okuyucu" class="tam perde">
+        <ui:VisualElement name="kagit" class="kagit">
+            <ui:Label name="baslik" class="kagit__baslik kalin sar" />
+            <ui:ScrollView name="kaydir">
+                <ui:Label name="metin" class="kagit__metin" />
+            </ui:ScrollView>
+        </ui:VisualElement>
+        <ui:Label name="dusunce" class="okuyucu__dusunce sar" />
+        <ui:VisualElement class="alt-satir ortala">
+            <ui:Button name="dinle" class="dugme dugme--kucuk" text="Yeniden dinle" />
+            <ui:Button name="kapat" class="dugme dugme--kucuk" text="Kapat" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

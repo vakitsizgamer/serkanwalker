@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="SonKayit.uss" />
+    <ui:VisualElement name="bolumSonu" class="tam menu">
+        <ui:VisualElement class="menu__sol">
+            <ui:Label name="bolum" class="menu__alt" text="Birinci bölümün sonu" />
+            <ui:Label name="ad" class="menu__ad kalin" text="İSİM" />
+            <ui:Label name="ozet" class="sar menu__alt" />
+            <ui:Button name="anaMenu" class="dugme" text="Ana menüye dön" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

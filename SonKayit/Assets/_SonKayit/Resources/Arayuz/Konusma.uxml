@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="SonKayit.uss" />
+    <ui:VisualElement name="konusma" class="konusma" picking-mode="Ignore">
+        <ui:Label name="sen" class="konusma__sen" />
+        <ui:VisualElement name="secim">
+            <ui:VisualElement name="yanitlar" />
+            <ui:VisualElement class="konusma__satir">
+                <ui:TextField name="metin" class="konusma__metin" max-length="160" />
+                <ui:Button name="gonder" class="dugme dugme--kucuk" text="Söyle" />
+                <ui:Button name="ayril" class="dugme dugme--kucuk" text="Ayrıl" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

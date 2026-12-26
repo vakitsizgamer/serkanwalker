@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="SonKayit.uss" />
+    <ui:VisualElement name="canta" class="tam perde">
+        <ui:Label name="baslik" class="perde__baslik kalin" text="Çanta" />
+        <ui:VisualElement class="sutunlar">
+            <ui:VisualElement name="sekmeler" class="sutun-dar">
+                <ui:Button name="sekmeGorev" class="dugme" text="Görevler" />
+                <ui:Button name="sekmeEsya" class="dugme" text="Eşyalar" />
+                <ui:Button name="sekmeNot" class="dugme" text="Günlük" />
+                <ui:Button name="sekmeBasarim" class="dugme" text="Başarımlar" />
+            </ui:VisualElement>
+            <ui:ScrollView name="liste" class="sutun-genis" />
+        </ui:VisualElement>
+        <ui:VisualElement class="alt-satir">
+            <ui:Button name="kapat" class="dugme dugme--kucuk" text="Kapat" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

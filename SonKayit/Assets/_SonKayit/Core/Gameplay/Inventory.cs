@@ -12,6 +12,8 @@ namespace SonKayit.Core
         public string Kind = "esya";
         /// <summary>Full text of notes and transcripts of tapes.</summary>
         public string Body = "";
+        /// <summary>Signs, labels and forms are set in type; everything else in the writer's hand.</summary>
+        public bool Printed;
         public string Voice = "";
         /// <summary>Story facts the player learns by reading or listening.</summary>
         public List<string> Teaches = new List<string>();

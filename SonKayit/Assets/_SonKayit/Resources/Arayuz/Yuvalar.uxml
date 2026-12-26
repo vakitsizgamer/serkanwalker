@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="SonKayit.uss" />
+    <ui:VisualElement name="yuvalar" class="tam perde">
+        <ui:Label name="baslik" class="perde__baslik kalin" />
+        <ui:ScrollView name="liste" class="sutun-genis" />
+        <ui:VisualElement class="alt-satir">
+            <ui:Button name="kapat" class="dugme dugme--kucuk" text="Geri" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

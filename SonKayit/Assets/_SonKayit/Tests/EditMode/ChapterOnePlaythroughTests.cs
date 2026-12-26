@@ -96,6 +96,12 @@ namespace SonKayit.Tests
             FinishFrom(Objective);
             Assert.AreEqual(1, _g.Story.ReadCount, "Birinci kayıt dışında okuma zorunlu olmamalı");
             Assert.IsTrue(_said.Any(s => s.StartsWith("Bunu dinliyorsan yine uyanmışsın")));
+            var book = new AchievementBook(TestWorld.Content.Achievements, new[] { "uyandin" });
+            var earned = new List<string>();
+            book.Earned += a => earned.Add(a.Id);
+            book.Refresh(_g.Story);
+            book.Refresh(_g.Story);
+            CollectionAssert.AreEquivalent(new[] { "vardiya", "ilk_denemede" }, earned);
         }
 
         [Test]

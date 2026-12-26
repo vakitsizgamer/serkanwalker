@@ -1,0 +1,9 @@
+[
+  { "id": "uyandin", "title": "Günaydın", "description": "Taşıyıcı Odası'ndan çık.", "when": "bayrak.odadan_cikti" },
+  { "id": "vardiya", "title": "Vardiya Değişimi", "description": "Klinik kapısının kodunu çöz.", "when": "bayrak.klinik_kapisi_acik" },
+  { "id": "ilk_denemede", "title": "İlk Denemede", "description": "Kodu hiç yanlış girmeden kapıyı aç.", "when": "bayrak.klinik_kapisi_acik && sayac.kod_hatasi == 0" },
+  { "id": "kurumus_deniz", "title": "Kurumuş Deniz", "description": "Hasan'a unuttuğu bir şeyi geri ver.", "when": "bayrak.hasana_tuz", "secret": true },
+  { "id": "emanet", "title": "Emanet", "description": "Bir anıyı sahibine kendi sözlerinle anlat.", "when": "anlatilan >= 1", "secret": true },
+  { "id": "kendi_sesin", "title": "Yatağın Altı", "description": "Kendinden kalan sesi bul.", "when": "bayrak.kullanildi.kaset_yatak", "secret": true },
+  { "id": "acele_etme", "title": "Acele Etmeden", "description": "Bir kristalin önünde dur ve okumadan bölümü bitir.", "when": "bayrak.b1_bitti && bayrak.kristal2_goruldu && okunan <= 1", "secret": true }
+]

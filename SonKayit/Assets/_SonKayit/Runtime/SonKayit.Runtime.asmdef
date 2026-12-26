@@ -1,0 +1,13 @@
+{
+  "name": "SonKayit.Runtime",
+  "rootNamespace": "SonKayit",
+  "references": [
+    "SonKayit.Core",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": ["Newtonsoft.Json.dll"],
+  "autoReferenced": true
+}

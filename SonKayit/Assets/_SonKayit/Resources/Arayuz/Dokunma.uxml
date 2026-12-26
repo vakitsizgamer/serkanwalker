@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="SonKayit.uss" />
+    <ui:VisualElement name="dokunma" class="tam dokunma" picking-mode="Ignore">
+        <ui:VisualElement name="bakis" class="dokunma__bakis" />
+        <ui:VisualElement name="cubuk" class="dokunma__cubuk">
+            <ui:VisualElement name="topuz" class="dokunma__topuz" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="dKullan" class="dokunma__dugme d-kullan" text="Kullan" />
+        <ui:Label name="dKos" class="dokunma__dugme d-kos" text="Koş" />
+        <ui:Label name="dEgil" class="dokunma__dugme d-egil" text="Eğil" />
+        <ui:Label name="dSeslen" class="dokunma__dugme d-seslen" text="Seslen" />
+        <ui:Label name="dTelsiz" class="dokunma__dugme d-telsiz" text="Telsiz" />
+        <ui:Label name="dCanta" class="dokunma__dugme d-canta" text="Çanta" />
+        <ui:Label name="dDuraklat" class="dokunma__dugme d-duraklat" text="Menü" />
+    </ui:VisualElement>
+</ui:UXML>

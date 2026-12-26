@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="SonKayit.uss" />
+    <ui:VisualElement name="anaMenu" class="tam menu">
+        <ui:Label class="menu__saat sayi" text="03.12" picking-mode="Ignore" />
+        <ui:VisualElement class="menu__sol">
+            <ui:Label class="menu__ad kalin" text="SON KAYIT" />
+            <ui:Label class="menu__alt" text="Tuz Gölü, eksi yüz seksen metre" />
+            <ui:Button name="devam" class="dugme" text="Devam et" />
+            <ui:Button name="yeni" class="dugme" text="Yeni oyun" />
+            <ui:Button name="yukle" class="dugme" text="Yükle" />
+            <ui:Button name="ayarlar" class="dugme" text="Ayarlar" />
+            <ui:Button name="cikis" class="dugme" text="Çıkış" />
+        </ui:VisualElement>
+        <ui:Label name="surum" class="menu__surum" />
+    </ui:VisualElement>
+</ui:UXML>

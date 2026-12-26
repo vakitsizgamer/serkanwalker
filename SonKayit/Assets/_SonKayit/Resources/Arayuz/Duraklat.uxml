@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="SonKayit.uss" />
+    <ui:VisualElement name="duraklat" class="tam perde">
+        <ui:Label class="perde__baslik kalin" text="Duraklatıldı" />
+        <ui:VisualElement class="sutun-dar">
+            <ui:Button name="devam" class="dugme" text="Oyuna dön" />
+            <ui:Button name="kaydet" class="dugme" text="Kaydet" />
+            <ui:Button name="yukle" class="dugme" text="Yükle" />
+            <ui:Button name="ayarlar" class="dugme" text="Ayarlar" />
+            <ui:Button name="anaMenu" class="dugme" text="Ana menüye çık" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

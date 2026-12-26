@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="SonKayit.uss" />
+    <ui:VisualElement name="hud" class="tam" picking-mode="Ignore">
+        <ui:VisualElement name="gorev" class="hud-gorev solmus" picking-mode="Ignore">
+            <ui:Label name="gorevUst" class="hud-gorev__ust kucuk-yazi" text="Görev" />
+            <ui:Label name="gorevMetin" class="sar" />
+        </ui:VisualElement>
+        <ui:Label name="yer" class="hud-yer kucuk-yazi solmus" picking-mode="Ignore" />
+        <ui:Label name="kayit" class="hud-kayit solmus" text="Oyun kaydedildi" picking-mode="Ignore" />
+        <ui:VisualElement name="istem" class="hud-istem gizli" picking-mode="Ignore">
+            <ui:Label name="istemTus" class="hud-istem__tus kalin" />
+            <ui:Label name="istemMetin" class="hud-istem__metin" />
+            <ui:VisualElement name="doluluk" class="hud-istem__doluluk gizli">
+                <ui:VisualElement name="dolu" class="hud-istem__dolu" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="karartma" class="tam karart" picking-mode="Ignore" />
+        <ui:VisualElement name="altyazi" class="hud-altyazi gizli" picking-mode="Ignore">
+            <ui:VisualElement name="altyaziKutu" class="hud-altyazi__kutu" picking-mode="Ignore">
+                <ui:Label name="altyaziAd" class="hud-altyazi__ad kucuk-yazi kalin" />
+                <ui:Label name="altyaziMetin" class="hud-altyazi__metin" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

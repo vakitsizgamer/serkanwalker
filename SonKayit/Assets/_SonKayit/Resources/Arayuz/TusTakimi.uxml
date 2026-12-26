@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="SonKayit.uss" />
+    <ui:VisualElement name="tusTakimi" class="tam perde">
+        <ui:VisualElement class="tuslar">
+            <ui:Label name="ekran" class="tuslar__ekran sayi" />
+            <ui:VisualElement name="izgara" class="tuslar__izgara" />
+        </ui:VisualElement>
+        <ui:VisualElement class="alt-satir ortala">
+            <ui:Button name="kapat" class="dugme dugme--kucuk" text="Vazgeç" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

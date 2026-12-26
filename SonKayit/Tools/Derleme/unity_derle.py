@@ -4,9 +4,12 @@
 This proves the C# is valid for the pinned Unity version. It does not prove that scenes, imports or runtime behaviour work.
 
 Usage: unity_derle.py --unity <Editor/Data> --dotnet <dotnet> --cache <folder> [--android]
+
+--android compiles the player branches of the code (UNITY_ANDROID, no UNITY_EDITOR) as a development build. It still
+references the Editor's engine modules, so it is not a replacement for a real Android build.
 Packages listed in Packages/manifest.json are taken from the Editor's built-in packages or downloaded from packages.unity.com.
 """
-import argparse, concurrent.futures as cf, json, os, pathlib, re, subprocess, sys, tarfile, urllib.request
+import argparse, concurrent.futures as cf, json, os, pathlib, re, shutil, struct, subprocess, sys, tarfile, urllib.request
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--unity', required=True); ap.add_argument('--dotnet', required=True); ap.add_argument('--cache', required=True)
@@ -17,7 +20,7 @@ DATA, CACHE = pathlib.Path(a.unity), pathlib.Path(a.cache); CACHE.mkdir(parents=
 VERSION = re.search(r'm_EditorVersion: (\S+)', (ROOT / 'ProjectSettings/ProjectVersion.txt').read_text()).group(1)
 EDITOR = not a.android
 OUT = CACHE / ('android' if a.android else 'editor'); OUT.mkdir(exist_ok=True)
-CSC = next(pathlib.Path(a.dotnet).resolve().parent.glob('sdk/*/Roslyn/bincore/csc.dll'))
+CSC = next(pathlib.Path(shutil.which(a.dotnet) or a.dotnet).resolve().parent.glob('sdk/*/Roslyn/bincore/csc.dll'))
 
 
 def num(v): return tuple(int(x) for x in re.findall(r'\d+', v.split('-')[0])[:3])
@@ -47,13 +50,27 @@ while queue:
     p = fetch(n, v); info = json.loads((p / 'package.json').read_text(encoding='utf-8-sig'))
     packages[n] = (info['version'], p); queue += list(info.get('dependencies', {}).items())
 
-asmdefs, dlls = {}, {}
+def managed(f):
+    """True if the PE file has a CLR header. Native plugins must not be passed to the compiler."""
+    b = f.read_bytes()[:1024]
+    if b[:2] != b'MZ': return False
+    pe = struct.unpack_from('<I', b, 60)[0]
+    if pe + 256 > len(b): return False
+    opt = pe + 24
+    directory = opt + (96 if struct.unpack_from('<H', b, opt)[0] == 0x10b else 112) + 14 * 8
+    return struct.unpack_from('<I', b, directory)[0] != 0
+
+
+asmdefs, dlls, explicit = {}, {}, set()
 for base in [p for _, p in packages.values()] + [ROOT / 'Assets']:
     for f in base.rglob('*.asmdef'):
         if any(part.endswith('~') for part in f.parts): continue
         d = json.loads(f.read_text(encoding='utf-8-sig')); asmdefs[d['name']] = (d, f)
     for f in base.rglob('*.dll'):
-        if not any(part.endswith('~') for part in f.parts): dlls.setdefault(f.name, f)
+        if any(part.endswith('~') or part.startswith('.') for part in f.parts) or not managed(f): continue
+        meta = pathlib.Path(str(f) + '.meta')
+        if meta.exists() and 'isExplicitlyReferenced: 1' in meta.read_text(errors='ignore'): explicit.add(f.name)
+        dlls.setdefault(f.name, f)
 guids = {}
 for name, (d, f) in asmdefs.items():
     m = pathlib.Path(str(f) + '.meta')
@@ -63,7 +80,7 @@ for name, (d, f) in asmdefs.items():
 
 MAJOR, MINOR = VERSION.split('.')[0], VERSION.split('.')[1]
 DEFINES = [f'UNITY_{MAJOR}', f'UNITY_{MAJOR}_{MINOR}', 'UNITY_2017_1_OR_NEWER', 'ENABLE_INPUT_SYSTEM', 'ENABLE_MONO', 'NET_STANDARD_2_1', 'NET_STANDARD', 'NETSTANDARD', 'NETSTANDARD2_1',
-           'ENABLE_UNITYWEBREQUEST', 'ENABLE_AUDIO', 'ENABLE_PHYSICS', 'CSHARP_7_3_OR_NEWER', 'UNITY_64', 'UNITY_INCLUDE_TESTS', 'ENABLE_VR', 'ENABLE_UIELEMENTS', 'UNITY_ASSERTIONS']
+           'ENABLE_UNITYWEBREQUEST', 'ENABLE_AUDIO', 'ENABLE_PHYSICS', 'CSHARP_7_3_OR_NEWER', 'UNITY_64', 'UNITY_INCLUDE_TESTS', 'ENABLE_VR', 'ENABLE_UIELEMENTS', 'UNITY_ASSERTIONS', 'ENABLE_UNITY_COLLECTIONS_CHECKS', 'DEBUG', 'ENABLE_PROFILER', 'TRACE', 'ENABLE_BURST_AOT']
 for y in range(2017, 2024): DEFINES += [f'UNITY_{y}_{i}_OR_NEWER' for i in range(1, 5)]
 DEFINES += [f'UNITY_6000_{i}_OR_NEWER' for i in range(0, int(MINOR) + 1)]
 DEFINES += ['UNITY_EDITOR', 'UNITY_EDITOR_64', 'UNITY_EDITOR_WIN', 'UNITY_STANDALONE', 'UNITY_STANDALONE_WIN'] if EDITOR else ['UNITY_ANDROID', 'ENABLE_IL2CPP']
@@ -84,7 +101,14 @@ def satisfied(expr, version):
     return bool(hi) or ',' in expr or v == num(lo)
 
 
-def refs(d): return [guids.get(r, r) for r in d.get('references', [])]
+UI_CHAIN = {'UnityEngine.UI', 'Unity.InternalAPIEngineBridge.004', 'UnityEditor.UI', 'UnityEditor.UI.Analytics'}
+
+
+def refs(d):
+    r = [guids.get(x, x) for x in d.get('references', [])]
+    # Unity adds the uGUI assemblies to every assembly definition for backward compatibility.
+    if 'UnityEngine.UI' in asmdefs and d['name'] not in UI_CHAIN and not d.get('noEngineReferences'): r += ['UnityEngine.UI'] + (['UnityEditor.UI'] if EDITOR else [])
+    return r
 
 
 def usable(d):
@@ -107,16 +131,17 @@ def compile_asm(name):
     nested = [x.parent for x in f.parent.rglob('*.asm*') if x.suffix in ('.asmdef', '.asmref') and x.parent != f.parent]
     src = [s for s in f.parent.rglob('*.cs') if not any(p.endswith('~') for p in s.parts) and not any(n in s.parents for n in nested)]
     if not src: return name, 'empty', ''
+    if 'Tests' in name and not local: return name, 'skipped', ''
     r = list(FRAMEWORK) + ([] if d.get('noEngineReferences') else ENGINE)
     r += [OUT / f'{x}.dll' for x in refs(d) if (OUT / f'{x}.dll').exists()]
-    names = d.get('precompiledReferences', []) if d.get('overrideReferences') else [n for n in dlls if not n.startswith('nunit')]
+    names = d.get('precompiledReferences', []) if d.get('overrideReferences') else [n for n in dlls if n not in explicit and not n.startswith('nunit')]
     r += [dlls[n] for n in names if n in dlls and not (n == 'Newtonsoft.Json.dll' and 'AOT' in str(dlls[n]))]
     rsp = OUT / f'{name}.rsp'
-    lines = ['-target:library', '-langversion:9.0', '-nostdlib+', '-noconfig', '-nologo', '-deterministic', '-optimize-', '-warn:3', '-nowarn:0169,0649,1701,1702', f'-out:"{out}"', '-define:' + ';'.join(defines)]
+    lines = ['-target:library', '-langversion:9.0', '-nostdlib+', '-nologo', '-deterministic', '-optimize-', '-warn:3', '-nowarn:0169,0649,1701,1702', f'-out:"{out}"', '-define:' + ';'.join(defines)]
     if d.get('allowUnsafeCode'): lines.append('-unsafe+')
     if not local: lines.append('-warn:0')
     rsp.write_text('\n'.join(lines + [f'-r:"{x}"' for x in dict.fromkeys(r)] + [f'"{s}"' for s in src]), encoding='utf8')
-    p = subprocess.run([a.dotnet, str(CSC), '-shared', f'@{rsp}'], capture_output=True, text=True)
+    p = subprocess.run([a.dotnet, str(CSC), '-shared', '-noconfig', f'@{rsp}'], capture_output=True, text=True)
     return name, 'ok' if p.returncode == 0 else 'FAILED', p.stdout if local or p.returncode else ''
 
 
