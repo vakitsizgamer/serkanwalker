@@ -237,3 +237,8 @@ Each lesson: what went wrong (or right), the root cause, the fix, and how to che
 - A payoff where only one character moves is quiet (0.42x): let the set react too (horse rocks, teddy bounces on the present).
 - Seamless loop: the last act draws the first scene at time t - T_END, so frame N equals frame 0 by construction.
 - Weakest windows: 6-8 s (the third shot waits for Pip to hide, 0.57x), 21-23 s (0.62x).
+
+- Ep 35 Ice Cream Shop: the biggest customer is part of the set (the sun in the window) and its mood drives the light and the plot; Grim's brain freeze at 2 s plants the sun's brain freeze at 30 s.
+- Hook: three thrown scoops 0.71x; twelve scoops, stacked cones and a pull-back from 1.6 to 1.04 measured 1.37x.
+- A big calm face in the sky is flat (0.57x): slowly turning light rays, a chewing squash and a closer shot brought it to about 1x.
+- Weakest windows: 5-7 s (straw gag and dry bite) and 33-36 s (Pip offers ice cream), both 0.64x: quiet comedy beats.

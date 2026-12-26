@@ -905,6 +905,36 @@
     ],
     "floor_check": "0 of 6658 rows over the limit (--shift 40: all fail, as intended); edge outliers in the rolling chase (24-30.6 s): frames viewed at 25.6 s, tiles move smoothly, only one tile edge in view"
    }
+  },
+  {
+   "n": 35,
+   "slug": "ice-cream-shop",
+   "style": "2D characters; new shop, hill town, sky and frozen beach (gelato.js)",
+   "why": "stand-alone; open question: will the sun ever get its ice cream?",
+   "qa": "strict: 0 critical / 0 major, 45 minor; ignores have reasons in story.js",
+   "problems": [
+    "first render: hook 0.71x, sky scene 0.57x, ending 0.76x",
+    "sun turned khaki while blending from orange to blue",
+    "changing the cones in the hook left old cones in unpatched frames"
+   ],
+   "fixes": [
+    "12 scoops rain onto the cones + camera pull-back (hook 1.37x)",
+    "turning light rays, chewing squash, closer lick shot (sky 0.91-1.11x at 27-29 s)",
+    "colour switches in one beat",
+    "patched every shot where the changed prop is visible"
+   ],
+   "report": {
+    "duration": 41.6,
+    "lufs": -14.2,
+    "hook": 1.37,
+    "ending": 0.8,
+    "weakest": [
+     "5-7 s 0.64x",
+     "33-35 s 0.64x",
+     "34-36 s 0.66x"
+    ],
+    "floor_check": "0 of 5375 rows over the limit (0-16.8 s); edge outliers at 13.4 s viewed: the flying lever, tiles still"
+   }
   }
  ]
 }

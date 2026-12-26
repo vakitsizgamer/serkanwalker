@@ -197,3 +197,7 @@ Newest first. Each entry: what changed, why, how it was tested, and whether old 
 - Zoom into an object: interpolate 1/z, not position by time, so the target stays still on screen (`outerCam`). Scene in scene: two offscreen pictures (normal and wide) inside the clip circle.
 - A const used by the cue section must stand above it (story files run top to bottom).
 - floor_edges.py is unreliable when fewer than two tile edges are in view (zoom > 3): look at consecutive frames instead.
+
+- gelato.js (ep 35, new file, opt-in): shop, hill town, sky and frozen beach plus `gtSun` face rig.
+- After changing a prop, patch every shot in which that prop is visible, not only the shot that was edited.
+- Blending orange to blue passes through khaki: switch the colour within 1-2 frames on a sound, or go through white.
