@@ -194,6 +194,7 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 
 24. **Ter damlası başın üstünde durur**: yandaki damla araba sapına ve kalkan ele değiyordu; `TERP` (post) damlanın yerini verir, `ter.py` filmin bütününde ölçer.
 25. **Başın iki yanından eşya çıkmaz**: arkadaki tava, tabak gibi yuvarlak eşya şapkanın kenarından yarım görünürse kulak gibi durur; yerini değiştir. `arka.py` ana karakterin tam arkasında uzun süre duran zombileri bulur.
+26. **Kol gövdenin öbür yanına geçmez**: `H:{m:'both'}` yandaki hedefe iki eli birden uzatır, uzak kol gövdenin altından çıkar; kullanma. İki elle çekilen halat karakterin başının TAM üstünden iner. `capraz.py` filmin bütününde ölçer.
 
 ## "Kahramanlar" serisi (22 Aralık 2026, kullanıcı onayı)
 Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahne `src/part1.js`), Part 2 Fıstık kovalamacası (Zorgon altıncı taşı alır, kahramanlar küçülür), Part 3 minik kahramanlar güçlerini birleştirir. Her partta gerçek savaş ve bol efekt olur, sonunda "DEVAMI PART X'DE".
