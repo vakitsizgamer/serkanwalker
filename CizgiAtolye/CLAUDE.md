@@ -192,6 +192,9 @@ Yeni video: `projeler/kardan`'dan `render.py jumpcheck.py sfx.py score.py dbg.py
 22. **Aynı kadrajla biten kesmede kimse kaybolmaz**: kayan kamera sonraki planın kadrajında durursa, kenarda yarım kalan eşya kesmede birden yok olur; kamerayı onu tamamen dışarıda bırakacak yere kadar götür.
 23. **Ele alınan eşya boyut değiştirmez**: masadaki boyu ile eldeki boyu farklıysa 0,5 sn'de yumuşak geçer; ışık, projektör ve tabela aç/kapa değil, kısılıp açılır.
 
+24. **Ter damlası başın üstünde durur**: yandaki damla araba sapına ve kalkan ele değiyordu; `TERP` (post) damlanın yerini verir, `ter.py` filmin bütününde ölçer.
+25. **Başın iki yanından eşya çıkmaz**: arkadaki tava, tabak gibi yuvarlak eşya şapkanın kenarından yarım görünürse kulak gibi durur; yerini değiştir. `arka.py` ana karakterin tam arkasında uzun süre duran zombileri bulur.
+
 ## "Kahramanlar" serisi (22 Aralık 2026, kullanıcı onayı)
 Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahne `src/part1.js`), Part 2 Fıstık kovalamacası (Zorgon altıncı taşı alır, kahramanlar küçülür), Part 3 minik kahramanlar güçlerini birleştirir. Her partta gerçek savaş ve bol efekt olur, sonunda "DEVAMI PART X'DE".
 - Kostümler `motor2d/src/kahraman.js` (Pofi kalkan, Hoppo Dayı şimşek çekici, Pıtır yeşil dev, Bıdık demir zırh; `KAHR` ile açılır), kötü karakter `zorgon.js` (`ZOR`, onaylı ölçek .62, uçan disk), set `set_sehir.js`.
