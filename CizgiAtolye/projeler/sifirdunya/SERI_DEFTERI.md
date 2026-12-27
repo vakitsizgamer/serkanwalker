@@ -47,7 +47,7 @@ Sonraki seviye için gereken deneyim = seviye × 100. Her seviye: en çok can +1
 ## Görünüş
 Set `src/set_sifir.js` (tepe, uçan adalar, orman, kule, halka, Kozakap, Kök Bekçi, pencereler). Tanıtım kareleri `python3 kare.py gorsel 2`. Mavi pencere = normal, kırmızı = hata/uyarı, altın = görev/ödül. Yeni Dino: `motor2d/src/dino.js`.
 
-## 2. BÖLÜM KONUSU: "Unutulan Dördüncü" (taslak, 27 Aralık 2026; kullanıcı onayı bekliyor)
+## 2. BÖLÜM KONUSU: "Unutulan Dördüncü" (27 Aralık 2026; kullanıcı "başka konu ver" dedi, KULLANILMAYACAK)
 Kullanıcı isteği: Bıdık 2. bölümde gelsin, 1. bölümde olmaması baştan planlanmış gibi dursun, ters köşe olsun.
 - **Yeni kural**: canı sıfırlanan ziyaretçi yalnız silinmez, herkesin aklından da silinir ("kayıt dışı" kalır). 1. bölümde kimsenin Bıdık'ı sormaması bundandır.
 - **Bıdık'ın hikâyesi**: pikniğe geç kaldı, yarım kalan sandviçi o ısırdı, halkaya arkalarından atladı, bin gece ÖNCEYE düştü. Arkadaşları gelince yaşasın diye Sistem'i yaptı, sonra canı sıfırlandı ve unutuldu. Seviyesi sıfır: bütün puanını Sistem'e harcadı.
@@ -55,3 +55,8 @@ Kullanıcı isteği: Bıdık 2. bölümde gelsin, 1. bölümde olmaması baştan
 - **Mekân**: Kayıp Eşyalar Şehri (tek çorap, şemsiye, düğme, kumandadan evler).
 - **Final**: ilk ziyaretçi Bıdık değil; ondan önce gelen birinin adı Pıtır. Soru 6 cevaplanır; 1, 2, 3, 4, 5, 7 açık kalır.
 - Bıdık'ın görünüşü değişmez (`bidikSVG`); yalnız başta üstünde kukuleta vardır, pervanesi kukuletayı kıpırdatır. Sesini Serkan kaydeder.
+
+## 2. BÖLÜM: yeni üç fikir (27 Aralık 2026; kullanıcı seçecek)
+1. **Dışarıda Kalan** (öneri): Bıdık pikniğe geç kaldı, gerçek dünyada kaldı; yarım sandviçi o ısırdı. Bilgisayarında oyun kendiliğinden açıldı, arkadaşlarını oradan izliyor ve tuşlarla yardım ediyor (8:33 "Emri veren, bulunamadı" onun duraklatma tuşu). Final: gerçek dünyada Bıdık'ın kapısından bir Pıtır girer, ekranda da Pıtır vardır.
+2. **Dino Sandığımız**: 1. bölümdeki Dino aslında dönüşüm makinesi bozulan Bıdık (2:22 "belki ejderha"). Final: gerçek Dino nerede? Gökten dev bir ejderha iner.
+3. **Devin İçindeki**: ufuktaki mor dev, Bıdık'ın kullandığı robot; pikniğe çağrılmadığı için kırgın. Final: "Tekrar hoş geldin Pıtır" yazısını o yazmamış.
