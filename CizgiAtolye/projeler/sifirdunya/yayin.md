@@ -33,3 +33,22 @@ Peki sistem neden bir tek Pıtır'ı tanımıyor? Bu ismi ondan önce kim aldı?
 Sence Pıtır'ın ismini ondan önce kim aldı? 👁️ Bir de söyle: bu dünyaya düşsen silahın kaşık mı olurdu, tepsi mi? 🥄👇
 ## tiktok
 Pofi RPG dünyasına düştü, silahı tahta kaşık çıktı 🥄⚔️ #çizgifilm #animasyon #komik #rpg #isekai #pofi #pıtır #keşfet
+
+# FRAGMAN SHORTS (35 sn; ilgili video: Sıfır Dünyası 1. bölüm; Kitle: Hayır, çocuklara özel değil; kapak yok)
+## başlık
+Pofi Oyuna Düştü, Eli Silinmeye Başladı! 😱 #shorts
+## başlık (diğer)
+Pıtır'ın Adını Oyunda Kim Aldı? 👁️ #shorts
+## açıklama
+Komik çizgi film serisi Pofi & Pıtır'da gökyüzü açıldı ve herkes bir oyunun içine düştü! 🌀
+Canın sıfırlanırsa silinirsin. Pofi'nin canı 8'e indi, eli sayılara dönüşüyor. Sistem ise Pıtır'ı tanımıyor: bu isim daha önce alınmış! 😱
+
+Kim almış? Ufukta ayağa kalkan şey ne? İpuçları 13 dakikalık tam bölümde: ilgili videoya dokun! 👇
+
+#shorts #çizgifilm #animasyon #komik #rpg #pofi #pıtır
+## etiketler
+shorts,çizgi film,cizgi film,animasyon,komik çizgi film,rpg,rpg çizgi film,isekai,isekai türkçe,oyunun içine düştü,seviye atlama,canavar,macera çizgi film,fragman,çizgi film fragman,sıfır dünyası,pofi,pıtır,pofi ve pıtır,hoppo dayı,çizgi atölye,cizgi atolye,türkçe çizgi film,2d animasyon,komik video,komik animasyon,funny cartoon,turkish cartoon
+## yorum
+Sence Pıtır'ın adını ondan önce kim aldı? 👁️ Tahminini yaz, ipuçları tam bölümde! 👇
+## tiktok
+Pofi oyuna düştü, eli silinmeye başladı 😱 Tam bölüm YouTube'da: Çizgi Atölye #çizgifilm #animasyon #komik #rpg #isekai #pofi #pıtır #keşfet
