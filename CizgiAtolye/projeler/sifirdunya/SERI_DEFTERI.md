@@ -46,3 +46,12 @@ Sonraki seviye için gereken deneyim = seviye × 100. Her seviye: en çok can +1
 
 ## Görünüş
 Set `src/set_sifir.js` (tepe, uçan adalar, orman, kule, halka, Kozakap, Kök Bekçi, pencereler). Tanıtım kareleri `python3 kare.py gorsel 2`. Mavi pencere = normal, kırmızı = hata/uyarı, altın = görev/ödül. Yeni Dino: `motor2d/src/dino.js`.
+
+## 2. BÖLÜM KONUSU: "Unutulan Dördüncü" (taslak, 27 Aralık 2026; kullanıcı onayı bekliyor)
+Kullanıcı isteği: Bıdık 2. bölümde gelsin, 1. bölümde olmaması baştan planlanmış gibi dursun, ters köşe olsun.
+- **Yeni kural**: canı sıfırlanan ziyaretçi yalnız silinmez, herkesin aklından da silinir ("kayıt dışı" kalır). 1. bölümde kimsenin Bıdık'ı sormaması bundandır.
+- **Bıdık'ın hikâyesi**: pikniğe geç kaldı, yarım kalan sandviçi o ısırdı, halkaya arkalarından atladı, bin gece ÖNCEYE düştü. Arkadaşları gelince yaşasın diye Sistem'i yaptı, sonra canı sıfırlandı ve unutuldu. Seviyesi sıfır: bütün puanını Sistem'e harcadı.
+- **1. bölümdeki dayanaklar**: ısırılmış sandviç; Sistem'in dayıyı iyi tanıması; "Dayı bir dakika sussun" görevi; Fıstık'ın kokuyu izleyip kuleyi bulması; Sistem'in taşı baştan bilmesi; Mırmır'ın "değerlendirilemedi" çıkması (Sistem onu kaydedemediği için hiç unutmadı).
+- **Mekân**: Kayıp Eşyalar Şehri (tek çorap, şemsiye, düğme, kumandadan evler).
+- **Final**: ilk ziyaretçi Bıdık değil; ondan önce gelen birinin adı Pıtır. Soru 6 cevaplanır; 1, 2, 3, 4, 5, 7 açık kalır.
+- Bıdık'ın görünüşü değişmez (`bidikSVG`); yalnız başta üstünde kukuleta vardır, pervanesi kukuletayı kıpırdatır. Sesini Serkan kaydeder.
