@@ -56,7 +56,16 @@ Kullanıcı isteği: Bıdık 2. bölümde gelsin, 1. bölümde olmaması baştan
 - **Final**: ilk ziyaretçi Bıdık değil; ondan önce gelen birinin adı Pıtır. Soru 6 cevaplanır; 1, 2, 3, 4, 5, 7 açık kalır.
 - Bıdık'ın görünüşü değişmez (`bidikSVG`); yalnız başta üstünde kukuleta vardır, pervanesi kukuletayı kıpırdatır. Sesini Serkan kaydeder.
 
-## 2. BÖLÜM: yeni üç fikir (27 Aralık 2026; kullanıcı seçecek)
+## 2. BÖLÜM: yeni üç fikir (27 Aralık 2026; kullanıcı beğenmedi, KULLANILMAYACAK)
 1. **Dışarıda Kalan** (öneri): Bıdık pikniğe geç kaldı, gerçek dünyada kaldı; yarım sandviçi o ısırdı. Bilgisayarında oyun kendiliğinden açıldı, arkadaşlarını oradan izliyor ve tuşlarla yardım ediyor (8:33 "Emri veren, bulunamadı" onun duraklatma tuşu). Final: gerçek dünyada Bıdık'ın kapısından bir Pıtır girer, ekranda da Pıtır vardır.
 2. **Dino Sandığımız**: 1. bölümdeki Dino aslında dönüşüm makinesi bozulan Bıdık (2:22 "belki ejderha"). Final: gerçek Dino nerede? Gökten dev bir ejderha iner.
 3. **Devin İçindeki**: ufuktaki mor dev, Bıdık'ın kullandığı robot; pikniğe çağrılmadığı için kırgın. Final: "Tekrar hoş geldin Pıtır" yazısını o yazmamış.
+
+## 2. BÖLÜM KONUSU: "Bin Gece Önce Gelen" (27 Aralık 2026; yönü kullanıcı verdi, ayrıntılar onay bekliyor)
+Kullanıcının tarifi: Bıdık pikniğe geç kalır, portal onu da çeker, ama Pofi'lerden önceki bir zamana düşer; uzun süredir oradadır, onlardan çok güçlü ve tecrübelidir, sistemde de eski kayıtlıdır.
+- **Bıdık**: beş dakika geç kaldı, yarım sandviçi ısırdı, halkaya atladı, **bin gece önceye** düştü. Sv 99, sınıf Mucit Savaşçı, unvan "Geç Kalan". Sistem ona saygılı davranır. Görünüşü değişmez; yalnız pelerin ve kemer eklenir.
+- **Yeni kural**: seviye 100 olan ziyaretçi eve dönemez. Bıdık 99'da durduğu için savaşmaktan kaçınır. Halka yüz gecede bir açılır; on kez dönebilirdi, arkadaşlarını bekledi.
+- **Mekân**: Bıdık'ın yaptığı, gökte uçan Pervaneli Kale.
+- **Çatışma**: Bıdık yıllar önce burada başka bir Pıtır'la karşılaştı, bizim Pıtır'a güvenmez. Pıtır kendini "dün akşamki mantı" ile kanıtlar (1. bölüm 11:01).
+- **Final**: Bıdık Pıtır'ı kurtarmak için vurur, 100 olur, eve dönüş hakkı silinir. Sistem: yüze ulaşan ikinci ziyaretçi. Birincisi: Pıtır.
+- **1. bölüm dayanakları**: 0:50 ısırılmış sandviç; 6:54 Fıstık'ın kokusu; 10:40 hiç sıfırlanmayan kule (Bıdık'ın ilk sığınağı); 11:17 gece dışarıdaki ayak sesi (Bıdık o gece devi kapıda durdurdu). Soru 4 cevaplanır; 1, 2, 3, 5, 6, 7 açık kalır.
