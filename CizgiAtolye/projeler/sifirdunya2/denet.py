@@ -2,7 +2,7 @@
 import json,os
 from multiprocessing import Pool
 from playwright.sync_api import sync_playwright
-JS='''([w,n])=>{const R=[];const HB={PA:165,PH:172,T:140,D:72,N:78,C:84},HT={PA:345,PH:372,T:330,D:165,N:185,C:170};const kay=(t,k,v)=>{const q=R.find(r=>r.k===k&&t-r.b<.35);if(q){q.b=t;q.v=Math.max(q.v,v)}else R.push({k,a:t,b:t,v})};
+JS='''([w,n])=>{const R=[];const HB={PA:165,PH:172,T:140,D:72,N:78,C:84,B:132},HT={PA:345,PH:372,T:330,D:165,N:185,C:170,B:330};const kay=(t,k,v)=>{const q=R.find(r=>r.k===k&&t-r.b<.35);if(q){q.b=t;q.v=Math.max(q.v,v)}else R.push({k,a:t,b:t,v})};
 const D=tSON,a0=D*w/n,b0=D*(w+1)/n;const W={};
 for(let t=a0;t<b0;t+=.1){TNOW=t;TNOW_C=t;const c=cam(t),s=SHN(t),h=960/c.z,l=c.x-h,r=c.x+h;const P=[];
  for(const id of ALLC){if(YOK(id,t))continue;const p=track(id,t),q=SCL(id,t),hb=HB[id]*q,vis=vis_(id,t),x0=p.x-hb,x1=p.x+hb,ic=Math.max(0,Math.min(x1,r)-Math.max(x0,l))/(2*hb),ya=(c.gs-840)/c.z,yb=(c.gs-1920)/c.z,dik=p.y+HT[id]*q>yb&&p.y<ya;

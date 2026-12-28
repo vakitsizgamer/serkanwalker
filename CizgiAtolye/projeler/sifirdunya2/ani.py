@@ -7,7 +7,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page();g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/sifirdunya2/index.html')
     KS=set(g.evaluate('SHOTS.map(s=>Math.ceil(s.t*60-.02))'));b.close()
 # kişilerin kutusu (ekran pikseli): yüz ve kollar el.py'de ayrıca denetlenir, altyazı ve sayaç hariç tutulur
-KJ='''(f)=>{const R=[];for(const i of [f-1,f]){const t=(i+.01)/60;render(t);const c=cam(t);for(const id of ['PA','PH','T']){if(!vis_(id,t))continue;const w=track(id,t),p=scr(w.x,w.y,t),H={PA:400,PH:430,T:390}[id]*1.02,W={PA:200,PH:225,T:200}[id];R.push([p[0]+420-W*c.z,p[1]-840-H*c.z,p[0]+420+W*c.z,p[1]-840+30*c.z])}}return R}'''
+KJ='''(f)=>{const R=[];for(const i of [f-1,f]){const t=(i+.01)/60;render(t);const c=cam(t);for(const id of ['PA','PH','T','B']){if(!vis_(id,t))continue;const w=track(id,t),p=scr(w.x,w.y,t),H={PA:400,PH:430,T:390,B:360}[id]*1.02,W={PA:200,PH:225,T:200,B:190}[id];R.push([p[0]+420-W*c.z,p[1]-840-H*c.z,p[0]+420+W*c.z,p[1]-840+30*c.z])}}return R}'''
 r=subprocess.Popen(['ffmpeg','-v','error','-threads','2','-i',f'parca/{k}.mp4','-vf',f'scale={W}:{H}:flags=area','-pix_fmt','gray','-f','rawvideo','-'],stdout=subprocess.PIPE)
 bl=lambda x:x.reshape(H//B,B,W//B,B).mean((1,3))
 P=[];D=[];F=[];i=0;prev=None;out=[]
