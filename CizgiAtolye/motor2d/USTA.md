@@ -28,7 +28,7 @@ Derleme: `python3 motor2d/build.py projeler/<x> set_*.js sahne.js +matter.js +us
 - Kadrajlar karakter aralarına göre elle sabitlendi (A, C, Wd pencereleri).
 
 ## Elde tutma (`USTA.tut`, 24 Aralık 2026)
-- `tut:[{id,h:0|1,a,b, l:[x,y]|t=>[x,y] (rig yerel) | w:t=>[x,h] (dünya hedefi), max, g:t=>svg, gx,gy (tutma noktası), s, r, on}]`. `a-b` arasında el o noktaya gider, `g` elde çizilir, el eşyanın önünde kalır. Bıdık'ın eli `bidikSVG` yerel koordinatındadır (sağ el ör. `[222,-215]`).
+- `tut:[{id,h:0|1,a,b, l:[x,y]|t=>[x,y] (rig yerel) | w:t=>[x,h] (dünya hedefi), max, g:t=>svg, gx,gy (tutma noktası), s, r, on}]`. `a-b` arasında el o noktaya gider, `g` elde çizilir, el eşyanın önünde kalır. Bıdık'ta tutuş kesmeyle başlıyorsa `hz:1` (eşya ilk karede yerinde), kesmeyle bitiyorsa `kes:1` ekle. Bıdık'ın eli `bidikSVG` yerel koordinatındadır (sağ el ör. `[222,-215]`).
 - `SCENE.props` sonunda, dünya grubunun dışında `h+=TUTCIZ(t)` çağrılmalı.
 - `ELW(id,h,t)` elin dünya konumunu, `ELS` ekran konumunu verir: atış ve yakalama yolları bununla başlar ve biter. `ELD` eli üste yeniden çizer.
 - Göz kırpma artık kişiye göre farklı zamanda; `EX([3+ kişi])` tepkileri küçük gecikmelerle yayar.
