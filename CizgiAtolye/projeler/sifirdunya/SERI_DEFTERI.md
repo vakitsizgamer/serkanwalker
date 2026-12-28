@@ -69,7 +69,13 @@ Kullanıcının tarifi: Bıdık pikniğe geç kalır, portal onu da çeker, ama 
 - **Çatışma**: Bıdık yıllar önce burada başka bir Pıtır'la karşılaştı, bizim Pıtır'a güvenmez. Pıtır kendini "dün akşamki mantı" ile kanıtlar (1. bölüm 11:01).
 - **Final**: Bıdık Pıtır'ı kurtarmak için vurur, 100 olur, eve dönüş hakkı silinir. Sistem: yüze ulaşan ikinci ziyaretçi. Birincisi: Pıtır.
 - **1. bölüm dayanakları**: 0:50 ısırılmış sandviç; 6:54 Fıstık'ın kokusu; 10:40 hiç sıfırlanmayan kule (Bıdık'ın ilk sığınağı); 11:17 gece dışarıdaki ayak sesi (Bıdık o gece devi kapıda durdurdu). Soru 4 cevaplanır; 1, 2, 3, 5, 6, 7 açık kalır.
-- **Metin**: `../sifirdunya2/senaryo.txt` (205 replik, tahmini konuşma 10:22, film ~13:49), `python3 hesap.py` → `bloklar.md` (karakter başına tek blok). Ses dosyaları bekleniyor: pofi, pitir, bidik, hoppo, sistem, anlatici.
+- **Metin**: `../sifirdunya2/senaryo.txt` (205 replik, film 12:53), `python3 hesap.py` → `bloklar.md` (karakter başına tek blok). Sesler geldi, film çekildi (28 Aralık 2026; proje `../sifirdunya2`, yayın metinleri orada `yayin.md`).
 - **2. bölüm sayıları**: Bıdık 99 → 100. Pofi Sv 3, canı 120. Usta İşi Kaşık saldırı 25. Hoppo Dayı'da Nasihat Megafonu (etki iki kat). Dino %60 → %70 ejderha. Gölge El Sv 95, canı dokuz binin üstünde, ışıktan korkar. Durdurmak puan vermez, yenmek verir.
 - Duvarda 999 çizgi vardır, bininciyi sonda Pıtır çizer. Masada yedi tabak. Halka 100 gecede bir açılır (Bıdık dokuz kere dönebilirdi). Öteki Pıtır 700. gecede geldi, elinde aynı taş vardı; dev her gece "Pıtır nerede?" diye sorar.
 - Bölüm sonu: hiçbiri eve dönmez. Son replik: "Konumu, tam arkanızda."
+
+## 2. bölüm sonunda durum (3. bölüm buradan başlar)
+- **Yer ve an**: Pervaneli Kale'nin ucu, gece. Halka kapandı, yüz gece açılmayacak. Işıklar söndü, kara ekranda tek göz açıldı; öteki Pıtır tam arkalarında.
+- **Kimde ne var**: Bıdık Sv 100, eve dönüş hakkı yok, silahı anahtar kılıç. Pofi Sv 3, canı 120, Usta İşi Kaşık (25) ve tepsi kalkan. Hoppo Dayı Nasihat Megafonu. Dino %70 ejderha, ateş üfler. Pıtır'ın hâlâ seviyesi yok; taş onda. Sistem Bıdık'a "Usta Bıdık" der.
+- **Verilen sözler**: Pıtır, Bıdık'ı buradan çıkaracak ("Sistem beni tanımıyor, kuralları da beni bağlamaz"). Bininci çizgiyi Pıtır çizdi, artık saymak yok. Masada yedi tabak var.
+- **Açık sorular**: 1. bölümden 1, 2, 3, 5, 6, 7. Yeniler: öteki Pıtır iyi mi, kötü mü ve seviye yüze nasıl ulaştı? Dev neden her gece "Pıtır nerede?" diye soruyor? "Tekrar hoş geldin" penceresini Sistem açmadıysa kim açtı? Seviye yüz kuralını kim koydu?
