@@ -29,20 +29,15 @@ def kikir(v):# kalbin gülüşü
     return x*v
 def boot(v):t=_t(.5);return np.sin(2*np.pi*np.cumsum(70*np.exp(-t*3)+30)/SR)*np.exp(-t*7)*v
 O=json.load(open('olay.json'));globals().update(O)
-M=[('happy',0,HA0-.1,120,62,.75),('tense',HA0,s(6)-.2,96,53,.85),('gizem',s(6)-.1,VAK-.1,84,57,.95),('epik',VAK,KAPH-.05,146,57,1.15),('gizem',KAPH+.5,t2-.1,72,57,.8),
-('epik',t2,tB-.1,150,59,1.05),('happy',tB,s(17)-.3,140,64,1),('sneaky',s(17)-.2,s(20)-.2,92,58,.75),('happy',s(20)-.1,tM-.1,112,62,.8),('kesif',tM,s(24)-.2,92,62,1.2),('gizem',s(24)-.1,t3-.1,76,57,.95),
-('sneaky',t3,s(31)-.2,92,57,.8),('happy',s(31)-.1,s(38)-.2,112,60,.75),('sneaky',s(38)-.1,s(39)-.2,120,62,.85),('gizem',s(39)-.1,s(43)-.2,80,55,.95),('happy',s(43)-.1,s(45)-.6,108,62,.75),
-('gizem',s(45)-.5,s(49)-.2,84,53,1),('tense',s(49)-.1,s(53)-.2,92,53,.9),('epik',s(53)-.1,s(54)-.2,120,55,.85),('sneaky',s(54)-.1,s(55)-.1,132,57,.9),('march',s(55),KOS1,164,57,1.2),
-('happy',KOS1+.1,s(62)-.2,108,62,.8),('sneaky',s(62)-.1,s(64)-.2,100,58,.75),('huzun',s(64)-.1,s(66)-.2,76,60,.95),('happy',s(66)-.1,tOR-.1,118,64,.8),('kesif',tOR,SKC-.1,108,60,1),('march',SKC,s(72)-.2,150,60,1),('sneaky',s(72)-.1,SKA-.1,88,55,.8),
-('zafer',SKA,s(76)-.2,112,62,1),('happy',s(76)-.1,s(79)-.6,112,60,.8),('tense',s(79)-.5,t6-.1,84,53,.95),
-('epik',t6,s(82)-.2,132,55,1.1),('sneaky',s(82)-.1,s(83)-.2,104,57,.8),('march',s(83)-.1,K1V-.05,158,58,1.1),('sneaky',K1V+.5,s(87)-.2,100,56,.8),('march',s(87)-.1,tKU-.1,152,57,1),('gizem',tKU,s(93)-.2,96,57,.9),('epik',s(93)-.1,s(94)-.2,128,57,.85),('sneaky',s(94)-.1,s(96)-.3,112,60,.85),
-('sleepy',s(96)-.2,s(99)-.2,66,60,1),('sneaky',s(99)-.1,s(101)-.2,84,57,.75),('epik',s(101)-.1,tGA-.2,152,57,1.3),('zafer',tGA-.1,s(106)-.2,120,62,1.05),('huzun',s(106)-.1,t7-.2,72,58,1),
-('gizem',t7,SLN-.1,80,52,1),('epik',SLN,tKO-.1,156,55,1.3),('tense',tKO,s(115)-.2,100,53,.95),('epik',s(115)-.1,DUZ-.05,148,56,1.2),('tense',DUZ+.6,YKL-.1,120,55,1),('zafer',YKL,t8-.1,120,60,.85),
-('kesif',t8,s(121)-.2,104,62,1.1),('sneaky',s(121)-.1,KLK-.1,92,57,.85),('tense',KLK,s(126)-.5,100,50,1.1),('sneaky',s(126)-.4,s(129)-.2,96,57,.85),('epik',s(129)-.1,SAV-.05,144,54,1.35),
-('huzun',SAV+.7,s(138)-.2,66,57,1.1),('epik',s(138)-.1,DUR-.05,96,52,.9),('gizem',DUR+.7,s(142)-.2,80,54,1.1),('epik',s(142)-.1,VKR-.02,160,57,1.4),('zafer',VKR+.6,s(145)-.2,126,62,1.15),('march',s(145)-.1,t9-.1,168,58,1.2),
-('gizem',t9+.6,s(147)-.2,72,60,.85),('zafer',s(147)-.1,s(150)-.2,116,64,1.15),('happy',s(150)-.1,s(154)-.2,110,62,.8),('kesif',s(154)-.1,s(157)-.3,84,60,.95),('huzun',s(157)-.2,s(163)-.1,68,60,1.1),('happy',s(163),TSO-.2,100,62,.7),
-('gizem',TSO,TSV-.1,84,57,.95),('kesif',TSV,GOA-.1,96,59,.9),('tense',GOA,t11-.1,84,52,1),('gizem',t11,s(175)-.1,72,55,1.05),('tense',s(175),s(179)-.2,76,51,1),('gizem',s(179)-.1,SLK-.1,66,53,1.1),('tense',SLK,GUM[0]-.1,108,53,.95),('tense',GUM[0],s(187)-.2,72,48,1.05),('sleepy',s(187)-.1,t12-.2,60,57,.9),
-('happy',t12,s(192)-.2,116,65,.85),('sneaky',s(192)-.1,t13-.1,92,58,.8),('kesif',t13,s(198)-.4,100,64,1.25),('tense',HYK-.2,s(201)-.2,96,52,1.05),('gizem',s(201)-.1,KLKD-.1,72,50,1.05),('epik',KLKD,PNT-.05,138,53,1.35),('gizem',PNT,D-.2,64,52,1.2)]
+M=[('tense',0,KIR-.05,132,53,1.05),('gizem',KIR+.5,YUM-.05,84,54,.9),('epik',SIM,s(13)-.2,146,57,1.25),('gizem',s(13)-.1,DUM-.05,76,55,1),('zafer',DUM+.3,s(18)-.2,116,62,.9),('happy',s(18)-.1,s(20)-.2,116,62,.75),('gizem',s(20)-.1,KUKC-.1,88,58,.8),('zafer',KUKC,s(23)-.2,108,60,.72),('happy',s(23)-.1,s(24)-.2,108,62,.75),('gizem',s(24)-.1,t2-.1,76,58,.8),
+('kesif',t2,s(28)-.2,104,62,.9),('sneaky',s(28)-.1,t2c-.1,92,58,.75),('epik',t2c,t2e-.1,140,57,1.1),('happy',t2e,s(34)-.2,112,62,.7),('sneaky',s(34)-.1,KTB-.1,100,57,.85),('march',KTB,t2g-.1,160,57,1.1),('huzun',t2g,t3-.1,66,60,1),
+('sneaky',t3,PERB-.1,96,60,.7),('kesif',PERB,t3b-.1,104,62,1.25),('zafer',t3b,s(43)-.2,112,62,.8),('sneaky',s(43)-.1,s(45)-.6,100,60,.75),('epik',s(45)-.5,s(46)-.2,118,57,.9),('happy',s(46)-.1,SAC-.2,112,62,.75),('sneaky',SAC-.1,s(52)-.2,96,60,.8),('huzun',s(52)-.1,s(56)-.3,66,58,.95),('gizem',s(56)-.2,s(57)-.2,72,60,.7),('huzun',s(57)-.1,s(59)-.2,72,62,1),('happy',s(59)-.1,t4-.1,116,64,.8),
+('gizem',t4,s(65)-.2,80,55,1),('happy',s(65)-.1,s(66)-.1,112,62,.7),('tense',s(66),s(67)-.2,88,52,.95),('gizem',s(67)-.1,s(70)-.2,72,53,1.05),('march',s(70)-.1,s(73)-.2,126,60,.95),('sneaky',s(73)-.1,s(75)-.2,110,58,.8),('tense',s(75)-.1,KAFA-.05,104,55,.9),('zafer',KAFA+.35,s(78)-.2,124,62,1),('kesif',s(78)-.1,ORS[0]-.35,88,60,.8),('march',ORS[0]-.25,KSY-.05,132,57,1.1),('zafer',KSY,t4d-.1,116,62,1),('happy',t4d,HIC-.15,118,62,.8),('sneaky',HIC+.4,s(88)-.2,120,60,.8),('zafer',s(88)-.1,t4e-.1,108,60,.8),
+('kesif',t4e,s(92)-.3,96,64,.95),('sneaky',s(92)-.2,s(94)-.2,88,57,.8),('gizem',s(94)-.1,GOZ-.1,72,54,1),('tense',GOZ,s(99)-.2,112,52,1.15),('gizem',s(99)-.1,t5f-.1,66,53,1),('sneaky',t5f,KAPC-.1,76,55,.95),('kesif',KAPC,t5g-.1,84,62,.8),('gizem',t5g,s(108)-.2,60,50,1.1),('tense',s(108)-.1,s(110)-.2,84,51,1),('huzun',s(110)-.1,s(112)-.2,64,57,1),('epik',s(112)-.1,s(114)-.2,108,55,.95),('tense',s(114)-.1,s(118)-.2,80,53,.85),('gizem',s(118)-.1,t5m-.1,70,57,.9),('kesif',t5m,s(123)-.2,84,64,.85),('huzun',s(123)-.1,SARL-.1,64,60,1.1),('zafer',SARL,t6-.1,92,62,.95),
+('kesif',t6,s(130)-.2,80,60,.95),('huzun',s(130)-.1,s(132)-.2,66,58,1),('sneaky',s(132)-.1,s(133)-.2,96,62,.6),('gizem',s(133)-.1,s(139)-.2,74,53,1.05),('zafer',s(139)-.1,s(141)-.1,96,62,.9),('gizem',s(141),s(142)-.2,60,50,1.05),('happy',s(142)-.1,s(144)-.2,100,62,.7),('sleepy',s(144)-.1,s(149)-.2,62,60,1.05),('sneaky',s(149)-.1,BAT1-.1,104,58,.8),
+('tense',BAT1,s(154)-.2,116,52,1.2),('epik',s(154)-.1,s(156)-.1,138,53,1.1),('march',s(156),DKB-.05,140,57,1.1),('epik',DKB,s(159)-.2,150,57,1.25),('zafer',s(159)-.1,s(160)-.1,128,62,1.05),('march',s(160),BOO-.15,150,60,1),('epik',HIK,s(163)-.2,156,58,1.25),('zafer',s(163)-.1,ITM-.1,126,62,1),('epik',ITM,s(166)-.1,152,55,1.2),('sneaky',s(166),BAS-.05,132,58,.9),('march',DON0,DON1,176,57,1.25),('happy',DON1+.1,HAL-.1,120,64,.85),('kesif',HAL,KAPT-.7,112,62,1.15),('epik',KAPT-.6,s(177)-.2,150,53,1.25),('tense',s(177)-.1,SES-.1,100,50,1.2),('gizem',SES+.2,t8-.1,70,57,1),
+('tense',t8,s(184)-.2,92,52,1.1),('huzun',s(184)-.1,s(185)-.1,64,60,1.1),('epik',s(185),KES-.05,160,57,1.35),('huzun',YAKA+.5,s(189)-.2,60,57,1.1),('tense',s(189)-.1,s(191)-.2,96,52,.95),('kesif',s(191)-.1,t8h-.1,88,62,1),('zafer',t8h,t8c-.1,92,62,1.1),('kesif',t8c,s(197)-.2,76,62,.95),('huzun',s(197)-.1,s(198)-.2,70,62,.95),
+('gizem',s(198)-.1,s(202)-.2,64,52,1.15),('tense',s(202)-.1,LSN[0]-.1,84,50,1.1),('gizem',LSN[0],tSON-.05,56,48,1.25),('gizem',tSON+.2,D-.2,64,52,1.25)]
 for mood,a,b,bpm,key,g in M:
     b=max(b,a+1.2);x=np.asarray(cue(mood,a,b,bpm,key),float)
     if x.ndim==1:x=np.repeat(x[:,None],2,1)
@@ -87,51 +82,63 @@ def kus(a,b,v):
     while q<b:
         for i in range(2+k%3):x=_t(.09);fx(np.sin(2*np.pi*np.cumsum(2600+900*np.sin(2*np.pi*(9+k%4)*x)+k%5*180)/SR)*np.sin(np.pi*x/.09)*v,q+i*.13)
         q+=1.7+(k*7%5)*.55;k+=1
+# yeni sesler
+def pervane(a,b,v,f=17):
+    d=max(.3,b-a);t=_t(d);fx((noise(d,150,1500)*(.35+.65*np.maximum(0,np.sin(2*np.pi*f*t))**2)+.25*np.sin(2*np.pi*f*4*t))*np.minimum(1,np.minimum(t*3,(d-t)*3))*v,a)
+def simsek(t,v):fx(noise(.12,1500,12000)*np.exp(-_t(.12)*30)*v*1.6,t);fx(zap(.45,.5*v),t);fx(boom(1.8*v),t+.03);fx(ruzgar(1.6,.35*v),t+.2)
+def hickirik(t,v):x=_t(.16);fx(np.sin(2*np.pi*np.cumsum(420+1900*x/.16)/SR)*np.sin(np.pi*x/.16)*v,t);fx(pop(.4*v),t+.14)
+def alev(t,d,v):x=_t(d);fx(noise(d,180,3200)*(.7+.3*np.sin(2*np.pi*19*x))*np.minimum(1,np.minimum(x*9,(d-x)*3))*v,t)
+def tebesir(t,v=.4,d=.28):x=_t(d);fx(noise(d,2400,7000)*(.5+.5*np.sin(2*np.pi*47*x))*np.sin(np.pi*x/d)**.5*v,t)
+def ates(a,b,v):[fx(noise(.05,700,5000)*np.exp(-_t(.05)*60)*v*(.6+.4*((i*7)%5)/4),a+i*.31+((i*13)%7)*.03) for i in range(int((b-a)/.31))]
+def solun(a,b,v):# dev nefesi
+    q=a
+    while q<b-1.6:fx(noise(1.6,60,420)*np.sin(np.pi*_t(1.6)/1.6)**1.5*v,q);q+=2.6
 # geçişler ve pencereler
-for b in (t2,tB,tM,t3,t5,tOR,t6,tKU,tGA,t7,tKO,t8,t8b,t8c,t9,t11,tGE,t12,t13):fx(whoosh(.36,.45),b-.24)
+for b in (t2,t2c,t2f,t3,t3c,t3e,t4,t5f,t5m,t6,t8,t8c,t8e):fx(whoosh(.36,.4),b-.24)
+for q in (t2d,t2e,t2g,t5g,t5h,t5i,t5j,t5k,t5n):fx(whoosh(.2,.3),q-.15)
 for w in WN:
-    if w['id'] in ('TS','KS','L1','L2','DK','M1'):pencere(w['a'],0,0,.26);fx(sparkle(.22),w['a']+.12)
+    if w['id'] in ('UK','NM','KV','P3','EJ'):pencere(w['a'],0,0,.26);fx(sparkle(.22),w['a']+.12)
     else:pencere(w['a'],w['kr'],w['mor'])
-# 1 PİKNİK
-kus(0,HA0,.1);fx(pop(.5),UCS);fx(slide_up(.4,.7),UCS+.03);fx(whoosh(.35,.5),UCS);fx(slide_up(.3,.8),UCF);fx(bark(.3),UCF+.15);fx(bark(.3),UCF+.6);fx(clank(.6),UCC);fx(slide_up(.3,.7),UCC+.05);fx(tin(147,.6,2.2),HA0);fx(ruzgar(KAPH-HA0+.6,.3),HA0);fx(ruzgar(GIRC-VAK+.6,.55),VAK)
-fx(tin(1760,.3,.9),s(6)-.1);fx(tin(220,.4,1.6),AYK);fx(zap(.6,.3),AYA);fx(boom(.9),AYA);fx(sparkle(.3),AYA+.15);fx(whoosh(.9,.9),VAK-.1);fx(boom(.7),VAK);fx(boing(.4),VAK+.35);fx(whoosh(.4,.6),VAK+.35);fx(thud(1),VAK+2.12);fx(slide_up(.25,.6),NVA);fx(gicir(1.1,.8),SOK-1.0);fx(kirik(1),SOK);fx(boom(1.4),SOK);st('hit',SOK,.3)
-[(fx(zip_(.45),g-.22),fx(pop(.9),g),fx(tin(q,.35,.8),g+.03)) for g,q in ((GIRH,392),(GIRD,523),(GIRN,587),(GIRC,659))];fx(meow(.12),GIRC-.45);fx(boom(1.5),KAPH);fx(tin(2093,.3,1.6),KAPH+.05);fx(slide_down(.3,.7),YSA);fx(thud(.8),YSB);fx(squeak(.25),YSB+.05)
-# 2 DÜŞÜŞ
-fx(ruzgar(tB-t2+.2,.6),t2);fx(slide_down(.35,1.1),t2+.05);[fx(whoosh(.35,.6),t2+1.4+i*1.9) for i in range(int((tB-t2-1.5)/1.9))]
-[(fx(boing(.55,150+40*i,560+60*i,.55),c),fx(thud(.6),c)) for i,c in enumerate(CZ[:3])];fx(thud(1),CZ[3]);fx(thud(.7),CZ[3]+.09);fx(squeak(.4),CIM);fx(boing(.15),s(20)-.2);kus(tB+3,tM,.07)
-dalga(tM,t3,.3);fx(sparkle(.3),s(21)-.1);[fx(balina(1.7,.42,f),t) for f,t in ((230,s(22)-.5),(180,s(22)+1.6),(260,s(23)-.7),(200,s(24)+2),(240,s(24)+5.2))];kos(tM,tM+1.5,.16)
-# 3 TEPE
-kus(t3+.5,s(45)-.5,.05);kos(t3,t3+1,.18);fx(gasp(.3),s(26)-.4);fx(tin(196,.4,1.4),s(29)-.1);fx(boing(.2),s(33)-.3);fx(bark(.3),s(36)-.2);fx(purr(.35,1.6),s(37)+.2);fx(bip(196,.35,.3),s(39)-.35);fx(zap(.25,.25),s(41)-.3)
-# 4 ANA GÖREV
-st('hit',s(45)-.6,.3);fx(tin(131,.5,2.4),s(48)+.4);[(fx(tin(880,.4,.7),s(54)-.05+k*.78),fx(thud(.6),s(54)-.05+k*.78)) for k in range(4)];kos(KOS0,KOS1,.4);fx(whoosh(.5,.5),KOS0-.1)
-# 5 SEPET ve SANDIK
-fx(clank(.35),TEP-.8);fx(whoosh(.35,.4),TEP);fx(clank(.9),TEP+.55);fx(whoosh(.35,.4),KAS);fx(tik(1.4),KAS+.6);fx(squeak(.2),KAS+.7);fx(clank(.35),CAT0);fx(zap(.3,.4),CAT1);fx(clank(.6),CAT1+.2);fx(sparkle(.45),ZRH-.6);fx(sonme(.6),ZRH)
-[fx(bark(.32),tOR+.3+i*.5) for i in range(3)];kos(tOR,tOR+1.3,.2);fx(boing(.45),SKC);fx(gasp(.3),SKC+.1);[fx(tik(.7),SKC+.25+i*.13) for i in range(9)];fx(gicir(.5,.5),SKA-.45);fx(clank(.4),SKA);fx(sparkle(.6),SKA);st('fanfare',SKA+.05,.4);fx(slide_up(.3,.6),COR);[fx(kirik(.18),s(79)-.4+i*.7) for i in range(4)];fx(gicir(.5,.3),s(80)+.4)
-# 6 KOZAKAP
-[fx(thud(.9),t6+.1+i*.16) for i in range(4)];[fx(tik(.6,.7),t6+.9+i*.3) for i in range(8)];fx(zip_(.35),K1A-.2);fx(tik(1.6,1.5),K1A);fx(squeak(.6),K1A+.04);fx(whoosh(.5,.35),K1V-.2);fx(clank(.8),K1V);fx(tik(1.6,.8),K1V);fx(squeak(.35),e(85)-.1);fx(tik(1.6,1.5),K2I);fx(gasp(.35),K2I+.05)
-[fx(bip(q,.5,.18),wd(88,i)) for i,q in ((1,392),(2,349),(3,311))];fx(gicir(.35,.5),s(92)+.9);[horla(q,.33) for q in np.arange(s(98)+.6,s(101)-1.6,2.4)];fx(slide_down(.25,.8),UYU);fx(boing(.4),s(101)-.2);fx(whoosh(.7,.55),s(103)-1.9);fx(whoosh(.6,.4),KRI[0]-.35)
-[(fx(boom(1.1),k),fx(tik(2,.8),k),fx(tin(784+110*i,.5,.9),k+.02),fx(pof(.9),k+.35)) for i,k in enumerate(KRI)];fx(tada(.35),tGA+.1);[fx(tin(1319+130*i,.2,.3),s(104)+1.6+i*.12) for i in range(4)]
-# 7 SIFIRLAMA ve KÖPRÜ
-fx(tin(98,.6,2.6),t7+.1);fx(boom(1),SLN);silinme(SLN,t8-.1,.5);kos(KOS2,tKO,.42);kos(tKO,tKO+1.5,.25);[fx(gicir(.5,.45),q) for q in (PAKO[0]-.5,PAKO[0]+.5,PAKO[0]+1.5,PAKO[0]+2.6,PAKO[0]+3.8)];kos(PAKO[0]-.4,DUZ-.2,.3)
-fx(kirik(1.2),DUZ);fx(boom(1.3),DUZ);fx(slide_down(.4,.8),DUZ+.1);fx(clank(.8),DUZ);fx(gasp(.4),DUZ+.1);[fx(tik(.9,.7),DUZ+.15+i*.09) for i in range(8)];fx(slide_up(.4,.6),YKL);fx(thud(.8),YKL+.75);fx(clank(.3),YKL+.8);kos(t8,t8+1.4,.25);fx(sparkle(.25),s(119)-.1)
-# 8 KÖK BEKÇİ
-silinme(t8+4,t8c,.16);silinme(t8c,KPN,.34);fx(gicir(1.6,.9),KLK-.1);fx(kirik(.9),KLK);fx(boom(1.6),KLK+.1);fx(kukre(1.6,1),KLK+.7);st('hit',KLK+.1,.4);[fx(boom(.8),KLK+d) for d in (1.3,2.1)]
-[(fx(whoosh(.7,.4),v-.32),fx(boom(1.5),v),fx(clank(1.1),v),fx(tin(262,.5,1),v)) for v in (VR1,VR2)];fx(gicir(1.2,.5),s(130)+.3);fx(kirik(.4),s(131)+.4);fx(kukre(.8,.8),SUT-1.1);fx(whoosh(.9,.5),SUT-.4);fx(boom(1.2),SUT);fx(gicir(.6,.8),SUT);fx(boom(1.8),SUD);fx(kirik(1.4),SUD);fx(kukre(.9,.7),SUD+.2)
-[(fx(whoosh(.5,.25),v-.15),fx(tik(2.2,.8),v),fx(boom(.7),v)) for v in VUR];fx(kirik(.9),CTL);fx(kukre(.7,.8),SAV-.6);fx(whoosh(1,.4),SAV-.3);fx(boom(1.8),SAV);fx(slide_up(.4,.7),SAV+.03);fx(clank(.9),SAV+.75);fx(clank(.4),SAV+1.0);fx(thud(1.2),SAV+.72)
-[fx(zap(.3,.22),q) for q in (s(136)-.4,s(136)+.8,s(137)+.6,s(138)+.9)];fx(kukre(1.4,1),KOL);fx(don(1),DUR+.02);fx(boom(1),DUR);[fx(zap(.25,.35),q) for q in (s(140)-.3,s(140)+1.2,e(140)+.4)];kos(SCR_,SCR_+.45,.4);fx(whoosh(.9,.7),SCR_+.4);fx(slide_up(.35,.55),SCR_+.45)
-fx(boom(2.2),VKR);fx(kirik(1.2),VKR);fx(tin(1568,.6,1.6),VKR+.02);st('hit',VKR,.45);fx(kukre(1.3,.9),VKR+.15);fx(zap(1.2,.3),VKR+.5);fx(tin(1175,.5,1.2),TSD);fx(tik(1.4),TSD+.35);kos(KPN-2.3,KPN-.2,.42);fx(gicir(.4,.6),KPN-.35);fx(boom(1.4),KPN);fx(clank(.8),KPN+.05)
-# 9 KULE
-silinme(t9,t9+1.6,.6);fx(boom(1.1),t9+.25);fx(yanma(.3),t9+1.6);[fx(noise(.05,900,5000)*np.exp(-_t(.05)*60)*.35,t9+1+i*.43+((i*7)%5)*.05) for i in range(int((t11-t9-1)/.43))];st('fanfare',s(147)-.55,.5);fx(sparkle(.6),SVA);fx(roket(2.6,.22),SVA);[fx(tin(523*2**(k/12),.3,.7),SVA+i*.16) for i,k in enumerate((0,4,7,12,16,19,24))];fx(thud(.6),SVA+2.9);fx(squeak(.3),s(152)-.2)
-[fx(tin(784+130*i,.35,.4),wd(154,2)+i*.2) for i in range(3)];fx(zap(.3,.12),s(157)-.3)
-# 10 TAŞ
-fx(tik(1),TSO);fx(tin(330,.4,1.6),TSO+.2);fx(zap(.5,.3),s(166)+1.4);fx(tin(440,.4,1.4),TSV);fx(sparkle(.3),TSV+.1);fx(don(.7),GOA);fx(boom(1),GOA);fx(tin(110,.6,2.4),GOA+.1)
-# 11 DUVAR RESMİ
-fx(gicir(.5,.2),t11);[(fx(yanma(.4),wd(175,i)-.1),fx(tin(q,.45,1.8),wd(175,i))) for i,q in ((0,262),(3,220),(6,147))];fx(boom(.9),wd(175,6));fx(tin(1245,.3,1.4),s(176)+1);fx(tin(98,.7,2.6),s(179)-.4);[fx(zap(.35,.4),q) for q in (s(181)-.2,s(181)+1.3,SLK)];fx(sonme(.6),SLK);fx(zap(2.2,.22),SLK+.2)
-[adim(g,.95) for g in GUM];[fx(tin(2100+200*(i%3),.1,.15),g+.1+i*.07) for g in GUM for i in range(4)];fx(kukre(1.6,.28),DVG+.4);[horla(q,.12) for q in (wd(187,4)-.2,wd(187,4)+2.2)]
-# 12 SABAH
-kus(t12,s(198)-.3,.08);[fx(noise(.05,900,5000)*np.exp(-_t(.05)*60)*.3,t12+i*.5) for i in range(int((t13-t12)/.5))];[(fx(pop(.6),s(189)+1.4+i*.22),fx(tin(1047+260*i,.35,.6),s(189)+1.42+i*.22)) for i in range(3)];dalga(t13,tSON,.42);fx(sparkle(.3),t13+.1);fx(clank(.6),s(195)-.5);fx(sparkle(.3),s(195)-.4);fx(tin(147,.5,2),s(196)-.1)
-fx(alarm(1.3,.22),HYK);st('hit',HYK,.35);[fx(zap(.2,.3),s(200)-.2+i*.5) for i in range(4)];fx(boom(.8),s(201)-.8);fx(gicir(1.4,.4),s(201)-.6);fx(boom(1.8),KLKD);fx(kukre(2.2,.9),KLKD+.1);[fx(boom(1),KLKD+d) for d in (1.4,2.6)];fx(boom(1.4),KLB);fx(slide_up(.35,.6),KLB-.1);fx(sparkle(.6),KLB+.05);fx(tin(523,.5,2),KLB);[fx(tin(1047,.12,.9),KLB+1+i*2.4) for i in range(6)]
-fx(don(.7),PNT);fx(boom(1.6),s(207)+.3);fx(tin(73,.9,3),s(207)-.2);fx(balina(2.4,.35,90),s(207)+.6);st('hit',tSON,.5);fx(boom(2),tSON);fx(tin(98,.7,3.5),tSON+.1)
+# 1 KIYI
+fx(ruzgar(2.2,.5),0);fx(whoosh(1,.8),.15);fx(boom(1.8),VURS);fx(clank(.8),VURS);fx(zap(.4,.4),VURS+.05);st('hit',VURS,.35);dalga(0,t2,.2);solun(2.5,DUM,.35)
+[fx(kirik(.3),VURS+d) for d in (.35,1.1,2.2,3.6)];fx(kirik(1.6),KIR);fx(boom(1.2),KIR);fx(slide_down(.35,.8),KIR+.1);fx(gicir(1,.6),YUM);fx(whoosh(.9,.6),YUM+.2);simsek(SIM,1.1);fx(splash(.7),SIM+.1);st('hit',SIM+.02,.4)
+fx(tin(131,.5,2.2),s(12)-.4);fx(gicir(.9,.5),TIT);fx(whoosh(.8,.7),DUM);fx(sonme(1),DUM+.05);fx(pof(.9),DUM+.1);kos(FKO,FKO+1.3,.28);[fx(bark(.28),FKO+d) for d in (.1,.55)];[fx(squeak(.18),s(19)-.5+i*.42) for i in range(5)]
+pervane(s(20)-.5,KUKC,.10,11);fx(whoosh(.7,.4),KUKC);fx(tada(.32),KUKC+.12);pervane(KUKC+.2,KUKC+2.2,.10,15);fx(tin(262,.4,1.6),s(24)+2.4)
+# 2 BEŞ DAKİKA
+kus(t2,t2b-.2,.07);kos(BKOS,BKOS+1.6,.3);fx(slide_down(.35,.6),SDUS-.35);fx(pof(.6),SDUS+.2);fx(tik(1.2,1.4),SISR);fx(pop(.35),SISR+.08);fx(tin(147,.6,2),H2A);fx(ruzgar(max(1,t2e-H2A),.45),H2A);fx(slide_up(.4,.8),H2A+.4);fx(whoosh(.9,.7),H2C-.4);fx(slide_down(.35,1.1),t2d+.1)
+fx(gasp(.25),s(33)-.2);ates(t2f,t2g,.05);fx(tik(1.2,.7),KTG);fx(boing(.35),KTG+.05);kos(KTG+.3,KTB-.2,.3);[fx(thud(.7),KTG+.4+i*.24) for i in range(6)];[fx(thud(.8),KTB+i*.22) for i in range(9)];kos(KTB,KTB+2.2,.36)
+# 3 KALE
+dalga(t3,t3b,.2);fx(tin(98,.5,2.4),PERB);pervane(PERB,t3b,.30,9);fx(ruzgar(KIN1-KIN+.6,.35),KIN);fx(roket(max(1,KIN1-KIN),.3),KIN);fx(boom(.8),KIN1);fx(sparkle(.45),ISN);fx(slide_up(.35,1.4),ISN+.1);[fx(gasp(.2),ISN+.3+i*.2) for i in range(3)]
+fx(thud(.7),t3b+.05);kus(t3b,t3c,.05);fx(tin(1760,.3,.9),s(42)-.1);fx(gicir(.6,.6),SAC);fx(clank(.4),SAC+.35);fx(boing(.25),s(50)-.4);[tebesir(s(53)+.3+i*.33,.22) for i in range(4)];fx(tin(196,.4,1.6),s(55)-.1);ates(t4,t5,.05)
+fx(squeak(.2),OTU);[fx(tik(.6,1.5),MNT+i*.12) for i in range(3)];kos(s(60)+2.2,e(60)+.6,.2);[fx(squeak(.22),s(60)+2.3+i*.4) for i in range(3)];fx(tin(1319,.2,.6),s(61)+1.2);fx(yagmur(max(1.5,t4-s(62)-1.2),.16),s(62)+1.2);fx(sonme(.4),s(62)+1.1)
+# 4 TALİM
+fx(sparkle(.25),HAR);fx(tin(98,.5,2.4),s(66)+3);fx(tin(98,.5,2.6),s(68)-.2);teker(KD0,KD0+.7,.22);[(fx(whoosh(.7,.3),q-.12),fx(boing(.4),q+.05)) for q in (IS1,IS2)];teker(IS2+.1,IS3-.1,.2);fx(whoosh(.7,.25),IS3-.15);fx(bonk(.9),IS3);fx(squeak(.3),IS3+.15);teker(GLG,GLG+.9,.2)
+fx(whoosh(.8,.3),KAFA-.22);fx(boom(1.2),KAFA);fx(tik(2.2,.8),KAFA);fx(boing(.6),KAFA+.05);fx(slide_up(.35,.8),KAFA+.1);st('hit',KAFA,.3);fx(tik(1.3,1.2),KAFA+.12);fx(tik(.8,1),s(78)-.2)
+[(fx(clank(1),o),fx(tin(523,.5,.8),o),fx(boom(.35),o)) for o in ORS];fx(noise(.9,2500,9000)*np.exp(-_t(.9)*4)*.4,KSY-.05);fx(sparkle(.6),KSY);st('fanfare',KSY+.05,.38);fx(whoosh(.4,.3),KSV)
+fx(pof(.7),MEG-.42);fx(sparkle(.35),MEG-.3);fx(whoosh(.5,.4),MEG);fx(clank(.4),MEG1);fx(bip(880,.2,.25),s(85)-.25);hickirik(HIC,.8);alev(HIC+.12,1.1,.75);fx(pof(.8),HIC+.5);st('hit',HIC+.12,.25);fx(sonme(.4),s(87)-.2);fx(sparkle(.3),s(88)+3.4)
+fx(sparkle(.45),s(91)+1.2);fx(whoosh(.35,.5),CIZ-.4);fx(zap(.3,.3),CIZ);fx(thud(.7),CIZ+.45);fx(tin(147,.5,2),s(94)-.2);fx(ruzgar(.8,.3),GERI)
+# 5 HANGİ PITIR
+fx(don(.8),GOZ);fx(boom(1),GOZ);fx(tin(110,.6,2.4),GOZ+.1);fx(alarm(1.1,.18),GOZ+.3);fx(zip_(.4),KIL-.1);fx(clank(1),KIL);fx(tin(1568,.4,1.4),KIL+.03);st('hit',KIL,.3)
+fx(ruzgar(max(1,t5g-t5f),.2),t5f);[fx(tik(1.5,.7),wd(103,3)+i*.24) for i in range(3)];fx(gicir(.8,.7),KAPC);fx(sparkle(.3),KAPC+.3);fx(ruzgar(max(1,t5i-t5h),.35),t5h);[fx(kirik(.3),t5h+.3+i*.9) for i in range(4)];fx(tin(98,.6,2.6),s(108)+3.4);fx(boom(.8),s(108)+3.4)
+fx(clank(.5),s(113)-.4);[adim(q,.5) for q in (s(116)+.5,s(116)+1.5)];fx(ruzgar(max(1,t5k-t5j),.2),t5j);[fx(tik(.8,1.4),SILG+i*.1) for i in range(2)];kus(t5m,t5n-.2,.03);fx(splash(.55),YOG+.35);fx(pop(.4),YOG);[fx(squeak(.2),MSL+.6+i*.3) for i in range(4)]
+fx(whoosh(.3,.25),DUS);fx(clank(.9),DUS+.36);fx(clank(.4),DUS+.62);fx(tin(1047,.3,1.6),s(126)-.2);fx(sparkle(.4),SARL+.5);kos(SARL-.3,SARL+.4,.2);fx(bark(.2),SARL+1.4)
+# 6 KURAL YÜZ
+dalga(t6,t7,.05);kus(t6,s(134),.03);fx(tin(131,.6,2.4),s(134)-.3);fx(zap(.3,.18),s(135)-.2);fx(tin(98,.5,2.4),s(136)-.2);fx(tin(784,.4,1.2),SOZ+.35);fx(tin(1175,.35,1.4),SOZ+.5);fx(tin(82,.5,2.6),s(141)-.1);fx(squeak(.2),s(145)+1.2)
+[horla(q,.16) for q in np.arange(UY1+.4,s(151)-2.2,2.6)];fx(bip(880,.2,.2),s(149)+2.2);fx(boom(1),BAT1);fx(alarm(1.6,.2),s(151)-.3)
+# 7 EN GÜÇLÜMÜZ UYUYOR
+[adim(t7+.4+d,1) for d in (0,1.2)];fx(kukre(1.8,.7),t7+.7);solun(t7+3,DON0,.35);[horla(q,.10) for q in (s(153)-1.6,s(156)-1.5)];fx(slide_up(.5,.5),DKB);fx(tin(784,.6,1.4),DKB+.1);fx(sparkle(.5),DKB+.1)
+[(fx(whoosh(.8,.35),v-.28),fx(boom(1.5),v),fx(clank(.9),v),fx(tin(262+60*i,.5,1),v)) for i,v in enumerate(VRS)];st('fanfare',s(159)-.3,.3)
+fx(boom(.7),BOO);fx(boing(.5),BOO+.03);hickirik(HIK,1);alev(ALV,1.2,1.1);fx(boom(1.5),ERI);fx(sonme(1),ERI);fx(kukre(1,.7),ERI+.05);st('hit',ERI,.35);fx(tada(.4),s(163)-.1);fx(boom(1.3),ITM);fx(gicir(max(1,s(166)-ITM),.55),ITM+.1)
+kos(KED,KED+.6,.12);fx(meow(.2),KED+.1);fx(tik(1.8,1),BAS);fx(squeak(.4),BAS+.05);fx(clank(.5),BAS);fx(alarm(.9,.2),BAS+.1);pervane(BAS+.3,DON1+.8,.5,21);fx(ruzgar(DON1-DON0+.8,.8),DON0);fx(gicir(1.4,.5),DON0+.1);fx(whoosh(1,.9),FIR);fx(slide_up(.35,1.2),FIR+.1);fx(kukre(.9,.6),FIR);fx(boing(.3),DON1);fx(purr(.35,1.6),s(170)+1.2)
+fx(tin(392,.5,2.2),HAL);fx(tin(784,.4,2.4),HAL+.1);fx(sparkle(.6),HAL+.05);fx(slide_up(.35,.9),HAL);fx(roket(2.4,.3),KLKI);fx(gicir(1,.3),KLKI)
+[fx(tick(.35),s(172)+1.5+i) for i in range(int(t8-s(172)-1.5))]
+fx(whoosh(1,.6),KAPT-.45);fx(boom(1.4),KAPT);fx(squeak(.4),KAPT+.05);st('hit',KAPT,.4);fx(kukre(1,.6),KAPT+.3);fx(slide_up(.4,.4),PZIP);fx(clank(1),PVUR);fx(tik(2,1),PVUR);fx(thud(.8),PVUR+.72);fx(tin(98,.6,2.4),s(178)-.2);pervane(SES,t8,.3,19);fx(tin(523,.5,2.2),SES);fx(slide_up(.25,1),SES+.1)
+# 8 YÜZ
+fx(tin(131,.5,2),KALKS);fx(zip_(.4),KLU-.1);fx(clank(1),KLU);fx(tin(1568,.5,1.6),KLU+.03);st('hit',KLU,.3);solun(t8,SIC,.3);[fx(tick(.3),t8+.3+i) for i in range(int(SIC-t8-.4))];fx(whoosh(1,.7),SIC);fx(slide_up(.4,.7),SIC+.05)
+fx(boom(2.4),KES);fx(tin(1568,.8,2.2),KES);fx(kirik(1.4),KES+.02);fx(noise(1.4,2500,11000)*np.exp(-_t(1.4)*3)*.5,KES);st('hit',KES,.55);fx(kukre(1.8,.8),KES+.15);fx(sonme(.9),KES+.3);fx(slide_down(.3,.8),DUSU);fx(thud(1),YAKA);fx(squeak(.4),YAKA+.03);fx(tin(98,.7,3),s(187)-.3)
+fx(tik(1.6,.6),CAMR);fx(tin(1245,.5,1.4),CAMR+.02);[fx(tick(.45),s(189)+1.4+i) for i in range(int(KPH-s(189)-1.4))];kos(HOT,HOT+.9,.12);fx(tik(.5,2),HOTB);fx(gicir(1,.35),KPH);fx(slide_down(.35,.9),KPH);fx(boom(1),KPH+.55);fx(sonme(.7),KPH+.55);fx(sparkle(.35),t8h+.1)
+tebesir(C1000,.6,.4);fx(tin(1047,.4,1.6),C1000+.45);fx(sparkle(.35),C1000+.5);fx(tin(98,.6,2.6),s(198)+4.4);fx(zap(.3,.25),s(199)-.2);fx(tin(82,.7,2.6),s(202)-.2);fx(zap(.35,.3),s(202)+.6)
+[(fx(tik(1.6,.5),q),fx(sonme(.55),q)) for q in LSN];fx(boom(1),LSN[3]);fx(don(.6),TGOZ);fx(ruzgar(2.5,.25),LSN[0]);horla(s(205)-.7,.1);st('hit',tSON,.5);fx(boom(2),tSON);fx(tin(73,.9,3.5),tSON+.1);fx(balina(2.4,.35,90),tSON+.5)
 def rd(p):
     w=wave.open(p);x=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(float)/32768;return x
 from scipy.signal import butter,sosfilt,fftconvolve
@@ -142,11 +149,16 @@ def kat_(k):
     x=rd(f'voice_{k}.wav')[:N];return np.pad(x,(0,N-len(x)))
 vS=kat_('S');tt=np.arange(N)/SR;hS=bnd(vS,220,7500);d1=int(.011*SR);d2=int(.023*SR)
 gl=np.zeros(N)
-for a,b in [(s(39),e(39)),(s(140),e(140)),(s(181),e(181)),(s(200),e(200))]:gl[int(a*SR):int(b*SR)]=1
+for a,b in [(s(9),e(9)),(s(92),e(92)),(s(158),e(158))]:gl[int(a*SR):int(b*SR)]=1
 hS=hS*(1-.30*(1-np.cos(2*np.pi*62*tt))/2)+.34*np.roll(hS,d1)-.22*np.roll(hS,d2);hS=hS*(1-gl*.5*((tt*13)%1<.18));hS=oda(hS,.35,.10);hS*=np.sqrt((vS**2).sum()/((hS**2).sum()+1e-9))
-vA=kat_('A');hA=oda(vA,1.5,.30);i7=int((s(207)-.1)*SR);dv=vA[i7:].copy();k=len(dv);alt=sosfilt(butter(2,900,'low',fs=SR,output='sos'),dv)
-hA[i7:]=oda(dv*.9+.35*np.roll(dv,int(.03*SR))+.5*alt*(.8+.2*np.sin(2*np.pi*31*tt[:k])),2.4,.55,120,4500);hA*=1.5*np.sqrt((vA**2).sum()/((hA**2).sum()+1e-9))
-v=kat_('P')+kat_('H')+kat_('T')+hS+hA
+vA=kat_('A');hA=oda(vA,1.5,.30);hA*=1.5*np.sqrt((vA**2).sum()/((hA**2).sum()+1e-9))
+# son cümle: karanlıktan gelen derin sistem sesi
+i7=int((s(205)-.1)*SR);dv=hS[i7:].copy();k=len(dv);alt=sosfilt(butter(2,900,'low',fs=SR,output='sos'),dv);hS[i7:]=oda(dv*.95+.3*np.roll(dv,int(.03*SR))+.4*alt*(.8+.2*np.sin(2*np.pi*31*tt[:k])),1.8,.38,120,5000)
+# Hoppo Dayı megafondan konuşur (nasihat sahnesinde hafif: açık olduğu sonra anlaşılır)
+vH=kat_('H');mg=np.zeros(N)
+for n,g_ in ((85,.8),(145,.5),(146,.55),(147,.55),(150,.8),(153,.35),(161,.55),(168,.35)):mg[int((s(n)-.15)*SR):int((e(n)+.3)*SR)]=g_
+k=int(.05*SR);mg=np.convolve(mg,np.ones(k)/k,'same');mf=np.tanh(bnd(vH,480,3900)*3.2)*.45;mf=oda(mf,.9,.22,500,4000);mf*=np.sqrt((vH**2).sum()/((mf**2).sum()+1e-9));hH=vH*(1-mg)+mf*mg
+v=kat_('P')+hH+kat_('T')+kat_('B')+hS+hA
 w=wave.open('voice_son.wav','w');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(v,-1,1)*32767).astype(np.int16).tobytes());w.close()
 F=F[:N];U=U[:N]
 db=lambda x:20*np.log10(np.sqrt(np.mean(x**2))+1e-9);ref=db(v[np.abs(v)>.01])
@@ -168,6 +180,6 @@ def duck(x,db_,fl):
     e=maximum_filter1d(ev(x),5);k=np.clip(eV*10**(-db_/20)/e,fl,1);k=minimum_filter1d(k,7);k=gaussian_filter1d(k,3.2);return np.interp(np.arange(N),np.arange(nf)*h+h/2,k)
 gF=duck(F,10,.13);U1=U*g[:,None];gU=duck(U1.mean(1),14,.12);F=F*gF;g=g*gU
 o=np.tanh((v[:,None]+F[:,None]+U*g[:,None])*.95)
-BB=[0,t2,tB,tM,t3,t5,tOR,t6,tKU,tGA,t7,tKO,t8,t8b,t8c,t9,t11,tGE,t12,t13,D];B=list(zip(BB[:-1],BB[1:]))
+BB=[0,t2,t3,t3b,t4,t4b,t5,t5f,t5l,t6,t7,DKB,HAL,t8,t8b,t8c,t8e,D];B=list(zip(BB[:-1],BB[1:]))
 for a,b in B:i,j=int(a*SR),int(b*SR);print('%6.1f-%6.1f ses %.1f fx %.1f müzik %.1f toplam %.1f'%(a,b,db(v[i:j]),db(F[i:j]),db((U*g[:,None])[i:j]),db(o[i:j])))
 w=wave.open('mix.wav','w');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(o,-1,1)*32767).astype(np.int16).tobytes());w.close()

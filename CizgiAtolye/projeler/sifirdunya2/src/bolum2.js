@@ -5,7 +5,7 @@ const RP=(t,a,b)=>clamp((t-a)/(b-a)),IC=(t,...W)=>W.some(a=>t>=a[0]&&t<a[1]);
 /* ---------- bölümler ---------- */
 const t2=aR(25,.45),t2b=kS(28),t2c=aR(31,.06),t2d=kS(32),t2e=kS(33),t2f=aR(35,.4),t2g=kS(37),t3=aR(38,.35),
  t3b=aR(42,.86),t3c=aR(45,.3),t3d=kS(52),t3e=aR(56,.12),t4=aR(63,.4),t4b=aR(72,.6),t4c=kS(79),t4d=aR(81,.55),t4e=aR(89,.5),
- t5=aR(95,.5),t5f=kS(103),t5g=kS(106),t5h=KR(sA(107)-.1),t5i=kS(108),t5b=kS(112),t5j=kS(115),t5k=kS(116),t5l=aR(118,.04),t5m=kS(121),t5n=kS(123),
+ t5=aR(95,.5),t5f=kS(103),t5g=kS(106),t5h=kS(107),t5i=kS(108),t5b=kS(112),t5j=kS(115),t5k=kS(116),t5l=aR(118,.04),t5m=kS(121),t5n=kS(123),
  t6=aR(129,.3),t7=aR(151,.6),t8=aR(181,.05),t8b=kS(188),t8h=aR(194,.42),t8c=aR(195,.15),t8d=kS(198),t8e=aR(199,.1),tSON=KR(eA(205)+.45);
 const SETT=[[-9,'kiyi'],[t2,'piknik'],[t2b,'kiyi'],[t2c,'piknik'],[t2d,'dusus'],[t2e,'kiyi'],[t2f,'ormanG(0)'],[t2g,'ormanG(1)'],[t3,'kiyi'],[t3b,'teras(0)'],[t3c,'salon(0)'],[t3e,'yemek'],[t4,'avlu'],[t5,'salon(0)'],[t5f,'kapi2'],[t5g,'salon(0)'],[t5h,'acikGok(0)'],[t5i,'salon(0)'],[t5j,'kapiG'],[t5k,'salon(0)'],[t5m,'ev'],[t5n,'salon(0)'],[t6,'teras(1)'],[t7,'teras(2)'],[t8,'uc'],[t8c,'salon(1)'],[t8d,'acikGok(2)'],[t8e,'salon(1)']];
 const setAt=t=>{let s=SETT[0];for(const q of SETT)if(t>=q[0]-1e-6)s=q;return s};
@@ -25,7 +25,7 @@ const KYF={...KY,PH:[-585,14],T:[182,12],N:[-178,10],C:[-348,8],D:[866,2]},MAS={
 const BLK=[{t:-1,pos:KY,W:WK},{t:t2,pos:Yo(990),W:W0},{t:t2b,pos:KYF,W:WK},{t:t2c,pos:Yo(990),W:W0},{t:t2d,pos:Yo([540,300]),W:W0},{t:t2e,pos:KYF,W:WK},{t:t2f,pos:Yo(700),W:W0},{t:t2g,pos:Yo(330),W:W0},{t:t3,pos:KYF,W:WK},
  {t:t3b,pos:p0(1010,330,0,-440,-235,1400,660),W:AVL},{t:t3c,pos:p0(-470,450,-90,1290,150,1560,1060),W:SLN},{t:t3d,pos:p0(-470,-60,1070,380,200,1690,1380),W:SLN},
  {t:t3e,pos:p0([-400,165],[170,165],[770,180],[-110,185],[1030,180],[1400,96],[480,188]),W:MAS},
- {t:t4,pos:p0(-440,110,440,-170,1050,1700,760),W:AVL},{t:t4b,pos:p0(-500,420,1100,-30,-200,1700,1400),W:AVL},{t:t4c,pos:p0(-500,760,330,-30,-200,1700,1080),W:AVL},{t:t4d,pos:p0(400,-95,-440,1010,812,1700,1275),W:AVL},{t:t4e,pos:p0(-460,65,590,-190,345,1700,1085),W:AVL},
+ {t:t4,pos:p0(-440,110,440,-170,1050,1660,760),W:AVL},{t:t4b,pos:p0(-500,420,1100,-30,-200,1660,1400),W:AVL},{t:t4c,pos:p0(-500,760,330,-30,-200,1660,1080),W:AVL},{t:t4d,pos:p0(400,-95,-440,1010,812,1660,1275),W:AVL},{t:t4e,pos:p0(-460,65,590,-190,345,1660,1085),W:AVL},
  {t:t5,pos:p0(-460,270,575,0,-180,1610,1150),W:SLN},{t:t5f,pos:Yo(580,205),W:W0},{t:t5g,pos:p0(-460,270,575,0,-180,1610,1150),W:SLN},{t:t5h,pos:Yo([-90,400]),W:W0},{t:t5i,pos:p0(-460,270,575,0,-180,1610,1150),W:SLN},{t:t5b,pos:p0(-460,610,220,0,-180,1610,1150),W:SLN},
  {t:t5j,pos:Yo(330),W:W0},{t:t5k,pos:p0(-460,610,220,0,-180,1610,1150),W:SLN},{t:t5l,pos:p0(-460,270,540,0,-180,1610,1150),W:SLN},{t:t5m,pos:p0([-330,130],[10,130],[340,145],[905,164],[1095,155],[1400,96],[680,162]),W:{x:470,z:.86,gs:1745}},{t:t5n,pos:p0(-460,270,585,0,-180,1610,1150),W:SLN},
  {t:t6,pos:p0(1010,320,-10,-440,-240,1430,650),W:AVL},{t:t7,pos:p0(900,95,-232,-492,1275,1820,540),W:{x:400,z:.62,gs:1745}},
@@ -49,7 +49,7 @@ const TELD=t=>{/* elin içindeki Pıtır'ın ayak yeri */const p=ELT(t),u=t<t8?e
 function OVR(id,t,w,P_){
  if(id==='C'){if(IC(t,[t7,t8])){/* sepetten çıkar, düğmeye yatar */if(t<KED)return {...w,y:w.y+44};const p=ZPB(t,KED,.62,1820,44,1602,196,90);return {...w,x:p[0],y:p[1]}}return {...w,y:w.y+44+(IC(t,[ISN,t3b])?YUK(t)+(YUK(t)>4?Q(t*5+67)*8:0):0)}}
  if(IC(t,[ISN,t3b]))return {...w,y:w.y+YUK(t)+(YUK(t)>4?Q(t*5+id.charCodeAt(0))*8:0)};
- if(id==='D'&&IC(t,[FKO,t2])){const u=clamp((w.x-520)/220);return {...w,y:lerp(w.y,2,u)+4*95*u*(1-u)+(IC(t,[FKO+1.45,KUKC-.1])?74*Math.abs(Q((t-FKO-1.45)*5.2)):0)}}
+ if(id==='D'&&IC(t,[FKO,t2])){const u=clamp((w.x-520)/220);return {...w,y:lerp(w.y,2,u)+4*95*u*(1-u)+(IC(t,[FKO+1.45,FKO+1.45+DI/5.2*Math.floor((KUKC-.1-FKO-1.45)*5.2/DI)])?74*Math.abs(Q((t-FKO-1.45)*5.2)):0)}}
  if(id==='B'){
   if(IC(t,[t2c,t2d])){const v=SVR([990+Q(t*1.3)*18*RP(t,H2A+.3,H2A+.8),250*YVS(RP(t,H2A+.35,H2C-.2))],t,H2C-.35,H2C+.75);return {...w,x:v[0],y:v[1]}}
   if(IC(t,[t2d,t2e]))return {...w,x:540+Q(t*1.1)*60,y:280+Q(t*1.7)*30};
@@ -212,4 +212,9 @@ TL.C=TL.C.filter(e=>e.emo===undefined);EX('C',{t:-1,emo:'sleep'},{t:KED-1.0,emo:
 const BLKT=t=>{let m=-9;for(const b of BLK)if(b.t<=t+1e-4)m=b.t;return m};
 const TBAK=(ids,a,b,tg)=>{for(const id of ids)for(const e of TL[id])if(e.look==='SPK'&&e.t>=a&&e.t<b)e.look=tg};
 TBAK(['D','N'],sA(1),DUM,'EL');TBAK(['PH','D','N'],VRS[0],sA(159),'EL2B');TBAK(['D','N','PH'],ITM,sA(166),'ELO');TBAK(['D','N','PH'],KAPT,SES,'EL3');TBAK(['B'],SIC,YAKA,'EL3');
+for(const id in TL)TL[id].sort((a,b)=>a.t-b.t);
+/* gergin ve hüzünlü repliklerde otomatik dinleyici gülümsemesi yerine sahnenin duygusu: [replikler, kişi, duygu] */
+for(const [ns,ids,em] of [[[9],'PH','fear'],[[10,13],'PH','nervous'],[[12],'PH','awe'],[[14,15,17],'PH','curiosity'],[[12,14],'B','focus'],[[98],'B','anger'],[[106],'T PH N','nervous'],[[112,114],'PH','nervous'],[[116],'PH','shock'],[[116],'T','nervous'],[[118,120],'PH','curiosity'],[[135],'B','sad'],[[137,138],'T','sad'],[[138],'PA','nervous'],[[157,179],'PH','nervous'],[[164],'T D','nervous'],[[175],'PH','fear'],[[180],'PH','surprise'],[[182],'B','focus'],[[184],'PH N','sad'],[[184],'B','relief'],[[185],'T D N','fear'],[[185],'PH','awe'],[[185],'B','effort'],[[186],'B','relief'],[[188,189],'T PH D N','sad'],[[189],'B','sad'],[[201],'PH','nervous'],[[205],'B','fear']])
+ for(const n of ns)for(const id of ids.split(' ')){const a=sA(n)-.35,b=(n<205?sA(n+1):tSON)-.35;let onc=null,ilk=null;for(const e of TL[id]){if(!e.emo)continue;if(e.t<a)onc=e.emo;else if(e.t<b){ilk=ilk||e;if(['neutral','happy','excited'].includes(e.emo))e.emo=em}}
+  if(['neutral','happy','excited'].includes(onc)&&(!ilk||ilk.t>sA(n)+.25))TL[id].push({t:sA(n)-.05,emo:em})}
 for(const id in TL)TL[id].sort((a,b)=>a.t-b.t);
