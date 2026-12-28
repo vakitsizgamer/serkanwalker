@@ -66,14 +66,14 @@ function OVR(id,t,w,P_){
   if(IC(t,[DUSU,t8b])){return {...w,x:KF([[DUSU,930],[YAKA-.15,970]],t)}}}
  return w}
 /* kütük kovalamacası: [kütük x, yön] ve Bıdık yolu */
-const KUTB=t=>{/* 1. gece kütüğün içinde (yalnız gözleri görünür), 2. gece kaçar, 3. gece kovalar */if(t<KTG-.12){const e=[[t2f+1.5,.5],[t2f+3.1,.35]].reduce((q,[a,d])=>Math.max(q,Q(RP(t,a-.25,a+d+.25)*DI)),0);return [640,96+Q(t*2)*3-58*e]}if(t<KTB-.15){const u=RP(t,KTG-.12,KTG+.3);return u<1?[lerp(640,990,u),lerp(96,0,u)+4*230*u*(1-u)]:[990+470*(t-KTG-.3),0]}return [KF([[KTB-.15,2440],[KTB+2.4,-860,LIN]],t),0]};
+const KUTB=t=>{/* 1. gece kütüğün içinde (yalnız gözleri görünür), 2. gece kaçar, 3. gece kovalar */if(t<KTG-.12){const e=[[t2f+1.5,.5],[t2f+3.1,.35]].reduce((q,[a,d])=>Math.max(q,Q(RP(t,a-.25,a+d+.25)*DI)),0);return [640,96+Q(t*2)*3-58*e]}if(t<KTB-.15){const u=RP(t,KTG-.12,KTG+.3);return u<1?[lerp(640,990,u),lerp(96,0,u)+4*230*u*(1-u)]:[990+470*(t-KTG-.3),0]}/* kovalar, ekranın ortasında fren yapar ve seviye atlar */return [KF([[KTB-.15,2440],[KTB+1.11,809,LIN],[KTB+1.46,583,u=>1-(1-u)*(1-u)]],t),0]};
 const KUTX=t=>{const q=KUTU(t);return [q[0]-200,q[2]]};
 /* koşu ağırlığı, dönme, ölçek */
-const KOSW=(id,t)=>id==='C'?0:id==='B'&&IC(t,[KTG+.3,KTB-.15],[KTB-.15,t2g])?1:0;
+const KOSW=(id,t)=>id==='C'?0:id==='B'?(IC(t,[KTG+.3,KTB-.15])?1:IC(t,[KTB-.15,t2g])?1-easeIO(RP(t,KTB+1.1,KTB+1.46)):0):0;
 const RTA=(id,t)=>{const f=id.charCodeAt(0)+(id.charCodeAt(1)||0);let r=0;
  if(id==='B'){if(IC(t,[t2c,t2d]))r=SVR([990,250],t,H2C-.35,H2C+.75)[3]*.7;if(IC(t,[t2d,t2e]))r=Q(t*1.8)*15;if(IC(t,[t6,t7]))r=11*easeIO(RP(t,YAS,YAS+1.1))+Q(t*1.1)*.8*RP(t,UY1,UY1+1);if(IC(t,[t7,t8]))r=11+Q(t*1.1)*.8-(IC(t,[sA(152)-.1,sA(153)])?Q(t*17)*4:0);if(IC(t,[t8,KALKS+.8]))r=11*(1-easeIO(RP(t,KALKS,KALKS+.6)));
   if(IC(t,[SIC+.18,KES+.95]))r=KF([[SIC+.18,-8],[KES-.12,-16],[KES+.08,20],[KES+.95,0]],t);if(IC(t,[SARL,t6]))r=-5*easeIO(RP(t,SARL,SARL+.6));if(IC(t,[t8h,t8c]))r=0}
- if(id==='T'){if(IC(t,[KAPT,DUSU]))r=Q(t*7)*7;if(IC(t,[DUSU,t8b]))r=KF([[DUSU,0],[YAKA-.1,-24],[YAKA+.3,-12],[YAKA+.9,0]],t);if(IC(t,[SARL,t6]))r=6*easeIO(RP(t,SARL,SARL+.6))}
+ if(id==='T'){if(IC(t,[KAPT,DUSU]))r=Q(t*7)*7*RP(t,KAPT,KAPT+.35);if(IC(t,[DUSU,t8b]))r=KF([[DUSU,0],[YAKA-.1,-24],[YAKA+.3,-12],[YAKA+.9,0]],t);if(IC(t,[SARL,t6]))r=6*easeIO(RP(t,SARL,SARL+.6))}
  if(IC(t,[ISN+.2,t3b]))r+=Q(t*3+f)*7*RP(t,ISN+.3,ISN+.8);
  const dn=DONW(t);if(dn>0&&id!=='C')r+=dn*(-15+Q(t*7+f)*5);
  const k=KOSW(id,t);if(k>0)r+=5*Q(t*12+f)*k;return r};
@@ -132,7 +132,7 @@ SIL('B',t2,t2b-.01);TL.B=TL.B.filter(e=>!(e.x!==undefined&&Math.abs(e.t-(t2-.000
 EX('T',{t:sA(28)-.12,look:'B',H:'hips'},{t:sA(30)-.12,look:'SOL'},{t:sA(30)+.9,look:'B'});EX('B',{t:sA(29)-.1,look:'T'},{t:sA(30)+.6,emo:'deadpan',look:'T'});EX('PA',{t:sA(28)+.4,look:'T',emo:'surprise'});
 SIL('B',t2c,t2e-.01);EX('B',{t:t2c,emo:'happy',look:'SND'},{t:H2A+.05,look:HALP,emo:'shock',act:'flinch'},{t:H2A+.4,H:'up',emo:'fear'},{t:t2d,emo:'fear',look:[540,-300],H:'up'},{t:wA(32,4),look:'SIS',emo:'confusion'},{t:wA(32,8),emo:'shock',look:'SIS'});
 EX('PH',{t:sA(33)-.12,look:'B',H:'head'});EX('PA',{t:sA(34)-.12,look:'B'});EX('B',{t:sA(34)+.4,emo:'sad',look:'PA'});
-SIL('B',t2f,t3-.01);EX('B',{t:t2f,emo:'fear',look:[1300,250],H:'cup'},{t:t2f+.9,look:[200,300]},{t:t2f+1.8,look:[1300,250]},{t:KTG-.12,emo:'fear',look:'KUT',H:'up'},{t:KTG+.6,look:'SAG'},{t:KTG+1.3,look:'KUT'},{t:KTB-.1,emo:'focus',look:'KUT',H:'run'},
+SIL('B',t2f,t3-.01);EX('B',{t:t2f,emo:'fear',look:[1300,250],H:'cup'},{t:t2f+.9,look:[200,300]},{t:t2f+1.8,look:[1300,250]},{t:KTG-.12,emo:'fear',look:'KUT',H:'up'},{t:KTG+.6,look:'SAG'},{t:KTG+1.3,look:'KUT'},{t:KTB-.1,emo:'focus',look:'KUT',H:'run'},{t:KTB+1.3,emo:'proud',H:'hips',look:'KUT'},{t:KTB+1.95,emo:'excited',H:'up',act:'jump',look:[-60,560]},{t:KTB+2.75,emo:'proud',H:'hips',look:[-60,560]},
  {t:t2g,emo:'sad',look:[700,120],H:'rest'},{t:sA(37)+2.6,look:'YUKA',emo:'sad'},{t:sA(37)+4.0,look:[180,240],emo:'sad'});
 /* ---- 3 KALE ---- */
 EX('B',{t:t3+.02,emo:'relief',look:'PA'},{t:PERB-.35,H:'sapka',emo:'mischief'},{t:PERB+.45,H:'rest'},{t:sA(38)+.4,look:'PA'},{t:sA(39)-.12,look:'YUKA',emo:'proud',H:[[-110,-100,-150],[160,-420,150]]},{t:eA(39)+.6,H:'rest',look:'KALE'},{t:sA(40)+.4,look:'T',emo:'proud',H:'hips'});
@@ -213,8 +213,11 @@ const BLKT=t=>{let m=-9;for(const b of BLK)if(b.t<=t+1e-4)m=b.t;return m};
 const TBAK=(ids,a,b,tg)=>{for(const id of ids)for(const e of TL[id])if(e.look==='SPK'&&e.t>=a&&e.t<b)e.look=tg};
 TBAK(['D','N'],sA(1),DUM,'EL');TBAK(['PH','D','N'],VRS[0],sA(159),'EL2B');TBAK(['D','N','PH'],ITM,sA(166),'ELO');TBAK(['D','N','PH'],KAPT,SES,'EL3');TBAK(['B'],SIC,YAKA,'EL3');
 for(const id in TL)TL[id].sort((a,b)=>a.t-b.t);
+/* 112: Pıtır korunduğuna şaşırır, sırıtmaz; 194: sarılırken kimse tedirgin değil */
+for(const e of TL.T)if(e.emo==='relief'&&IC(e.t,[sA(112)+.2,sA(113)]))e.emo='awe';
+for(const id of ['T','PA','PH','N'])for(const e of TL[id])if(e.emo==='nervous'&&IC(e.t,[sA(194)-.1,t8c-.05]))e.emo='happy';
 /* gergin ve hüzünlü repliklerde otomatik dinleyici gülümsemesi yerine sahnenin duygusu: [replikler, kişi, duygu] */
-for(const [ns,ids,em] of [[[9],'PH','fear'],[[10,13],'PH','nervous'],[[12],'PH','awe'],[[14,15,17],'PH','curiosity'],[[12,14],'B','focus'],[[98],'B','anger'],[[106],'T PH N','nervous'],[[112,114],'PH','nervous'],[[116],'PH','shock'],[[116],'T','nervous'],[[118,120],'PH','curiosity'],[[135],'B','sad'],[[137,138],'T','sad'],[[138],'PA','nervous'],[[157,179],'PH','nervous'],[[164],'T D','nervous'],[[175],'PH','fear'],[[180],'PH','surprise'],[[182],'B','focus'],[[184],'PH N','sad'],[[184],'B','relief'],[[185],'T D N','fear'],[[185],'PH','awe'],[[185],'B','effort'],[[186],'B','relief'],[[188,189],'T PH D N','sad'],[[189],'B','sad'],[[201],'PH','nervous'],[[205],'B','fear']])
+for(const [ns,ids,em] of [[[9],'PH','fear'],[[10,13],'PH','nervous'],[[12],'PH','awe'],[[14,15,17],'PH','curiosity'],[[12,14],'B','focus'],[[98],'B','anger'],[[106],'T PH N','nervous'],[[112,114],'PH','nervous'],[[112],'T','awe'],[[116],'PH','shock'],[[116],'T','nervous'],[[118,120],'PH','curiosity'],[[135],'B','sad'],[[137,138],'T','sad'],[[138],'PA','nervous'],[[157,179],'PH','nervous'],[[164],'T D','nervous'],[[175],'PH','fear'],[[180],'PH','surprise'],[[182],'B','focus'],[[184],'PH N','sad'],[[184],'B','relief'],[[185],'T D N','fear'],[[185],'PH','awe'],[[185],'B','effort'],[[186],'B','relief'],[[188,189],'T PH D N','sad'],[[189],'B','sad'],[[201],'PH','nervous'],[[205],'B','fear']])
  for(const n of ns)for(const id of ids.split(' ')){const a=sA(n)-.35,b=(n<205?sA(n+1):tSON)-.35;let onc=null,ilk=null;for(const e of TL[id]){if(!e.emo)continue;if(e.t<a)onc=e.emo;else if(e.t<b){ilk=ilk||e;if(['neutral','happy','excited'].includes(e.emo))e.emo=em}}
   if(['neutral','happy','excited'].includes(onc)&&(!ilk||ilk.t>sA(n)+.25))TL[id].push({t:sA(n)-.05,emo:em})}
 for(const id in TL)TL[id].sort((a,b)=>a.t-b.t);
