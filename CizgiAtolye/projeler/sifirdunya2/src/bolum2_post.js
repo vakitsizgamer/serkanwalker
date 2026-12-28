@@ -65,3 +65,6 @@ const KASR=/<path d="M[-\d.]+ [-\d.]+ Q[-\d.]+ [-\d.]+ [-\d.]+ [-\d.]+" fill="no
  if(PLR(t)){const p=h.indexOf('<path d="M0 -470');h=h.slice(0,p)+PELA(t)+KUKA(KUKK(t))+h.slice(p);const q=h.lastIndexOf('<circle cx="0" cy="-552"'),e=h.indexOf('/>',q)+2;const k=KUKK(t),kk=(k>0||t>KUKC&&t<KUKC+.55)?KUKG_(k,t):'';const j2=h.indexOf('<path d="M-4 -98');h=h.slice(0,j2)+PELO()+h.slice(j2,e)+(k>.02?kk+(k>.5?`<path d="M-8 -604 v-16" stroke="${INK}" stroke-width="8"/><ellipse cy="-624" rx="${Math.abs(Math.cos(PERV(t)))*50+6}" ry="10" fill="#FFD23F" stroke="${INK}" stroke-width="6"/>`:''):'')+h.slice(e)}
  return h}}
 {const b1=BS;BS=(id,t,o)=>{BIDT=t;return b1(id,t,o)}}
+
+/* kesmeyle ekrana gelen kişinin yüzü önceki sahnenin duygusundan geçmez, ilk karede yerindedir */
+for(const id in TL)for(let i=1;i<SHOTS.length;i++){const c=SHOTS[i].t,gor=vis_(id,c-.03);if(!vis_(id,c+.03))continue;const A=TL[id].filter(e=>e.emo&&e.t<=c+.005);const e=A[A.length-1];if(e&&e.t>=c-(gor?.016:.3))for(const q of A)if(q.t>=c-(gor?.016:.3))q.ani=1}

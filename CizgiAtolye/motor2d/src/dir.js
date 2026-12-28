@@ -56,7 +56,7 @@ const ACTS={
 /* ---------- zaman çizelgesi okuyucu ---------- */
 const _kc={};
 function tkeys(id,f){const k=id+'.'+f;if(_kc[k])return _kc[k];return _kc[k]=(TL[id]||[]).filter(e=>e[f]!==undefined).sort((a,b)=>a.t-b.t)}
-function tkv(id,f,t,def){let cur=null,prev=null;for(const e of tkeys(id,f)){if(e.t<=t){prev=cur;cur=e}else break}return {v:cur?cur[f]:def,pv:prev?prev[f]:def,t0:cur?cur.t:-1e9,e:cur}}
+function tkv(id,f,t,def){let cur=null,prev=null;for(const e of tkeys(id,f)){if(e.t<=t){prev=cur;cur=e}else break}if(cur&&cur.ani&&f==='emo')return {v:cur.emo,pv:cur.emo,t0:-1e9,e:cur};/* ani: kesmeyle beliren yüz geçişsiz başlar */return {v:cur?cur[f]:def,pv:prev?prev[f]:def,t0:cur?cur.t:-1e9,e:cur}}
 /* ---------- konum (x, y) ve yürüme/zıplama geçişleri: {t, x, dur, move:'walk'|'hop'|'slide'} ---------- */
 function moveAxis(id,f,t,base){let v=base,pv=base,t0=-1e9,dur=0,mv='walk';for(const e of tkeys(id,f)){if(e.t<=t){pv=v;v=e[f];t0=e.t;dur=e.dur||.5;mv=e.move||(f==='y'?'slide':'walk')}else break}
  const u=clamp((t-t0)/Math.max(dur,1e-6));if(u>=1)return {v,dy:0,u:1,dir:0};
