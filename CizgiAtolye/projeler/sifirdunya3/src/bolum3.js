@@ -78,7 +78,7 @@ function OVR(id,t,w,P_){
  if(id==='T'){
   if(IC(t,[GC0,t4c])){/* sahanın içinden geçer, kolun yanında durur, sonra ötekiler gelir */const p=KF([[GC0,[1340,0]],[lerp(GC0,GC1,.45),[1010,44],LIN],[GC1,[900,86],u=>1-(1-u)*(1-u)]],t);return {...w,x:p[0],y:p[1]}}
   if(IC(t,[KC7,t8])){const u=RP(t,KC7,t8);return {...w,x:lerp(480,1100,u*u*.5+u*.5)}}
-  if(IC(t,[TCK,t8b])){if(t<TCI+.05){const p=ZPB(t,TCK,TCI-TCK,300,62,w.x,0,70);return {...w,x:p[0],y:p[1]}}}
+  if(IC(t,[TCK,t8b])){if(t<TCI+.05){const p=ZPB(t,TCK,TCI-TCK,425,62,w.x,0,70);return {...w,x:p[0],y:p[1]}}}
   if(IC(t,[TKO,t9c])){const p=KF([[TKO,[610,4]],[TAT,[900,4],u=>u*(.4+.6*u)],[YKL,[1130,300],u=>1-(1-u)*(1-u)]],t);if(t<YKL)return {...w,x:p[0],y:p[1]};const k=clamp((t-YKL)/.4),q=[1130+Q(t*2.3)*10*k,300+Q(t*3.1)*12*k];if(t<YUT)return {...w,x:q[0],y:q[1]};const s=SVR(q,t,YUT,YUT1-.25,HP_);return {...w,x:s[0],y:s[1]}}}
  if(id==='N'&&IC(t,[EJ0,EJ2])){const p=EJP(t);return {...w,x:p[0],y:p[1]}}
  if(id==='PH'&&IC(t,[EJ0,EJ2])){const p=EJP(t),u=RP(t,EJ0+.35,EJ0+1.2);return {...w,x:lerp(w.x,p[0]-4,easeIO(u)),y:lerp(0,p[1]+p[2]*104,u)+4*70*u*(1-u)}}
@@ -111,7 +111,7 @@ const RTA=(id,t)=>{const f=id.charCodeAt(0)+(id.charCodeAt(1)||0);let r=0;
 const KSYK=(id,t)=>Math.abs(Q(t*12+(id.charCodeAt(0)+(id.charCodeAt(1)||0))))*15*KOSW(id,t);
 /* görünmez kapıya yapışan Pofi yassılır */
 const EZK=(id,t)=>id==='PA'&&IC(t,[VUR1-.02,KAY1+.05])?RP(t,VUR1-.02,VUR1+.07)*(1-RP(t,KAY1-.1,KAY1+.05)):0;
-const SCL=(id,t)=>{if(id==='T'&&IC(t,[GC0,t4c]))return lerp(1,.8,RP(t,GC0,GC1));if(id==='T'&&IC(t,[t6b,t6c]))return .8;if(id==='T'&&IC(t,[TCK-.1,TCI]))return lerp(.45,1,RP(t,TCK,TCI));if(id==='O'&&IC(t,[t5b,t5c]))return .5;if(id==='O'&&IC(t,[t5d,t5e]))return .62;if(id==='N'&&IC(t,[EJ0,EJ2]))return EJP(t)[2];
+const SCL=(id,t)=>{if(id==='T'&&IC(t,[GC0,t4c]))return lerp(1,.8,RP(t,GC0,GC1));if(id==='T'&&IC(t,[t6b,t6c]))return .8;if(id==='T'&&IC(t,[TCK-.1,TCI]))return lerp(.12,1,Math.pow(RP(t,TCK,TCI),.75));if(id==='O'&&IC(t,[t5b,t5c]))return .5;if(id==='O'&&IC(t,[t5d,t5e]))return .62;if(id==='N'&&IC(t,[EJ0,EJ2]))return EJP(t)[2];
  if(IC(t,[KOS,t2])){const x=track(id,t).x;return 1-.45*RP(x,KPI1[0]-170,KPI1[0])}
  if(IC(t,[t2,t2+2.6])){const a=TUM(TSIR.indexOf(id));return lerp(.55,1,RP(t,a,a+.4))}
  if(IC(t,[HL0,t9b])&&SVRS.includes(id))return SVR([0,0],t,SV9(id),SV9(id)+1.05,HL_)[2];if(IC(t,[t9b,t9b+2.2])&&SVRS.includes(id)){const a=DUS9(id);return lerp(.3,1,RP(t,a,a+.5))}
