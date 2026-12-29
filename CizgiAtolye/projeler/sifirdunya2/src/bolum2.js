@@ -80,7 +80,7 @@ const RTA=(id,t)=>{const f=id.charCodeAt(0)+(id.charCodeAt(1)||0);let r=0;
 const KSYK=(id,t)=>Math.abs(Q(t*12+(id.charCodeAt(0)+(id.charCodeAt(1)||0))))*15*KOSW(id,t);
 const SCL=(id,t)=>id==='B'&&IC(t,[t2c,t2d])?SVR([990,250],t,H2C-.35,H2C+.75)[2]:id==='B'&&IC(t,[t5h,t5i])?.56:1;
 /* gölge: 0 yerde, 'y' ayağıyla birlikte, null yok */
-const GOL=(id,t)=>{if(id==='C')return null;const y=track(id,t).y;if(IC(t,[t3e,t4],[t5m,t5n],[t2d,t2e],[t5h,t5i]))return null;if(IC(t,[ISN,t3b],[t2c,t2d]))return y>520?null:0;if(t<t2||IC(t,[t2b,t2c],[t2e,t2f],[t3,ISN]))return 'y';if(id==='B'&&IC(t,[t2f,KTG+.05]))return null;if(id==='T'&&IC(t,[t8c,t8d]))return 'y';return 0};
+const GOL=(id,t)=>{if(id==='C')return null;const y=track(id,t).y;if(id==='D'&&IC(t,[FKO,t2]))return lerp(track(id,FKO-.02).y,2,clamp((track(id,t).x-520)/220));/* zıplarken gölge yerde kalır */if(IC(t,[t3e,t4],[t5m,t5n],[t2d,t2e],[t5h,t5i]))return null;if(IC(t,[ISN,t3b],[t2c,t2d]))return y>520?null:0;if(t<t2||IC(t,[t2b,t2c],[t2e,t2f],[t3,ISN]))return 'y';if(id==='B'&&IC(t,[t2f,KTG+.05]))return null;if(id==='T'&&IC(t,[t8c,t8d]))return 'y';return 0};
 /* ---------- görünürlük ---------- */
 const YOK=(id,t)=>{for(const s of SADE)if(t>=s[0]&&t<s[1])return !s[2].split(' ').includes(id)||(id==='B'&&IC(t,[H2C+.74,t2d]))||(id==='B'&&IC(t,[t2,BKOS]))||(id==='B'&&IC(t,[t5f,KAPC-.05]));if(id==='B'&&t<SIM)return true;if(id==='C'&&IC(t,[t8,t8c]))return true;return t>=tSON};
 const vis_=(id,t)=>{if(YOK(id,t))return false;const s=SHN(t);return !s||!s.show||s.show.includes(id)},hd=id=>t=>!vis_(id,t);
