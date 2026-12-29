@@ -1,8 +1,8 @@
 # filmin tamamı, seyrek kareler: python3 tum.py <klasör> <adım sn> [a b]  (40'lı sayfalar, 4 işçi)
-import sys,os,subprocess
+import json,sys,os,subprocess
 from multiprocessing import Pool
 from playwright.sync_api import sync_playwright
-K=sys.argv[1];A=float(sys.argv[2]);a=float(sys.argv[3]) if len(sys.argv)>3 else 0;b=float(sys.argv[4]) if len(sys.argv)>4 else 773
+K=sys.argv[1];A=float(sys.argv[2]);a=float(sys.argv[3]) if len(sys.argv)>3 else 0;b=float(sys.argv[4]) if len(sys.argv)>4 else float(json.load(open('data.json'))['D'])
 T=[a+i*A for i in range(int((b-a)/A))]
 def f(w):
     from PIL import Image,ImageDraw;import io
