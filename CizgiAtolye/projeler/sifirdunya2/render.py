@@ -37,7 +37,7 @@ async def frames(w,W):
         a,b=[int(float(x)*FPS) for x in os.environ['ARALIK'].split('-')] if os.environ.get('ARALIK') else (0,N)   # ARALIK=10-12 (sn)
         for i in range(a+w,min(b,N),W):
             f=f'{D}/fr/{i:05d}.jpg'
-            if os.path.exists(f):continue
+            if os.path.exists(f) and os.path.getmtime(f)>os.path.getmtime(D+'/index.html'):continue  # eski sürümün karesi sayılmaz
             t=i/FPS
             if MB==1:
                 await pg.evaluate(f"render({t})");await pg.screenshot(path=f,type='jpeg',quality=92);continue
