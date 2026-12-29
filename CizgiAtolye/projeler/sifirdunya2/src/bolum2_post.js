@@ -68,3 +68,4 @@ const KASR=/<path d="M[-\d.]+ [-\d.]+ Q[-\d.]+ [-\d.]+ [-\d.]+ [-\d.]+" fill="no
 
 /* kesmeyle ekrana gelen kişinin yüzü önceki sahnenin duygusundan geçmez, ilk karede yerindedir */
 for(const id in TL)for(let i=1;i<SHOTS.length;i++){const c=SHOTS[i].t,gor=vis_(id,c-.03);if(!vis_(id,c+.03))continue;const A=TL[id].filter(e=>e.emo&&e.t<=c+.005);const e=A[A.length-1];if(e&&e.t>=c-(gor?.016:.3))for(const q of A)if(q.t>=c-(gor?.016:.3))q.ani=1}
+for(const [id,a,b,emo] of [['PA',t5b-.01,t5b+.02,'anger'],['T',342.1,342.2,'nervous']])for(const e of TL[id])if(e.emo&&e.t>=a&&e.t<=b)e.emo=emo;
