@@ -56,7 +56,7 @@ const ALLC=['PA','T','O','PH','D','N','C','B'],ALLM=['PA','PH','T','B','O'];
 /* ---------- uçuş yolları ---------- */
 const SVR=(p,t,a,b,H)=>{const u=RP(t,a,b),e=u*u*(1.6-.6*u);if(u<=0)return [...p,1,0];const an=u*4.2,R=(1-e)*Math.hypot(p[0]-H[0],p[1]-H[1]),a0=Math.atan2(p[1]-H[1],p[0]-H[0]),av=an*u*u*u;return [H[0]+CS(a0+av)*R,H[1]+Q(a0+av)*R,Math.max(.04,1-e),u*u*400]};
 const ZPB=(t,a,d,x0,y0,x1,y1,h)=>{const u=RP(t,a,a+d);return [lerp(x0,x1,u),lerp(y0,y1,u)+4*h*u*(1-u)]};
-const KPI1=[1150,8]/* kaledeki kapı */,KPI2=[-1050,8]/* pazardaki kapı */,HL_=[500,1000]/* şehirdeki halka */,HP_=[1190,560]/* tepedeki halka */,HT_=[540,770];
+const KPI1=[1150,8]/* kaledeki kapı */,KPI2=[-1050,8]/* pazardaki kapı */,HL_=[500,1000]/* şehirdeki halka */,HP_=[1160,560]/* tepedeki halka */,HT_=[540,678];
 const KSIR=['O','B','PA','T','PH','D','N','C'],KSA=id=>KOS+.02+KSIR.indexOf(id)*.07,KSV=1500;/* kapıya koşu sırası ve hızı */
 const TSIR=['O','T','PA','PH','B','D','N','C'];
 /* merdiven: basamak yüksekliği */
@@ -78,7 +78,7 @@ function OVR(id,t,w,P_){
  if(id==='T'){
   if(IC(t,[GC0,t4c])){/* sahanın içinden geçer, kolun yanında durur, sonra ötekiler gelir */const p=KF([[GC0,[1340,0]],[lerp(GC0,GC1,.45),[1010,44],LIN],[GC1,[900,86],u=>1-(1-u)*(1-u)]],t);return {...w,x:p[0],y:p[1]}}
   if(IC(t,[KC7,t8])){const u=RP(t,KC7,t8);return {...w,x:lerp(480,1100,u*u*.5+u*.5)}}
-  if(IC(t,[TCK,t8b])){if(t<TCI+.05){const p=ZPB(t,TCK,TCI-TCK,300,6,w.x,0,70);return {...w,x:p[0],y:p[1]}}}
+  if(IC(t,[TCK,t8b])){if(t<TCI+.05){const p=ZPB(t,TCK,TCI-TCK,300,62,w.x,0,70);return {...w,x:p[0],y:p[1]}}}
   if(IC(t,[TKO,t9c])){const p=KF([[TKO,[610,4]],[TAT,[900,4],u=>u*(.4+.6*u)],[YKL,[1130,300],u=>1-(1-u)*(1-u)]],t);if(t<YKL)return {...w,x:p[0],y:p[1]};const k=clamp((t-YKL)/.4),q=[1130+Q(t*2.3)*10*k,300+Q(t*3.1)*12*k];if(t<YUT)return {...w,x:q[0],y:q[1]};const s=SVR(q,t,YUT,YUT1-.25,HP_);return {...w,x:s[0],y:s[1]}}}
  if(id==='N'&&IC(t,[EJ0,EJ2])){const p=EJP(t);return {...w,x:p[0],y:p[1]}}
  if(id==='PH'&&IC(t,[EJ0,EJ2])){const p=EJP(t),u=RP(t,EJ0+.35,EJ1+.25);return {...w,x:lerp(w.x,p[0]-4,easeIO(u)),y:lerp(0,p[1]+p[2]*104,u)+4*70*u*(1-u)}}

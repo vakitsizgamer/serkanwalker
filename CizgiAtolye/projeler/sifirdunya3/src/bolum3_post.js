@@ -12,7 +12,7 @@ const setCiz=t=>{const ad=setAt(t)[1],SK=$('SETK');let k=SETC[ad];if(!k){const a
 for(const w in DATA.VIS||{}){const v=DATA.VIS[w],N=v.length,on=i=>v[i]&&v[i]!=='X';for(let i=1;i<N;i++)if(!on(i)&&on(i-1)){let j=i;while(j<N&&!on(j))j++;if(j<N&&j-i<=3)for(let k=i;k<j;k++)v[k]='A';i=j}
  for(let i=1;i<N-1;i++)if(on(i)&&!on(i-1)&&!on(i+1))v[i]='X'}
 {const a0=amp;amp=(w,t)=>{const a=a0(w,t);return a>0&&a<.13?.13:a}}
-{const b0=blinkAt,b=(id,u)=>b0(id,u,emoAt(id,u));blinkAt=(id,t,e)=>{if(!b0(id,t,e))return false;let n=1;for(let k=1;k<7&&b(id,t-k/60);k++)n++;for(let k=1;k<7&&b(id,t+k/60);k++)n++;return n>=6}}
+{const b0=blinkAt,ON={};/* kare ızgarasında say: 6 kareden kısa kırpma yok, tek karelik titreme yok */const b=(id,i)=>{const k=id+i;if(!(k in ON)){const u=(i+.001)/60;ON[k]=!!b0(id,u,emoAt(id,u))}return ON[k]};blinkAt=(id,t,e)=>{const i=Math.round(t*60);if(!b(id,i))return false;let n=1;for(let k=1;k<8&&b(id,i-k);k++)n++;for(let k=1;k<8&&b(id,i+k);k++)n++;return n>=6}}
 /* gövde: yumuşatma + düşme/uçma dönmesi + koşu yayı + karın içeri */
 const BY_={PA:170,PH:175,T:150,O:150,D:95,N:90,C:60,B:230};
 {const b1=bodyCommon;bodyCommon=(id,t,o,d)=>{const b=b1(id,t,o,d);let r=b.rot,x=b.px;for(let k=1;k<8;k++){const q=b1(id,t-k/60,o,d);r+=q.rot;x+=q.px}b.rot=r/8;b.px=x/8;const z=cam(t).z,ro=RTA(id,t),q=EZK(id,t);if(q){b.sx*=1+.17*q;b.sy*=1-.1*q}

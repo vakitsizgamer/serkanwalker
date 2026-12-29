@@ -221,7 +221,7 @@ const SHX={1:'W',2:'PA T',3:'PH',4:{x:450,z:1.3,gs:1768},5:'T',6:'O',7:'W',8:'O'
  179:'T PA',180:'PA T',181:DEVB,182:DEVB,183:'T',184:DEVB,185:'PA T',186:{x:760,z:.9,gs:1745},187:'PH B',188:'O T',189:DEVB,190:'O',191:DEVB,192:'B PH',193:DEVB,194:'PH B',195:DEVB,196:'O',197:DEVB,198:'W',199:'B PH GY',
  200:'W',201:'T PA',202:'W',203:'PA PH',204:'B O',205:'T PA',206:'B',207:'W',208:'W',209:'B O',210:'PH PA',211:'PH D',212:'PA PH',213:'W',214:'T PA',215:'PA T',216:'T',217:'W',218:{x:980,z:1.22,gs:1740},219:{x:980,z:1.22,gs:1740},220:'PH D',221:'T PA',222:'PA T',223:'W',224:'PA',225:'W',226:'W',227:'W'};
 const SHOTS=[];{let last=null;const X=[];L.forEach((l,j)=>{const n=j+1;X.push([n===1?0:kS(n),SHX[n]||'W'])});
- X.push([aR(4,.02),'W'],[LMB-.1,'W'],[aR(5,.1),'W'],[SND1[0]-.12,'W'],[t1c,{x:80,z:1.04,gs:1768}],[KPS-.12,{W:{x:5,z:.69,gs:1745}}],[KOS-.06,{W:{x:5,z:.69,gs:1745}}],[t2,'W'],[t2b,{x:1000,z:1.28,gs:1768}],[t2c,'W'],[t2d,'W'],[ESN-.15,{x:2232,z:1.8,gs:1768}],[aR(53,.02),{x:-200,z:1.15,gs:1768}],
+ X.push([aR(4,.02),'W'],[LMB-.1,'W'],[SND1[0]-.12,'W'],[t1c,{x:80,z:1.04,gs:1768}],[KPS-.12,{W:{x:5,z:.69,gs:1745}}],[KOS-.06,{W:{x:5,z:.69,gs:1745}}],[t2,'W'],[t2b,{x:1000,z:1.28,gs:1768}],[t2c,'W'],[t2d,'W'],[ESN-.15,{x:2232,z:1.8,gs:1768}],[aR(53,.02),{x:-200,z:1.15,gs:1768}],
  [t3,'W'],[RZG,'W'],[aR(63,.02),{who:'B',z:1.75,gs:1560}],[t4,'W'],[t4b,'W'],[KSU-.05,'W'],[GC0-.06,'W'],[KOL+.55,'W'],[t4c,'W'],[sA(105)+99,'W'],[t4d,'W'],[wA(106,2)-.08,{who:'O',z:1.7,gs:1540}],[wA(106,5)-.1,'T D'],
  [t5,'W'],[INDR-.15,'B O'],[t5b,'W'],[t5c,'T PA'],[t5d,'W'],[t5e,'T'],[eA(133)+.12,{who:'B',z:1.7,gs:1560}],[YRL-.12,'W'],[t6,'W'],[TSD-.3,'W'],[aR(140,.06),'W'],[t6b,'W'],[KPN-.08,'W'],[t6c,'W'],[t6d,'W'],[t6e,'W'],[t6f,'W'],[SRS-.05,'W'],
  [t7,'W'],[t7b,'W'],[KLK-.12,'W'],[VR7[0]-.36,'W'],[PF0-.06,'W'],[BOO-.45,'W'],[EJ0-.05,'W'],[TRA-.06,'W'],[t7e,'W'],[t8,'W'],[t8b,'W'],[SRL+1.35,{x:640,z:1.35,gs:1745}],[t9,'W'],[HL0-.1,'W'],[t9b,'W'],[TKO-.06,'W'],[YKL+.5,{x:980,z:1.22,gs:1740}],[YUT-.06,'W'],[t9c,'W'],[ZG9-.7,'PH D']);
@@ -231,7 +231,7 @@ function SHN(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q.t-1e-6)s=q;else brea
 const PTN=(who,hand,t0,t1,p,i=.22,o=.25)=>({who,hand,t0,t1,p,in:i,out:o});
 const KOLH=t=>[1046,lerp(310,216,t<KOL?0:easeIO(RP(t,KOL,KOL+.28)))];
 /* Pofi'nin Pıtır'ı yakaladığı el: iki elin buluştuğu yer */
-const ELBR=t=>{const a=track('PA',t),b=track('T',t);return [lerp(a.x,b.x,.52),lerp(a.y+190,b.y+90,.55)]};
+const ELBR=t=>{const a=track('PA',t),b=track('T',t);const p=SCL('PA',t),q=SCL('T',t);/* küçülürken tutuş da küçülür: kol ip gibi uzamaz */return [lerp(a.x,b.x,.52),lerp(a.y+190*p,b.y+90*q,.55)]};
 const POINTS=[PTN('T',1,KOL-.4,KOL+.75,KOLH,.3,.3),
  PTN('PA',0,VUR1-.02,KAY1-.02,t=>[track('PA',t).x-150,track('PA',t).y+236],.03,.12),PTN('PA',1,VUR1-.02,KAY1-.02,t=>[track('PA',t).x+150,track('PA',t).y+236],.03,.12),
  PTN('PA',1,YKL-.22,t9c-.0005,ELBR,.2,.01),PTN('T',0,YKL-.02,t9c-.0005,ELBR,.12,.01),
