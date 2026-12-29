@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 w,n=int(sys.argv[1]),int(sys.argv[2])
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page(viewport={'width':320,'height':180})
-    g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/sifirdunya2/index.html');g.wait_for_timeout(800)
+    g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/sifirdunya3/index.html');g.wait_for_timeout(800)
     r=g.evaluate('''([w,n])=>{const N=Math.floor(D*60),a=Math.floor(N*w/n),b=Math.min(N,Math.floor(N*(w+1)/n)+4),S={},out=[];
      const cut=new Set(SHOTS.map(s=>Math.round(s.t*60)));let CC={};
      const d0=drawPofi;drawPofi=function(t,p,o){d0(t,p,o);CC[CUR]=[p,'P']};const d1=drawPitir;drawPitir=function(t,p,o){d1(t,p,o);CC.T=[p,'T']};

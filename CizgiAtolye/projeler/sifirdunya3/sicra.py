@@ -5,5 +5,5 @@ for(const s of SHOTS){const a=s.t-.02,b=s.t+.02;if(a<0||b>768)continue;const c=c
 for(const id of ids){const p=sc(id,a),r=sc(id,b);const g=v=>v&&v[0]>-100&&v[0]<2020;if(!g(p)&&!g(r))continue;if(!g(p)||!g(r)){o.push(id+':'+(g(p)?'gitti':'geldi'));continue}const k=Math.hypot(p[0]-r[0],p[1]-r[1]);if(k>70)o.push(id+':'+(r[0]-p[0]|0)+','+(r[1]-p[1]|0));else ayni++}
 R.push([s.t.toFixed(2),'z '+c.z.toFixed(2)+'>'+d.z.toFixed(2),'x '+(c.x|0)+'>'+(d.x|0),'set '+(typeof SETI==='function'?SETI(a)+'>'+SETI(b):''),'sabit '+ayni,o.join(' ')].join(' | '))}return R.join('\\n')}'''
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page();g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/sifirdunya2/index.html')
+    b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page();g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/sifirdunya3/index.html')
     print(g.evaluate(J));b.close()

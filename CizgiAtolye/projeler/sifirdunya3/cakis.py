@@ -9,4 +9,4 @@ for(const A of ids){if(A==='N'&&a||A==='T'&&BINT(t))continue;const p=P[A];const 
 }
 return R.map(r=>{let n=0;L.forEach((l,j)=>{if(l.s<=r.a)n=j+1});return r.k+' '+r.a.toFixed(1)+'-'+r.b.toFixed(1)+' (satır '+n+')'})}'''
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium');pg=b.new_page(viewport={'width':1920,'height':1080});pg.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/sifirdunya2/index.html');print('\n'.join(pg.evaluate(JS)));b.close()
+    b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium');pg=b.new_page(viewport={'width':1920,'height':1080});pg.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/sifirdunya3/index.html');print('\n'.join(pg.evaluate(JS)));b.close()

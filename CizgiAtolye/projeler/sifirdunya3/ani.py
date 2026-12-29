@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw
 from playwright.sync_api import sync_playwright
 k=int(sys.argv[1]);Q=(int(json.load(open('data.json'))['D']*60)+7)//8;W,H=480,270;B=15
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page();g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/sifirdunya2/index.html')
+    b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page();g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/sifirdunya3/index.html')
     KS=set(g.evaluate('SHOTS.map(s=>Math.ceil(s.t*60-.02))'));b.close()
 # kişilerin kutusu (ekran pikseli): yüz ve kollar el.py'de ayrıca denetlenir, altyazı ve sayaç hariç tutulur
 KJ='''(f)=>{const R=[];for(const i of [f-1,f]){const t=(i+.01)/60;render(t);const c=cam(t);for(const id of ['PA','PH','T','B']){if(!vis_(id,t))continue;const w=track(id,t),p=scr(w.x,w.y,t),H={PA:400,PH:430,T:390,B:360}[id]*1.02,W={PA:200,PH:225,T:200,B:190}[id];R.push([p[0]+420-W*c.z,p[1]-840-H*c.z,p[0]+420+W*c.z,p[1]-840+30*c.z])}}return R}'''
@@ -26,7 +26,7 @@ while True:
                 m=(a[1]>16)&(a[1]>3.2*(n+1.5))
                 if m.sum()>=2:out.append((k*Q+a[0],int(m.sum()),float(a[1][m].max()),a[2].copy(),a[3].copy(),m))
     prev=f;i+=1
-pw=sync_playwright().start();b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page();g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/sifirdunya2/index.html');o2=[]
+pw=sync_playwright().start();b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page();g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/sifirdunya3/index.html');o2=[]
 for o in out:
     m=o[5].copy();m[15:,:]=0;m[:3,28:]=0;m[:3,:5]=0
     if m.sum()<2:continue
