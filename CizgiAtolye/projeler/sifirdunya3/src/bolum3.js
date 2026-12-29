@@ -62,7 +62,7 @@ const TSIR=['O','T','PA','PH','B','D','N','C'];
 /* merdiven: basamak yüksekliği */
 const MRDY=x=>930-(330+800*(x+420+900)/3600);
 /* 7: dev, ejderha, fırtına, terlik yolları */
-const EJX=-1240;/* t7b'de Dino'nun yeri */const EJP=t=>{const u=RP(t,EJ1,EJ1+1.3),w=t-EJ1;return [lerp(EJX,220,easeIO(RP(t,EJ0,EJ0+1.1)))+Q(w*1.2)*120*u,lerp(0,725,easeIO(u))+Q(w*2.3)*30*u,lerp(1,1.95,YAY(RP(t,EJ0+.15,EJ1)))]};
+const EJX=-1240;/* t7b'de Dino'nun yeri */const EJP=t=>{/* önce olduğu yerde yükselir, sonra başların üstünden ilerler */const u=RP(t,EJ0+1.6,EJ0+2.6),w=t-EJ1;return [lerp(EJX,220,easeIO(RP(t,EJ0+.85,EJ0+2.2)))+Q(w*1.2)*120*u,lerp(0,725,easeIO(RP(t,EJ0+.2,EJ0+1.25)))+Q(w*2.3)*30*u,lerp(1,1.95,YAY(RP(t,EJ0+.15,EJ1)))]};
 const PFP=t=>/* fırtınadaki Bıdık: önce dik yükselir (Pofi'nin önünden geçmez), devin çevresinde döner, dik iner */[KF([[PF0+.7,27],[PF0+1.3,700],[PF0+1.85,1120],[PF1-.75,860],[PF1-.3,27]],t),KF([[PF0+.3,0],[PF0+.8,620,easeIO],[PF0+1.85,560],[PF1-.75,700],[PF1-.3,600],[PF1,0,u=>u*u]],t)];
 const SVRS=['C','N','D','PH','T','PA'],SV9=id=>HL0+SVRS.indexOf(id)*.3;/* tepeye üflenme sırası */
 const DUS9=(id)=>t9b+.05+['C','N','D','PH','PA','T'].indexOf(id)*.17;
@@ -81,7 +81,7 @@ function OVR(id,t,w,P_){
   if(IC(t,[TCK,t8b])){if(t<TCI+.05){const p=ZPB(t,TCK,TCI-TCK,300,62,w.x,0,70);return {...w,x:p[0],y:p[1]}}}
   if(IC(t,[TKO,t9c])){const p=KF([[TKO,[610,4]],[TAT,[900,4],u=>u*(.4+.6*u)],[YKL,[1130,300],u=>1-(1-u)*(1-u)]],t);if(t<YKL)return {...w,x:p[0],y:p[1]};const k=clamp((t-YKL)/.4),q=[1130+Q(t*2.3)*10*k,300+Q(t*3.1)*12*k];if(t<YUT)return {...w,x:q[0],y:q[1]};const s=SVR(q,t,YUT,YUT1-.25,HP_);return {...w,x:s[0],y:s[1]}}}
  if(id==='N'&&IC(t,[EJ0,EJ2])){const p=EJP(t);return {...w,x:p[0],y:p[1]}}
- if(id==='PH'&&IC(t,[EJ0,EJ2])){const p=EJP(t),u=RP(t,EJ0+.35,EJ1+.25);return {...w,x:lerp(w.x,p[0]-4,easeIO(u)),y:lerp(0,p[1]+p[2]*104,u)+4*70*u*(1-u)}}
+ if(id==='PH'&&IC(t,[EJ0,EJ2])){const p=EJP(t),u=RP(t,EJ0+.35,EJ0+1.2);return {...w,x:lerp(w.x,p[0]-4,easeIO(u)),y:lerp(0,p[1]+p[2]*104,u)+4*70*u*(1-u)}}
  if(id==='B'){
   if(IC(t,[PF0,PF1])){const p=PFP(t);return {...w,x:p[0],y:p[1]}}}
  if(id==='O'){
