@@ -277,6 +277,7 @@ const SCENE={
   if(t<t2)return ISK(KPI1[0],8,1.28,KPK1(t),t,0);
   if(t<t2b)return ISK(KPI2[0],8,1.28,KPK2(t),t,1);
   if(IC(t,[t2d,t3],[t7,t7b]))return HALKM(t);
+  if(IC(t,[t4c,t4d]))return puf(t,sA(95)-.02,track('PH',t).x,330,250,'#FFF','#C79BFF');/* patlama Hoppo'nun arkasında: yüzü kapanmaz */
   if(IC(t,[t3,t4],[t5,t6]))return HALKM(t)+GLGB_(t);
   if(IC(t,[t7b,t7e]))return HALKM(t)+GNSC(t)+EL7B(t);
   if(IC(t,[t8,t9]))return HALKM(t)+GNSC(t)+SRG(t)+DEVYS(t,SAK+.8,sA(197));
@@ -299,7 +300,7 @@ const SCENE={
   else if(t<t3)w+=ZZZ(t,ESN+1.6,t3,2230,330)+HVL.map(q=>SESD(t,q-.02,q+.3,-380,150,1)).join('');
   else if(t<t4)w+=RUZ3(t);
   else if(t<t4c)w+=puf(t,VUR1,868,330,170,'#FFF','#7FE4FF')+kiv(t,VUR1,868,330,22,['#7FE4FF','#FFF','#FFE05A'],620,.6)+(IC(t,[VUR1+.25,KAY1+1.2])?YLDZ('PA',t):'')+puf(t,KOL+.28,1046,216,60)+halka(t,KOL+.4,880,330,'#8FF6FF',620,.6);
-  else if(t<t4d)w+=TERG(t)+GOZY(t,'PH',wA(92,3),sA(95)-.3)+puf(t,sA(95)-.02,track('PH',t).x,330,170,'#FFF','#C79BFF')+(IC(t,[sA(94)+.2,sA(94)+1.4])?kiv(t,sA(94)+.25,830,420,30,['#FFE27A','#FFF','#FFC83A'],820,1):'')+puf(t,ZRG,blkAt(t).pos.D[0],170,110,'#FFF','#FFD25A')+kiv(t,ZRG,blkAt(t).pos.D[0],190,16,['#FFE27A','#FFF'],420,.6);
+  else if(t<t4d)w+=TERG(t)+GOZY(t,'PH',wA(92,3),sA(95)-.3)+(IC(t,[sA(94)+.2,sA(94)+1.4])?kiv(t,sA(94)+.25,830,420,30,['#FFE27A','#FFF','#FFC83A'],820,1):'')+puf(t,ZRG,blkAt(t).pos.D[0],170,110,'#FFF','#FFD25A')+kiv(t,ZRG,blkAt(t).pos.D[0],190,16,['#FFE27A','#FFF'],420,.6);
   else if(IC(t,[t5,t6]))w+=GOZY(t,'O',sA(119)+1,sA(120))+GOZY(t,'O',sA(130)+2,sA(131)+1)+puf(t,INDR+.32,ELW('B',0,INDR+.3)[0]-60,ELW('B',0,INDR+.3)[1],70,'#FFF','#C79BFF')+kiv(t,YRL+.05,780,420,30,['#FFFFFF','#CFEFFF','#FFE27A'],900,.9);
   else if(IC(t,[t6,t6b])){const e=ELW('T',1,clamp(t,TSD,t6b-.01));w+=(IC(t,[TSD+.05,SLN_+.35])?(k=>`<path d="M${e[0]} ${Yw(e[1]+36)} L${lerp(e[0],560,k)} ${Yw(lerp(e[1]+36,596,k))}" ${STR(34,'#FFB43A')} opacity="${.35*(1-RP(t,SLN_+.1,SLN_+.35))}"/><path d="M${e[0]} ${Yw(e[1]+36)} L${lerp(e[0],560,k)} ${Yw(lerp(e[1]+36,596,k))}" ${STR(14,'#FFF0A0')} opacity="${1-RP(t,SLN_+.1,SLN_+.35)}"/>`)(RP(t,TSD+.05,TSD+.3)):'')+kiv(t,TSD+.3,560,596,18,['#FFB43A','#FFF','#FF5A78'],420,.7)+halka(t,SLN1,540,600,'#FF5A78',800,.6,.3)}
   else if(IC(t,[t6b,t7]))w+=puf(t,KPN1,780,300,150,'#FFF','#C9B8FF')+halka(t,KPN1,780,380,'#FFFFFF',620,.6)+TOZG(t)+(IC(t,[t6c,t6d],[t6e,t6f])?GOZY(t,'T',t6e+.2,t6f):'')+GOZY(t,'O',sA(152),eA(153))+puf(t,SRS+.06,-60,900,120,'#E9E2FF','#CFC6F2')+puf(t,SRS+.2,1100,960,120,'#E9E2FF','#CFC6F2');
