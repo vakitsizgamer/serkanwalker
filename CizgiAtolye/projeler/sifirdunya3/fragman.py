@@ -1,4 +1,4 @@
-# SIFIR DÜNYASI 2 dikey fragman: python3 fragman.py html | bak out.jpg [t..] | cek <işçi> <işçi_sayısı> | liste
+# SIFIR DÜNYASI 3 dikey fragman: python3 fragman.py html | bak out.jpg [t..] | cek <işçi> <işçi_sayısı> | liste
 import sys,os,io,json
 from playwright.sync_api import sync_playwright
 D=os.path.dirname(os.path.abspath(__file__))
