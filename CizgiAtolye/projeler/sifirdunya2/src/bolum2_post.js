@@ -72,3 +72,7 @@ for(const id in TL)TL[id].sort((a,b)=>a.t-b.t);
 /* kesmeyle ekrana gelen kişinin yüzü önceki sahnenin duygusundan geçmez, ilk karede yerindedir */
 for(const id in TL)for(let i=1;i<SHOTS.length;i++){const c=SHOTS[i].t,gor=vis_(id,c-.03);if(!vis_(id,c+.03))continue;const A=TL[id].filter(e=>e.emo&&e.t<=c+.005);const e=A[A.length-1];if(e&&e.t>=c-(gor?.016:.3))for(const q of A)if(q.t>=c-(gor?.016:.3))q.ani=1}
 for(const [id,a,b,emo] of [['PA',t5b-.01,t5b+.02,'anger'],['T',342.1,342.2,'nervous']])for(const e of TL[id])if(e.emo&&e.t>=a&&e.t<=b)e.emo=emo;
+/* Mırmır otururken tek karede yatmaz: önce çöker, sonra yatar (uyanırken tersi) */
+{const G=[];{let u=null;for(const e of TL.C)if(e.emo){const k=e.emo==='sleep';if(u!==null&&k!==u)G.push([e.t,k]);u=k}}
+const c0=CSt;CSt=(t,o)=>{const c=c0(t,o);for(const [a,yat] of G){const k=yat?(t>=a-.24&&t<a?easeIO((t-a+.24)/.24):0):(t>=a&&t<a+.24?1-easeIO((t-a)/.24):0);if(k){c.sy*=1-.3*k;c.bas=50*k;if(k>.45)c.eyes='closed'}if(yat&&t>=a&&t<a+.2)c.sy*=1+.05*Q((t-a)/.2*DI)}return c};
+const d0=drawCat;drawCat=function(t,c){d0(t,c);if(c.bas){const h=$('catHead');h.setAttribute('transform',h.getAttribute('transform').replace(/translate\(([-\d.e]+) ([-\d.e]+)\)/,(m,x,y)=>`translate(${x} ${+y+c.bas})`))}}}

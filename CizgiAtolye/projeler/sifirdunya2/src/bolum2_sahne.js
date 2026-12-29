@@ -330,7 +330,7 @@ const SCENE={
   h+=MEGU(t);if(IC(t,[t4e,t5]))h+=CZMC(t);
   if(IC(t,[DUS,t6])){const q=KLD(t);h+=gW(q[0],q[1],.92,q[2],AKLG(1,t))}
   if(IC(t,[t7,t8])||IC(t,[t8,KES+.05]))h+=EL3O(t);
-  if(IC(t,[t7,t8])){if(IC(t,[DON0+.75,t8])){const u=t-DON0-.75;h+=u<.6?gW(385-140*u,Math.max(8,300-1400*u*u),.8,u*300,`<g transform="scale(1 ${lerp(1,.34,RP(u,.3,.5))})">${SF.tepsi(1)}</g>`):gW(301,8,.8,0,`<g transform="scale(1 .34)">${SF.tepsi(1)}</g>`)}}
+  if(IC(t,[t7,t8])){if(IC(t,[DON0+.75,t8])){const u=t-DON0-.75,e=ELW('PA',1,DON0+.735),y0=e[1]+27;/* elden kopar: tam elin yerinden kalkıp savrulur */h+=u<.6?gW(lerp(e[0],301,u/.6),Math.max(8,y0+((8-y0+504)/.6)*u-1400*u*u),.8,u*300,`<g transform="scale(1 ${lerp(1,.34,RP(u,.3,.5))})">${SF.tepsi(1)}</g>`):gW(301,8,.8,0,`<g transform="scale(1 .34)">${SF.tepsi(1)}</g>`)}}
   if(IC(t,[t8,t8c]))h+=CAYM(t);
   if(IC(t,[KALKS+.1,KLU])){const u=RP(t,KALKS+.1,KLU),e=ELW('B',1,KLU+.02);h+=gW(lerp(-300,e[0],u),lerp(120,e[1],u)+4*330*u*(1-u),1.05,u*728,AKLG(RP(t,KLU-.3,KLU),t))}
   if(IC(t,[t8c,t8d])&&t<KSS(196)){const e=ELW('T',1,t);h+=`<g transform="translate(${e[0]+10} ${Yw(e[1]+14)}) rotate(24)"><path d="M-9 -34 H9 V26 H-9Z" fill="#FF9EC4" ${STR(6)}/></g>`}
