@@ -51,21 +51,28 @@ const GZ1=t=>{const u=t-GOZ;if(u<0)return '';const p=blkAt(0).pos.O,k=YAY(RP(u,0
 /* ---------- 2. sahne: pazar ---------- */
 const KPK1=t=>IC(t,[KPS,t2])?YAY(RP(t,KPS,KPS+.45)):0,KPK2=t=>IC(t,[t2,t2b])?1-easeIO(RP(t,TUM(7)+.9,TUM(7)+1.4)):0;
 const KOZH=t=>{/* manavcının yüksekliği */if(t<KZP&&t>=t2b)return 168;if(IC(t,[t2b,t2c]))return 168+Math.abs(Q(t*3.2))*7;return 168+Math.abs(Q(t*2.4))*6};
-const HALKG=t=>SDK([[-880,.62,.35],[-500,.55,-.3],[640,.58,.28],[1690,.6,-.25],[2860,.62,.3]].map(([x,s,v],i)=>{if(t<t2b&&i===1&&t<t2+4)return '';const px=x+Q(t*v+i*2)*90,yn=CS(t*v+i*2)*v>0?1:-1;return KZ(px,58+Math.abs(Q(t*5+i))*7,s,t+i,{yon:yn,r:Q(t*5+i)*3})+DOMT(px+yn*40,150*s+Math.abs(Q(t*5+i))*7,16)}).join(''));
-const PAZG=t=>SDK((IC(t,[t2b,t2c],[t2c,t2d])||t<t2b&&t>t2+1e9?t<KZP&&t<t2c?'':KZ(1220,KOZH(t),1.02*YAY(RP(t,t<t2c?KZP:-9,t<t2c?KZP+.3:-8)),t,{yon:-1,agz:0}):'')+`<g transform="translate(-420 570)">${OG.manavO(1640,872)}</g>`+(IC(t,[t2b,t2c])&&t>sA(33)+.2?N_(3,k=>{const u=(t*.8+k/3)%1;return DOMT(1330+k*14+u*70,lerp(262,268,u)+4*120*u*(1-u),22,u*360)}):''))+OG.sandikS(2590,872,.98,{t,ac:SNAC(t),yn:IC(t,[t2c,YUM[0]])?-1:1,kork:t<YUM[0]&&t>eA(37)?1:.25});
+const HALKG=t=>SDK([[-880,.62,.35],[-500,.55,-.3],[640,.58,.28],[1645,.6,-.25],[2860,.62,.3]].map(([x,s,v],i)=>{if(i<3||!IC(t,[t2b,t2c]))return '';/* Kozakap ilk kez 32. replikte görünür; kimsenin arkasından yarım bakmaz */const px=x+Q(t*v+i*2)*24,yn=-1;return KZ(px,58+Math.abs(Q(t*5+i))*7,s,t+i,{yon:yn,r:Q(t*5+i)*3})+DOMT(px+yn*40,150*s+Math.abs(Q(t*5+i))*7,16)}).join(''));
+const PAZG=t=>SDK((IC(t,[t2b,t2c],[t2c,t2d])||t<t2b&&t>t2+1e9?t<KZP&&t<t2c?'':KZ(t<t2c?1220:1100,KOZH(t),1.02*YAY(RP(t,t<t2c?KZP:-9,t<t2c?KZP+.3:-8)),t,{yon:-1,agz:0}):'')+`<g transform="translate(-420 570)">${OG.manavO(1640,872)}</g>`+(IC(t,[t2b,t2c])&&t>sA(33)+.2?N_(3,k=>{const u=(t*.8+k/3)%1;return DOMT(1330+k*14+u*70,lerp(262,268,u)+4*120*u*(1-u),22,u*360)}):''))+OG.sandikS(2590,872,.98,{t,ac:SNAC(t),yn:IC(t,[t2c,YUM[0]])?-1:1,kork:t<YUM[0]&&t>eA(37)?1:.25});
 const SNAC=t=>IC(t,[YUM[0]+.45,YUM[1]+.2])?easeIO(RP(t,YUM[0]+.45,YUM[0]+.8))*(1-easeIO(RP(t,YUM[1]-.35,YUM[1]-.05))):0;
 /* terlik: sandıktan uçar, eline gelir, sonra envantere iner */
 const TRG0=TRL,TRG1=TRL+.62,TRGS=eA(40)+.02;
 const TRU=t=>{if(!IC(t,[TRG0,TRG1]))return '';const e=ELW('PA',1,TRG1+.02),u=RP(t,TRG0,TRG1);return gW(lerp(2170,e[0],u),lerp(120,e[1]+12,u)+4*190*u*(1-u),lerp(.5,.86,u),360*u-8,TRLG())};
 /* ---------- meydan: su, Kozakap halkı, sönmüş güneş ---------- */
 const HEYG=t=>OG.su(1500,884,t,AKS(t)>.5);
-const HKX=[-1260,-1040,-690,-330,-110,215,330,620,1330,1500,1680];
-const HALKM=t=>{/* meydandaki halk: gündüz gezer, akşam kaçar, kalkanın arkasına sığınır, sonunda sevinir */
- if(IC(t,[t2d,t3]))return [[-420,.6],[390,.56],[1360,.55],[2010,.6]].map(([x,s],i)=>KZ(x+Q(t*.3+i)*60,62+Math.abs(Q(t*4+i))*6,s,t+i,{yon:CS(t*.3+i)>0?1:-1})).join('');
- if(IC(t,[t3,t4]))return [[640,.55],[-560,.58]].map(([x,s],i)=>KZ(x+Q(t*.3+i)*40,62+Math.abs(Q(t*4+i))*6,s,t+i,{yon:i?1:-1})).join('');
- if(IC(t,[t7,t7b]))return [-700,-420,-120,190,1450,1700,1960].map((x,i)=>KZ(x+(t>GSN?-(t-GSN)*(120+i*16)*(i>3?1:1):0),62+Math.abs(Q(t*(t>GSN?11:3)+i))*(t>GSN?26:7),.72+.1*(i%3),t+i,{yon:t>GSN?-1:1,agz:t>GD0?1:0,ac:t>GD0?.35:0})).join('');
- if(IC(t,[t7b,t7e])){const k=RP(t,sA(159),eA(159)+1.3);return HKX.slice(0,9).map((x,i)=>{const x1=[-1290,-1080,-890,-660,-390,-110,130,275,560][i],x0=x1+900+i*70,q=clamp(k*1.5-i*.05),X=lerp(x0,x1,q),ko=q>0&&q<1;return KZ(X,62+Math.abs(Q(t*(ko?12:4)+i))*(ko?24:t>sA(162)&&t<eA(162)?20:4),.62+.1*(i%3),t+i,{yon:ko?-1:1,agz:0,ac:.2})}).join('')}
- if(IC(t,[t8,t9b])){const sev=t>SRL1||t>=t9;return HKX.map((x,i)=>x>500&&t<t8b+99&&t<t9?'':KZ(x>900?x+120:x,60+Math.abs(Q(t*(sev?7:2.4)+i*1.3))*(sev?30:4),.6+.08*(i%3),t+i,{yon:x>400?-1:1})).join('')}return ''};
+/* Halk balkonlarda durur: yerde ana karakterlerin arkasından yarım bakan kimse kalmaz. Korkuluğun arkasında doğrulur, korkunca çömelir */
+const BLV=(t,b,j,k)=>{const g=j*.07+k*.09;
+ if(IC(t,[t2d,t4],[t8,t9b]))return 1;
+ if(IC(t,[t7,t7b]))return 1-easeIO(RP(t,GSN+.25+g,GSN+.6+g));
+ if(IC(t,[t7b,t7e]))return Math.abs(b.x-420-K7X)<K7A*.86?YAY(RP(t,wA(161,4)+.25+g,wA(161,4)+.65+g)):0;
+ return 0};
+const BLS=t=>Math.max(...[[sA(46)+.4,eA(46)+.6],[wA(52,3)-.3,wA(52,5)],[SRL1+.2,SRL1+3],[t9-1,sA(202)]].map(([a,b])=>RP(t,a,a+.3)*(1-RP(t,b-.3,b))));
+const BALKG=t=>OG.balkM.map((b,j)=>{const n=Math.floor((b.w-50)/96),kz=N_(n,k=>{const v=BLV(t,b,j,k);if(v<=.01)return '';const x=b.x+(k-(n-1)/2)*100,sv=BLS(t)*Math.abs(Q(t*7+j*2+k*1.7))*13+Math.abs(Q(t*2.2+j+k*2))*3,yn=t>=t7b&&t<t9?1:(j+k)%2?1:-1;return SF.koz(x,b.by+4+118*(1-v)-sv,.41,{t:t+j*3+k,yon:yn,agz:.7*BLS(t),r:Q(t*3+k*2+j)*2*BLS(t)})});if(!kz)return '';const a=AKS(t);return `<clipPath id="blk${j}"><rect x="${b.l-20}" y="${b.by-190}" width="${b.w+40}" height="190"/></clipPath><g clip-path="url(#blk${j})">${kz}</g>${OG.rail(b.l,b.r,b.by,b.w,0)}${a>0?`<g opacity="${a}">${OG.rail(b.l,b.r,b.by,b.w,1)}</g>`:''}`}).join('');
+const TAMK=(t,x)=>{/* kenarda yarım kalmaz */const f=SHN(t).fix;if(!f)return true;const h=960/(f.z*1.06);return x-80>f.x-h&&x+80<f.x+h};
+const HALKM=t=>{/* yerdeki halk: yalnız önü boş olan yerlerde; akşam olunca kaçışır, çağrılınca kalkanın içine gelir */
+ if(IC(t,[t7,t7b]))return [-700,-420,-120,190,1560,1770,1990].map((x,i)=>{const u=Math.max(0,t-GSN);return KZ(x+(i>3?1:-1)*(150*u*Math.min(1,u*2)+i*14*u),62+Math.abs(Q(t*(u?11:3)+i))*(u?26:7),.72+.1*(i%3),t+i,{yon:u?(i>3?1:-1):1,agz:t>GD0?1:0,ac:t>GD0?.35:0})}).join('');
+ if(IC(t,[t7b,t7e])){const kac=[-1010,-620,-300,-20,250,470,650].map((x,i)=>{const X=x-(620+i*22)*(t-t7b);return X<-2300?'':KZ(X,62+Math.abs(Q(t*12+i))*24,.62+.1*(i%3),t+i,{yon:-1,agz:1,ac:.2})}).join(''),q=easeIO(RP(t,wA(161,4)+.2,wA(161,4)+1.5));return kac+(q>0?KZ(lerp(-2250,-878,q),62+Math.abs(Q(t*(q<1?12:4)))*(q<1?22:4),.6,t+3,{yon:1,agz:0,ac:.1}):'')}
+ if(IC(t,[t9,t9b]))return [1580,1760,1940].map((x,i)=>TAMK(t,x)?KZ(x,60+Math.abs(Q(t*7+i*1.3))*24,.6+.08*(i%3),t+i,{yon:-1}):'').join('');
+ return ''};
 /* yokuş aşağı yuvarlanan domatesler */
 const DOMY=t=>IC(t,[t7b,t7b+4.6])?N_(11,k=>{const u=(t-t7b-.05-k*.24)/2.3;if(u<0||u>1)return '';const x=lerp(1760,-1560,u);return DOMT(x,-96-(k%3)*26+Math.abs(Q(u*16+k))*34*(1-u*.4),27,-u*1500)}):'';
 /* ---------- 3-9. Bıdık'ın gölgesi: yüzdesi kadar kalır, duman ve rakam olur ---------- */
