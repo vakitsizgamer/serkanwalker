@@ -80,7 +80,7 @@ Kullanıcının tarifi: Bıdık pikniğe geç kalır, portal onu da çeker, ama 
 - **Verilen sözler**: Pıtır, Bıdık'ı buradan çıkaracak ("Sistem beni tanımıyor, kuralları da beni bağlamaz"). Bininci çizgiyi Pıtır çizdi, artık saymak yok. Masada yedi tabak var.
 - **Açık sorular**: 1. bölümden 1, 2, 3, 5, 6, 7. Yeniler: öteki Pıtır iyi mi, kötü mü ve seviye yüze nasıl ulaştı? Dev neden her gece "Pıtır nerede?" diye soruyor? "Tekrar hoş geldin" penceresini Sistem açmadıysa kim açtı? Seviye yüz kuralını kim koydu?
 
-## 3. BÖLÜM KONUSU: "Gölgesi Olmayan Pıtır" (29 Aralık 2026; ONAY BEKLİYOR)
+## 3. BÖLÜM KONUSU: "Gölgesi Olmayan Pıtır" (29 Aralık 2026; KULLANICI ONAYLADI)
 - **Öteki Pıtır = bizim Pıtır'ın yarını.** Hesap 2. bölümden: 5 dakika geç = bin gece önce. O bir gün geç atladı: 288 × 1000 = 288.000 gece, yaklaşık 800 yıl önce (1. bölüm: "Belki bin yıllık" resim). Dünya bomboştu, konuşacak biri olsun diye Sistem'i yaptı.
 - **Mekân**: Öğle Şehri. Güneş tepeye çivili, hiç akşam olmaz (gölge ışıktan korkar). Gündüz, renkli pazar; Kozakap ve Utangaç Sandık orada esnaf. Altında Sıfırıncı Kat, üç kapı: (1) yalnız seviyesi olmayan geçer (Pıtır), (2) dayı bir dakika susacak (1. bölümdeki görev, bu kez altın zırh), (3) herkesin gölgesini gösteren ayna (ötekinin gölgesi yok).
 - **Dev = öteki Pıtır'ın gölgesi**, yüz olunca ondan koptu, her gece sahibini arıyor. Yakalamak değil, sarılmak istiyor. 700. gecede Bıdık'ın kalesini o yıktı; öteki Pıtır onu uzaklaştırmak için kaçtı.
@@ -88,3 +88,7 @@ Kullanıcının tarifi: Bıdık pikniğe geç kalır, portal onu da çeker, ama 
 - **Final**: gölgesine kavuşan öteki Pıtır halkayı bir kez açar, seviye yüz olan ikisi geçemez, Bıdık arkadaşlarını kendi iter. Tepede yedinci tabak boş. Pıtır kapanan halkaya atlar, bu kez Pofi elini bırakmaz. Anlatıcı: "İlk seferinde yalnız atlamıştı."
 - **Cevaplanan**: 1, 2, 3, 5, 6 ve dev neden "Pıtır nerede?" diye sorar. **Açık kalan**: 7; Kural Yüz'ü ve "Tekrar hoş geldin" penceresini kim yazdı (ikisini de öteki Pıtır yazmadı); Pofi ile Pıtır kaç gece önceye düştü; anlatıcı "ilk seferi" nereden biliyor.
 - Öteki Pıtır'ın sesi Pıtır'ın aynı sesidir, daha ağır ve yorgun okunur; ayrı tek blok.
+- **Metin**: `../sifirdunya3/senaryo.txt` (227 replik, `python3 hesap.py` → `bloklar.md`), sesler bekleniyor. 7 dosya; `oteki_pitir` hem öteki Pıtır'ı hem gölgeyi (kod G, aynı ses, videoda kalınlaştırılır) içerir.
+- **3. bölüm sayıları ve eşyalar**: Öğle Şehri nüfusu 3200, güneşin dört çivisi (biri gevşek). Bıdık'ın gölgesi %80 → %50 → %10 → %100. Anne Terliği (efsanevi, tek kullanımlık, hedefini şaşırmaz; harcandı). Altın zırh Fıstık'ta ("altın şövalye"). Bıdık'ın yüzüncü yeteneği Pervane Fırtınası. Dino 60 saniye %100 ejderha.
+- **İzleyiciye ipuçları**: öteki Pıtır'ın gölgesi baştan beri çizilmez; Fıstık anlatıcının sesine havlar; Sistem "bu kuralı yazan bizi dinliyor" deyince herkes kameraya bakar; anlatıcı "Hikâye burada bitecekti" der, Pıtır atlayınca "Ben bunu böyle yazmamıştım" (Kural Yüz'ü ve pencereyi yazan odur, henüz söylenmez).
+- **3. bölüm sonunda durum**: Pofi ile Pıtır yaklaşık on saniye geç atladı (hesapla otuz üç gece önce), Sistem onları tanımıyor: "Siz daha gelmediniz." Bıdık ile öteki Pıtır Öğle Şehri'nde; Hoppo Dayı, Fıstık, Mırmır, Dino piknik tepesinde.

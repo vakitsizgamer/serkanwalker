@@ -1,0 +1,275 @@
+# 1. TAM ARKANIZDA (kalenin ucu, gece, ışıklar sönük)
++1|Karanlık. Kırmızı pencere yanıyor: Konumu, tam arkanızda
+S|whispering, terrified|Tam arkanızda dedim. Neden kimse dönmüyor?
+P|whispering|Kimse arkasına bakmasın.
+H|whispering, scared|Ben baktım. Keşke bakmasaydım.
++1.5|Karanlıkta kocaman tek bir göz açılır
+O|soft, tired|Merhaba. Sesinizi ne çok özlemişim.
+T|terrified|Pofi! O benim yüzüm!
+O|calm|Şimdi, Pofi bir şey yap, diyeceksin.
+T|panicked|Pofi, bir şey yap!
+O|calm|Pofi de, arkama geçin, diyecek.
+P|firm|Arkama geçin!
+P|confused|Bir dakika. Bunu nereden bildi?
+H|suspicious|Peki ben ne diyeceğim?
+O|amused|Çayını soracaksın dayı.
+H|offended|Hiç de bile! Ama çayım nerede benim?
+B|cold, angry|Yedi yüzüncü gece kapımı sen çaldın. Kalemi sen yıktın.
+O|sad|Kapını ben çaldım Bıdık. Kaleni ben yıkmadım.
+B|suspicious|Kim yıktı o zaman?
++2|Ufuktan karanlık bir dalga gelir, kalenin fenerleri tek tek söner
+G|deep, slow, echoing|Pıtır nerede?
+O|terrified|Geldi. Yine beni buldu.
+P|confused|Sen seviye yüzsün. Sen de mi korkuyorsun?
+O|trembling|Seviye korkuyu silmiyor Pofi. Sadece saklıyor.
+B|determined|Çekilin. Ben hallederim.
+O|urgent|Hayır! Karanlığa vurulmaz Bıdık. Ama onun giremediği bir yer biliyorum.
++1.5|Öteki Pıtır elini havaya koyar, duvarsız bir kapı açılır, içinden güneş taşar
+S|alarmed|Bilinmeyen kapı. Bu kapı kayıtlarımda yok!
+O|urgent|Bana güvenmek zorunda değilsiniz. Sadece koşun!
+T|scared|Pofi, ona güvenelim mi?
+P|shouting|Hayır! Ama yine de koşalım!
+# 2. ÖĞLE ŞEHRİ (tepede çivili güneş, renkli pazar)
++2.5|Kapıdan ışığa yuvarlanırlar. Balkonlu, bayraklı, rengârenk bir şehir
+T|amazed|Gündüz olmuş! Demin geceydi!
+O|proud|Burası Öğle Şehri. Burada hiç akşam olmaz. Güneşi gökyüzüne ben çiviledim.
+H|shocked|Güneş çivilenir mi evladım?
+O|casual|Dört çiviyle. Biri biraz gevşek ama idare ediyor.
+S|cheerful|Öğle Şehri. Nüfus, üç bin iki yüz. Gece sayısı, sıfır.
+P|alarmed|Dikkat! Kozakap! Herkes arkama!
+S|polite, emotionless|Kozakap. Sınıf, manav. Domatesin kilosu, iki puan.
+H|outraged|Dün beni yiyordu, bugün bana domates satıyor!
+O|amused|Karınları doyunca dünyanın en kibar komşusu oluyorlar.
+P|curious|Bu dükkânın sahibi nerede? Burada yalnız bir sandık var.
+S|polite, emotionless|Utangaç Sandık Mağazası. Alışveriş, gözler kapalı yapılır.
+P|nervous|Tamam, bakmıyorum. Elime bir şey verdi. Yumuşak. Bu bir terlik!
+S|trembling|Anne Terliği. Nadirlik, efsanevi. Tek kullanımlık. Hedefini asla şaşırmaz.
+H|scared, whispering|Onu yavaşça yere bırak evladım.
++1.5|Meydan. Dev bir Pıtır heykeli, çevresinde fıskiye
+T|amazed|Meydandaki heykele bakın! Bu benim!
+S|respectful|Hoş geldiniz efendim. Şehrin kurucusu, Pıtır.
+T|delighted|Efendim mi? Duydunuz mu? Bana efendim dedi!
+S|apologetic|Size demedim. Ona dedim.
+P|curious|Peki arkadaki daha büyük heykel kim?
+S|admiring|Mırmır. Halk onu daha çok seviyor.
++1.5|Mırmır kendi heykelinin dibinde esner, arkasını döner
+B|suspicious|Sistem sana niye efendim diyor?
+O|quiet, lonely|Çünkü onu ben yaptım. Konuşacak kimsem yoktu. Ben de konuşan bir şey yaptım.
+S|offended|Şey mi? Kırıldım efendim.
+T|shocked|Demek benim adımı alan sendin!
+O|soft|Almadım Pıtır. O ad ikimizin.
+A|warm, mysterious|O gün şehirde herkes gülüyordu. Yalnız Fıstık yere bakıyordu. Çünkü yerde bir şey eksikti.
++2|Fıstık başını kaldırır, sesin geldiği yere havlar
+H|confused|Fıstık, kime havlıyorsun evladım? Orada kimse yok ki.
+# 3. YAZILMAMIŞ KURAL (heykelin dibi)
+P|determined|Madem Sistem'i sen yaptın, Kural Yüz'ü sil. Bıdık eve dönsün.
+O|hesitant|Çoktan silerdim. Ama o kuralı ben yazmadım.
+B|shocked|Ne demek sen yazmadın?
+O|uneasy|Bir sabah uyandım, listede yeni bir satır vardı. Altında imza da yoktu.
+S|nervous|Kimin yazdığını ben de görmedim. Görmediğim şeylerden hiç hoşlanmam.
+T|scared|Bana gelen pencere gibi. Tekrar hoş geldin, yazıyordu.
+O|startled|O pencereyi de ben açmadım.
+H|whispering|O zaman bu Sistem'in içinde bizden başka biri daha var.
++1|Herkes susar. Rüzgâr bayrakları oynatır
+B|quiet|Boş verin. Ben iyiyim. Kale güzel, manzara güzel.
++1.5|Bıdık'ın yerdeki gölgesi titrer, kenarından duman gibi dağılır
+T|worried|Bıdık, gölgene bak! Dağılıyor!
+S|alarmed|Usta Bıdık'ın gölgesi, yüzde seksen. Azalıyor.
+B|scared, hiding it|Peki sıfır olunca ne oluyor?
+S|hesitant|Kayıt gizli. Kaydı gizleyen de yanınızda duruyor.
+O|sharp|Sus, Sistem!
+P|suspicious|Bizden ne saklıyorsun?
+O|ashamed|Aşağıda anlatırım. Kurallar şehrin altında yazar. Sıfırıncı Kat'ta.
+O|serious|Önünde üç kapı var. Onları da ben koymadım. Tek başıma hiçbirini geçemedim.
+H|hopeful|Asansör var mı?
+O|flat|Dokuz yüz basamak var.
+H|weary|Bıdık evladım, sen gölgesiz de çok yakışıklısın.
+P|scolding|Dayı!
+H|grumbling|Şaka yaptım, iniyorum! Ama dizlerim şaka yapmıyor.
+# 4. ÜÇ KAPI (Sıfırıncı Kat)
++2.5|Dönerek inen dev merdiven, duvarlarda parlayan sayılar
+S|polite, emotionless|Birinci kapı. Seviyesi olan geçemez.
+P|confident|Benimki sadece üç. Belki fark etmez.
++1.5|Pofi görünmez kapıya yapışır, aşağı kayar
+S|polite, emotionless|Fark etti.
+B|disappointed|Ben yüzüm. Bana hiç açılmaz.
+T|thoughtful|Benim seviyem yok ki.
++1.5|Pıtır kapıdan yürüyüp geçer
+S|surprised|Kullanıcı bulunamadı. Kapı da bulamadı. Geçebilir.
+T|overjoyed|Geçtim! Hiç kimse olmak ilk defa işe yaradı!
+P|warm|Sen hiç kimse değilsin Pıtır. Sen anahtarsın.
+T|proud|Kolu çekiyorum! Hadi, hepiniz gelin!
+S|embarrassed|İkinci kapı. Görev. Dayı bir dakika sussun. Ödül, altın zırh.
+T|laughing|Yine mi bu görev?
+H|determined|Bu sefer başaracağım. Başlat evladım.
+S|sly|Süre başladı. Çayın en güzeli, poşetle yapılır.
++1.5|Hoppo Dayı'nın bıyığı titrer
+T|panicked|Dayı, sakın! Seni kandırıyor!
+S|sly|Otuz saniye. Mercimek çorbasına şeker konur.
+P|alarmed|Morarıyor! Dayı, konuşma ama nefes al!
+S|soft, sly|Elli saniye. Dayıların nasihatini zaten kimse dinlemez.
++1.5|Sessizlik. Dayının gözleri dolar ama susar
+B|soft|Ben dinlerim dayı.
+S|cheerful|Altmış saniye! Görev tamamlandı!
+H|exploding, relieved|Çayın poşetlisi olmaz! Mercimeğe şeker konmaz! Oh! Rahatladım!
+S|polite, emotionless|Ödül, altın zırh. Beden, küçük.
+T|delighted|Dayıya olmadı ama Fıstık'a tam oldu!
+S|proud|Fıstık. Sınıf güncellendi. Altın şövalye.
+A|ominous|Üçüncü kapı bir aynaydı. Aynalar sır saklamayı hiç beceremez.
+S|serious|Üçüncü kapı. Ayna, herkesin gölgesini gösterir. Doğruyu duyunca da açılır.
+T|amazed|Dino'nun gölgesine bakın! Kocaman kanatları var!
+H|amused|Mırmır'ın gölgesi de aslan çıktı.
+S|polite, emotionless|Kedi buna hiç şaşırmadı.
+P|suspicious|Sen niye geride duruyorsun? Aynanın önüne gelsene.
+O|nervous|Ben burada beklerim.
+T|slow, shocked|Bir dakika. Ayağının altı bomboş. Senin gölgen yok!
+# 5. YARINKİ SEN (aynanın önü)
++1.5|Bıdık'ın anahtar kılıcı açılır
+B|cold|Nesin sen?
+O|quiet|Ben Pıtır'ım. Hep Pıtır'dım.
+B|angry|Herkes öyle der. Kanıtla.
+O|soft|Pıtır, piknik sepetinin dibine yarım bir bisküvi sakladın. Fıstık acıkırsa diye.
+T|startled|Bunu kimseye söylemedim. Sen nereden biliyorsun?
+O|soft|Çünkü onu oraya ben sakladım.
+T|confused|Ne zaman?
+O|slow|Sana göre dün. Bana göre sekiz yüz yıl önce.
++1|Kimse kıpırdamaz
+O|quiet, emotional|Ben senim Pıtır. Yarınki sen.
+H|dizzy|Bana bir sandalye verin. İki tane verin. Biri de ona.
+P|stunned|Bu nasıl olabilir?
+O|nostalgic|Benim hikâyemde de halka açıldı. Biz eve döndük, Bıdık burada kaldı.
+O|guilty|Ona bir söz vermiştim. Ama korktum. Bir gün düşündüm. Sonra tek başıma geri atladım.
+B|slow, realizing|Ben beş dakika geç kaldım, bin gece önceye düştüm.
+P|worried|O zaman bir gün geç kalan ne kadar geriye düşer?
+S|shaken|Hesaplandı. İki yüz seksen sekiz bin gece. Yaklaşık sekiz yüz yıl.
++2|Bomboş, bembeyaz bir dünya. Ortasında minicik bir Pıtır
+O|lonely|Burada ağaç yoktu. Kuş yoktu. Kimse yoktu. Sıfır kişiydik. Adını da öyle koydum.
+T|crying|Sekiz yüz yıl yalnız mı kalacağım ben?
+O|tender|Boş durmadım. Kulenin duvarına resim yaptım. Taşı bekçinin içine sakladım, sen bulasın diye.
+T|realizing|Dur deyince bekçi bana uymuştu.
+O|tender|Senin sesini ona ben öğrettim.
+S|ashamed|Ben de baştan beri biliyordum. Söylemem yasaktı. Çok zor dayandım.
+B|hurt|Yedi yüzüncü gece bunu bana niye söylemedin?
+O|regretful|Söyleyecektim. Ama dev peşimden geldi. Sana dokunmasın diye onu uzağa çektim.
+B|soft|Yani benden kaçmadın. Beni korudun.
+P|firm|Peki gölgene ne oldu?
+O|scared|Seviye yüz olduğum gece koptu, gitti. Bir daha hiç görmedim.
++1|Herkes yavaşça Bıdık'ın gölgesine bakar
+S|alarmed|Usta Bıdık'ın gölgesi, yüzde elli.
+# 6. KİLİT (kurallar duvarı)
++2|Ayna ikiye ayrılır. Işıktan yazılmış, göğe uzanan bir duvar
+S|reading, solemn|Kural bir. Gece olunca her şey silinir. Kural yedi. Kedilere karışılmaz.
+H|approving|Yediyi kim yazdıysa eline sağlık.
+P|excited|İşte orada, Kural Yüz! Pıtır, taşı kullan!
++2|Pıtır taşı duvara tutar, göz açılır, satır titrer ama silinmez
+S|glitching, scared|Silinemez. Bu kuralı yazan, şu anda bizi dinliyor.
+T|terrified, whispering|Kim dinliyor?
++2|Hepsi yavaşça yukarı, izleyiciye doğru bakar
+S|nervous|Bağlantı kesildi.
+T|curious|Altında küçücük bir yazı daha var. Gölgesiyle barışan, halkayı açar.
+O|shaken|Bu yazı da benim değil.
+P|urgent|Pıtır, çık oradan. Yukarıda konuşuruz.
++1.5|Öteki Pıtır elini kaldırır. Kapı, Pıtır içerideyken kapanır
+T|panicked|Pofi! Kapı kapandı! Ben içeride kaldım!
+P|furious|Aç o kapıyı!
+O|crying|Açamam. Halkayı görürse atlayacak. Kendimi tanıyorum.
+O|crying|Sekiz yüz yıl kimse ona günaydın demeyecek. Buna izin veremem.
+B|angry|Sen onu korumuyorsun, hapsediyorsun!
+T|pleading|Ama ben söz verdim! Bıdık'ı burada bırakamam!
+O|broken|Ben de söz vermiştim.
+H|gentle|Gel buraya evladım. Sen ona kızmıyorsun ki. Bir gün bekledin diye kendine kızıyorsun.
+O|crying|Bir gün dayı. Sadece bir gün bekledim.
+H|warm|Olsun. Korktun ama yine de atladın. Ben ona korkak demem.
+P|warm|Sen de Pıtır'sın. Bizi çağırsaydın yine gelirdik.
++2|Yer sarsılır, tavandan toz dökülür
+S|panicked|Acil durum! Güneşin gevşek çivisi düştü!
+O|horrified|Hayır. Hayır, hayır, hayır!
+S|panicked|İkinci çivi de düştü! Üçüncü de! Güneş düşüyor!
+# 7. ŞEHİRDE AKŞAM (karanlık meydan)
++3|Güneş gökten kopar, çatılardan seke seke meydana düşer, söner
+A|ominous|Öğle Şehri'nde ilk defa akşam oldu. Ve karanlık, davet beklemedi.
+H|panicked|Kozakaplar kaçışıyor! Domatesler yokuş aşağı gidiyor!
+G|deep, slow, echoing|Pıtır nerede?
+P|shouting|Herkes kalkanın arkasına! Kozakaplar, siz de gelin!
+S|amazed|Kalkanın arkasında üç bin iki yüz dost var. Kalkanın gücü ekrana sığmıyor!
++2.5|Dev eller vurur, şehir boyunca uzanan kalkan parlar
+B|determined|Yüz gecedir vururken kendimi tutuyordum. Artık tutmama gerek yok.
+S|excited|Usta Bıdık! Yüzüncü yetenek açıldı! Pervane Fırtınası!
++3|Bıdık mor bir fırtınanın içinde döner, dev elleri dağıtır
+H|shouting|Dino, evladım! Ye de büyü demiştim ya! Hah, şimdi büyü! Böö!
+S|triumphant|Dino! Yüzde yüz ejderha! Süre, altmış saniye!
++2.5|Dino altın kanatlı dev bir ejderha olur, dayı sırtında kalır
+H|screaming|İndirin beni! Ben otobüse bile zor biniyorum!
+S|desperate|Hasar, sıfır. Hasar, sıfır. Gölgeye vurulmuyor!
+B|strained|Kestikçe büyüyor! Kollarım uyuştu!
+S|terrified|Usta Bıdık'ın gölgesi, yüzde on!
+P|grim|O zaman elimde tek bir şey kaldı.
+H|terrified|Yapma evladım! O terliğin şakası yok!
+P|battle cry|Anne terliği!
++3|Terlik döner, üç köşe dolaşır, devin kafasına iner: ŞAK!
+S|awed|Tam isabet! Dev bir an çocukluğunu hatırladı!
+P|confused|Durdu. Başını tutuyor. Ağlıyor mu o?
++1.5|Sıfırıncı Kat. Pıtır kapalı kapının önünde
+T|determined|Dinle beni kapı. Sen kimi kilitledin?
+S|confused|Kilit kontrol ediliyor. İçeride kimse bulunamadı. Kapı açılıyor.
+T|triumphant|Kilitler de beni tanımıyor ki!
+# 8. KİMİ ARIYORSUN? (meydan)
++1.5|Pıtır koşarak devle arkadaşlarının arasına girer
+T|shouting|Durun! Kimse vurmasın!
+P|panicked|Pıtır, geri gel! Seni yakalayacak!
+T|trembling, brave|Herkes sana vurdu. Kimse sana bir şey sormadı. Sen kimi arıyorsun?
+G|slow, sad|Pıtır'ı.
+T|gentle|Pıtır benim.
+G|slow, sad|Sen değil. Benim Pıtır'ım.
+P|shocked|Bu ses. Bu, Pıtır'ın sesi!
+T|amazed|İki tane anteni var! Bu dev değil. Bu bir gölge!
+H|slow, realizing|Gölge dediğin akşam olunca uzar. Garibim sekiz yüz yıldır uzuyor.
+O|trembling|Sen benim gölgemsin.
+G|slow, childlike|Sen koştun. Ben de koştum.
+O|crying|Beni yakalamak istiyorsun sandım.
+G|soft, childlike|Sarılmak istedim.
+B|deadpan|Peki benim kalem?
+G|embarrassed|Kapıyı çaldım.
+H|dry humor|Biraz hızlı çalmış.
+T|crying, warm|Sekiz yüz yıl yalnız değilmişsin. O hep arkandaymış.
+O|crying|Özür dilerim. O kadar korktum ki arkama hiç bakmadım.
+G|soft, warm|Şimdi bak.
++3|Sarılırlar. Dev küçülür, küçülür, ayaklarının altına yerleşir. Altın ışık
+S|sniffling|Duygusal an algılandı. Bu sefer gördüm. İnkâr etmeyeceğim.
+S|relieved|Usta Bıdık'ın gölgesi, yüzde yüz!
+# 9. HALKA (şehrin üstü, sonra piknik tepesi)
++2.5|Güneş yerden havalanır, gökte altın renkli halka açılır
+S|awed|Kurucu, gölgesiyle barıştı. Halka açılıyor! Süre, altmış saniye. Bir daha da açılmayacak.
+T|joyful|Eve gidiyoruz! Hepimiz gidiyoruz!
+S|reluctant, sad|Kural Yüz hâlâ yerinde. Seviyesi yüz olanlar geçemez.
+P|firm|O zaman biz de gitmiyoruz. Masada yedi tabak var.
+B|soft|O tabakları ben koydum Pofi. Kaldırmasını da bilirim.
+T|crying|Olmaz Bıdık! Söz verdim ben!
+B|gentle|Ben o pikniğe geç kaldım. Siz eve geç kalmayın.
+S|urgent|Kapanmasına, on saniye!
+B|shouting, tearful|Pervane Fırtınası!
++3|Mor rüzgâr hepsini halkaya üfler
+T|screaming|Bıdık!
++2.5|Piknik tepesi, güneşli. Örtü, sepet, yarım sandviç
+H|dazed|Tepe. Ağaç. Çaydanlığım. Eve geldik çocuklar.
+H|quiet, sad|Bir, iki, üç. Bir bardak fazla koymuşum.
+P|choked up|Fazla değil dayı.
+A|calm, satisfied|Böylece eve döndüler. Hikâye burada bitecekti.
+T|quiet|Pofi. Öteki ben burada bir gün beklemişti.
+P|soft|Biliyorum. Sen ne kadar bekleyeceksin?
+T|determined|Hiç!
++2.5|Pıtır koşar, kapanan halkaya atlar. Pofi elini havada yakalar
+P|shouting|Pıtır!
+T|shouting|Bırak elimi Pofi! Sen evde kal!
+P|firm, emotional|Sensiz hiçbir yere gitmem!
++2|Halka ikisini de yutar ve kapanır
+H|determined|Fıstık, zırhını giy. Çay bekler, çocuklar beklemez.
++2|Sıfır Dünyası, çiçek tepesi. İkisi çimlere düşer
+T|dizzy|Kaç saniye geç kaldık?
+P|dizzy|On. Bilemedin on bir.
+S|cheerful, polite|Yeni varlık algılandı. Hoş geldiniz.
+P|confused|Sistem, biziz! Pofi ile Pıtır!
+S|polite, cold|Kayıt bulunamadı. Siz daha gelmediniz.
++1.5|Pofi ile Pıtır birbirine bakar. Gökyüzü yavaşça kararır
+A|slow, soft|İlk seferinde yalnız atlamıştı. Elini tutan kimse olmamıştı.
+A|cold, whispering|Ben bunu böyle yazmamıştım.
