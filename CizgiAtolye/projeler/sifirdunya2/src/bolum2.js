@@ -57,7 +57,8 @@ function OVR(id,t,w,P_){
   if(IC(t,[t2d,t2e]))return {...w,x:540+Q(t*1.1)*60,y:280+Q(t*1.7)*30};
   if(IC(t,[t2f,t2g])){const x=KUTB(t);return {...w,x:x[0],y:x[1]}}
   if(IC(t,[t5m,t5n])){const u=KF([[MSL,0],[MSL+.4,1],[eA(122)-.5,1],[eA(122)-.1,0]],t);return {...w,y:w.y-205*u}}
-  if(IC(t,[SIC,t8b])){/* sıçra → kes → in */const p=KF([[SIC,[600,0]],[SIC+.18,[590,0]],[KES,[985,560],u=>1-(1-u)*(1-u)],[KES+.16,[1075,590]],[KES+.95,[560,0],u=>u*u],[t8b+9,[560,0]]],t);return {...w,x:p[0],y:p[1]}}
+  if(IC(t,[SIC,t8b])){/* sıçra → yumruğun üstünden bileği kes → geri savrul, in (Pıtır'a hiç değmez) */const u=RP(t,SIC+.18,KES),q=RP(t,KES,KES+.95),x=t<KES?lerp(lerp(600,590,RP(t,SIC,SIC+.18)),1150,Math.pow(u,1.6)):lerp(1150,560,1-(1-q)*(1-q));
+   const y=t<KES?KF([[SIC,0],[SIC+.18,0],[KES-.14,800,v=>1-(1-v)*(1-v)],[KES,745]],t):t<KES+.12?lerp(745,810,easeIO(RP(t,KES,KES+.12))):810*(1-Math.pow(RP(t,KES+.12,KES+.95),2));return {...w,x,y}}
   if(IC(t,[t6,t8])){return {...w,y:w.y-(IC(t,[YAS,t8])?0:0)}}}
  if(id==='T'){
   if(IC(t,[KAPT,t8])){const p=TELD(t);return {...w,x:p[0],y:p[1]}}
@@ -74,7 +75,7 @@ const KUTX=t=>{const q=KUTU(t);return [q[0]-200,q[2]]};
 const KOSW=(id,t)=>id==='C'?0:id==='B'?(IC(t,[KTG+.3,KTB-.15])?1:IC(t,[KTB-.15,t2g])?1-easeIO(RP(t,KTB+1.1,KTB+1.46)):0):0;
 const RTA=(id,t)=>{const f=id.charCodeAt(0)+(id.charCodeAt(1)||0);let r=0;
  if(id==='B'){if(IC(t,[t2c,t2d]))r=SVR([990,250],t,H2C-.35,H2C+.75)[3]*.7;if(IC(t,[t2d,t2e]))r=Q(t*1.8)*15;if(IC(t,[t6,t7]))r=11*easeIO(RP(t,YAS,YAS+1.1))+Q(t*1.1)*.8*RP(t,UY1,UY1+1);if(IC(t,[t7,t8]))r=11+Q(t*1.1)*.8-(IC(t,[sA(152)-.1,sA(153)])?Q(t*17)*4:0);if(IC(t,[t8,KALKS+.8]))r=11*(1-easeIO(RP(t,KALKS,KALKS+.6)));
-  if(IC(t,[SIC+.18,KES+.95]))r=KF([[SIC+.18,-8],[KES-.12,-16],[KES+.08,20],[KES+.95,0]],t);if(IC(t,[SARL,t6]))r=-5*easeIO(RP(t,SARL,SARL+.6));if(IC(t,[t8h,t8c]))r=0}
+  if(IC(t,[SIC+.18,KES+.95]))r=KF([[SIC+.18,-8],[KES-.12,-14],[KES+.06,12],[KES+.95,0]],t);if(IC(t,[SARL,t6]))r=-5*easeIO(RP(t,SARL,SARL+.6));if(IC(t,[t8h,t8c]))r=0}
  if(id==='T'){if(IC(t,[KAPT,DUSU]))r=Q(t*7)*7*RP(t,KAPT,KAPT+.35);if(IC(t,[DUSU,t8b]))r=KF([[DUSU,0],[YAKA-.1,-24],[YAKA+.3,-12],[YAKA+.9,0]],t);if(IC(t,[SARL,t6]))r=6*easeIO(RP(t,SARL,SARL+.6))}
  if(IC(t,[ISN+.2,t3b]))r+=Q(t*3+f)*7*RP(t,ISN+.3,ISN+.8);
  const dn=DONW(t);if(dn>0&&id!=='C')r+=dn*(-15+Q(t*7+f)*5);
