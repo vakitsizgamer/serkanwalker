@@ -25,13 +25,13 @@ const ENI={PA:172,PH:205,T:150,O:166,D:84,N:88,C:92,B:138},SIRA=(ord,kim,x,ov={}
  YR=(X,Y={})=>Object.fromEntries('PH PA T D N C B O'.split(' ').map(k=>[k,[X[k]===undefined?YOKK:X[k],Y[k]||0]]));
 const A5=YR({...SIRA('C N D PH PA T','T',420),O:780,B:1240}),W5={x:160,z:.766,gs:1745};
 const BLK=[{t:-1,pos:YR(SIRA('C N D PH PA T O B','T',268,{PA:[172,254],T:[150,212]}),{D:8,N:4,O:30}),W:{x:-72,z:.775,gs:1745}},
- {t:t1b,pos:YR({...SIRA('C N D PH T PA O','PA',190,{PA:[172,254]}),B:1150}),W:{x:4,z:.733,gs:1745}},
+ {t:t1b,pos:YR({...SIRA('C N D PH T PA O','PA',190,{PA:[172,254]}),B:1150}),W:{x:27,z:.7,gs:1745}},
  {t:t1c,pos:YR(SIRA('C N D PH T PA B O','PA',90,{PA:[172,254]})),W:{x:-120,z:.75,gs:1745}},
  {t:t2,pos:YR(SIRA('C N D B PH PA T O','T',560)),W:{x:120,z:.7,gs:1745}},
  {t:t2b,pos:YR(SIRA('C N D B O PH T PA','PA',760,{PA:[172,254]})),W:{x:115,z:.66,gs:1745}},
  {t:t2c,pos:YR({...SIRA('C N D PH PA','PA',1800,{PA:[172,250]}),...SIRA('T O B','T',2440)}),W:{x:1935,z:.73,gs:1745}},
  {t:t2d,pos:YR({...SIRA('N D PH PA T','T',560),...SIRA('O B C','O',1600)}),W:{x:760,z:.625,gs:1745}},
- {t:t3,pos:YR(SIRA('C N D PH PA T O B','T',460)),W:{x:112,z:.81,gs:1745}},
+ {t:t3,pos:YR({...SIRA('C N D','D',-930),...SIRA('PH PA T O B','T',125)}),W:{x:-220,z:.81,gs:1745}},
  {t:t4,pos:YR(SIRA('C N D PH B T PA O','PA',520)),W:{x:60,z:.68,gs:1560}},
  {t:t4b,pos:YR({...SIRA('C N D PH PA','PA',330),...SIRA('T O B','T',1340)}),W:{x:655,z:.64,gs:1745}},
  {t:t4c,pos:YR({PH:830,...SIRA('C N D T PA','PA',360),...SIRA('B O','B',1580)}),W:{x:690,z:.68,gs:1745}},
@@ -48,7 +48,7 @@ const BLK=[{t:-1,pos:YR(SIRA('C N D PH PA T O B','T',268,{PA:[172,254],T:[150,21
  {t:t7e,pos:Yo({T:480}),W:{x:760,z:1.12,gs:1745}},
  {t:t8,pos:YR(SIRA('C N D PH B O PA T','T',455)),W:{x:-15,z:.575,gs:1745}},
  {t:t8b,pos:YR(SIRA('C N D B PH PA T O','O',600)),W:{x:100,z:.6,gs:1745}},
- {t:t9,pos:YR({...SIRA('C N D PH PA T','T',400),...SIRA('B O','B',735)}),W:{x:130,z:.65,gs:1745}},
+ {t:t9,pos:YR({...SIRA('C N D PH PA T','T',55),...SIRA('B O','B',390)}),W:{x:-215,z:.65,gs:1745}},
  {t:t9b,pos:YR(SIRA('C N D PH PA T','T',610,{PH:[610,205]}),{PH:2,PA:4,T:4,D:2}),W:{x:76,z:.705,gs:1745}},
  {t:t9c,pos:Yo({PA:[360,6],T:[700,6]}),W:{x:540,z:.96,gs:1745}}];
 const blkAt=t=>{let b=BLK[0];for(const q of BLK)if(t>=q.t-1e-9)b=q;return b};
@@ -56,7 +56,7 @@ const ALLC=['PA','T','O','PH','D','N','C','B'],ALLM=['PA','PH','T','B','O'];
 /* ---------- uçuş yolları ---------- */
 const SVR=(p,t,a,b,H)=>{const u=RP(t,a,b),e=u*u*(1.6-.6*u);if(u<=0)return [...p,1,0];const an=u*4.2,R=(1-e)*Math.hypot(p[0]-H[0],p[1]-H[1]),a0=Math.atan2(p[1]-H[1],p[0]-H[0]),av=an*u*u*u;return [H[0]+CS(a0+av)*R,H[1]+Q(a0+av)*R,Math.max(.04,1-e),u*u*400]};
 const ZPB=(t,a,d,x0,y0,x1,y1,h)=>{const u=RP(t,a,a+d);return [lerp(x0,x1,u),lerp(y0,y1,u)+4*h*u*(1-u)]};
-const KPI1=[1150,8]/* kaledeki kapı */,KPI2=[-1050,8]/* pazardaki kapı */,HL_=[500,1000]/* şehirdeki halka */,HP_=[1160,560]/* tepedeki halka */,HT_=[540,678];
+const KPI1=[1150,8]/* kaledeki kapı */,KPI2=[-1050,8]/* pazardaki kapı */,HL_=[155,1000]/* şehirdeki halka */,HP_=[1160,560]/* tepedeki halka */,HT_=[540,678];
 const KSIR=['O','B','PA','T','PH','D','N','C'],KSA=id=>KOS+.02+KSIR.indexOf(id)*.07,KSV=1500;/* kapıya koşu sırası ve hızı */
 const TSIR=['O','T','PA','PH','B','D','N','C'];
 /* merdiven: basamak yüksekliği */
