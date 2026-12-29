@@ -23,18 +23,18 @@ const YOKK=-4000,Yo=o=>({...p0(YOKK,YOKK,YOKK,YOKK,YOKK,YOKK,YOKK,YOKK),...Objec
 /* yan yana diziliş: kimse kimsenin üstüne binmez. ord soldan sağa, kim=çapa kişi, ov=elindeki eşyayla genişlik [sol,sağ] */
 const ENI={PA:172,PH:205,T:150,O:166,D:84,N:88,C:92,B:138},SIRA=(ord,kim,x,ov={},g=9)=>{const a=ord.split(' '),W=i=>ov[i]||[ENI[i],ENI[i]],X={},k=a.indexOf(kim);X[kim]=x;for(let i=k+1;i<a.length;i++)X[a[i]]=X[a[i-1]]+W(a[i-1])[1]+W(a[i])[0]+g;for(let i=k-1;i>=0;i--)X[a[i]]=X[a[i+1]]-W(a[i+1])[0]-W(a[i])[1]-g;return X},
  YR=(X,Y={})=>Object.fromEntries('PH PA T D N C B O'.split(' ').map(k=>[k,[X[k]===undefined?YOKK:X[k],Y[k]||0]]));
-const A5=YR({...SIRA('C N D PH PA T','T',420),O:780,B:1240}),W5={x:165,z:.785,gs:1745};
+const A5=YR({...SIRA('C N D PH PA T','T',420),O:780,B:1240}),W5={x:160,z:.766,gs:1745};
 const BLK=[{t:-1,pos:YR(SIRA('C N D PH PA T O B','T',268,{PA:[172,254],T:[150,212]}),{D:8,N:4,O:30}),W:{x:-72,z:.775,gs:1745}},
- {t:t1b,pos:YR({...SIRA('C N D PH T PA O','PA',190,{PA:[172,254]}),B:1090}),W:{x:-15,z:.75,gs:1745}},
+ {t:t1b,pos:YR({...SIRA('C N D PH T PA O','PA',190,{PA:[172,254]}),B:1150}),W:{x:4,z:.733,gs:1745}},
  {t:t1c,pos:YR(SIRA('C N D PH T PA B O','PA',90,{PA:[172,254]})),W:{x:-120,z:.75,gs:1745}},
  {t:t2,pos:YR(SIRA('C N D B PH PA T O','T',560)),W:{x:120,z:.7,gs:1745}},
  {t:t2b,pos:YR(SIRA('C N D B O PH T PA','PA',760,{PA:[172,254]})),W:{x:115,z:.66,gs:1745}},
- {t:t2c,pos:YR({...SIRA('C N D PH PA','PA',1800,{PA:[172,250]}),...SIRA('T O B','T',2440)}),W:{x:1927,z:.735,gs:1745}},
- {t:t2d,pos:YR({...SIRA('N D PH PA T','T',560),...SIRA('O B C','O',1600)}),W:{x:760,z:.635,gs:1745}},
- {t:t3,pos:YR(SIRA('C N D PH PA T O B','T',460)),W:{x:140,z:.815,gs:1745}},
+ {t:t2c,pos:YR({...SIRA('C N D PH PA','PA',1800,{PA:[172,250]}),...SIRA('T O B','T',2440)}),W:{x:1935,z:.73,gs:1745}},
+ {t:t2d,pos:YR({...SIRA('N D PH PA T','T',560),...SIRA('O B C','O',1600)}),W:{x:760,z:.625,gs:1745}},
+ {t:t3,pos:YR(SIRA('C N D PH PA T O B','T',460)),W:{x:112,z:.81,gs:1745}},
  {t:t4,pos:YR(SIRA('C N D PH B T PA O','PA',520)),W:{x:60,z:.68,gs:1560}},
- {t:t4b,pos:YR({...SIRA('C N D PH PA','PA',330),...SIRA('T O B','T',1340)}),W:{x:645,z:.645,gs:1745}},
- {t:t4c,pos:YR({PH:830,...SIRA('C N D T PA','PA',360),...SIRA('B O','B',1580)}),W:{x:690,z:.695,gs:1745}},
+ {t:t4b,pos:YR({...SIRA('C N D PH PA','PA',330),...SIRA('T O B','T',1340)}),W:{x:655,z:.64,gs:1745}},
+ {t:t4c,pos:YR({PH:830,...SIRA('C N D T PA','PA',360),...SIRA('B O','B',1580)}),W:{x:690,z:.68,gs:1745}},
  {t:t4d,pos:YR({...SIRA('PH PA T D N','N',505),C:1010,B:1300,O:1840}),W:{x:585,z:.665,gs:1745}},
  {t:t5,pos:A5,W:W5},{t:t5b,pos:Yo({O:540}),W:{x:540,z:.8,gs:1690}},{t:t5c,pos:A5,W:W5},{t:t5d,pos:Yo({O:470}),W:{x:540,z:.8,gs:1690}},{t:t5e,pos:A5,W:W5},
  {t:t6,pos:YR(SIRA('C N D PH PA T O B','T',610,{T:[150,212]})),W:{x:270,z:.76,gs:1745}},
@@ -42,14 +42,14 @@ const BLK=[{t:-1,pos:YR(SIRA('C N D PH PA T O B','T',268,{PA:[172,254],T:[150,21
  {t:t6c,pos:Yo({T:480}),W:{x:760,z:1.12,gs:1745}},
  {t:t6d,pos:YR({...SIRA('C N D PH PA','PA',520),...SIRA('O B','O',1080)}),W:{x:470,z:.85,gs:1745}},
  {t:t6e,pos:Yo({T:560}),W:{x:760,z:1.12,gs:1745}},
- {t:t6f,pos:YR({...SIRA('C N D PA PH','PH',670),...SIRA('O B','O',1080)}),W:{x:570,z:.93,gs:1745}},
+ {t:t6f,pos:YR({...SIRA('C N D PA PH','PH',670),...SIRA('O B','O',1080)}),W:{x:570,z:.9,gs:1745}},
  {t:t7,pos:Yo({}),W:{x:560,z:.58,gs:1745}},
  {t:t7b,pos:YR(SIRA('C N D PH O B PA','PA',440,{PH:[300,205],B:[138,232],PA:[172,254]})),W:{x:80,z:.59,gs:1745}},
  {t:t7e,pos:Yo({T:480}),W:{x:760,z:1.12,gs:1745}},
  {t:t8,pos:YR(SIRA('C N D PH B O PA T','T',455)),W:{x:-15,z:.575,gs:1745}},
  {t:t8b,pos:YR(SIRA('C N D B PH PA T O','O',600)),W:{x:100,z:.6,gs:1745}},
  {t:t9,pos:YR({...SIRA('C N D PH PA T','T',400),...SIRA('B O','B',735)}),W:{x:130,z:.65,gs:1745}},
- {t:t9b,pos:YR(SIRA('C N D PH PA T','T',610),{PH:2,PA:4,T:4,D:2}),W:{x:320,z:.8,gs:1745}},
+ {t:t9b,pos:YR(SIRA('C N D PH PA T','T',610,{PH:[575,205]}),{PH:2,PA:4,T:4,D:2}),W:{x:92,z:.713,gs:1745}},
  {t:t9c,pos:Yo({PA:[360,6],T:[700,6]}),W:{x:540,z:.96,gs:1745}}];
 const blkAt=t=>{let b=BLK[0];for(const q of BLK)if(t>=q.t-1e-9)b=q;return b};
 const ALLC=['PA','T','O','PH','D','N','C','B'],ALLM=['PA','PH','T','B','O'];
@@ -62,7 +62,7 @@ const TSIR=['O','T','PA','PH','B','D','N','C'];
 /* merdiven: basamak yüksekliği */
 const MRDY=x=>930-(330+800*(x+420+900)/3600);
 /* 7: dev, ejderha, fırtına, terlik yolları */
-const EJP=t=>{const u=RP(t,EJ1,EJ1+1.3),w=t-EJ1;return [lerp(-1000,330,easeIO(RP(t,EJ0,EJ0+1.1)))+Q(w*1.2)*170*u,lerp(0,470,easeIO(u))+Q(w*2.3)*34*u,lerp(1,1.95,YAY(RP(t,EJ0+.15,EJ1)))]};
+const EJP=t=>{const u=RP(t,EJ1,EJ1+1.3),w=t-EJ1;return [lerp(-1000,220,easeIO(RP(t,EJ0,EJ0+1.1)))+Q(w*1.2)*120*u,lerp(0,725,easeIO(u))+Q(w*2.3)*30*u,lerp(1,1.95,YAY(RP(t,EJ0+.15,EJ1)))]};
 const PFP=t=>/* fırtınadaki Bıdık: önce dik yükselir (Pofi'nin önünden geçmez), devin çevresinde döner, dik iner */[KF([[PF0+.7,40],[PF0+1.3,700],[PF0+1.85,1120],[PF1-.75,860],[PF1-.3,40]],t),KF([[PF0+.3,0],[PF0+.8,620,easeIO],[PF0+1.85,560],[PF1-.75,700],[PF1-.3,600],[PF1,0,u=>u*u]],t)];
 const SVRS=['C','N','D','PH','T','PA'],SV9=id=>HL0+SVRS.indexOf(id)*.3;/* tepeye üflenme sırası */
 const DUS9=(id)=>t9b+.05+['PH','D','N','C','PA','T'].indexOf(id)*.17;
@@ -81,7 +81,7 @@ function OVR(id,t,w,P_){
   if(IC(t,[TCK,t8b])){if(t<TCI+.05){const p=ZPB(t,TCK,TCI-TCK,300,6,470,0,70);return {...w,x:p[0],y:p[1]}}}
   if(IC(t,[TKO,t9c])){const p=KF([[TKO,[610,4]],[TAT,[900,4],u=>u*(.4+.6*u)],[YKL,[1130,300],u=>1-(1-u)*(1-u)]],t);if(t<YKL)return {...w,x:p[0],y:p[1]};const k=clamp((t-YKL)/.4),q=[1130+Q(t*2.3)*10*k,300+Q(t*3.1)*12*k];if(t<YUT)return {...w,x:q[0],y:q[1]};const s=SVR(q,t,YUT,YUT1-.25,HP_);return {...w,x:s[0],y:s[1]}}}
  if(id==='N'&&IC(t,[EJ0,EJ2])){const p=EJP(t);return {...w,x:p[0],y:p[1]}}
- if(id==='PH'&&IC(t,[EJ0,EJ2])){const p=EJP(t),u=RP(t,EJ0+.35,EJ1+.25);return {...w,x:lerp(w.x,p[0]-4,easeIO(u)),y:lerp(0,p[1]+p[2]*236,u)+4*70*u*(1-u)}}
+ if(id==='PH'&&IC(t,[EJ0,EJ2])){const p=EJP(t),u=RP(t,EJ0+.35,EJ1+.25);return {...w,x:lerp(w.x,p[0]-4,easeIO(u)),y:lerp(0,p[1]+p[2]*104,u)+4*70*u*(1-u)}}
  if(id==='B'){
   if(IC(t,[PF0,PF1])){const p=PFP(t);return {...w,x:p[0],y:p[1]}}}
  if(id==='O'){
@@ -176,7 +176,7 @@ EX('PA',{t:t2b,emo:'focus',look:'KOZ'},{t:sA(32)-.1,emo:'focus',look:'KOZ',act:'
 EX('PH',{t:sA(34)-.12,look:'KOZ',H:P_T([560,330],230)},{t:sA(34)+1.4,look:'CAM',H:'up'},{t:eA(34),H:'hips'});EX('PA',{t:sA(34)+.4,look:'PH',emo:'nervous'});EX('T',{t:sA(34)+.4,look:'PH',emo:'happy'});EX('O',{t:sA(35)-.12,look:'PH',emo:'happy',H:'relax'},{t:wA(35,3)-.1,look:'KOZ'});EX(['PA','PH','T'],{t:sA(35)+1.8,look:'KOZ',emo:'happy'});
 GIRS(t2c,['PH','D','N'],1.0,520);SIL(HEP,t2c,sA(36)-.15);EX(HEP,{t:t2c,look:'SAN',emo:'curiosity'});EX('PA',{t:sA(36)-.12,look:'SAN'},{t:wA(36,4)-.1,look:'SAN',H:P_T([2080,330],220)},{t:eA(36),H:'rest'},{t:sA(37)+.4,look:'SIS'},{t:eA(37),look:'SAN',emo:'nervous'},{t:sA(38)-.12,look:'SAN',emo:'nervous',H:'rest'});
 EX(['PH','T','D','N','B'],{t:sA(37)+2,look:'SAN',emo:'curiosity'},{t:sA(38)+.4,look:'PA',emo:'curiosity'},{t:TRL+.2,look:'SAN',emo:'surprise'});EX('O',{t:sA(38)+.4,emo:'mischief',look:'PA'});
-EX('PA',{t:YUM[0],eyes:'closed'},{t:TRL+.35,emo:'surprise'},{t:wA(38,6)-.1,emo:'happy'},{t:YUM[1],eyes:null,emo:'curiosity',look:[2010,330]},{t:wA(38,9)-.05,emo:'shock',act:'flinch',look:[2010,330]},{t:sA(39)+.6,look:'SIS',emo:'nervous'});
+EX('PA',{t:YUM[0],eyes:'closed'},{t:TRL+.35,emo:'surprise'},{t:wA(38,6)-.1,emo:'happy'},{t:YUM[1],eyes:'open',emo:'curiosity',look:[2010,330]},{t:wA(38,9)-.05,emo:'shock',act:'flinch',look:[2010,330]},{t:sA(39)+.6,look:'SIS',emo:'nervous'});
 EX(['PH','T','D','N','B','O'],{t:wA(38,9)+.05,emo:'fear',look:[2010,330],act:'flinch',H:'up'},{t:sA(39)+.5,look:'SIS',emo:'fear',H:'cup'},{t:sA(39)+3,look:[2010,330]});EX('PH',{t:sA(40)-.12,look:'PA',H:'cup'},{t:sA(40)+1.0,look:[2010,330]});EX('PA',{t:sA(40)+.4,look:'PH',emo:'nervous'},{t:eA(40)+.05,look:[2010,330],emo:'fear'});
 SIL(HEP,t2d,sA(41)-.3);EX(HEP,{t:t2d,look:'HEYK',emo:'awe'});EX('O',{t:t2d,look:'T',emo:'relief'});EX('T',{t:sA(41)-.12,look:'HEYK',H:P_T([880,560],220)},{t:wA(41,3)-.1,look:'PA',H:'up'},{t:sA(42)+.5,look:'SIS',emo:'proud',H:'hips'},{t:sA(43)-.12,look:'CAM',H:'up',emo:'excited'},{t:wA(43,2)-.1,look:'PA',H:'cup'},{t:sA(44)+.5,emo:'disappointed',look:'O',H:'rest'});
 EX(['PA','PH','D','N'],{t:sA(41)+.6,look:'HEYK',emo:'awe'},{t:sA(43)+.5,look:'T',emo:'happy'},{t:sA(44)+.4,look:'O',emo:'curiosity'});EX('O',{t:sA(42)+.4,look:'SIS',emo:'nervous'},{t:sA(44)+.3,look:'T',emo:'nervous'});EX('PA',{t:sA(45)-.12,look:'HEYK2',H:P_T([1200,820],220)},{t:eA(45),H:'rest'});EX(HEP,{t:sA(45)+.6,look:'HEYK2',emo:'curiosity'},{t:sA(46)+.7,look:'HEYK2',emo:'surprise'},{t:ESN+.1,look:'CKED',emo:'happy'});
@@ -191,7 +191,7 @@ EX('T',{t:sA(63)-.12,look:'GLGB',H:P_T([920,120],220)},{t:eA(63),H:'cup'});EX('O
 EX('O',{t:sA(69)-.12,look:[800,-30],emo:'sad',H:'cup'},{t:sA(69)+1.7,look:'PA',H:P_T([1000,60],200)},{t:sA(70)-.12,look:'PA',emo:'focus',H:'count'},{t:sA(70)+2.0,look:'B',emo:'nervous',H:'shrug'},{t:eA(70),H:'rest'},{t:sA(72)-.12,look:'PH',emo:'deadpan',H:'shrug'});EX('PH',{t:sA(71)-.12,look:'O',H:'cup'},{t:sA(72)+.7,emo:'shock',look:'CAM'},{t:sA(73)-.12,look:'B',emo:'nervous',H:'relax'},{t:sA(73)+1.8,look:'CAM'},{t:sA(74)+.2,emo:'nervous',look:'PA',act:'flinch'},{t:sA(75)-.12,look:'PA',H:'dismiss',emo:'disappointed'},{t:wA(75,4)-.1,look:'CAM',H:'cup'});EX('B',{t:sA(73)+.6,look:'PH',emo:'deadpan'});EX('PA',{t:sA(74)-.12,look:'PH',H:'hips',act:'stomp'});EX('T',{t:sA(73)+1.5,emo:'happy',look:'PH'});
 /* ---- 4 ÜÇ KAPI ---- */
 SIL(HEP,t4,sA(76)-.12);EX(BZB,{t:t4,look:[1500,60],emo:'curiosity',H:'rest'},{t:t4+1.2,look:'YUKA',emo:'awe'});EX('PH',{t:t4,emo:'effort',look:[1500,60],H:'cup'});EX('O',{t:t4,look:[1700,20],emo:'focus'},{t:t4b,emo:'nervous',look:'KRD'});
-EX(BZB,{t:t4b,look:'KRD',emo:'awe'});EX('PA',{t:sA(77)-.12,look:'KRD',H:'hips'},{t:sA(77)+1.4,look:'CAM'},{t:KSU,look:'KRD',emo:'excited',H:'rest'},{t:VUR1-.03,emo:'shock',H:'up',look:'CAM',eyes:null},{t:VUR1+.4,emo:'confusion',H:'up'},{t:KAY1+.1,H:'rest',emo:'confusion'},{t:sA(78)+.3,emo:'disappointed',look:'SIS'});EX(['PH','T','D','N','B','O'],{t:VUR1+.05,look:'KRD',emo:'shock',act:'flinch'},{t:sA(78)+.4,look:'PA',emo:'happy'});
+EX(BZB,{t:t4b,look:'KRD',emo:'awe'});EX('PA',{t:sA(77)-.12,look:'KRD',H:'hips'},{t:sA(77)+1.4,look:'CAM'},{t:KSU,look:'KRD',emo:'excited',H:'rest'},{t:VUR1-.03,emo:'shock',H:'up',look:'CAM',eyes:'open'},{t:VUR1+.4,emo:'confusion',H:'up'},{t:KAY1+.1,H:'rest',emo:'confusion'},{t:sA(78)+.3,emo:'disappointed',look:'SIS'});EX(['PH','T','D','N','B','O'],{t:VUR1+.05,look:'KRD',emo:'shock',act:'flinch'},{t:sA(78)+.4,look:'PA',emo:'happy'});
 EX('B',{t:sA(79)-.12,look:'KRD',H:'shrug'},{t:sA(79)+1.3,look:'PA'});EX('T',{t:sA(80)-.12,look:'CAM',H:'count'},{t:sA(80)+.8,look:'KRD',emo:'curiosity',H:'rest'},{t:GC0,look:'KRD',emo:'nervous',H:'cup'},{t:GC1-.1,emo:'surprise',look:'CAM',H:'up'},{t:sA(81)+.6,look:'SIS',emo:'curiosity',H:'rest'},{t:sA(82)-.12,look:'PA',H:'up'},{t:wA(82,1),look:'CAM',H:'up'},{t:eA(82),H:'rest'},{t:sA(83)+.6,emo:'relief',look:'PA'},{t:sA(84)-.12,look:[1010,220],emo:'focus',H:'rest'},{t:wA(84,2)-.1,look:'PA',emo:'excited'},{t:eA(84)-.3,H:'rest'});
 EX(['PA','PH','D','N','B','O'],{t:GC0+.2,look:'T',emo:'nervous'},{t:GC1,look:'T',emo:'awe'},{t:sA(82)+.4,look:'T',emo:'excited',act:'hop'});EX('O',{t:sA(82)+.5,emo:'relief',look:'T'});EX('PA',{t:sA(83)-.12,look:'T',H:'relax',emo:'relief'},{t:wA(83,5)-.1,look:'T',emo:'proud',H:P_T([700,300],230)},{t:eA(83),H:'rest'});
 SIL(HEP,t4c,sA(85)-.05);EX(HEP,{t:t4c,look:'SIS',emo:'curiosity'});EX('PH',{t:wA(85,3),look:'SIS',emo:'surprise'},{t:sA(86)+.3,look:'T',emo:'anger'},{t:sA(87)-.12,look:'SIS',emo:'focus',H:'hips'},{t:sA(87)+1.6,look:'CAM'},{t:sA(88)-.05,emo:'effort',look:'CAM',H:'rest'});EX('T',{t:sA(85)+3,look:'PH',emo:'happy'},{t:sA(86)-.12,look:'PH',H:'cup'});EX(['PA','B','O','D','N'],{t:sA(86)+.4,look:'PH',emo:'happy'},{t:sA(88)+.6,look:'PH',emo:'nervous'});
