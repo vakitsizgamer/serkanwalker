@@ -76,3 +76,7 @@ for(const [id,a,b,emo] of [['PA',t5b-.01,t5b+.02,'anger'],['T',342.1,342.2,'nerv
 {const G=[];{let u=null;for(const e of TL.C)if(e.emo){const k=e.emo==='sleep';if(u!==null&&k!==u)G.push([e.t,k]);u=k}}
 const c0=CSt;CSt=(t,o)=>{const c=c0(t,o);for(const [a,yat] of G){const k=yat?(t>=a-.24&&t<a?easeIO((t-a+.24)/.24):0):(t>=a&&t<a+.24?1-easeIO((t-a)/.24):0);if(k){c.sy*=1-.3*k;c.bas=50*k;if(k>.45)c.eyes='closed'}if(yat&&t>=a&&t<a+.2)c.sy*=1+.05*Q((t-a)/.2*DI)}return c};
 const d0=drawCat;drawCat=function(t,c){d0(t,c);if(c.bas){const h=$('catHead');h.setAttribute('transform',h.getAttribute('transform').replace(/translate\(([-\d.e]+) ([-\d.e]+)\)/,(m,x,y)=>`translate(${x} ${+y+c.bas})`))}}}
+/* sistem penceresi kesmeden önce kapanmış olur, yeni planda bir an küçülürken görünmez */
+for(const w of WIN){const c=SHOTS.find(q=>q.t>=w.b-.002&&q.t<w.b+.19);if(c)w.b=c.t-.19}
+/* yeni planda ilk karesi havada başlayan zıplama kesmeden sonraya alınır (kişi önceki planda görünmüyorsa) */
+for(const id of Object.keys(TL)){let d=0;for(const e of TL[id])if(e.act==='jump'||e.act==='hop'){const c=SHOTS.find(q=>q.t>e.t+.06&&q.t<e.t+.45);if(c&&!vis_(id,c.t-.03)){e.t=c.t+.05;d=1}}if(d)TL[id].sort((a,b)=>a.t-b.t)}
