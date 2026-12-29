@@ -94,6 +94,7 @@ const SRGA=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><g clip-pa
 function PITEK(id,t,q,h){if(IC(t,[t5b,t5c],[t5d,t5e]))return h;const tr=(h.match(/<g id="pitir"[^>]*transform="([^"]*)"/)||[])[1]||'';
  h=h.replace(/<g id="pitir"/,`<g transform="${tr}">${PELO3(t)}</g><g id="pitir"`);
  h=h.replace(/(<g id="TantR"[^>]*>[\s\S]*?)<\/g>/,(m,a)=>{const c=a.match(/<circle[^>]*cx="([-\d.]+)"[^>]*cy="([-\d.]+)"/);return a+(c?SRGA(+c[1],+c[2],0):'')+'</g>'});
+ /* koyu gölgenin önünde anten sapı görünsün diye açık kenar */const ank=IC(t,[t8b,SRL1])?1-RP(t,SRL,SRL+1.2):0;if(ank>0)h=h.replace(/(<g id="Tant[LR]"[^>]*>)\s*(<line [^>]*>)/g,(m,g,l)=>g+l.replace(/stroke="[^"]*"/,'stroke="#A88BD8"').replace(/stroke-width="[^"]*"/,'stroke-width="22" opacity="'+ank+'"')+'</line>'+l);
  h=h.replace(/<path id="TeyeC"/,`<path d="M344 492 Q372 508 404 506 M362 512 Q380 520 398 519" fill="none" stroke="#C2487A" stroke-width="7" stroke-linecap="round" opacity=".8"/><path id="TeyeC"`);
  h=h.replace(/(<g clip-path="url\(#Tbclip\)"[^>]*id="TfaceClip"[^>]*>)/,(m,a)=>a+KMRO(wrapA(q.yaw||0)));return h}
 /* Fıstık'ın altın zırhı: takınca 8. sahnenin sonuna kadar, 9'da tekrar */
