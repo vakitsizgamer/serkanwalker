@@ -14,7 +14,7 @@ const VURS=.95,KIR=wA(9,2)-.05,YUM=aR(11,.1),SIM=aR(11,.46),TIT=aR(17,.02),DUM=a
 const BKOS=sA(26)-.35,SDUS=wA(27,1)-.2,SISR=wA(27,9)-.1,H2A=aR(31,.62),H2C=wA(31,5)+.28,KTG=wA(35,7)-.2,KTB=wA(36,3)-.3;
 const PERB=aR(38,.72),KIN=aR(40,.06),KIN1=aR(40,.96),ISN=eA(41)-.75,SAC=sA(49)-.35,OTU=aR(58,.25),MNT=sA(59)+.9;
 const HAR=aR(63,.72),KD0=aR(73,.05),IS1=aR(73,.62),IS2=wA(73,1)-.12,IS3=wA(73,2)-.02,GLG=sA(75)+.6,KAFA=aR(77,.5),ORS=[aR(80,.12),aR(80,.36),aR(80,.6)],KSY=aR(80,.72),KSV=aR(81,.25),MEG=aR(83,.1),MEG1=MEG+.55,HIC=aR(86,.42),CIZ=aR(92,.35),GERI=aR(94,.35);
-const GOZ=aR(97,.28),KIL=aR(98,.3),KAPC=wA(105,7)-.25,SILG=aR(118,.3),YOG=wA(121,6)-.05,MSL=wA(122,3)-.2,DUS=aR(125,.35),SARL=aR(128,.3);
+const GOZ=aR(97,.28),KIL=aR(98,.3),KAPC=wA(105,7)-.25,KCK=KAPC+.22/* Bıdık kapının içinden dışarı adım atar */,SILG=aR(118,.3),YOG=wA(121,6)-.05,MSL=wA(122,3)-.2,DUS=aR(125,.35),SARL=aR(128,.3);
 const SOZ=sA(140)-.55,YAS=sA(146)-.25,UY0=aR(148,.05),UY1=aR(148,.85),BAT0=aR(151,.02),BAT1=aR(151,.55);
 const DKB=wA(157,1)-.12,VRS=[aR(158,.14),aR(158,.36),aR(158,.58)],BOO=wA(161,99)-.05,HIK=aR(162,.18),ALV=HIK+.32,ERI=HIK+.75,ITM=sA(165)-.1,KED=aR(166,.12),BAS=aR(166,.62),DON0=sA(167)+.15,FIR=aR(168,.42),DON1=eA(168)+.6,HAL=aR(171,.22),KLKI=sA(173)-.3,KAPT=aR(174,.42),PZIP=aR(176,.1),PVUR=aR(176,.52),SES=aR(180,.25);
 const KALKS=aR(181,.2),KLU=aR(181,.62),SIC=eA(185)+.12,KES=SIC+.78,DUSU=KES+.25,YAKA=DUSU+.95,CAMR=aR(188,.4),HOT=aR(191,.12),HOTB=HOT+1.15,KPH=aR(194,.08),C1000=wA(195,3)-.1,LSN=[aR(205,.1),aR(205,.32),aR(205,.54),aR(205,.76)],TGOZ=aR(205,.6);
@@ -51,6 +51,7 @@ function OVR(id,t,w,P_){
  if(IC(t,[ISN,t3b]))return {...w,y:w.y+YUK(t)+(YUK(t)>4?Q(t*5+id.charCodeAt(0))*8:0)};
  if(id==='D'&&IC(t,[FKO,t2])){const u=clamp((w.x-520)/220);return {...w,y:lerp(w.y,2,u)+4*95*u*(1-u)+(IC(t,[FKO+1.45,FKO+1.45+DI/5.2*Math.floor((KUKC-.1-FKO-1.45)*5.2/DI)])?74*Math.abs(Q((t-FKO-1.45)*5.2)):0)}}
  if(id==='B'){
+  if(IC(t,[KAPC-.12,t5g])){const u=KCU(t);return {...w,x:lerp(552,580,u),y:lerp(98,0,u)+4*46*u*(1-u)}}
   if(IC(t,[BKOS,BKOS+1.5])){/* çukurun üstünden atlar */const u=RP(t,BKOS+.32,BKOS+.86);return {...w,x:KF([[BKOS,1870],[BKOS+.32,1655,LIN],[BKOS+.86,1185,LIN],[BKOS+1.4,990,q=>1-(1-q)*(1-q)]],t),y:4*205*u*(1-u)}}
   if(IC(t,[t2c,t2d])){const v=SVR([990+Q(t*1.3)*18*RP(t,H2A+.3,H2A+.8),250*YVS(RP(t,H2A+.35,H2C-.2))],t,H2C-.35,H2C+.75);return {...w,x:v[0],y:v[1]}}
   if(IC(t,[t2d,t2e]))return {...w,x:540+Q(t*1.1)*60,y:280+Q(t*1.7)*30};
@@ -79,11 +80,11 @@ const RTA=(id,t)=>{const f=id.charCodeAt(0)+(id.charCodeAt(1)||0);let r=0;
  const dn=DONW(t);if(dn>0&&id!=='C')r+=dn*(-15+Q(t*7+f)*5);
  const k=KOSW(id,t);if(k>0)r+=5*Q(t*12+f)*k;return r};
 const KSYK=(id,t)=>Math.abs(Q(t*12+(id.charCodeAt(0)+(id.charCodeAt(1)||0))))*15*KOSW(id,t);
-const SCL=(id,t)=>id==='B'&&IC(t,[t2c,t2d])?SVR([990,250],t,H2C-.35,H2C+.75)[2]:id==='B'&&IC(t,[t5h,t5i])?.56:1;
+const KCU=t=>RP(t,KCK,KCK+.42),SCL=(id,t)=>id==='B'&&IC(t,[KAPC-.12,t5g])?lerp(.78,1,KCU(t)):id==='B'&&IC(t,[t2c,t2d])?SVR([990,250],t,H2C-.35,H2C+.75)[2]:id==='B'&&IC(t,[t5h,t5i])?.56:1;
 /* gölge: 0 yerde, 'y' ayağıyla birlikte, null yok */
-const GOL=(id,t)=>{if(id==='C')return null;const y=track(id,t).y;if(id==='D'&&IC(t,[FKO,t2]))return lerp(track(id,FKO-.02).y,2,clamp((track(id,t).x-520)/220));/* zıplarken gölge yerde kalır */if(IC(t,[t3e,t4],[t5m,t5n],[t2d,t2e],[t5h,t5i]))return null;if(IC(t,[ISN,t3b],[t2c,t2d]))return y>520?null:0;if(t<t2||IC(t,[t2b,t2c],[t2e,t2f],[t3,ISN]))return 'y';if(id==='B'&&IC(t,[t2f,KTG+.05]))return null;if(id==='T'&&IC(t,[t8c,t8d]))return 'y';return 0};
+const GOL=(id,t)=>{if(id==='C')return null;if(id==='B'&&IC(t,[KAPC-.12,t5g]))return lerp(98,0,KCU(t));const y=track(id,t).y;if(id==='D'&&IC(t,[FKO,t2]))return lerp(track(id,FKO-.02).y,2,clamp((track(id,t).x-520)/220));/* zıplarken gölge yerde kalır */if(IC(t,[t3e,t4],[t5m,t5n],[t2d,t2e],[t5h,t5i]))return null;if(IC(t,[ISN,t3b],[t2c,t2d]))return y>520?null:0;if(t<t2||IC(t,[t2b,t2c],[t2e,t2f],[t3,ISN]))return 'y';if(id==='B'&&IC(t,[t2f,KTG+.05]))return null;if(id==='T'&&IC(t,[t8c,t8d]))return 'y';return 0};
 /* ---------- görünürlük ---------- */
-const YOK=(id,t)=>{for(const s of SADE)if(t>=s[0]&&t<s[1])return !s[2].split(' ').includes(id)||(id==='B'&&IC(t,[H2C+.74,t2d]))||(id==='B'&&IC(t,[t2,BKOS]))||(id==='B'&&IC(t,[t5f,KAPC-.05]));if(id==='B'&&t<SIM)return true;if(id==='C'&&IC(t,[t8,t8c]))return true;return t>=tSON};
+const YOK=(id,t)=>{for(const s of SADE)if(t>=s[0]&&t<s[1])return !s[2].split(' ').includes(id)||(id==='B'&&IC(t,[H2C+.74,t2d]))||(id==='B'&&IC(t,[t2,BKOS]))||(id==='B'&&IC(t,[t5f,KCK]));if(id==='B'&&t<SIM)return true;if(id==='C'&&IC(t,[t8,t8c]))return true;return t>=tSON};
 const vis_=(id,t)=>{if(YOK(id,t))return false;const s=SHN(t);return !s||!s.show||s.show.includes(id)},hd=id=>t=>!vis_(id,t);
 const C_=(rig,scale,amp,id)=>({rig,x:0,get scale(){return scale*SCL(id,TNOW)},...(amp?{amp}:{}),hidden:hd(id)});
 const CAST={PA:C_('pofi',.88,'P','PA'),PH:C_('pofi',.92,'H','PH'),T:C_('pitir',.92,'T','T'),B:C_('bidik',.98,'B','B'),D:C_('dog',1,null,'D'),N:C_('dino',.95,null,'N'),C:C_('cat',.95,null,'C')};
@@ -165,7 +166,7 @@ EX('B',{t:sA(93)+.6,look:'T',emo:'nervous'},{t:GERI-.1,emo:'suspicion',look:'T'}
 EX('B',{t:t5,emo:'suspicion',look:'T'},{t:sA(95)-.12,look:'TASN'});EX(BIZ,{t:t5,emo:'nervous',look:'B'});EX('T',{t:t5,emo:'confusion',look:'B'},{t:sA(96)-.12,look:'TASN',H:'rest'},{t:sA(96)+1.3,look:'B'},{t:GOZ-.1,look:'TASN',emo:'surprise'},{t:GOZ+.4,emo:'fear',act:'flinch'});Object.defineProperty(OBJ,'TASN',{get(){const p=track('T',TNOW);return [p.x+110,p.y+190]}});
 EX(['PA','PH','D','N','B'],{t:GOZ+.1,look:'TASN',emo:'shock',act:'flinch'});EX('B',{t:GOZ+.6,emo:'fear'},{t:sA(97)-.12,look:'T',H:P_L([700,200])},{t:sA(97)+1.0,look:'PA'},{t:KIL-.15,look:'T',emo:'anger',H:'rest'});EX('T',{t:KIL+.1,emo:'fear',look:'B',x:550,dur:.35},{t:sA(99)+.8,look:'B',emo:'fear'},{t:sA(100)-.12,look:'B'},{t:sA(100)+1.6,H:'rest'});EX('PA',{t:sA(98)-.12,look:'B',H:P_T([700,250],230)},{t:sA(98)+1.7,H:'rest'});EX(['PH','D','N'].slice(0,2),{t:KIL+.15,emo:'shock',look:'B',act:'flinch'});
 EX('B',{t:sA(99)-.12,look:'T'},{t:sA(101)-.12,look:'T'});
-SIL(['B','T'],t5f,t5g-.01);EX('T',{t:t5f,emo:'happy',look:'KPI',H:P_T([420,230],250)},{t:wA(103,5)-.1,H:'rest',look:'KPI'},{t:wA(103,6),look:'CAM',emo:'happy'},{t:wA(104,4)-.05,H:'wave',emo:'excited',look:'CAM'},{t:eA(104),H:'rest'},{t:KAPC-.1,look:'B',emo:'happy'},{t:KAPC+.7,H:'relax',look:'B',emo:'excited'});EX('B',{t:t5f,emo:'excited',look:'T',H:'rest'},{t:KAPC+.1,emo:'excited',H:'up',act:'hop'},{t:KAPC+1,H:'relax'});
+SIL(['B','T'],t5f,t5g-.01);EX('T',{t:t5f,emo:'happy',look:'KPI',H:P_T([420,230],250)},{t:wA(103,5)-.1,H:'rest',look:'KPI'},{t:wA(103,6),look:'CAM',emo:'happy'},{t:wA(104,4)-.05,H:'wave',emo:'excited',look:'CAM'},{t:eA(104),H:'rest'},{t:KAPC-.1,look:'B',emo:'happy'},{t:KAPC+.7,H:'relax',look:'B',emo:'excited'});EX('B',{t:t5f,emo:'excited',look:'T',H:'rest'},{t:KAPC+.12,emo:'excited',H:'up'},{t:KAPC+1,H:'relax'});
 EX('PA',{t:sA(106)-.12,look:'B'},{t:sA(106)+.06,emo:'nervous'});SIL('B',t5h,t5i-.01);EX('B',{t:t5h,emo:'shock',look:'KIR_',H:'head'},{t:t5h+1.6,emo:'sad',H:'rest',look:[200,420]},{t:wA(107,7),look:'SIS'});
 EX('B',{t:t5i,look:'T',emo:'anger'},{t:sA(108)+2.2,look:'PA'},{t:wA(108,8)-.2,look:'T',emo:'suspicion'},{t:sA(109)-.12,look:'T'},{t:sA(109)+2,emo:'suspicion'});EX('T',{t:t5i,emo:'fear',look:'B'},{t:wA(108,8)+.1,emo:'shock',act:'flinch'},{t:sA(109)+.8,emo:'fear',look:'TPX'},{t:sA(110)-.12,look:'B',H:'cup'},{t:sA(111)-.12,look:'B',H:'cup'},{t:sA(111)+1.8,look:[300,0]});Object.defineProperty(OBJ,'TPX',{get(){return [840,640]}});
 EX(['PA','PH'],{t:sA(109)+.7,look:'TPX',emo:'nervous'});
