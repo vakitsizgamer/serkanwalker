@@ -180,7 +180,7 @@ i7=int((s(227)-.1)*SR);dv=vA[i7:].copy();k=len(dv);alt=sosfilt(butter(2,900,'low
 # gölge devi: Pıtır'ın sesi, hızı aynı, kalın ve yankılı (son sözleri daha yumuşak)
 import subprocess
 def kalin(p):subprocess.run(['ffmpeg','-v','error','-y','-i','voice_G.wav','-af',f'rubberband=pitch={p}:tempo=1:pitchq=quality','-ar',str(SR),'-ac','1','voice_Gk.wav'],check=True);x=rd('voice_Gk.wav')[:N];return np.pad(x,(0,N-len(x)))
-vG=kat_('G');g1,g2=kalin(.60),kalin(.72);yum=np.zeros(N);yum[int((s(188)-.2)*SR):]=1;hG=g1*(1-yum)+g2*yum;alt=sosfilt(butter(2,500,'low',fs=SR,output='sos'),hG);hG=oda(hG+.5*alt,2.4,.42,80,4200);hG*=1.35*np.sqrt((vG**2).sum()/((hG**2).sum()+1e-9))
+vG=kat_('G');g1,g2=kalin(.60),kalin(.72);yum=np.zeros(N);yum[int((s(188)-.2)*SR):]=1;hG=g1*(1-yum)+g2*yum;alt=sosfilt(butter(2,500,'low',fs=SR,output='sos'),hG);hG=oda(hG+.5*alt,2.4,.42,80,4200);hG=hG+.9*sosfilt(butter(2,[650,3200],'band',fs=SR,output='sos'),hG);hG*=1.6*np.sqrt((vG**2).sum()/((hG**2).sum()+1e-9))
 # beyaz dünya ve ayna odası: Öteki Pıtır'ın sesinde hafif yankı
 vO=kat_('O');ek=np.zeros(N)
 for a,b,q in ((t4d,t6,.35),(t5b,t5c,.9),(t5d,t5e,.7)):ek[int(a*SR):int(b*SR)]=q

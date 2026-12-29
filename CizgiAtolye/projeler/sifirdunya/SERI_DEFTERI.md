@@ -88,7 +88,13 @@ Kullanıcının tarifi: Bıdık pikniğe geç kalır, portal onu da çeker, ama 
 - **Final**: gölgesine kavuşan öteki Pıtır halkayı bir kez açar, seviye yüz olan ikisi geçemez, Bıdık arkadaşlarını kendi iter. Tepede yedinci tabak boş. Pıtır kapanan halkaya atlar, bu kez Pofi elini bırakmaz. Anlatıcı: "İlk seferinde yalnız atlamıştı."
 - **Cevaplanan**: 1, 2, 3, 5, 6 ve dev neden "Pıtır nerede?" diye sorar. **Açık kalan**: 7; Kural Yüz'ü ve "Tekrar hoş geldin" penceresini kim yazdı (ikisini de öteki Pıtır yazmadı); Pofi ile Pıtır kaç gece önceye düştü; anlatıcı "ilk seferi" nereden biliyor.
 - Öteki Pıtır'ın sesi Pıtır'ın aynı sesidir, daha ağır ve yorgun okunur; ayrı tek blok.
-- **Metin**: `../sifirdunya3/senaryo.txt` (227 replik, `python3 hesap.py` → `bloklar.md`), sesler bekleniyor. 7 dosya; `oteki_pitir` hem öteki Pıtır'ı hem gölgeyi (kod G, aynı ses, videoda kalınlaştırılır) içerir.
+- **Metin**: `../sifirdunya3/senaryo.txt` (227 replik, `python3 hesap.py` → `bloklar.md`). Sesler geldi, film çekildi (29 Aralık 2026, 13:26; proje `../sifirdunya3`, yayın metinleri orada `yayin.md`). 7 dosya; `oteki_pitir` hem öteki Pıtır'ı hem gölgeyi (kod G, aynı ses, videoda kalınlaştırılır) içerir.
 - **3. bölüm sayıları ve eşyalar**: Öğle Şehri nüfusu 3200, güneşin dört çivisi (biri gevşek). Bıdık'ın gölgesi %80 → %50 → %10 → %100. Anne Terliği (efsanevi, tek kullanımlık, hedefini şaşırmaz; harcandı). Altın zırh Fıstık'ta ("altın şövalye"). Bıdık'ın yüzüncü yeteneği Pervane Fırtınası. Dino 60 saniye %100 ejderha.
 - **İzleyiciye ipuçları**: öteki Pıtır'ın gölgesi baştan beri çizilmez; Fıstık anlatıcının sesine havlar; Sistem "bu kuralı yazan bizi dinliyor" deyince herkes kameraya bakar; anlatıcı "Hikâye burada bitecekti" der, Pıtır atlayınca "Ben bunu böyle yazmamıştım" (Kural Yüz'ü ve pencereyi yazan odur, henüz söylenmez).
 - **3. bölüm sonunda durum**: Pofi ile Pıtır yaklaşık on saniye geç atladı (hesapla otuz üç gece önce), Sistem onları tanımıyor: "Siz daha gelmediniz." Bıdık ile öteki Pıtır Öğle Şehri'nde; Hoppo Dayı, Fıstık, Mırmır, Dino piknik tepesinde.
+
+## 3. bölüm sonunda ayrıntılar (4. bölüm buradan başlar)
+- **Yer ve an**: Pofi ile Pıtır, dev çiçekli bir tepede, gündüz; tepelerindeki halka kapandı. Son kare kara ekranda tek göz: "HİKÂYEYİ KİM YAZIYOR?".
+- **Kimde ne var**: Fıstık'ta altın zırh (piknik tepesinde, zırhını giydi; Hoppo Dayı "çay bekler, çocuklar beklemez" dedi, yani arkadan gelecekler). Anne Terliği harcandı. Pofi'nin tepsisi ve Usta İşi Kaşık yanında. Göz taşı Pıtır'da. Bıdık'ın gölgesi %100. Öteki Pıtır gölgesine kavuştu.
+- **Görünüş**: öteki Pıtır yamalı bordo pelerin, bandajlı sol anten, alet kemeri ve göz altı çizgisiyle ayrılır; 3. bölümün sonuna kadar gölgesi hiç çizilmez, sarılmadan sonra çizilir. Gölge: koyu mor, tek sarı göz, iki anten; öfkeliyken göz bebeği kırmızı, üzgünken mor.
+- **Set**: Öğle Şehri `src/set_ogle.js` (`OG`), Kozakap halkı barışçıl hâliyle orada.
