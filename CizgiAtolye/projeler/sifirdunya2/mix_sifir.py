@@ -105,7 +105,7 @@ fx(ruzgar(2.2,.5),0);fx(whoosh(1,.8),.15);fx(boom(1.8),VURS);fx(clank(.8),VURS);
 fx(tin(131,.5,2.2),s(12)-.4);fx(gicir(.9,.5),TIT);fx(whoosh(.8,.7),DUM);fx(sonme(1),DUM+.05);fx(pof(.9),DUM+.1);kos(FKO,FKO+1.3,.28);[fx(bark(.28),FKO+d) for d in (.1,.55)];[fx(squeak(.18),s(19)-.5+i*.42) for i in range(5)]
 pervane(s(20)-.5,KUKC,.10,11);fx(whoosh(.7,.4),KUKC);fx(tada(.32),KUKC+.12);pervane(KUKC+.2,KUKC+2.2,.10,15);fx(tin(262,.4,1.6),s(24)+2.4)
 # 2 BEŞ DAKİKA
-kus(t2,t2b-.2,.07);kos(BKOS,BKOS+1.6,.3);fx(slide_down(.35,.6),SDUS-.35);fx(pof(.6),SDUS+.2);fx(tik(1.2,1.4),SISR);fx(pop(.35),SISR+.08);fx(tin(147,.6,2),H2A);fx(ruzgar(max(1,t2e-H2A),.45),H2A);fx(slide_up(.4,.8),H2A+.4);fx(whoosh(.9,.7),H2C-.4);fx(slide_down(.35,1.1),t2d+.1)
+kus(t2,t2b-.2,.07);kos(BKOS,BKOS+.3,.3);fx(boing(.3),BKOS+.32);fx(thud(.7),BKOS+.86);kos(BKOS+.9,BKOS+1.4,.3);fx(whoosh(.35,.35),wd(25,5)+.28);[fx(pop(.34),wd(25,7)+.16+i*.26) for i in range(4)];[fx(tin(1319+i*165,.26,.5),wd(25,10)+.02+i*.17) for i in range(3)];[fx(tik(.55,1.7-.4*(i%2)),wd(25,10)+.64+i*.13) for i in range(4)];fx(whoosh(.3,.35),e(25)+.12);fx(slide_down(.35,.6),SDUS-.35);fx(pof(.6),SDUS+.2);fx(tik(1.2,1.4),SISR);fx(pop(.35),SISR+.08);fx(tin(147,.6,2),H2A);fx(ruzgar(max(1,t2e-H2A),.45),H2A);fx(slide_up(.4,.8),H2A+.4);fx(whoosh(.9,.7),H2C-.4);fx(slide_down(.35,1.1),t2d+.1)
 fx(gasp(.25),s(33)-.2);ates(t2f,t2g,.05);fx(tik(1.2,.7),KTG);fx(boing(.35),KTG+.05);kos(KTG+.3,KTB-.2,.3);[fx(thud(.7),KTG+.4+i*.24) for i in range(6)];[fx(thud(.8),KTB+i*.22) for i in range(9)];kos(KTB,KTB+1.4,.36);fx(whoosh(.35,.3),KTB+1.1);fx(sparkle(.45),wd(36,5)+.3);fx(tin(784,.4,1.2),wd(36,5)+.3);fx(tin(1175,.35,1.2),wd(36,5)+.42)
 # 3 KALE
 dalga(t3,t3b,.2);fx(tin(98,.5,2.4),PERB);pervane(PERB,t3b,.30,9);fx(ruzgar(KIN1-KIN+.6,.35),KIN);fx(roket(max(1,KIN1-KIN),.3),KIN);fx(boom(.8),KIN1);fx(sparkle(.45),ISN);fx(slide_up(.35,1.4),ISN+.1);[fx(gasp(.2),ISN+.3+i*.2) for i in range(3)]
@@ -114,7 +114,7 @@ fx(squeak(.2),OTU);[fx(tik(.6,1.5),MNT+i*.12) for i in range(3)];kos(s(60)+2.2,e
 # 4 TALİM
 fx(sparkle(.25),HAR);fx(tin(98,.5,2.4),s(66)+3);fx(tin(98,.5,2.6),s(68)-.2);teker(KD0,KD0+.7,.22);[(fx(whoosh(.7,.3),q-.12),fx(boing(.4),q+.05)) for q in (IS1,IS2)];teker(IS2+.1,IS3-.1,.2);fx(whoosh(.7,.25),IS3-.15);fx(bonk(.9),IS3);fx(squeak(.3),IS3+.15);teker(GLG,GLG+.9,.2)
 fx(whoosh(.8,.3),KAFA-.22);fx(boom(1.2),KAFA);fx(tik(2.2,.8),KAFA);fx(boing(.6),KAFA+.05);fx(slide_up(.35,.8),KAFA+.1);st('hit',KAFA,.3);fx(tik(1.3,1.2),KAFA+.12);fx(tik(.8,1),s(78)-.2)
-[(fx(clank(1),o),fx(tin(523,.5,.8),o),fx(boom(.35),o)) for o in ORS];fx(noise(.9,2500,9000)*np.exp(-_t(.9)*4)*.4,KSY-.05);fx(sparkle(.6),KSY);st('fanfare',KSY+.05,.38);fx(whoosh(.4,.3),KSV)
+[(fx(clank(1),o),fx(tin(523,.5,.8),o),fx(boom(.35),o)) for o in ORS];fx(noise(.9,2500,9000)*np.exp(-_t(.9)*4)*.4,KSY-.05);fx(sparkle(.6),KSY);st('fanfare',KSY+.05,.38);fx(whoosh(.4,.3),KSV);fx(whoosh(.32,.45),wd(79,2)-.24);fx(tik(.9,1.5),wd(79,2)+.5);fx(tik(.6,1.9),wd(79,2)+.72)
 fx(pof(.7),MEG-.42);fx(sparkle(.35),MEG-.3);fx(whoosh(.5,.4),MEG);fx(clank(.4),MEG1);fx(bip(880,.2,.25),s(85)-.25);hickirik(HIC,.8);alev(HIC+.12,1.1,.75);fx(pof(.8),HIC+.5);st('hit',HIC+.12,.25);fx(sonme(.4),s(87)-.2);fx(sparkle(.3),s(88)+3.4)
 fx(sparkle(.45),s(91)+1.2);fx(whoosh(.35,.5),CIZ-.4);fx(zap(.3,.3),CIZ);fx(thud(.7),CIZ+.45);fx(tin(147,.5,2),s(94)-.2);fx(ruzgar(.8,.3),GERI)
 # 5 HANGİ PITIR

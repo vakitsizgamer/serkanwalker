@@ -51,6 +51,7 @@ function OVR(id,t,w,P_){
  if(IC(t,[ISN,t3b]))return {...w,y:w.y+YUK(t)+(YUK(t)>4?Q(t*5+id.charCodeAt(0))*8:0)};
  if(id==='D'&&IC(t,[FKO,t2])){const u=clamp((w.x-520)/220);return {...w,y:lerp(w.y,2,u)+4*95*u*(1-u)+(IC(t,[FKO+1.45,FKO+1.45+DI/5.2*Math.floor((KUKC-.1-FKO-1.45)*5.2/DI)])?74*Math.abs(Q((t-FKO-1.45)*5.2)):0)}}
  if(id==='B'){
+  if(IC(t,[BKOS,BKOS+1.5])){/* çukurun üstünden atlar */const u=RP(t,BKOS+.32,BKOS+.86);return {...w,x:KF([[BKOS,1870],[BKOS+.32,1655,LIN],[BKOS+.86,1185,LIN],[BKOS+1.4,990,q=>1-(1-q)*(1-q)]],t),y:4*205*u*(1-u)}}
   if(IC(t,[t2c,t2d])){const v=SVR([990+Q(t*1.3)*18*RP(t,H2A+.3,H2A+.8),250*YVS(RP(t,H2A+.35,H2C-.2))],t,H2C-.35,H2C+.75);return {...w,x:v[0],y:v[1]}}
   if(IC(t,[t2d,t2e]))return {...w,x:540+Q(t*1.1)*60,y:280+Q(t*1.7)*30};
   if(IC(t,[t2f,t2g])){const x=KUTB(t);return {...w,x:x[0],y:x[1]}}
@@ -128,7 +129,7 @@ EX(['PA','PH','T','N'],{t:KUKC+.1,emo:'shock',look:'B'});EX('B',{t:KUKC,emo:'sur
 EX('T',{t:sA(21)-.35,act:'jump'},{t:sA(21)+.7,act:'hop'},{t:eA(21)+.5,emo:'excited'});EX('PA',{t:sA(23)-.12,H:'shrug'},{t:sA(23)+1.4,H:'rest'});
 EX('B',{t:wA(24,7)-.1,look:'DEV',emo:'sad'});
 /* ---- 2 BEŞ DAKİKA ---- */
-SIL('B',t2,t2b-.01);TL.B=TL.B.filter(e=>!(e.x!==undefined&&Math.abs(e.t-(t2-.0008))<1e-6));EX('B',at(t2-.0008,1720,0),{t:t2,emo:'happy',look:[600,60],H:'rest'},{t:BKOS,x:990,dur:1.5,move:'walk'},{t:BKOS,emo:'excited',H:'run'},{t:BKOS+1.5,H:'rest',emo:'happy',look:[420,40]},{t:wA(26,4)-.1,emo:'confusion',look:'SOL'},{t:wA(26,4)+.5,look:'SAG'},{t:wA(26,5)+.1,look:[420,40],H:'shrug',emo:'confusion'},{t:eA(26)+.1,H:'rest'},{t:SDUS-.35,look:'YUKA',emo:'surprise'},{t:SDUS,look:'SND',emo:'surprise'},{t:SDUS+1.1,emo:'curiosity',look:'SND'},{t:SISR-.1,emo:'excited',look:'SND'},{t:SISR+.6,emo:'happy',look:'CAM'});
+SIL('B',t2,t2b-.01);TL.B=TL.B.filter(e=>!(e.x!==undefined&&Math.abs(e.t-(t2-.0008))<1e-6));EX(['PA','T','PH'],{t:t2+.02,emo:'happy',look:'CAM',H:'rest'},{t:t2b-.04,emo:'neutral',look:'SPK'});EX('B',at(t2-.0008,1870,0),{t:t2,emo:'happy',look:'CAM',H:'rest'},{t:wA(25,10)+.62,emo:'nervous'},{t:BKOS-.02,look:[600,60]},{t:BKOS,x:990,dur:1.5,move:'walk'},{t:BKOS,emo:'excited',H:'run'},{t:BKOS+.34,H:'up'},{t:BKOS+.84,H:'run'},{t:BKOS+1.5,H:'rest',emo:'happy',look:[420,40]},{t:wA(26,4)-.1,emo:'confusion',look:'SOL'},{t:wA(26,4)+.5,look:'SAG'},{t:wA(26,5)+.1,look:[420,40],H:'shrug',emo:'confusion'},{t:eA(26)+.1,H:'rest'},{t:SDUS-.35,look:'YUKA',emo:'surprise'},{t:SDUS,look:'SND',emo:'surprise'},{t:SDUS+1.1,emo:'curiosity',look:'SND'},{t:SISR-.1,emo:'excited',look:'SND'},{t:SISR+.6,emo:'happy',look:'CAM'});
 EX('T',{t:sA(28)-.12,look:'B',H:'hips'},{t:sA(30)-.12,look:'SOL'},{t:sA(30)+.9,look:'B'});EX('B',{t:sA(29)-.1,look:'T'},{t:sA(30)+.6,emo:'deadpan',look:'T'});EX('PA',{t:sA(28)+.4,look:'T',emo:'surprise'});
 SIL('B',t2c,t2e-.01);EX('B',{t:t2c,emo:'happy',look:'SND'},{t:H2A+.05,look:HALP,emo:'shock',act:'flinch'},{t:H2A+.4,H:'up',emo:'fear'},{t:t2d,emo:'fear',look:[540,-300],H:'up'},{t:wA(32,4),look:'SIS',emo:'confusion'},{t:wA(32,8),emo:'shock',look:'SIS'});
 EX('PH',{t:sA(33)-.12,look:'B',H:'head'});EX('PA',{t:sA(34)-.12,look:'B'});EX('B',{t:sA(34)+.4,emo:'sad',look:'PA'});
