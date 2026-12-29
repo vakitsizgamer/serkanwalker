@@ -79,3 +79,12 @@ Kullanıcının tarifi: Bıdık pikniğe geç kalır, portal onu da çeker, ama 
 - **Kimde ne var**: Bıdık Sv 100, eve dönüş hakkı yok, silahı anahtar kılıç. Pofi Sv 3, canı 120, Usta İşi Kaşık (25) ve tepsi kalkan. Hoppo Dayı Nasihat Megafonu. Dino %70 ejderha, ateş üfler. Pıtır'ın hâlâ seviyesi yok; taş onda. Sistem Bıdık'a "Usta Bıdık" der.
 - **Verilen sözler**: Pıtır, Bıdık'ı buradan çıkaracak ("Sistem beni tanımıyor, kuralları da beni bağlamaz"). Bininci çizgiyi Pıtır çizdi, artık saymak yok. Masada yedi tabak var.
 - **Açık sorular**: 1. bölümden 1, 2, 3, 5, 6, 7. Yeniler: öteki Pıtır iyi mi, kötü mü ve seviye yüze nasıl ulaştı? Dev neden her gece "Pıtır nerede?" diye soruyor? "Tekrar hoş geldin" penceresini Sistem açmadıysa kim açtı? Seviye yüz kuralını kim koydu?
+
+## 3. BÖLÜM KONUSU: "Gölgesi Olmayan Pıtır" (29 Aralık 2026; ONAY BEKLİYOR)
+- **Öteki Pıtır = bizim Pıtır'ın yarını.** Hesap 2. bölümden: 5 dakika geç = bin gece önce. O bir gün geç atladı: 288 × 1000 = 288.000 gece, yaklaşık 800 yıl önce (1. bölüm: "Belki bin yıllık" resim). Dünya bomboştu, konuşacak biri olsun diye Sistem'i yaptı.
+- **Mekân**: Öğle Şehri. Güneş tepeye çivili, hiç akşam olmaz (gölge ışıktan korkar). Gündüz, renkli pazar; Kozakap ve Utangaç Sandık orada esnaf. Altında Sıfırıncı Kat, üç kapı: (1) yalnız seviyesi olmayan geçer (Pıtır), (2) dayı bir dakika susacak (1. bölümdeki görev, bu kez altın zırh), (3) herkesin gölgesini gösteren ayna (ötekinin gölgesi yok).
+- **Dev = öteki Pıtır'ın gölgesi**, yüz olunca ondan koptu, her gece sahibini arıyor. Yakalamak değil, sarılmak istiyor. 700. gecede Bıdık'ın kalesini o yıktı; öteki Pıtır onu uzaklaştırmak için kaçtı.
+- **Çatışma**: öteki Pıtır bizimkini şehre kilitler; halkaya geç atlarsa 800 yıl yalnız kalacağını bilir. Işıklar söner, dev şehre girer. Bıdık yüz olduğu için artık çekinmeden dövüşür; Dino bir dakika %100 ejderha.
+- **Final**: gölgesine kavuşan öteki Pıtır halkayı bir kez açar, seviye yüz olan ikisi geçemez, Bıdık arkadaşlarını kendi iter. Tepede yedinci tabak boş. Pıtır kapanan halkaya atlar, bu kez Pofi elini bırakmaz. Anlatıcı: "İlk seferinde yalnız atlamıştı."
+- **Cevaplanan**: 1, 2, 3, 5, 6 ve dev neden "Pıtır nerede?" diye sorar. **Açık kalan**: 7; Kural Yüz'ü ve "Tekrar hoş geldin" penceresini kim yazdı (ikisini de öteki Pıtır yazmadı); Pofi ile Pıtır kaç gece önceye düştü; anlatıcı "ilk seferi" nereden biliyor.
+- Öteki Pıtır'ın sesi Pıtır'ın aynı sesidir, daha ağır ve yorgun okunur; ayrı tek blok.
