@@ -51,7 +51,7 @@ function handsLocal(c,kind,t,o){const P=kind==='P';const sh=P?[[232,450],[572,45
  }return rest}
 const HB={P:{prev:null,cur:null,t0:0,key:''},T:{prev:null,cur:null,t0:0,key:''}};
 function handsHL(c,kind,t,o,dp=0){/* 60 kare ızgarasında kesin poz değişim anı; önceki geçiş yarımsa o anki yarım yerden devam eder */
- const now=handsLocal(c,kind,t,o),tr=.22,F=1/60,id=kind==='P'?(typeof CUR!=='undefined'?CUR:'P'):'T';
+ const now=handsLocal(c,kind,t,o),tr=.22,F=1/60,id=kind==='P'?(typeof CUR!=='undefined'?CUR:'P'):(typeof CURT!=='undefined'?CURT:'T');
  const st=u=>kind==='P'?PS(u,POS(u)):TS(u,POS(u)),HS=u=>JSON.stringify(typeof handOf==='function'?handOf(id,u):st(u).H),key=HS(t);
  let j=1;while(j<14&&HS(t-j*F+1e-4)===key)j++;if(j>13)return {l:now,k:1};
  const t0=t-(j-1)*F;if(typeof BLKT==='function'&&t0<=BLKT(t)+F)return {l:now,k:1};/* sahne kesmesinden önceki poz yeni sahneye sarkmaz */const k=easeIO(clamp((t-t0+F)/tr));if(k>=1)return {l:now,k:1};
@@ -100,7 +100,7 @@ function drawPitir(t,q,o){const th=wrapA(q.yaw);const front=Math.cos(th)>=0;
  const aw=Math.sin(t*3)*6;$('TantL').setAttribute('transform',`rotate(${aw-4} 345 268)`);$('TantR').setAttribute('transform',`rotate(${-aw+4} 455 268)`);
  if(front)applyPitirYaw(q,thF,TL,TR,t);
  else{['TarmLo','TarmLi','TarmRo','TarmRi'].forEach(i=>$(i).setAttribute('d',''));['ThandL','ThandR'].forEach(i=>$(i).style.display='none')}
- $('shT').setAttribute('cx',q.px);$('shT').setAttribute('cy',o.T.b[1]+4)}
+ $('shT').setAttribute('cx',q.px);$('shT').setAttribute('cy',(o[typeof CURT!=='undefined'?CURT:'T']||o.T).b[1]+4)}
 const DSc=.56;let DF=null;
 function setupDog(){const Rf=sph(200,255,122,127);DF=[['Dew0',160,232],['Deh0',160,232],['Dec0',160,236],['Dew1',240,232],['Deh1',240,232],['Dec1',240,236],['Dnose',200,276],['Dmouth',200,300],['Dmuz',200,288],['DchkL',126,280],['DchkR',274,280],['Dtag',200,360]].map(([id,bx,by])=>mkFeat(wrapEl($(id)),bx,by,Rf,200))}
 function drawDog(d){const g=$('dog');

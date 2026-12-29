@@ -5,7 +5,7 @@
    çoklu Pofi çizimi ve QA ölçümleri. Her şey zamanın saf fonksiyonu (deterministik, kare atlamaz).
    Rig'lere (pofi.svg, pitir.svg…) ve onaylı kol sistemine (handsLocal/handsW) DOKUNMAZ.
    ===================================================================== */
-let TNOW=0,POSC=null,CUR=null;
+let TNOW=0,POSC=null,CUR=null,CURT='T';/* CURT: o an çizilen Pıtır (birden çok Pıtır için; tek Pıtır'da hep 'T') */
 const RND2=(i)=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const YT=typeof YATAY!=='undefined',VX0=YT?-420:0,VX1=YT?1500:1080,VW_=VX1-VX0;/* YATAY: uzun video, viewBox -420 840 1920 1080 */
 const GY=1500;const gsOf=z=>Math.min(1765,1650+(z-1)*170);const PS_=.9,TS_=.74;
@@ -111,8 +111,8 @@ function OBST(){return []}
 const SPK={};for(const id in CAST)if(CAST[id].amp)SPK[CAST[id].amp]=id;
 function speakerAt(t){for(const l of L)if(t>=l.s-.12&&t<l.e+.08)return SPK[l.who];return null}
 const _ampBase=amp;
-amp=(w,t)=>_ampBase(w==='P'&&CUR?CAST[CUR].amp:w,t);
-if(typeof visAt==='function'){const _v=visAt;visAt=(w,t)=>_v(w==='P'&&CUR?CAST[CUR].amp:w,t)}
+amp=(w,t)=>_ampBase(w==='P'&&CUR?CAST[CUR].amp:w==='T'&&CURT!=='T'?CAST[CURT].amp:w,t);
+if(typeof visAt==='function'){const _v=visAt;visAt=(w,t)=>_v(w==='P'&&CUR?CAST[CUR].amp:w==='T'&&CURT!=='T'?CAST[CURT].amp:w,t)}
 const ampOf=(id,t)=>CAST[id].amp?_ampBase(CAST[id].amp,t):0;
 const talking=(id,t)=>Math.max(ampOf(id,t),ampOf(id,t-.1),ampOf(id,t+.1))>.02;
 /* ---------- 4. BAKIŞ MOTORU ---------- */
@@ -161,7 +161,7 @@ function PS(t,o){const id=CUR;const d=DNA.pofi;const b=bodyCommon(id,t,o,d);cons
  let eyes=tkv(id,'eyes',t,'open').v;if(eyes==='happy'&&talking(id,t))eyes='open';if(eyes==='open'&&blinkAt(id,t,e))eyes='blink';
  Object.assign(c,{eyes,wide:e.wide,lid:e.lid,brow:e.brow,tilt:e.tilt,asym:e.asym,closed:e.mouth,H:handOf(id,t),sweat:e.sweat});
  c.look=pupil(toW(c,d.eyeL),b.g,d.pupil);return c}
-function TS(t,o){const id='T';const d=DNA.pitir;const b=bodyCommon(id,t,o,d);const e=b.e;
+function TS(t,o){const id=CURT;const d=DNA.pitir;const b=bodyCommon(id,t,o,d);const e=b.e;
  const c={S:b.S,px:b.px,py:b.py,rot:b.rot+sn_(t*1.3)*1.2,sx:b.sx,sy:b.sy,yaw:yawFrom(id,t,o,d)+b.ac.yaw,glint:true,alpha:1};
  let eyes=tkv(id,'eyes',t,'open').v;if(eyes==='happy'&&talking(id,t))eyes='open';if(eyes==='open'&&blinkAt(id,t,e))eyes='blink';
  /* Pıtır kaşı: brow<0 kalkık, >0 çatık */
@@ -186,10 +186,11 @@ function CSt(t,o){const id='C';const d=DNA.cat;const f=o[id];const e=emoAt(id,t)
  return {x:f.x+ac.dx*f.s,y:f.y-ac.dy*f.s,sc:d.base*f.s,pose:e.name==='sleep'?'loaf':'sit',yaw:0,tilt:ac.rot,eyes:e.name==='sleep'?'closed':'open',look:[clamp((gazeAt(id,t,o)[0]-f.x)/60,-5,5),2],
   mouth:hiss?'meow':'w',tail:hiss?-40:sn_(t*2)*18,crown:false,lid:0,sy:(hiss?1.08:1+.02*sn_(t*2))*ac.sy}}
 /* ---------- 6. çizim ---------- */
-const POFIS=Object.keys(CAST).filter(i=>CAST[i].rig==='pofi'),DINOS=Object.keys(CAST).filter(i=>CAST[i].rig==='dino'),BIDIKS=Object.keys(CAST).filter(i=>CAST[i].rig==='bidik');
+const POFIS=Object.keys(CAST).filter(i=>CAST[i].rig==='pofi'),PITIS=Object.keys(CAST).filter(i=>CAST[i].rig==='pitir'&&i!=='T'),PITEL={},DINOS=Object.keys(CAST).filter(i=>CAST[i].rig==='dino'),BIDIKS=Object.keys(CAST).filter(i=>CAST[i].rig==='bidik');
 const LAST={};
 function initSlots(){const sc=$('stageChars');const after=$('slotP');let ref=after.nextSibling;
  for(const id of POFIS){if($('slot_'+id))continue;let g=el('g',{id:'slot_'+id});if(CAST[id].clipTop){const cp=el('clipPath',{id:'clip_'+id},$('stage').querySelector('defs'));el('rect',{id:'clipR_'+id,x:-3000,y:-3000,width:8000,height:6000},cp);const w=el('g',{'clip-path':`url(#clip_${id})`});w.appendChild(g);g=w}sc.insertBefore(g,ref)}
+ for(const id of PITIS)if(!$('slot_'+id)){const g=el('g',{id:'slot_'+id});$('slotT').parentNode.insertBefore(g,$('slotT'))}
  $('shP').setAttribute('class','shd');$('shT').setAttribute('class','shd');$('shD').setAttribute('class','shd')}
 function postPofi(p){if(p.asym){const tl=p.tilt;$('PbrowL').setAttribute('transform',`translate(0 ${p.brow-p.asym}) rotate(${tl} 332 268)`)}}
 function render(T){initShots();initSlots();const t=SCENE.storyT?SCENE.storyT(T):T;TNOW=t;TNOW_C=t;const c=cam(t);CUR=POFIS[0]||null;const o=POS(t);POSC=o;
@@ -204,6 +205,8 @@ function render(T){initShots();initSlots();const t=SCENE.storyT?SCENE.storyT(T):
   $('slot_'+id).innerHTML=$('slotP').innerHTML.replace(/ id="[^"]*"/g,'');$('slot_'+id).style.display=oo[id].vis?'':'none';
   if(CAST[id].clipTop){const y=scr(0,CAST[id].clipTop,t)[1];$('clipR_'+id).setAttribute('y',-3000);$('clipR_'+id).setAttribute('height',3000+y)}}
  CUR=POFIS[0]||null;$('slotP').style.display='none';
+ /* ikinci Pıtır: aynı rig'le çizilir, kopyası kendi yuvasına konur; PITEK(id,t,q,svg) kopyaya ek yapabilir */for(const id of PITIS){const g=$('slot_'+id);if(!o[id].vis){g.style.display='none';continue}g.style.display='';CURT=id;const q=TS(t,o);drawPitir(t,q,o);LAST[id]={eyes:q.eyes,wide:q.wide};['ThandL','ThandR'].forEach(i=>$(i).setAttribute('r',21*q.S/.74));['ThandL','ThandR'].forEach(i=>$(i).setAttribute('stroke-width',Math.min(8,21*q.S/.74*.36)));
+  PITEL[id]=['ThandL','ThandR'].map(i=>({h:$(i).outerHTML.replace(/ id="[^"]*"/,''),p:[+$(i).getAttribute('cx'),+$(i).getAttribute('cy')]}));let h=[...$('slotT').childNodes].filter(e=>e.id!=='shT').map(e=>e.outerHTML||'').join('');if(typeof PITEK==='function')h=PITEK(id,t,q,h);g.innerHTML=`<ellipse class="shd" cx="${o[id].x}" cy="${gs+4}" rx="${140*q.S/.74}" ry="20" fill="#0A0C18" opacity=".45"/>`+h.replace(/ id="[^"]*"/g,'');CURT='T'}
  if(CAST.T){const q=TS(t,o);drawPitir(t,q,o);LAST.T={eyes:q.eyes,wide:q.wide};['ThandL','ThandR'].forEach(i=>{const e=$(i);const r=21*q.S/.74;e.setAttribute('r',r);e.setAttribute('stroke-width',Math.min(8,r*.36))});
   $('shT').setAttribute('rx',140*q.S/.74);$('shT').setAttribute('cy',gs+4);$('shT').setAttribute('cx',o.T.x);$('shT').setAttribute('opacity',.45*(1-clamp(o.T.wy/300)));$('slotT').style.display=o.T.vis?'':'none'}else $('slotT').style.display='none';
  if(CAST.D){const d=DS(t,o);drawDog(d);$('shD').setAttribute('cy',gs+4);$('shD').setAttribute('cx',o.D.x);$('shD').setAttribute('rx',70*o.D.s*(1-clamp(o.D.wy/500)));$('slotD').style.display=o.D.vis?'':'none'}else $('slotD').style.display='none';
@@ -218,7 +221,7 @@ function render(T){initShots();initSlots();const t=SCENE.storyT?SCENE.storyT(T):
 function whipFX(t){const i=shotIdx(t);const s=SH_[i];if(!s||s.tr!=='whip'||i===0)return '';const k=clamp((t-s.t)/(TRD.whip+.12));if(k>=1)return '';
  const dir=Math.sign(s.x-SH_[i-1].x)||1;let h='';for(let j=0;j<9;j++){const y=450+j*150+RND2(j)*50;h+=`<path d="M${dir>0?1280-k*1600:-200+k*1600} ${y} h${dir*-(220+RND2(j)*220)}" stroke="#FFFFFF" stroke-width="${8+RND2(j+1)*8}" stroke-linecap="round" opacity="${.75*(1-k)}"/>`}return h}
 /* ---------- 7. QA ölçümü (qa2d.py çağırır) ---------- */
-function actorEl(id){const r=CAST[id].rig;if(r==='pofi')return $('slot_'+id);if(r==='pitir')return $('slotT');if(r==='dog')return $('slotD');if(r==='cat')return $('slotC');return document.querySelector(`[data-a="${id}"]`)}
+function actorEl(id){const r=CAST[id].rig;if(r==='pofi')return $('slot_'+id);if(r==='pitir')return id==='T'?$('slotT'):$('slot_'+id);if(r==='dog')return $('slotD');if(r==='cat')return $('slotC');return document.querySelector(`[data-a="${id}"]`)}
 DIR_QA=function(T){render(T);const t=SCENE.storyT?SCENE.storyT(T):T;const sh=[...document.querySelectorAll('.shd')];sh.forEach(e=>e.dataset.d=e.style.display,e=>0);sh.forEach(e=>e.style.visibility='hidden');
  const R={};for(const id in CAST){const e=actorEl(id);if(!e)continue;const disp=e.closest('[style*="display: none"]');if(disp||e.style.display==='none'||hiddenAt(id,t))continue;const b=e.getBoundingClientRect();if(b.width<2)continue;R[id]=[b.left,b.top,b.right,b.bottom]}
  sh.forEach(e=>e.style.visibility='');const out=[];const allow=(id,k)=>SCENE.qaAllow&&SCENE.qaAllow(t,id,k);
