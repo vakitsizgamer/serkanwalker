@@ -123,7 +123,7 @@ const GOL=(id,t)=>{if(id==='C')return null;if(id==='O')return t>=SRL1||IC(t,[t5b
 const YOK=(id,t)=>{if(t>=tSON)return true;if(id==='O'&&t<LMB+.05)return true;if(IC(t,[KOS,t2])&&track(id,t).x>=KPI1[0]-1)return true;
  if(IC(t,[t2,t2+1.6])&&id!=='C'&&t<TUM(TSIR.indexOf(id)))return true;if(IC(t,[t2,TUM(7)])&&id==='C')return true;
  if(IC(t,[HL0,t9b])&&SVRS.includes(id)&&t>SV9(id)+1.03)return true;if(IC(t,[t9b,t9b+1.2])&&SVRS.includes(id)&&t<DUS9(id))return true;
- if(id==='T'&&(IC(t,[KPN1+.1,t6c],[t8,TCK])))return true;if(IC(t,[t9b,t9c])&&(id==='T'&&t>YUT1-.27||id==='PA'&&t>YUT1-.02))return true;if(IC(t,[t9c,t9c+.3])&&t<t9c+(id==='T'?.12:.3))return true;
+ if(id==='T'&&(IC(t,[KPN1-.002,t6c],[t8,TCK])))return true;if(IC(t,[t9b,t9c])&&(id==='T'&&t>YUT1-.27||id==='PA'&&t>YUT1-.02))return true;if(IC(t,[t9c,t9c+.3])&&t<t9c+(id==='T'?.12:.3))return true;
  return trs0(id,t)<-3000};
 const trs0=(id,t)=>blkAt(t+1e-6).pos[id][0];
 const vis_=(id,t)=>{if(YOK(id,t))return false;const s=SHN(t);return !s||!s.show||s.show.includes(id)},hd=id=>t=>!vis_(id,t);
