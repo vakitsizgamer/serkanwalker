@@ -45,7 +45,7 @@ def gicir(v,d=.4):t=_t(d);f=np.interp(t,[0,.15,.3,d],[310,520,430,640]);return (
 def adim(v):t=_t(.22);return (np.sin(2*np.pi*np.cumsum(130*np.exp(-t*18)+48)/SR)*np.exp(-t*20)+.25*noise(.22,200,1500)*np.exp(-t*45))*v
 def sayfa(v,d=.22):t=_t(d);return noise(d,1800,8500)*(.5+.5*np.sin(2*np.pi*27*t))*np.sin(np.pi*t/d)*v
 m=Mix(D);mu=Mix(D)
-for mood,a,b,bpm,key,g in [('march',0,1.1,168,60,.5),('sneaky',1.2,5.6,118,57,.44),('march',5.7,7.3,160,60,.42),('happy',7.36,10.0,138,62,.42),('sneaky',10.4,11.7,118,57,.42),('tense',11.78,13.8,148,55,.42),('sneaky',13.98,18.6,112,55,.42),('sneaky',18.7,20.9,126,58,.46),('happy',21.66,26.5,132,60,.46),('sleepy',26.6,29.9,104,65,.6),('happy',30.02,34.05,132,62,.46),('march',34.1,37.6,168,60,.5)]:
+for mood,a,b,bpm,key,g in [('march',0,1.1,168,60,.3),('sneaky',1.2,5.6,118,57,.44),('march',5.7,7.3,160,60,.42),('happy',7.36,10.0,138,62,.42),('sneaky',10.4,11.7,118,57,.42),('tense',11.78,13.8,148,55,.42),('sneaky',13.98,18.6,112,55,.42),('sneaky',18.7,20.9,126,58,.46),('happy',21.66,26.5,132,60,.46),('sleepy',26.6,29.9,104,65,.6),('happy',30.02,34.05,132,62,.46),('march',34.1,37.6,168,60,.3)]:
     add(mu,cue(mood,a,b,bpm,key),a,g)
 # çekişme, HAM
 for q in (.0,.17,.33):m.fx(squeak(.12),q)
@@ -63,7 +63,7 @@ for q in (11.84,12.18,12.52):m.fx(adim(1.5),q)
 m.fx(gasp(.16),12.55);m.fx(perde(.75),12.94);m.fx(bark(.14),12.9);m.fx(step_patter(.12,7,.1),12.96);m.fx(pof(.6),13.66);m.fx(squeak(.1),13.7);m.fx(meow(.07,.3),13.72)
 # kapı
 m.fx(klik(.9),13.96);m.fx(gicir(.35),13.98)
-for i in range(4):m.fx(adim(.8),14.1+i*.24)
+for i in range(4):m.fx(adim(.8),14.15+i*.24)
 m.fx(sparkle(.10),14.62);m.fx(gasp(.10),15.5)
 # şüphe, elma
 m.fx(slide_up(.08,.25),17.5);m.fx(kikir(.22,3,460),17.85);m.fx(perde(.25,.3),18.66);m.fx(slide_down(.09,.45),18.75);m.fx(pop(.8),19.18);m.fx(zip_(.2,.24),19.2);m.fx(ham(.9)[:int(.5*SR)]*np.linspace(1,0,int(.5*SR))**.4,19.46)

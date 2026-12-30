@@ -7,7 +7,7 @@ const SETK={};for(const [k,f] of [['sinif',OKL.sinif],['eski',OKL.eski]]){const 
 for(const w in DATA.VIS||{}){const v=DATA.VIS[w],N=v.length,on=i=>v[i]&&v[i]!=='X';for(let i=1;i<N;i++)if(!on(i)&&on(i-1)){let j=i;while(j<N&&!on(j))j++;if(j<N&&j-i<=3)for(let k=i;k<j;k++)v[k]='A';i=j}
  for(let i=1;i<N-1;i++)if(on(i)&&!on(i-1)&&!on(i+1))v[i]='X'}
 {const a0=amp;amp=(w,t)=>{const a=a0(w,t);return a>0&&a<.13?.13:a}}
-{const b1=bodyCommon;bodyCommon=(id,t,o,d)=>{const c=BLKT(t),b=b1(id,t,o,d);let r=b.rot,x=b.px,n=1;for(let k=1;k<7;k++){if(t-k/60<c-1e-6)break;const q=b1(id,t-k/60,POS(t-k/60),d);r+=q.rot;x+=q.px;n++}b.rot=r/n;b.px=x/n;if(id==='B'&&'uc'&&BUC(t)){b.rot+=3*Math.sin(t*3)}
+{const b1=bodyCommon;bodyCommon=(id,t,o,d)=>{const c=BLKT(t),b=b1(id,t,o,d);/* yalnız gövdenin KENDİ kayması ortalanır; kamera/yer anlık kalır, kesme karesi eski kamerayla karışmaz */let r=b.rot,x=b.px-o[id].x,n=1;for(let k=1;k<7;k++){const u=t-k/60+1e-6;if(u<c)break;const O=POS(u),q=b1(id,u,O,d);r+=q.rot;x+=q.px-O[id].x;n++}b.rot=r/n;b.px=o[id].x+x/n;if(id==='B'&&'uc'&&BUC(t)){b.rot+=3*Math.sin(t*3)}
  if(id==='PK'&&t>27.7)b.rot+=2*Math.sin(t*6);return b}}
 const BUC=t=>ICI(t,[KR(C4)-1e-6,KR(C7)-1e-6]);
 {const k0=track;track=function(id,t){const w=k0(id,t);if(id==='B'&&BUC(t))return {...w,y:w.y+Math.sin(t*4.2)*13};return w}}
@@ -43,3 +43,7 @@ drawCap=function(t){let cp=null;const b=cek(t).t;for(const l of L)for(const c of
  const w=Math.max($('capA').getComputedTextLength(),two?$('capB').getComputedTextLength():0)+70,h=two?160:96,top=yA-62;$('capBox').setAttribute('x',540-w/2);$('capBox').setAttribute('y',top);$('capBox').setAttribute('width',w);$('capBox').setAttribute('height',h);
  const nm={P:'POFİ',T:'PITIR',B:'BIDIK',H:'HOPPO DAYI'}[cp[3]],col={P:'#5FE3CF',T:'#FF9EC4',B:'#C9A8FF',H:'#7FD0EE'}[cp[3]],nw=nm.length*19+34;$('capName').textContent=nm;$('capPill').setAttribute('x',540-w/2+24);$('capPill').setAttribute('y',top-22);$('capPill').setAttribute('width',nw);$('capPill').setAttribute('fill',col);$('capName').setAttribute('x',540-w/2+24+nw/2);$('capName').setAttribute('y',top+7);
  const k=clamp((t-cp[0])/.12);cg.setAttribute('transform',`translate(540 ${top+h/2}) scale(${.88+.12*easeOut(k)}) translate(-540 ${-(top+h/2)})`);cg.setAttribute('opacity',k)};
+/* kapı eşiği: Hoppo çıkana kadar yalnız kapı boşluğundan görünür, gölgesi de dışarı düşmez */
+{const g=el('g');g.innerHTML='<clipPath id="kpC" clipPathUnits="userSpaceOnUse"><rect id="kpR" x="0" y="-400" width="10" height="2600"/></clipPath>';$('stage').insertBefore(g,$('stage').firstChild);
+const r1=render;render=function(T){r1(T);const a=KR(C9),u=easeIO(clamp((T-a-.18)/.2)),on=T>=a-1e-6&&u<1&&T<KR(C10)-1e-6,k=$('slot_PH'),pr=$('PR');if(on){const c=cam(T),X=x=>540+(x-c.x)*c.z,x0=X(lerp(1470,1180,u)),x1=X(lerp(1750,1960,u));$('kpR').setAttribute('x',x0);$('kpR').setAttribute('width',x1-x0)}
+ for(const e of [k,pr])if(e){if(on)e.setAttribute('clip-path','url(#kpC)');else e.removeAttribute('clip-path')}const s=k&&k.querySelector('ellipse');if(s)s.style.opacity=on?u*(+s.getAttribute('opacity')||1):''}}
