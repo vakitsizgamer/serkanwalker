@@ -30,7 +30,7 @@ const ENI={PA:172,PH:205,T:150,O:166,D:84,N:88,C:92,B:138},SIRA=(ord,kim,x,ov={}
  YR=(X,Y={})=>Object.fromEntries('PH PA T D N C B O'.split(' ').map(k=>[k,[X[k]===undefined?YOKK:X[k],Y[k]||0]]));
 
 const DKP_=2895/* dükkânın sokak kapısı */,DLK_=[760,-78]/* halının altındaki kapak */,UCS=-580,UCG=830/* uçurum kenarları */;
-const M1={...SIRA('N D PH T PA B','T',540),C:-560},M2={...SIRA('N D PH','PH',120),T:655,PA:1155,...{B:1474},C:-560},DK={N:-300,D:-119,T:124,PA:455,PH:1110,B:1465,C:-550},DW={x:430,z:.72,gs:1745},TN=SIRA('PA T N D','T',560),TNW={x:540,z:.8,gs:1745},CTW={x:420,z:.8,gs:1745},KL1={D:-330,N:-150,T:150,PA:760},KLW={x:540,z:.66,gs:1745},KL2={T:260,PA:640,N:930,D:1110},KLW2={x:330,z:.66,gs:1745},KL3={...SIRA('D N T PA','PA',420)},KLW3={x:520,z:.64,gs:1745};
+const M1={...SIRA('N D PH T PA B','T',540),C:-560},M2={...SIRA('N D PH','PH',120),T:655,PA:1155,...{B:1474},C:-560},DK={N:-315,D:-150,T:85,PA:455,PH:1110,B:1465,C:-550},DW={x:430,z:.72,gs:1745},TN=SIRA('PA T N D','T',560,{PA:[172,262]}),TNW={x:540,z:.8,gs:1745},CTW={x:420,z:.8,gs:1745},KL1={D:-330,N:-150,T:150,PA:760},KLW={x:540,z:.66,gs:1745},KL2={T:260,PA:640,N:930,D:1110},KLW2={x:330,z:.66,gs:1745},KL3={...SIRA('D N T PA','PA',420)},KLW3={x:520,z:.64,gs:1745};
 const S1={...SIRA('D N T PA','PA',-360)},S2=SIRA('D N T PA','T',560),FN={...SIRA('N D PH B T PA','PA',1010),C:1570};
 const CY=130/* hediye */,CK_=118/* koltuk */,MS_=124/* pasta masası */;
 const BLK=[{t:-1,pos:YR(M1,{C:CY}),W:{x:440,z:.7,gs:1745}},{t:t4s,pos:Yo({}),W:{x:540,z:1.45,gs:2700}},{t:t4t,pos:YR(M1,{C:CY}),W:{x:440,z:.7,gs:1745}},
@@ -40,7 +40,7 @@ const BLK=[{t:-1,pos:YR(M1,{C:CY}),W:{x:440,z:.7,gs:1745}},{t:t4s,pos:Yo({}),W:{
  {t:t4,pos:YR(DK,{C:CK_}),W:DW},{t:t4m,pos:Yo({}),W:{x:540,z:.74,gs:1745}},{t:t4n,pos:YR(DK,{C:CK_}),W:DW},
  {t:t5,pos:YR(TN),W:TNW},...tp.map(t=>({t,pos:YR(TN),W:TNW})),{t:t5g,pos:YR(TN),W:TNW},
  {t:t6c,pos:Yo({B:300}),W:CTW},{t:t5r,pos:YR({PA:-170,T:235,N:930,D:1110}),W:{x:480,z:.74,gs:1745}},
- {t:t6,pos:YR({PA:60,T:400,N:1330,D:1510}),W:{x:470,z:.68,gs:1500}},{t:t6b,pos:YR(SIRA('PA T N D','PA',1040)),W:{x:1250,z:.8,gs:1700}},
+ {t:t6,pos:YR({PA:60,T:400,N:1330,D:1510}),W:{x:525,z:.68,gs:1500}},{t:t6b,pos:YR(SIRA('PA T N D','PA',1040)),W:{x:1250,z:.8,gs:1700}},
  {t:t7,pos:YR({PH:330,C:-550},{C:CK_}),W:DW},{t:t7a,pos:Yo({B:300}),W:CTW},{t:t7c,pos:YR({PH:330,C:-550},{C:CK_}),W:DW},{t:t7d,pos:Yo({B:300}),W:CTW},{t:t7e,pos:Yo({}),W:{x:700,z:.56,gs:1745}},{t:t7f,pos:YR({PH:330,C:-550},{C:CK_}),W:DW},{t:t7g,pos:Yo({B:300}),W:CTW},
  {t:t7b,pos:YR({T:240,PA:935,N:-20,D:1200,O:-330}),W:{x:520,z:.66,gs:1745}},
  {t:t8,pos:YR(SIRA('D N T PA','T',560)),W:{x:540,z:.6,gs:1745}},{t:t8a,pos:YR(S1),W:{x:300,z:.6,gs:1640}},{t:t8b,pos:YR(S2),W:{x:540,z:.62,gs:1600}},
@@ -65,7 +65,7 @@ function OVR(id,t,w,P_){
  for(let i=0;i<3;i++)if(IC(t,[tp[i],i<2?tp[i+1]:t5g])&&TN[id]!==undefined){const u=RP(t,tp[i],i<2?tp[i+1]:t5g);return {...w,x:w.x+lerp(760,-860,u)}}
  if(IC(t,[wA(52,1)-.1,t6])&&['T','PA','N','D'].includes(id)){const a=wA(52,1)-.1+['D','N','T','PA'].indexOf(id)*.1;return {...w,x:w.x+2300*Math.pow(RP(t,a,a+1.75),1.3)}}
  if(IC(t,[t6,t6b])){
-  if(id==='PA'||id==='T'){const a=RP(t,t6,t6+1.35);if(a<1)return {...w,x:lerp(w.x-1000,w.x,1-(1-a)*(1-a)),y:Math.abs(Q(t*9))*4}}
+  if(id==='PA'||id==='T'){const a=RP(t,t6,t6+1.35);if(a<1)return {...w,x:lerp(w.x-1000,w.x,1-(1-a)*(1-a)),y:SRK(t,lerp(w.x-1000,w.x,1-(1-a)*(1-a)))+Math.abs(Q(t*9))*4*(1-a)}}
   if(id==='T'){if(t<ITM)return {...w,y:SRK(t,w.x)};if(t<KIR-.1){const p=ZPB(t,ITM,.62,400,SRK(ITM,400),1050,0,170);return {...w,x:p[0],y:p[1]}}return {...w,x:1050+TKAY(t)}}
   if(id==='N'||id==='D')return {...w,x:w.x-(id==='N'?42:46)*easeIO(RP(t,wA(59,6)-.4,wA(59,6)+.2))+TKAY(t)};
   if(id==='PA'){if(t<KIR)return {...w,y:SRK(t,w.x)};if(t<ASL){const p=KF([[KIR,[60,SRK(KIR,60)]],[KIR+.28,[210,120],u=>1-(1-u)*(1-u)],[ASL,[640,-330],u=>u*u]],t);return {...w,x:p[0],y:p[1]}}const p=t<CK[0]?ASX(t):PAUC(t);return {...w,x:p[0],y:p[1]}}}
@@ -206,6 +206,7 @@ for(const [ns,ids,em] of [[[3,4,5,6,7],'PA PH T B D N','nervous'],[[8],'PH B D N
  for(const n of ns)for(const id of ids.split(' ')){const a=sA(n)-.35,b=(n<167?sA(n+1):tSON)-.35;let onc=null,ilk=null;const kend={P:'PA',H:'PH',T:'T',B:'B',E:'E'}[L[n-1].who]===id;if(kend)continue;for(const e of TL[id]){if(!e.emo)continue;if(e.t<a)onc=e.emo;else if(e.t<b){ilk=ilk||e;if(['neutral','happy','excited'].includes(e.emo)&&!e.kal)e.emo=em}}
   if(['neutral','happy','excited'].includes(onc)&&(!ilk||ilk.t>sA(n)+.25))TL[id].push({t:sA(n)-.05,emo:em})}
 for(const id in TL)TL[id].sort((a,b)=>a.t-b.t);
+for(const e of TL.PA)if(e.t>sA(142)-.4&&e.t<wA(142,4)-.2&&['relief','happy','neutral'].includes(e.emo))e.emo='sad';
 /* deliğin içindeki öteki Pofi hep sinsi */for(const e of TL.E)if(e.t>=t13d&&e.emo){e.emo='mischief';e.look='CAM'}
 /* sahne başında yarım saniyelik boş gülümseme olmaz */
 for(const id in TL){const A=TL[id].filter(e=>e.emo);for(let i=0;i+1<A.length;i++){const e=A[i],n=A[i+1];if(['neutral','relief'].includes(e.emo)&&BLK.some(b=>Math.abs(b.t-e.t)<.02)&&n.t-e.t<.8&&!['neutral','happy','excited','relief','proud','mischief','sleep'].includes(n.emo))e.emo=['surprise','shock'].includes(n.emo)?'curiosity':n.emo}}
