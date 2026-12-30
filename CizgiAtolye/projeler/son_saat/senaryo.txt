@@ -1,0 +1,182 @@
+# 1 Meydan, sayaç belirir
+T|excited|Pofi, bak! Gökyüzünde yılbaşı sayacı var!
+P|confused|Pıtır, yeni yıla daha saatler var. O sayaç neyi sayıyor?
+T|cheerful|Belki pastanın pişmesini sayıyordur!
+B|nervous|Hayır. Altında yazıyor. Dünyanın bitmesine elli dokuz dakika, elli dokuz saniye.
+T|nervous laugh|Şaka, değil mi? Biri şaka desin!
+H|alarmed|Işıklar gitti! Bütün şehrin elektriği kesildi!
+P|gasps|Gökyüzü çatlıyor! Parçaları düşüyor!
+T|amazed|Pofi, bu parça elimde duruyor. Gökyüzünden bir yapboz parçası!
+B|scared|O deliklerin arkasında ne var peki? Orası bizim gökyüzümüz değil!
+# 2 Tuhaf yaratıklar
+H|shouting|Dikkat edin! Deliklerden bir şeyler iniyor!
+T|confused|Bunun üç gözü var, bacağı yok. Şunun da sadece bacağı var!
+B|panicked|Biri şapkama oturdu! Alın şunu, alın, alın!
+P|calm|Bıdık, kıpırdama. Sana zarar vermiyor. Titriyor sadece.
+B|surprised|Titriyor mu? Yani o benden mi korkuyor?
+P|worried|Hayır. Hepsi aynı yöne, yukarıya bakıyor. Bunlar bir şeyden kaçıyor!
+# 3 Dev yaratık
+B|scared|Arkanıza bakmayın. Sakın bakmayın.
+T|scared|Baktım! Keşke bakmasaydım! Saat kulesinden büyük!
+K|deep, slow|Pofi... Pıtır... Durun...
+T|shouting|Adımızı biliyor! Neden adımızı biliyor?
+H|shouting|Çocuklar, dükkâna! Koşun!
+P|panting|Elini uzatıyor! Pıtır, eğil!
+T|panting|Bana bir şey yapmadı! Üstüme düşen gökyüzü parçasını tuttu!
+H|urgent|Sonra düşünürsün! Kapıyı kapat, kapat!
+P|confused|Garip. Gözleri kızgın değildi. Üzgündü.
+# 4 Hoppo'nun dükkânı, harita
+H|serious|Bu günün geleceğini biliyordum. Ama yılbaşına denk geleceğini hiç düşünmemiştim.
+T|shocked|Biliyor muydun? Dayı, insan bunu bir söyler!
+H|embarrassed|Söyledim. Geçen yaz söyledim. Hepiniz dondurma yiyordunuz.
+T|thinking|Doğru. Limonluydu. Çok güzeldi.
+H|serious|Bu haritayı bana dedem bırakmıştı. Şehrin altında eski bir tapınak var.
+B|curious|Haritada bir taş çizili. Yanında da aynı sayaç!
+H|serious|Dedem hep şöyle derdi: Sayaç başlarsa taşı bul. Ama haritanın yarısı yırtık.
+T|determined|Taşı alırız, sayaç durur, dünya kurtulur. Kolay!
+P|worried|Yırtık yarıda ne yazıyordu acaba?
+H|thoughtful|Bilmiyorum. Bu dükkânda kaybolan hiçbir şey kolay bulunmaz. Ama arayacağım.
+B|determined|Ben de çatıdan sayacı izlerim. Telsizden konuşuruz. Kırk beş dakikanız kaldı!
+T|curious|Tapınağın kapısı nerede peki?
+H|awkward|Şey... Bu halının altında. Kırk yıldır üstünde çay içiyorum.
+# 5 Tüneller
+T|whispering|Burası çok karanlık. Pofi, elimi tutan sensin, değil mi?
+P|whispering|Pıtır, ben önündeyim. İki elim de fenerde.
+T|terrified|O zaman elimi kim tutuyor?
+P|relieved|Sakin ol. Dino'ymuş. Fıstık'la peşimizden gelmişler.
+T|annoyed|Dino, bir daha tutmadan önce haber ver! Kalbim ayağıma indi!
+P|thinking|Haritaya göre soldan gideceğiz. Sonra yine sol. Sonra yine sol.
+T|whispering|Pofi, bu duvarı üçüncü kez görüyorum.
+P|sighs|Çünkü kaybolduk. Haritayı ters tutuyormuşum.
+T|teasing|Bunu kimseye anlatmayacağım. Belki yılda bir kere anlatırım.
+B|urgent|Pofi, beni duyuyor musun? Yaratık şehirden kayboldu. Galiba yer altına indi!
+T|scared|Yerde kocaman bir ayak izi var. Ve taze!
+P|whispering|Duvarda resimler var. Bak, iki küçük arkadaş çizilmiş. Yanlarında da atkılı bir dev.
+T|whispering|Bunlar bize benziyor. Ama bu resim çok eski!
+K|deep, echoing|Geri dönün... Taşa dokunmayın...
+P|shouting|Koş Pıtır! Köprüye!
+# 6 Köprü, fedakârlık
+T|panicked|Köprü kırılıyor! İkimizi birden taşımaz!
+P|calm|O zaman sen geç.
+T|crying|Hayır! Sensiz hiçbir yere gitmem!
+P|softly|Dünyayı kurtar Pıtır. Sonra gel, beni de kurtar.
+T|shouting|Önce seni kurtarırım, sonra dünyayı! Tut elimi!
+P|panicked|Bırak beni! İkimiz de düşeceğiz!
+T|straining|Bırakmam! Ben inatçıyım, sen de ağırsın! Fıstık, Dino, çekin!
+P|panting|Beni çektin. Ama az kalsın sen düşüyordun!
+T|playfully|Ödeştik. Geçen hafta kurabiyeni yemiştim.
+P|surprised|O sen miydin? Ben Fıstık'tan özür dilettim!
+# 7 Şehir: Bıdık ile Hoppo
+H|frustrated|Çekmecede yok. Çaydanlıkta yok. Bıdık, yukarıda durum ne?
+B|worried|Gökyüzünün yarısı gitti. Yirmi dakika kaldı. Bir de tuhaf bir şey var.
+H|curious|Bugün tuhaf olmayan ne var ki?
+B|thinking|Dev yaratık gelmeden önce delikler büyüyordu. O dokununca delikler küçüldü.
+H|confused|Yani gökyüzünü kırmıyor muydu?
+B|realizing|Bence tamir ediyordu. Dayı, haritanın öbür yarısını hemen bulmamız lazım!
+B|urgent|Pofi! Pıtır! Durun, taşa dokunmayın! Duyuyor musunuz? Telsiz kesildi!
+# 7b Ayna mağarası
+T|amazed|Pofi, burası aynalarla dolu! Yüz tane ben var!
+P|nervous|Yüz tane Pıtır mı? Dünya buna hazır değil.
+T|playfully|Bak, zıplıyorum, onlar da zıplıyor. El sallıyorum, onlar da... Pofi, biri sallamadı.
+P|whispering|Hangisi?
+T|whispering, scared|Şuradaki. Tek başına. Yanında sen yoksun. Ve ağlıyor.
+P|confused|Bu ayna değil. Bu bir pencere. Arkasında başka bir şehir var!
+T|sad|Gökyüzü tamamen kırılmış. Bize bir şey söylüyor ama sesi gelmiyor.
+P|slowly|Dudaklarını okuyorum. Ona... güvenmeyin.
+T|determined|O deve güvenmeyin diyor! Taşı ondan önce bulmalıyız!
+P|urgent|Görüntü kayboldu! Aynalar çatlıyor, çabuk çıkalım!
+T|panicked|Çıkış hangisi? Hepsi aynı görünüyor!
+P|realizing|Fıstık'a bak! Kendi yansımasına havlamıyor. Demek çıkış orası!
+T|proud|Aferin Fıstık! Dünyanın en akıllı burnu sende!
+# 8 Üç sınav
+T|amazed|Vay canına. Bu kapı bizim evden büyük.
+K|deep, echoing|Birinci sınav. Cesaret. Görmediğin yola adım at.
+T|nervous|Orada yol yok ki! Sadece boşluk var!
+P|nervous|Ben de korkuyorum. Ama korkarken de yürünür.
+P|determined|Gözünü kapat, elimi bırakma. Bir, iki, üç!
+T|amazed|Yürüyoruz! Havada yürüyoruz!
+P|nervous|Aşağı bakma Pıtır.
+T|scared|Bunu söylemeseydin bakmazdım!
+K|deep, echoing|İkinci sınav. Akıl. Kırılırım, sesim çıkmaz. Onarılırım, iki kişi güler. Ben neyim?
+T|thinking|Tabak mı? Yok, tabak çok ses çıkarır. Oradan biliyorum.
+K|deep, echoing|Yanlış cevapta zemin küçülür.
+T|panicked|O cevap değildi! Sesli düşünüyordum! Sayılmaz!
+P|realizing|Sessizce kırılan, iki kişiyi güldüren... Pıtır, cevap dostluk!
+K|deep, echoing|Üçüncü sınav. Kalp. Kapıdan yalnız biriniz geçebilir. Diğeri burada kalır.
+T|firmly|Sen geç Pofi.
+P|firmly|Hayır, sen geç.
+T|emotional|Sen herkesi düşünürsün. Dünyayı kurtaracaksa sen kurtarırsın.
+P|emotional|Az önce beni kim kurtardı peki?
+T|firmly|O zaman ikimiz de geçmiyoruz! Başka bir yol buluruz!
+K|deep, surprised|Doğru cevap... buydu.
+# 9 Güç
+T|panicked|Pofi, tavan! Üstüme düşüyor!
+P|shouting|Pıtır! Hayır!
+T|amazed|Pofi... Taşlar havada durdu. Ellerin parlıyor!
+P|amazed|Kırılan parçalar birleşiyor. Bunu ben mi yapıyorum?
+T|excited|Sen kırılan şeyleri onarıyorsun! Bizim evdeki tabakları da yapar mısın?
+P|breathless|Pıtır, dünya bitiyor!
+T|cheerful|Tamam, tabaklar sonra!
+# 10 Taş
+B|panicked|Sesim geliyor mu? Son iki dakika! Taşa sakın...
+T|confused|Ne dedi? Taşa sakın geç mi kalmayın?
+T|excited|Taş orada! Al onu Pofi!
+K|shouting|Hayır! Dokunma!
+P|relieved|Aldım! Sayaç duracak!
+B|panicked|Durmadı! Daha hızlı sayıyor! Gökyüzü tamamen açılıyor!
+H|alarmed|Pofi! Haritanın yırtık yarısını buldum! Taşı bul diyor. Ama sakın yerinden oynatma!
+T|horrified|Biz ne yaptık?
+# 11 Ters köşe
+T|shouting|Yaklaşma! Pofi'ye dokunursan karşında beni bulursun!
+K|weak, in pain|Elindeki taş değil Pofi. O benim kalbim.
+P|horrified|Kalbin mi? Sen kimsin?
+K|weary, deep|Adım Korvan. Kapının son muhafızıyım. Kalbimi buraya bıraktım ki kapı kapalı kalsın.
+P|confused|Ama gökyüzünü sen kırıyordun!
+K|softly|Düşen parçaları geri takıyordum. Sayaç dünyanın sonunu değil, kapının kapanışını sayıyordu.
+T|quietly|Yani bir saat hiçbir şey yapmasaydık kurtulacak mıydık?
+K|gently|Sevdiklerin tehlikedeyken kimse oturup bekleyemez. Ben de bekleyememiştim.
+P|quietly|Kapının arkasında ne var?
+K|grave|Hiçlik. Benim dünyamı bir gecede sildi. Şimdi seni arıyor Pofi.
+T|alarmed|Neden Pofi'yi?
+K|grave|Çünkü onaran el, isterse kırabilir de.
+K|emotional|Benim dünyamda da bir Pofi vardı. Bir de Pıtır. Boynumdaki atkıyı onlar ördü.
+T|tearful|Duvardaki resim... O dev sensin.
+P|quietly|Onlara ne oldu?
+K|long pause, broken voice|Pıtır'ı kurtaramadım. Pofi'yi ise... tanıyamadım.
+# 11b Hiçlik
+T|frightened|Pofi, ışıklar sönüyor. Duvarlar siliniyor!
+P|frightened|Bu gölge değil. Dokunduğu her şey yok oluyor!
+K|urgent|Arkama geçin! Çok uzun tutamam!
+B|panicked|Pofi, telsiz düzeldi! Meydanın yarısı bembeyaz oldu, sanki biri silgiyle siliyor!
+H|brave|Ben buradayım! Bu dükkânı kırk yıldır bekliyorum, bir karanlığa mı bırakacağım?
+T|desperate|Korvan, her yerin çatlıyor! Bırak, kaç!
+K|straining, heroic|Bin yıl kaçtım küçüğüm. Bugün duruyorum.
+T|crying|Hepsi benim yüzümden. Taşı al diyen bendim.
+P|warmly|Taşı alan da bendim. Beraber bozduk, beraber onaracağız.
+# 12 Son on saniye
+H|shouting|Karanlık geliyor! Çocuklar, ne yapacaksanız şimdi yapın!
+T|panicked|Pofi, kalbi ikiye ayrıldı!
+K|weak, calm|Beni bırakın. Kapıyı dışarıdan kapatırım. Siz yaşayın, yeter.
+P|determined|Hayır! Biz kimseyi arkada bırakmayız!
+B|shouting|On saniye kaldı!
+P|straining|Olmuyor! Tek başıma yapamıyorum!
+T|determined|Tek başına değilsin ki! Tut elimi!
+B|counting down, panicked|Beş! Dört! Üç! İki!
+P|shouting|Şimdi!
+K|amazed, breathless|Çatlaklarım... kapanıyor. Kalbim yeniden atıyor!
+# 13 Final
+B|whispering|Sayaç durdu. Tam bir saniye kala.
+H|laughing|Gökyüzü yerine oturdu! Başardınız çocuklar!
+T|relieved|Pofi, ellerin söndü. İyi misin?
+P|tired, happy|İyiyim. Sadece bir haftalık uykum var. Mırmır gibi.
+B|happily|Küçük yaratıklar da evlerine dönüyor. Şapkamdaki el salladı!
+T|warmly|Korvan, bizimle kalsana. Yılbaşı pastamız var.
+K|softly|Kapıyı birinin beklemesi gerek. Ama pastadan bir dilim alırım.
+H|amused|Bir dilim mi? Sana pastanın tamamı ancak yeter!
+K|warmly|Bana ihtiyacınız olursa gökyüzüne bakın. En parlak yıldızın yanındayım.
+P|happily|Mutlu yıllar Korvan. Artık yalnız değilsin.
+T|cheerful|Bu sefer gerçek yılbaşı sayacı! Hep beraber!
+T|confused|Pofi... Gökyüzünde bir parça eksik. O parça hâlâ benim cebimde!
+P|scared|Oradan biri bize bakıyor. Pıtır, o... benim!
+T|whispering, horrified|Ama gülümsüyor... Aynadaki Pıtır Korvan'ı değil, onu söylüyordu!
+E|cold, sinister whisper|Merhaba Pofi. Şimdi sıra sende.
