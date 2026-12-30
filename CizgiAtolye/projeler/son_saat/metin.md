@@ -1,89 +1,154 @@
-# Dünyanın Son Saati (31 Aralık uzun video)
+# Dünyanın Son Saati (31 Aralık uzun video, en az 11 dk)
 Ters köşe: dev varlık, öteki evrenin Mırmır'ı. Kendi Pofi ve Pıtır'ını kurtaramamış; gökyüzünü kalkanla kapatıyor. Sayaç = kalkanın kapanma süresi. Taş = kapının kilidi.
-İpuçları: varlığın pati izi ve çizgileri Mırmır'la aynı; Mırmır ondan hiç korkmaz. Fıstık ve Dino sessiz, her bölümde var. Gökyüzü renkli, sahneler aydınlık.
+İpuçları: pati izi ve çizgiler Mırmır'la aynı; Mırmır ondan korkmaz; küçük yaratıklar kimseye zarar vermez. Fıstık ve Dino sessiz, her bölümde var. Gökyüzü renkli, sahneler aydınlık.
 ## 1 Meydan, sayaç belirir
 PITIR: [excited] Pofi, bak! Gökyüzünde yılbaşı sayacı var!
 POFİ: [confused] Pıtır, yeni yıla daha saatler var. O sayaç neyi sayıyor?
-BIDIK: [nervous] Altında yazıyor. Dünyanın bitmesine elli dokuz dakika, elli dokuz saniye.
+PITIR: [cheerful] Belki pastanın pişmesini sayıyordur!
+BIDIK: [nervous] Hayır. Altında yazıyor. Dünyanın bitmesine elli dokuz dakika, elli dokuz saniye.
 PITIR: [nervous laugh] Şaka, değil mi? Biri şaka desin!
 HOPPO: [alarmed] Işıklar gitti! Bütün şehrin elektriği kesildi!
 POFİ: [gasps] Gökyüzü çatlıyor! Parçaları düşüyor!
-## 2 Dev yaratık
+PITIR: [amazed] Pofi, bu parça elimde duruyor. Gökyüzünden bir yapboz parçası!
+BIDIK: [scared] O deliklerin arkasında ne var peki? Orası bizim gökyüzümüz değil!
+## 2 Tuhaf yaratıklar
+HOPPO: [shouting] Dikkat edin! Deliklerden bir şeyler iniyor!
+PITIR: [confused] Bunun üç gözü var, bacağı yok. Şunun da sadece bacağı var!
+BIDIK: [panicked] Biri şapkama oturdu! Alın şunu, alın, alın!
+POFİ: [calm] Bıdık, kıpırdama. Sana zarar vermiyor. Titriyor sadece.
+BIDIK: [surprised] Titriyor mu? Yani o benden mi korkuyor?
+POFİ: [worried] Hayır. Hepsi aynı yöne, yukarıya bakıyor. Bunlar bir şeyden kaçıyor!
+## 3 Dev yaratık
 BIDIK: [scared] Arkanıza bakmayın. Sakın bakmayın.
-PITIR: [scared] Baktım! Keşke bakmasaydım! Kocaman bir şey var!
+PITIR: [scared] Baktım! Keşke bakmasaydım! Saat kulesinden büyük!
 VARLIK: [deep, slow] Pofi... Pıtır... Durun...
 PITIR: [shouting] Adımızı biliyor! Neden adımızı biliyor?
 HOPPO: [shouting] Çocuklar, dükkâna! Koşun!
-POFİ: [confused] Garip. Mırmır ondan hiç korkmadı.
-## 3 Hoppo'nun dükkânı, harita
+POFİ: [panting] Elini uzatıyor! Pıtır, eğil!
+PITIR: [panting] Bana bir şey yapmadı! Üstüme düşen gökyüzü parçasını tuttu!
+HOPPO: [urgent] Sonra düşünürsün! Kapıyı kapat, kapat!
+POFİ: [confused] Garip. Mırmır ondan hiç korkmadı. Yanına oturup esnedi.
+## 4 Hoppo'nun dükkânı, harita
+HOPPO: [serious] Bu günün geleceğini biliyordum. Ama yılbaşına denk geleceğini hiç düşünmemiştim.
+PITIR: [shocked] Biliyor muydun? Dayı, insan bunu bir söyler!
+HOPPO: [embarrassed] Söyledim. Geçen yaz söyledim. Hepiniz dondurma yiyordunuz.
+PITIR: [thinking] Doğru. Limonluydu. Çok güzeldi.
 HOPPO: [serious] Bu haritayı bana dedem bırakmıştı. Şehrin altında eski bir tapınak var.
 BIDIK: [curious] Haritada bir taş çizili. Yanında da aynı sayaç!
 HOPPO: [serious] Dedem hep şöyle derdi: Sayaç başlarsa taşı bul. Ama haritanın yarısı yırtık.
 PITIR: [determined] Taşı alırız, sayaç durur, dünya kurtulur. Kolay!
 POFİ: [worried] Yırtık yarıda ne yazıyordu acaba?
-BIDIK: [determined] Ben burada kalıp sayacı izlerim. Telsizden konuşuruz. Kırk dakikanız kaldı!
-## 4 Tüneller
+HOPPO: [thoughtful] Bilmiyorum. Bu dükkânda kaybolan hiçbir şey kolay bulunmaz. Ama arayacağım.
+BIDIK: [determined] Ben de çatıdan sayacı izlerim. Telsizden konuşuruz. Kırk beş dakikanız kaldı!
+PITIR: [curious] Tapınağın kapısı nerede peki?
+HOPPO: [awkward] Şey... Bu halının altında. Otuz yıldır üstünde çay içiyorum.
+## 5 Tüneller
+PITIR: [whispering] Burası çok karanlık. Pofi, elimi tutan sensin, değil mi?
+POFİ: [whispering] Pıtır, ben önündeyim. İki elim de fenerde.
+PITIR: [terrified] O zaman elimi kim tutuyor?
+POFİ: [relieved] Sakin ol. Dino'ymuş. Fıstık'la peşimizden gelmişler.
+PITIR: [annoyed] Dino, bir daha tutmadan önce haber ver! Kalbim ayağıma indi!
+POFİ: [thinking] Haritaya göre soldan gideceğiz. Sonra yine sol. Sonra yine sol.
 PITIR: [whispering] Pofi, bu duvarı üçüncü kez görüyorum.
-POFİ: [sighs] Çünkü kaybolduk.
+POFİ: [sighs] Çünkü kaybolduk. Haritayı ters tutuyormuşum.
+PITIR: [teasing] Bunu kimseye anlatmayacağım. Belki yılda bir kere anlatırım.
 BIDIK: [urgent] Pofi, beni duyuyor musun? Yaratık şehirden kayboldu. Galiba yer altına indi!
 PITIR: [scared] Yerde kocaman bir pati izi var. Ve taze!
+POFİ: [whispering] Duvarda resimler var. Bak, iki küçük arkadaş çizilmiş. Yanlarında da bir kedi.
+PITIR: [whispering] Bunlar bize benziyor. Ama bu resim çok eski!
 VARLIK: [deep, echoing] Geri dönün... Taşa dokunmayın...
 POFİ: [shouting] Koş Pıtır! Köprüye!
-## 5 Köprü, fedakârlık
+## 6 Köprü, fedakârlık
 PITIR: [panicked] Köprü kırılıyor! İkimizi birden taşımaz!
 POFİ: [calm] O zaman sen geç.
 PITIR: [crying] Hayır! Sensiz hiçbir yere gitmem!
 POFİ: [softly] Dünyayı kurtar Pıtır. Sonra gel, beni de kurtar.
 PITIR: [shouting] Önce seni kurtarırım, sonra dünyayı! Tut elimi!
+POFİ: [panicked] Bırak beni! İkimiz de düşeceğiz!
+PITIR: [straining] Bırakmam! Ben inatçıyım, sen de ağırsın! Fıstık, Dino, çekin!
 POFİ: [panting] Beni çektin. Ama az kalsın sen düşüyordun!
 PITIR: [playfully] Ödeştik. Geçen hafta kurabiyeni yemiştim.
-## 6 Üç sınav
+POFİ: [surprised] O sen miydin? Ben Fıstık'tan özür dilettim!
+## 7 Şehir: Bıdık ile Hoppo
+HOPPO: [frustrated] Çekmecede yok. Çaydanlıkta yok. Bıdık, yukarıda durum ne?
+BIDIK: [worried] Gökyüzünün yarısı gitti. Yirmi dakika kaldı. Bir de tuhaf bir şey var.
+HOPPO: [curious] Bugün tuhaf olmayan ne var ki?
+BIDIK: [thinking] Dev yaratık gelmeden önce delikler büyüyordu. O dokununca delikler küçüldü.
+HOPPO: [confused] Yani gökyüzünü kırmıyor muydu?
+BIDIK: [realizing] Bence tamir ediyordu. Dayı, haritanın öbür yarısını hemen bulmamız lazım!
+BIDIK: [urgent] Pofi! Pıtır! Durun, taşa dokunmayın! Duyuyor musunuz? Telsiz kesildi!
+## 8 Üç sınav
+PITIR: [amazed] Vay canına. Bu kapı bizim evden büyük.
 VARLIK: [deep, echoing] Birinci sınav. Cesaret. Görmediğin yola adım at.
 PITIR: [nervous] Orada yol yok ki! Sadece boşluk var!
+POFİ: [nervous] Ben de korkuyorum. Ama korkarken de yürünür.
 POFİ: [determined] Gözünü kapat, elimi bırakma. Bir, iki, üç!
 PITIR: [amazed] Yürüyoruz! Havada yürüyoruz!
+POFİ: [nervous] Aşağı bakma Pıtır.
+PITIR: [scared] Bunu söylemeseydin bakmazdım!
 VARLIK: [deep, echoing] İkinci sınav. Akıl. Kırılırım, sesim çıkmaz. Onarılırım, iki kişi güler. Ben neyim?
 PITIR: [thinking] Tabak mı? Yok, tabak çok ses çıkarır. Oradan biliyorum.
-POFİ: [realizing] İki kişi güler... Pıtır, cevap dostluk!
+VARLIK: [deep, echoing] Yanlış cevapta zemin küçülür.
+PITIR: [panicked] O cevap değildi! Sesli düşünüyordum! Sayılmaz!
+POFİ: [realizing] Sessizce kırılan, iki kişiyi güldüren... Pıtır, cevap dostluk!
 VARLIK: [deep, echoing] Üçüncü sınav. Kalp. Kapıdan yalnız biriniz geçebilir. Diğeri burada kalır.
 PITIR: [firmly] Sen geç Pofi.
 POFİ: [firmly] Hayır, sen geç.
-PITIR: [firmly] O zaman ikimiz de geçmiyoruz!
+PITIR: [emotional] Sen herkesi düşünürsün. Dünyayı kurtaracaksa sen kurtarırsın.
+POFİ: [emotional] Az önce beni kim kurtardı peki?
+PITIR: [firmly] O zaman ikimiz de geçmiyoruz! Başka bir yol buluruz!
 VARLIK: [deep, surprised] Doğru cevap... buydu.
-## 7 Güç
+## 9 Güç
 PITIR: [panicked] Pofi, tavan! Üstüme düşüyor!
 POFİ: [shouting] Pıtır! Hayır!
 PITIR: [amazed] Pofi... Taşlar havada durdu. Ellerin parlıyor!
 POFİ: [amazed] Kırılan parçalar birleşiyor. Bunu ben mi yapıyorum?
-BIDIK: [panicked] Ne yapıyorsanız çabuk olun! Son bir dakika!
-## 8 Taş
+PITIR: [excited] Sen kırılan şeyleri onarıyorsun! Bizim evdeki tabakları da yapar mısın?
+POFİ: [breathless] Pıtır, dünya bitiyor!
+PITIR: [cheerful] Tamam, tabaklar sonra!
+## 10 Taş
+BIDIK: [panicked] Sesim geliyor mu? Son iki dakika! Taşa sakın...
+PITIR: [confused] Ne dedi? Taşa sakın geç mi kalmayın?
 PITIR: [excited] Taş orada! Al onu Pofi!
 VARLIK: [shouting] Hayır! Dokunma!
 POFİ: [relieved] Aldım! Sayaç duracak!
 BIDIK: [panicked] Durmadı! Daha hızlı sayıyor! Gökyüzü tamamen açılıyor!
 HOPPO: [alarmed] Pofi! Haritanın yırtık yarısını buldum! Taşı bul diyor. Ama sakın yerinden oynatma!
 PITIR: [horrified] Biz ne yaptık?
-## 9 Ters köşe
-VARLIK: [sad] Ben dünyanızı yıkmıyordum. Onu kapatıyordum.
+## 11 Ters köşe
+PITIR: [shouting] Yaklaşma! Pofi'ye dokunursan karşında beni bulursun!
+VARLIK: [softly] Hep böyleydin Pıtır. Küçücük, ama en önde.
+POFİ: [confused] Bizi nereden tanıyorsun? Dünyamızı neden yıkıyorsun?
+VARLIK: [sad] Ben dünyanızı yıkmıyordum. Onu kapatıyordum. Sayaç, kapının kapanmasına kalan süreydi.
 POFİ: [confused] Neye karşı?
 VARLIK: [sad] Gökyüzünün arkasında başka bir evren var. Onu yutan karanlık, şimdi sizi arıyor.
 PITIR: [quietly] Bizi mi? Neden bizi?
-VARLIK: [emotional] Orada da bir Pofi vardı. Bir de Pıtır. En iyi arkadaşlarımdı. Onları kurtaramadım.
+VARLIK: [deep, sad] Pofi'nin gücünden korkuyor. Kırılanı onaran biri varsa, karanlık hiçbir yeri yutamaz.
+VARLIK: [emotional] Orada da bir Pofi vardı. Bir de Pıtır. En iyi arkadaşlarımdı.
+POFİ: [quietly] Onlara ne oldu?
+VARLIK: [emotional] Gökyüzü kırıldığında ben uyuyordum. Uyandığımda çok geçti.
+PITIR: [tearful] Duvardaki resim... O kedi sensin.
 POFİ: [realizing] O çizgiler... O pati izi... Sen Mırmır'sın!
-VARLIK: [warmly] Öteki evrenin Mırmır'ı. Bu sefer uyumadım.
-## 10 Son on saniye
-BIDIK: [shouting] On saniye kaldı!
+VARLIK: [warmly] Öteki evrenin Mırmır'ı. O günden beri hiç uyumadım.
+## 12 Son on saniye
+HOPPO: [shouting] Karanlık geliyor! Çocuklar, ne yapacaksanız şimdi yapın!
+POFİ: [determined] Taşı yerine koyarsam kapı kapanır, değil mi?
 PITIR: [panicked] Pofi, taş ikiye ayrıldı!
-VARLIK: [urgent] Gücünü kullan Pofi. Kırılanı yalnız sen onarabilirsin.
+VARLIK: [urgent] Ben gökyüzünü tutarım. Sen taşı onar Pofi!
+BIDIK: [shouting] On saniye kaldı!
 POFİ: [straining] Olmuyor! Tek başıma yapamıyorum!
 PITIR: [determined] Tek başına değilsin ki! Tut elimi!
 BIDIK: [counting down, panicked] Beş! Dört! Üç! İki!
 POFİ: [shouting] Şimdi!
-## 11 Final
+## 13 Final
 BIDIK: [whispering] Sayaç durdu. Tam bir saniye kala.
 HOPPO: [laughing] Gökyüzü yerine oturdu! Başardınız çocuklar!
+BIDIK: [happily] Küçük yaratıklar da evlerine dönüyor. Şapkamdaki el salladı!
 PITIR: [warmly] Dev Mırmır, bizimle kalsana. Yılbaşı pastamız var.
 VARLIK: [softly] Kapıyı birinin beklemesi gerek. Ama pastadan bir dilim alırım.
+HOPPO: [amused] Bir dilim mi? Sana pastanın tamamı ancak yeter!
+VARLIK: [warmly] Küçük Mırmır. Sen rahat uyu. Nöbet bende.
 POFİ: [happily] Mutlu yıllar, Mırmır. İkinize de.
-PITIR: [confused] Pofi... Gökyüzünde bir parça eksik.
+PITIR: [cheerful] Bu sefer gerçek yılbaşı sayacı! Hep beraber!
+PITIR: [confused] Pofi... Gökyüzünde bir parça eksik. O parça hâlâ benim cebimde!
 POFİ: [scared] Oradan biri bize bakıyor. Pıtır, o... benim!
