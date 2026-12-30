@@ -41,7 +41,7 @@ POFİ: [worried] Yırtık yarıda ne yazıyordu acaba?
 HOPPO: [thoughtful] Bilmiyorum. Bu dükkânda kaybolan hiçbir şey kolay bulunmaz. Ama arayacağım.
 BIDIK: [determined] Ben de çatıdan sayacı izlerim. Telsizden konuşuruz. Kırk beş dakikanız kaldı!
 PITIR: [curious] Tapınağın kapısı nerede peki?
-HOPPO: [awkward] Şey... Bu halının altında. Otuz yıldır üstünde çay içiyorum.
+HOPPO: [awkward] Şey... Bu halının altında. Kırk yıldır üstünde çay içiyorum.
 ## 5 Tüneller
 PITIR: [whispering] Burası çok karanlık. Pofi, elimi tutan sensin, değil mi?
 POFİ: [whispering] Pıtır, ben önündeyim. İki elim de fenerde.
@@ -77,6 +77,20 @@ BIDIK: [thinking] Dev yaratık gelmeden önce delikler büyüyordu. O dokununca 
 HOPPO: [confused] Yani gökyüzünü kırmıyor muydu?
 BIDIK: [realizing] Bence tamir ediyordu. Dayı, haritanın öbür yarısını hemen bulmamız lazım!
 BIDIK: [urgent] Pofi! Pıtır! Durun, taşa dokunmayın! Duyuyor musunuz? Telsiz kesildi!
+## 7b Ayna mağarası
+PITIR: [amazed] Pofi, burası aynalarla dolu! Yüz tane ben var!
+POFİ: [nervous] Yüz tane Pıtır mı? Dünya buna hazır değil.
+PITIR: [playfully] Bak, zıplıyorum, onlar da zıplıyor. El sallıyorum, onlar da... Pofi, biri sallamadı.
+POFİ: [whispering] Hangisi?
+PITIR: [whispering, scared] Şuradaki. Yanında da sen varsın. İkisi de ağlıyor.
+POFİ: [confused] Bu ayna değil. Bu bir pencere. Arkasında başka bir şehir var!
+PITIR: [sad] Onların gökyüzü tamamen kırılmış. Bize bir şey söylüyorlar ama ses gelmiyor.
+POFİ: [slowly] Dudaklarını okuyorum. Ona... güvenin.
+PITIR: [confused] Ona mı? Kime güvenelim?
+POFİ: [urgent] Görüntü kayboldu! Aynalar çatlıyor, çabuk çıkalım!
+PITIR: [panicked] Çıkış hangisi? Hepsi aynı görünüyor!
+POFİ: [realizing] Fıstık'a bak! Kendi yansımasına havlamıyor. Demek çıkış orası!
+PITIR: [proud] Aferin Fıstık! Dünyanın en akıllı burnu sende!
 ## 8 Üç sınav
 PITIR: [amazed] Vay canına. Bu kapı bizim evden büyük.
 VARLIK: [deep, echoing] Birinci sınav. Cesaret. Görmediğin yola adım at.
@@ -130,6 +144,16 @@ VARLIK: [emotional] Gökyüzü kırıldığında ben uyuyordum. Uyandığımda �
 PITIR: [tearful] Duvardaki resim... O kedi sensin.
 POFİ: [realizing] O çizgiler... O pati izi... Sen Mırmır'sın!
 VARLIK: [warmly] Öteki evrenin Mırmır'ı. O günden beri hiç uyumadım.
+## 11b Karanlık
+PITIR: [frightened] Pofi, ışıklar sönüyor. Duvarlar siliniyor!
+POFİ: [frightened] Bu gölge değil. Dokunduğu her şey yok oluyor!
+VARLIK: [urgent] Arkama geçin! Çok uzun tutamam!
+BIDIK: [panicked] Pofi, telsiz düzeldi! Meydanın yarısı bembeyaz oldu, sanki biri silgiyle siliyor!
+HOPPO: [brave] Ben buradayım! Bu dükkânı kırk yıldır bekliyorum, bir karanlığa mı bırakacağım?
+PITIR: [desperate] Dev Mırmır, yaralanıyorsun! Bırak, kaç!
+VARLIK: [straining] Bir kere geç kaldım. Bir daha asla.
+PITIR: [crying] Hepsi benim yüzümden. Taşı al diyen bendim.
+POFİ: [warmly] Taşı alan da bendim. Beraber bozduk, beraber onaracağız.
 ## 12 Son on saniye
 HOPPO: [shouting] Karanlık geliyor! Çocuklar, ne yapacaksanız şimdi yapın!
 POFİ: [determined] Taşı yerine koyarsam kapı kapanır, değil mi?
@@ -143,6 +167,8 @@ POFİ: [shouting] Şimdi!
 ## 13 Final
 BIDIK: [whispering] Sayaç durdu. Tam bir saniye kala.
 HOPPO: [laughing] Gökyüzü yerine oturdu! Başardınız çocuklar!
+PITIR: [relieved] Pofi, ellerin söndü. İyi misin?
+POFİ: [tired, happy] İyiyim. Sadece bir haftalık uykum var. Mırmır gibi.
 BIDIK: [happily] Küçük yaratıklar da evlerine dönüyor. Şapkamdaki el salladı!
 PITIR: [warmly] Dev Mırmır, bizimle kalsana. Yılbaşı pastamız var.
 VARLIK: [softly] Kapıyı birinin beklemesi gerek. Ama pastadan bir dilim alırım.
