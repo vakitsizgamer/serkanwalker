@@ -16,7 +16,7 @@ with sync_playwright() as p:
             t=T[k][0]+(T[k][1]-T[k][0])*u;t=max(t,0)
             try:r=g.evaluate(f"(()=>{{render({t});const h=document.querySelector('svg').innerHTML;const i=h.search(/NaN|undefined/);return i<0?'':h.slice(Math.max(0,i-120),i+30)}})()")
             except Exception as e:
-                m=str(e).split('\n')[0][:140]
+                m=''.join(c for c in str(e).split('\n')[0] if not c.isdigit())
                 if m[:90] not in GR:GR.add(m[:90]);print('HATA',k,t,str(e)[:500])
                 continue
             if r:print('BOZUK',k,round(t,2),r)

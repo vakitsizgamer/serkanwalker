@@ -11,7 +11,7 @@ const setCiz=t=>{const ad=setAt(t)[1],SK=$('SETK');let k=SETC[ad];if(!k){const a
 /* dudak: 0,1 sn'den kısa susmalar kapalı dudak olur */
 for(const w in DATA.VIS||{}){const v=DATA.VIS[w],N=v.length,on=i=>v[i]&&v[i]!=='X';for(let i=1;i<N;i++)if(!on(i)&&on(i-1)){let j=i;while(j<N&&!on(j))j++;if(j<N&&j-i<=3)for(let k=i;k<j;k++)v[k]='A';i=j}
  for(let i=1;i<N-1;i++)if(on(i)&&!on(i-1)&&!on(i+1))v[i]='X'}
-{const a0=amp;amp=(w,t)=>{const a=a0(w,t);return a>0&&a<.13?.13:a}}
+{const a0=amp;amp=(w,t)=>{if(!w||!DATA.AMP&&!AMP[w]||!AMP[w])return 0;const a=a0(w,t);return a>0&&a<.13?.13:a}}
 {const b0=blinkAt,ON={};/* kare ızgarasında say: 6 kareden kısa kırpma yok, tek karelik titreme yok */const b=(id,i)=>{const k=id+i;if(!(k in ON)){const u=(i+.001)/60;ON[k]=!!b0(id,u,emoAt(id,u))}return ON[k]};blinkAt=(id,t,e)=>{const i=Math.round(t*60);if(!b(id,i))return false;let n=1;for(let k=1;k<8&&b(id,i-k);k++)n++;for(let k=1;k<8&&b(id,i+k);k++)n++;return n>=6}}
 /* gövde: yumuşatma + düşme/uçma dönmesi + koşu yayı + karın içeri */
 const BY_={PA:170,PH:175,T:150,O:150,D:95,N:90,C:60,B:230};
@@ -28,7 +28,11 @@ const YWN=[];const DYAW=t=>{let s=0;for(let k=0;k<10;k++){const u=t-k*.03,o=u<0?
 /* gölgeler */
 const golge=t=>{const c=cam(t);const S=(e,id)=>{if(!e)return;const g=vis_(id,t)?GOL(id,t):null,w=track(id,t);if(g===null){e.style.display='none';return}e.style.display='';const yer=g==='y'?w.y:g;e.setAttribute('cy',c.gs+4-(yer+(id==='PA'||id==='PH'||id==='T'||id==='O'?14:0))*c.z);e.setAttribute('opacity',.36*(1-clamp((w.y-yer)/320))*Math.min(1,SCL(id,t)))};
  for(const id of ['PA','PH']){const s=$('slot_'+id);if(s&&s.style.display!=='none')S(s.querySelector('ellipse'),id)}S($('shT'),'T');{const s=$('slot_O');if(s&&s.style.display!=='none')S(s.querySelector('.shd'),'O')}S($('shD'),'D');S($('slotN').querySelector('ellipse'),'N');S($('slotB').querySelector('ellipse'),'B');const ce=$('slotC').querySelector('ellipse.shd,.shd');if(ce)ce.style.display='none'};
-{const r0=render;render=T=>{TNOW=T;TNOW_C=T;initShots();setCiz(T);r0(T);golge(TNOW)}}
+/* dükkâna giren, kapının pervazıyla kesilir */
+const kapiKes=t=>{const on=IC(t,[t3c,t4]);for(const id of ['T','PA','PH']){const s=id==='T'?$('slotT'):$('slot_'+id);if(!s)continue;const q=on&&KGR[id]&&t>=KGR[id][1]-.04;if(!q){if(s.hasAttribute('clip-path'))s.removeAttribute('clip-path');continue}
+ let cp=$('kpk_'+id);if(!cp){cp=document.createElementNS('http://www.w3.org/2000/svg','clipPath');cp.id='kpk_'+id;cp.setAttribute('clipPathUnits','userSpaceOnUse');cp.appendChild(document.createElementNS('http://www.w3.org/2000/svg','rect'));document.querySelector('svg defs').appendChild(cp)}
+ const c=cam(t),X=x=>540+(x-c.x)*c.z,r=cp.firstChild,sag=KGR[id][4]>0,x0=sag?-3000:X(2788),x1=sag?X(3002):5000;r.setAttribute('x',x0);r.setAttribute('width',x1-x0);r.setAttribute('y',-3000);r.setAttribute('height',9000);s.setAttribute('clip-path','url(#kpk_'+id+')')}};
+{const r0=render;render=T=>{TNOW=T;TNOW_C=T;initShots();setCiz(T);r0(T);golge(TNOW);kapiKes(TNOW)}}
 /* kesmeye denk gelen tutuşlar kesmede bırakılmaz */
 for(const p of USTA.points)for(const b of BLK){if(Math.abs(p.t0-b.t)<.035){p.t0=b.t-.0005;p.in=1e-5}if(Math.abs(p.t1-b.t)<.035){p.t1=b.t-.0004;p.out=1e-5}}
 const HAZ=/#temiz/.test(location.hash);
