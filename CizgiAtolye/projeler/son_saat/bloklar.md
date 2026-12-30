@@ -131,7 +131,7 @@
 
 [teasing] Bunu kimseye anlatmayacağım. Belki yılda bir kere anlatırım.
 
-[scared] Yerde kocaman bir pati izi var. Ve taze!
+[scared] Yerde kocaman bir ayak izi var. Ve taze!
 
 [whispering] Bunlar bize benziyor. Ama bu resim çok eski!
 

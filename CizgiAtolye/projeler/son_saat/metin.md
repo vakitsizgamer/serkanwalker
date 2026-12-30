@@ -54,7 +54,7 @@ PITIR: [whispering] Pofi, bu duvarı üçüncü kez görüyorum.
 POFİ: [sighs] Çünkü kaybolduk. Haritayı ters tutuyormuşum.
 PITIR: [teasing] Bunu kimseye anlatmayacağım. Belki yılda bir kere anlatırım.
 BIDIK: [urgent] Pofi, beni duyuyor musun? Yaratık şehirden kayboldu. Galiba yer altına indi!
-PITIR: [scared] Yerde kocaman bir pati izi var. Ve taze!
+PITIR: [scared] Yerde kocaman bir ayak izi var. Ve taze!
 POFİ: [whispering] Duvarda resimler var. Bak, iki küçük arkadaş çizilmiş. Yanlarında da atkılı bir dev.
 PITIR: [whispering] Bunlar bize benziyor. Ama bu resim çok eski!
 KORVAN: [deep, echoing] Geri dönün... Taşa dokunmayın...
