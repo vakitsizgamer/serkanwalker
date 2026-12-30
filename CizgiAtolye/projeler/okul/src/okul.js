@@ -94,7 +94,7 @@ const OBJ={get TEB(){const o=TBP(TNOW);return [o.x,o.a+250*o.s]},get DEF(){const
 const CZP=(()=>{const P=OKL.GVP(0).slice(0,-1).reverse();let k=0,b=1e9;P.forEach((p,i)=>{const d=Math.hypot(p[0]+204,p[1]+185);if(d<b){b=d;k=i}});const Q=P.slice(k).concat(P.slice(0,k+1));return Q.map(p=>p.slice(0,2))})();
 const CIZU=t=>{const o=TBP(t),k=lerp(.84,1,clamp((t-26.62)/.92)),u=OKL.yol(CZP,k).uc;return [o.x+u[0]*o.s,o.a-u[1]*o.s]};
 /* yere süzülen kâğıt parçası */
-const KAGP=t=>{const u=clamp((t-1.75)/1.3);return [575+46*Math.sin(u*9),lerp(640,8,u)]};
+const KAGP=t=>{const u=clamp((t-1.75)/1.3);return [452+40*Math.sin(u*9),lerp(640,8,u)]};
 const X=(t,x,o={})=>({t:KR(t)-.006,x,dur:.005,...o});
 const TL={
  T:[{t:-1,emo:'effort',look:'DEF',bend:-9,H:'rest'},{t:.46,bend:0,emo:'shock',act:'recoil',H:'up'},{t:.62,x:207,dur:.25,move:'slide'},
@@ -162,7 +162,7 @@ const KORK=(x,a,s,c)=>`<g transform="translate(${x} ${Yw(a)}) scale(${s})"><path
 const kalpler=(t,x0,x1,a,n=5,t0=0)=>{let h='';for(let i=0;i<n;i++){const v=(t-t0)*.7-i*.16;if(v<0)continue;const u=v%1;h+=KORK(lerp(x0,x1,RND2(i+3))+Math.sin(u*6+i)*20,a+u*300,(.9+.5*u)*Math.min(1,Math.sin(u*PI)*2.2),['#FF6B9A','#FFD25A','#FF9BC4'][i%3])}return h};
 const YLD='M0 -30 L8.8 -9.3 L31 -9.3 L13.3 4.8 L19.4 26 L0 13.2 L-19.4 26 L-13.3 4.8 L-31 -9.3 L-8.8 -9.3Z';
 const yildizlar=(t,t0,x,a,n=12,v=560,d=1.1)=>{const T_=t-t0;if(T_<0||T_>d)return '';let h='';for(let i=0;i<n;i++){const an=.3+RND2(i+5)*2.5,w=v*(.5+RND2(i*3)),X_=x+Math.cos(an)*w*T_,A_=a+Math.sin(an)*w*T_-620*T_*T_;h+=`<path transform="translate(${X_} ${Yw(A_)}) rotate(${T_*300*(i%2?1:-1)}) scale(${(.7+.6*RND2(i))*Math.min(1,(d-T_)*5)})" d="${YLD}" fill="${['#FFD25A','#FF9BC4','#8FD8FF','#A9E08C'][i%4]}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`}return h};
-const kirinti=(t,b,o,c)=>tasP(t,b,o.x,o.a+150*(o.s||1),11,c,330,.85,13);
+const kirinti=(t,b,o,c,v=330)=>tasP(t,b,o.x,o.a+150*(o.s||1),11,c,v,.85,13);
 const hiz=(t,a,b,p,q,n=4)=>{if(t<a||t>b)return '';let h='';const an=Math.atan2(-(q[1]-p[1]),q[0]-p[0]);for(let i=0;i<n;i++){const u=((t-a)*4+i/n)%1,x=lerp(p[0],q[0],u)+(i-1.5)*26*-Math.sin(an),y=Yw(lerp(p[1],q[1],u))+(i-1.5)*26*Math.cos(an);h+=`<path d="M${x} ${y} l${Math.cos(an)*56} ${Math.sin(an)*56}" stroke="#FFF" stroke-width="10" stroke-linecap="round" opacity="${.9*Math.sin(u*PI)}"/>`}return h};
 /* temas çizgileri */const OKLT=(t,t0,x,a)=>{const u=(t-t0)/.26;if(u<0||u>1)return '';let h='';for(let i=0;i<9;i++){const an=i*PI*2/9+.2,r0=70+110*YVS(u),r1=r0+60*(1-u);h+=`<path d="M${x+Math.cos(an)*r0} ${Yw(a)-Math.sin(an)*r0} L${x+Math.cos(an)*r1} ${Yw(a)-Math.sin(an)*r1}" stroke="#FFF" stroke-width="${14*(1-u)+2}" stroke-linecap="round"/>`}return h};
 /* ---- SAHNE ---- */
@@ -186,7 +186,7 @@ const SCENE={
   if(on.includes('L'))h+=OKL.kol(o,0,t)+OKL.toz(t,OKL.elYer(o,0,t),6);if(on.includes('R'))h+=OKL.kol(o,1,t)+OKL.toz(t,OKL.elYer(o,1,t),6);
   /* ısırıklar */
   const HP=(b,s,x,a,c)=>yazi(t,b,.62,x,a,s,92,c||'#FFE05A',-8);
-  if(t<C1+1)h+=kirinti(t,.86,TBP(.9),['#FFF','#5AB4FF','#FFF'])+puf(t,.84,600,662,104,'#FFF','#FFE9A0');if(t<C1)h+=yazi(t,.86,.62,214,700,'HAM!',78,'#FFE05A',-8);
+  if(t<C1+1)h+=kirinti(t,.86,{x:t<KR(C1)-.001?600:470,a:500},['#FFF','#5AB4FF','#FFF'],t<KR(C1)-.001?330:170)+(t<KR(C1)-.001?puf(t,.84,600,662,104,'#FFF','#FFE9A0'):'');if(t<C1)h+=yazi(t,.86,.62,214,700,'HAM!',78,'#FFE05A',-8);
   if(ICI(t,[1.75,C2])){const p=KAGP(t);h+=`<path transform="translate(${p[0]} ${Yw(p[1])}) rotate(${40*Math.sin(t*7)}) scale(${clamp((t-1.75)/.1)})" d="M-20 -14 L6 -20 L22 -4 L12 16 L-16 12Z" fill="#FFF" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`}
   if(ICI(t,[C3,C4]))h+=kirinti(t,6.1,TBP(6.1),['#FFF','#FF8A5A','#FFF'])+puf(t,6.08,510,662,104,'#FFF','#FFD2BE')+yazi(t,6.1,.62,850,905,'HAM!',76,'#FFE05A',8);
   if(ICI(t,[C5,C6])){h+=hiz(t,9.95,10.24,[480,600],[715,668]);if(ICI(t,[9.6,10.04]))h+=OKL.toz(t,[560,560],10);h+=puf(t,10.26,715,664,96,'#FFF','#FFE9A0')}
