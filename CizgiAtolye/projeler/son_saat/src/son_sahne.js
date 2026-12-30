@@ -242,12 +242,12 @@ const mkShot=(k,t)=>{const b=blkAt(t+1e-3),tq=t+.4;if(k==='W'||k.W){const bw=k.W
  z=cz();{const m=(l+r)/2,q=solo?160:210;x=clamp(x,m-q,m+q)}const hf=960/z,show=pos.filter(i=>{const e=ext(i);return e[0]+12>=x-hf&&e[1]-12<=x+hf});
  const iki=L.some(l=>l.s<t+1.2&&l.e>t+.05&&l.caps.some(c=>c[2].includes('|')));return {t,fix:{x,z,gs:(wn.length?GSC:GSC+y*z)-(iki?48:0),push:.025},show,k:k+Math.round(x)}};
 const KYZ={x:2068,z:1.02,gs:2440,show:[]}/* Korvan'ın yüzü, evlerin üstünde */,KDZ={x:-400,z:1.12,gs:2160,show:[]}/* diz çökmüş */,KSG={x:1090,z:.98,gs:2300,show:[]},KFN={x:2111,z:1.0,gs:2420,show:[]},KT2={x:722,z:1.52,gs:1768},KT3={x:96,z:1.5,gs:1768},KTF={x:505,z:1.36,gs:1762},KTK={x:-58,z:.87,gs:1745};
-const SHX={1:'T PA',2:'T PA',3:'T',4:'PA B',5:'PH T PA',6:'W',7:'W',8:'T PA',9:'T PA B',10:'W',11:{x:600,z:.8,gs:1750},12:{x:1314,z:1.1,gs:1768},13:{x:1314,z:1.1,gs:1768},14:{x:1474,z:1.14,gs:1768},15:{x:1030,z:.95,gs:1755},16:'W',17:'W',18:KYZ,19:{x:1022,z:1.62,gs:1768},20:'PH',
+const SHX={1:'T PA',2:'T PA',3:{x:320,z:1.3,gs:1755,push:0},4:'W',5:'PH T PA',6:'W',7:'W',8:'T PA',9:'T PA B',10:'W',11:{x:600,z:.8,gs:1750},12:{x:1314,z:1.1,gs:1768},13:{x:1314,z:1.1,gs:1768},14:{x:1474,z:1.14,gs:1768},15:{x:1030,z:.95,gs:1755},16:'W',17:'W',18:KYZ,19:{x:1022,z:1.62,gs:1768},20:'PH',
  21:'W',22:'W',23:'W',24:'T PA',25:'PH',26:'T PA',27:'PH B',28:'T',29:{x:1010,z:1.2,gs:1768},30:'W',31:{x:1010,z:1.2,gs:1768},32:'W',33:'PA',34:'PH B',35:'W',36:'T PA',37:{x:900,z:.96,gs:1755},
  38:'W',39:'PA T',40:'T',41:'W',42:'T N D',43:'PA T',44:{x:930,z:.98,gs:1755},45:'PA T',46:'PA T',47:'W',48:{x:350,z:.98,gs:1768},49:{x:330,z:.94,gs:1755},50:'T',51:'W',52:'W',
- 53:'W',54:{x:230,z:1.36,gs:1560},55:{x:230,z:1.36,gs:1560},56:{x:230,z:1.6,gs:1590},57:{x:850,z:.95,gs:1470},58:{x:850,z:1.2,gs:1444},59:'W',60:'W',61:'PA T',62:'PA T N D',
+ 53:'W',54:{x:230,z:1.12,gs:1545},55:{x:230,z:1.12,gs:1545},56:{x:230,z:1.6,gs:1590},57:{x:850,z:.86,gs:1480},58:{x:850,z:1.2,gs:1415},59:'W',60:'W',61:'PA T',62:'PA T N D',
  63:'W',64:'W',65:{x:430,z:1.3,gs:1768},66:{x:300,z:1.35,gs:1768},67:{x:430,z:1.3,gs:1768},68:'W',69:{x:300,z:1.35,gs:1768},
- 70:'W',71:'PA',72:{x:330,z:1.0,gs:1755},73:'PA',74:{x:-100,z:1.12,gs:1768},75:'W',76:{x:-215,z:1.3,gs:1768},77:{x:-215,z:1.3,gs:1768},78:{x:-60,z:1.1,gs:1768},79:'W',80:'T',81:{x:1250,z:1.02,gs:1768},82:{x:1250,z:1.02,gs:1768},
+ 70:'W',71:'PA',72:{x:352,z:1.0,gs:1735},73:'PA',74:{x:-100,z:1.12,gs:1768},75:'W',76:{x:-215,z:1.3,gs:1768},77:{x:-215,z:1.3,gs:1768},78:{x:-60,z:1.1,gs:1768},79:'W',80:'T',81:{x:1250,z:1.02,gs:1768},82:{x:1250,z:1.02,gs:1768},
  83:'W',84:'W',85:'T PA',86:'T PA',87:'W',88:'W',89:'W',90:'W',91:'W',92:'T',93:'W',94:'W',95:'T PA',96:'W',97:'T',98:'PA',99:'T',100:'PA',101:'W',102:'W',
  103:'W',104:{x:455,z:1.0,gs:1755},105:'W',106:{x:455,z:.9,gs:1750},107:'T',108:'PA',109:'T',110:'T',111:'T',112:'W',113:'W',114:'PA',115:'W',116:{x:-240,z:1.08,gs:1768},117:'W',
  118:'W',119:'W',120:KT2,121:KDZ,122:KT2,123:'W',124:KT2,125:KDZ,126:'PA',127:KDZ,128:KT2,129:KDZ,130:KDZ,131:KTK,132:'PA',133:KDZ,134:KT2,135:'W',
@@ -258,8 +258,8 @@ const SHOTS=[];{let last=null;const X=[];L.forEach((l,j)=>{const n=j+1;X.push([n
  [t3b,'W'],[DSP-.3,'W'],[t3c,'W'],[t4,'W'],[t4m,'W'],[t4n,{x:1010,z:1.2,gs:1768}],[HRT[1]-.1,'W'],[TLA-.15,'W'],[MSA-.1,'W'],[t5,'W'],...tp.map(a=>[a,'W']),[t5g,'W'],[eA(40)+.12,'W'],[t6c,'W'],[t5r,'W'],[sA(51)-.6,'W'],[t6,'W'],[ITM-.1,'W'],[wA(59,5)-.1,'W'],[CK[0]-.1,'W'],[t6b,'W'],
  [t7,'W'],[t7a,'W'],[t7c,'W'],[t7d,'W'],[t7e,'W'],[t7f,'W'],[t7g,'W'],[t7b,'W'],[wA(72,8)-.12,'W'],[CTA-.5,'W'],[KC7-.05,'W'],
  [t8,'W'],[KPA-.15,'W'],[t8a,'W'],[t8b,'W'],[KUC-.1,'W'],[DOS-.1,'W'],[t8c,'W'],[t9,'W'],[DON-.12,'W'],[KZL-.1,'W'],[AL0-.05,'W'],[AL1+.45,'PA'],[t9r,'W'],[t9s,'W'],[t9k,'W'],[t11,'W'],
- ...[tm1,tm1b,tm2,tm2b,tm3,tm3b,tm4,tm4b].map(a=>[a,'W']),[HCL-.05,'W'],[t11b,'W'],[t12r,'W'],[t12s,'W'],[t12k,'W'],[t12u,'W'],[t12v,'W'],[BOL-.1,KT3],[t12w,'W'],[t12x,'W'],[ELE-.2,KT3],[g1,'W'],[g2,'W'],[g3,KT3],[g4,KT3],[PAR,'W'],[g5,'W'],[g6,'W'],[g7,'W'],[t14,'W'],[t14b,'W'],[t13,'W'],
- [YLD0-.05,'W'],[SY3[0]-.12,{x:600,z:.6,gs:1745}],[t13b,'W'],[PRB-.1,KTF],[t13d,'W'],[t13e,KTF],[t13f,'W']);
+ ...[tm1,tm1b,tm2,tm2b,tm3,tm3b,tm4,tm4b].map(a=>[a,'W']),[HCL-.05,'W'],[t11b,'W'],[t12r,'W'],[t12s,'W'],[t12k,'W'],[t12u,'W'],[t12v,KT3],[t12w,'W'],[t12x,'W'],[ELE-.2,KT3],[g1,'W'],[g2,'W'],[g3,KT3],[g4,KT3],[PAR,'W'],[g5,'W'],[g6,'W'],[g7,'W'],[t14,'W'],[t14b,'W'],[t13,'W'],
+ [YLD0-.05,'W'],[SY3[0]-.12,{x:600,z:.53,gs:1745}],[t13b,'W'],[PRB-.1,KTF],[t13d,'W'],[t13e,KTF],[t13f,'W']);
  X.sort((a,b)=>a[0]-b[0]);X.forEach(([t0,k])=>{const t=KR(t0);if(t>=D)return;const s=mkShot(k,t);if(last&&t-last.t<.3){const B_=q=>BLK.some(b=>Math.abs(KR(b.t)-q)<1e-6);if(!B_(t))return;/* sahne değişmeden hemen önceki kısa plan atılır */if(t>last.t&&!B_(last.t)&&SHOTS.length>1){SHOTS.pop();last=SHOTS[SHOTS.length-1]}}if(last&&blkAt(t+1e-3)===blkAt(last.t+1e-3)&&(s.k===last.k||Math.abs(s.fix.x-last.fix.x)<40&&Math.abs(s.fix.z/last.fix.z-1)<.07&&Math.abs(s.fix.gs-last.fix.gs)<60&&(s.show||ALLC).join()===(last.show||ALLC).join())){last.fix.gs=Math.min(last.fix.gs,s.fix.gs);return}if(last&&t===last.t)SHOTS.pop();SHOTS.push(s);last=s});SHOTS.forEach((s,i)=>{s.shot='two';s.on=['PA'];if(i)s.tr='cut'})}
 function SHN(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q.t-1e-6)s=q;else break;return s}
 /* ---------- eller ---------- */
@@ -271,10 +271,10 @@ const ELEL=t=>{const a=track('PA',t),b=track('T',t);return [(a.x-172+b.x+150)/2,
 const TLU=t=>/* Bıdık'ın attığı telsiz */{const a=ELW('B',0,TLT-.01),b=ELW('T',1,TLT+1.0);return ZPB(t,TLT,.95,a[0],a[1]+40,b[0],b[1]+40,560)};
 const TLG=k=>t=>`<g transform="scale(${Math.max(.02,k(t))})">${CZ.telsiz(L.some(l=>(TELS.includes(L.indexOf(l)+1))&&t>l.s-.15&&t<l.e+.15)?1:0,t)}</g>`,TELS=[35,47,63,64,65,66,67,68,69,110,115,116,137,143,147,150,153];
 const POINTS=[PTN('T',1,tm3,tm3b,t=>ORGE(t)[0],.01,.01),PTN('PA',0,tm3,tm3b,t=>ORGE(t)[1],.01,.01),
- PTN('PA',1,HRT[1]+.05,HRT[1]+.72,t=>{const p=HRW(Math.max(t,HRT[1]+.45));return [p[0]-26,p[1]]},.35,.01),
+ PTN('PA',1,HRT[1]+.05,HRT[2]+.35,t=>{const p=HRW(Math.max(t,HRT[1]+.45)),k=1-RP(t,HRT[1]+.6,HRT[1]+.8);return [p[0]-26*k,p[1]]},.35,.25),
  PTN('T',1,sA(38)-.5,sA(42)+.35,t=>[track('N',t).x-66,124],.4,.25),
  PTN('PA',1,ASL-.16,TUTK+.1,[797,-46],.12,.12),PTN('PA',1,TUTK+.06,CKS-.02,EL6,.14,.12),PTN('T',0,TUTK-.2,CKS+.1,EL6,.2,.16),PTN('T',1,wA(59,6)-.1,CKS+.02,t=>[track('T',t).x+150,track('T',t).y+118],.2,.2),
- PTN('PA',1,AL1-.3,AL1+.12,t=>[TSY[0]-66,TSY[1]-20],.22,.01),
+ PTN('PA',1,AL1-.3,AL1+1.0,t=>{const p=TSK(t),k=1-easeIO(RP(t,AL1,AL1+.5));return [p[0]-66*k,p[1]-20]},.22,.3),
  PTN('PA',0,ELE-.3,g5-.0005,ELEL,.26,.01),PTN('T',1,ELE-.3,g5-.0005,ELEL,.26,.01),PTN('PA',0,g7,g7+1.6,ELEL,.01,.4),PTN('T',1,g7,g7+1.6,ELEL,.01,.4)];
 const KLPS=t=>TSK(t)[2],KLPB=t=>t<BOL?0:t<PAR?back(RP(t,BOL,BOL+.3))*.9+.1*Q(t*9)*.3:.9*(1-easeIO(RP(t,PAR,PAR+.35)));
 const USTA={size:30,obj:()=>[0,0,0],holds:[],points:POINTS,noBlink:[[TUT_-.6,TUT_+.8],[ASL,CKS],[t13d-.1,t13d+2]],tut:[
