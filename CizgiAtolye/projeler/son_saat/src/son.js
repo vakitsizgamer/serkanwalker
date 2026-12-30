@@ -30,7 +30,7 @@ const ENI={PA:172,PH:205,T:150,O:166,D:84,N:88,C:92,B:138},SIRA=(ord,kim,x,ov={}
  YR=(X,Y={})=>Object.fromEntries('PH PA T D N C B O'.split(' ').map(k=>[k,[X[k]===undefined?YOKK:X[k],Y[k]||0]]));
 
 const DKP_=2895/* dükkânın sokak kapısı */,DLK_=[760,-78]/* halının altındaki kapak */,UCS=-580,UCG=830/* uçurum kenarları */;
-const M1={...SIRA('N D PH T PA B','T',540),C:-560},M2={...SIRA('N D PH','PH',120),T:655,PA:1155,...{B:1474},C:-560},DK={N:-315,D:-150,T:85,PA:455,PH:1110,B:1465,C:-550},DW={x:430,z:.72,gs:1745},TN=SIRA('PA T N D','T',560,{PA:[172,262]}),TNW={x:540,z:.8,gs:1745},CTW={x:420,z:.8,gs:1745},KL1={D:-330,N:-150,T:150,PA:760},KLW={x:540,z:.66,gs:1745},KL2={T:260,PA:640,N:930,D:1110},KLW2={x:330,z:.66,gs:1745},KL3={...SIRA('D N T PA','PA',420)},KLW3={x:520,z:.64,gs:1745};
+const M1={...SIRA('N D PH T PA B','T',540),C:-560},M2={...SIRA('N D PH','PH',120),T:655,PA:1155,...{B:1474},C:-560},DK={N:-315,D:-150,T:85,PA:455,PH:1110,B:1465,C:-550},DW={x:430,z:.72,gs:1745},TN=SIRA('PA T N D','T',560,{PA:[172,262]}),TNW={x:540,z:.8,gs:1745},CTW={x:420,z:.8,gs:1745},KL1={D:-330,N:-150,T:150,PA:760},KLW={x:540,z:.66,gs:1745},KL2={T:260,PA:640,N:930,D:1110},KLW2={x:330,z:.66,gs:1640},KL3={...SIRA('D N T PA','PA',420)},KLW3={x:520,z:.64,gs:1745};
 const S1={...SIRA('D N T PA','PA',-360)},S2=SIRA('D N T PA','T',560),FN={...SIRA('N D PH B T PA','PA',1010),C:1570};
 const CY=130/* hediye */,CK_=118/* koltuk */,MS_=124/* pasta masası */;
 const BLK=[{t:-1,pos:YR(M1,{C:CY}),W:{x:440,z:.7,gs:1745}},{t:t4s,pos:Yo({}),W:{x:540,z:1.45,gs:2700}},{t:t4t,pos:YR(M1,{C:CY}),W:{x:440,z:.7,gs:1745}},
@@ -207,6 +207,7 @@ for(const [ns,ids,em] of [[[3,4,5,6,7],'PA PH T B D N','nervous'],[[8],'PH B D N
   if(['neutral','happy','excited'].includes(onc)&&(!ilk||ilk.t>sA(n)+.25))TL[id].push({t:sA(n)-.05,emo:em})}
 for(const id in TL)TL[id].sort((a,b)=>a.t-b.t);
 for(const e of TL.PA)if(e.t>sA(142)-.4&&e.t<wA(142,4)-.2&&['relief','happy','neutral'].includes(e.emo))e.emo='sad';
+/* ağlarken gülümsemez */for(const e of TL.T)if(e.t>=sA(142)-.1&&e.t<sA(142)+.8&&e.emo==='happy')e.emo='sad';
 /* deliğin içindeki öteki Pofi hep sinsi */for(const e of TL.E)if(e.t>=t13d&&e.emo){e.emo='mischief';e.look='CAM'}
 /* sahne başında yarım saniyelik boş gülümseme olmaz */
 for(const id in TL){const A=TL[id].filter(e=>e.emo);for(let i=0;i+1<A.length;i++){const e=A[i],n=A[i+1];if(['neutral','relief'].includes(e.emo)&&BLK.some(b=>Math.abs(b.t-e.t)<.02)&&n.t-e.t<.8&&!['neutral','happy','excited','relief','proud','mischief','sleep'].includes(n.emo))e.emo=['surprise','shock'].includes(n.emo)?'curiosity':n.emo}}
