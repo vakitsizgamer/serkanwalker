@@ -51,7 +51,7 @@ const krv=(t,o={})=>{o={em:'huzun',bk:[0,0],amp:0,ct:.8,kp:0,bacak:1,kir:0,eg:0,
  if(o.kir>0)h+=CT('M-214 -560 L-262 -520 L-300 -544 M228 -598 L276 -560 L262 -520 M-152 -544 L-160 -640 L-206 -690 M160 -566 L176 -650 L150 -704 M-138 -396 L-196 -310 M128 -384 L176 -300 M16 -330 L66 -292 L52 -244',o.kir,13);
  h+=`<path d="${YUV}" fill="${o.kp?'#7A3A0C':'#0C1030'}" ${S(12)}/>`+(o.kp?`<g transform="translate(0 -516)">${KALP(t,0,.9,o.kp)}</g>`:`<path d="M-40 -546 L0 -586 L42 -546" fill="none" ${S(7,'#FFC94A')} opacity="${.35+.4*ct}"/>${N(4,k=>`<circle cx="${(R(k)-.5)*70}" cy="${-516+(R(k+4)-.5)*110}" r="${3+2.5*Q(t*2+k)}" fill="#FFE9A0" opacity=".8"/>`)}`);
  /* omuzda minik çiçek ve yosun */h+=`<path d="M-318 -690 Q-290 -716 -250 -722 Q-262 -700 -240 -694 Q-282 -690 -318 -662Z" fill="#6FCF7A" ${S(8)}/><g transform="translate(-286 -716)"><path d="M0 6 V-34" ${S(9,'#2E8B4F')}/>${N(5,k=>`<circle cx="${C(k*2*P/5-P/2)*13}" cy="${-46+Q(k*2*P/5-P/2)*13}" r="9.5" fill="#FF9EC4" ${S(4.5)}/>`)}<circle cy="-46" r="8" fill="#FFE27A" ${S(4.5)}/></g>`;
- h+=`<g transform="translate(${(o.bx||0)} ${(o.by||0)+nf*.4})">`+BAS(t,{...o,ct})+`</g>`+ATK(t);
+ h+=`<g transform="translate(${(o.bx||0)} ${(o.by||0)+nf*.4})">`+BAS(t,{...o,ct})+`</g>`+(o.atk===0?"":ATK(t));
  for(const i of [0,1])if(!arka[i])h+=kol(i);
  return h+'</g>'};
 return {krv,def,PZ,KALP,EL,CT,kolGok,kolTas,YUV,S,ATK}})();
