@@ -10,7 +10,7 @@
 
 [panting] Elini uzatıyor! Pıtır, eğil!
 
-[confused] Garip. Mırmır ondan hiç korkmadı. Yanına oturup esnedi.
+[confused] Garip. Gözleri kızgın değildi. Üzgündü.
 
 [worried] Yırtık yarıda ne yazıyordu acaba?
 
@@ -22,7 +22,7 @@
 
 [sighs] Çünkü kaybolduk. Haritayı ters tutuyormuşum.
 
-[whispering] Duvarda resimler var. Bak, iki küçük arkadaş çizilmiş. Yanlarında da bir kedi.
+[whispering] Duvarda resimler var. Bak, iki küçük arkadaş çizilmiş. Yanlarında da atkılı bir dev.
 
 [shouting] Koş Pıtır! Köprüye!
 
@@ -42,7 +42,7 @@
 
 [confused] Bu ayna değil. Bu bir pencere. Arkasında başka bir şehir var!
 
-[slowly] Dudaklarını okuyorum. Ona... güvenin.
+[slowly] Dudaklarını okuyorum. Ona... güvenmeyin.
 
 [urgent] Görüntü kayboldu! Aynalar çatlıyor, çabuk çıkalım!
 
@@ -68,19 +68,19 @@
 
 [relieved] Aldım! Sayaç duracak!
 
-[confused] Bizi nereden tanıyorsun? Dünyamızı neden yıkıyorsun?
+[horrified] Kalbin mi? Sen kimsin?
 
-[confused] Neye karşı?
+[confused] Ama gökyüzünü sen kırıyordun!
+
+[quietly] Kapının arkasında ne var?
 
 [quietly] Onlara ne oldu?
-
-[realizing] O çizgiler... O pati izi... Sen Mırmır'sın!
 
 [frightened] Bu gölge değil. Dokunduğu her şey yok oluyor!
 
 [warmly] Taşı alan da bendim. Beraber bozduk, beraber onaracağız.
 
-[determined] Taşı yerine koyarsam kapı kapanır, değil mi?
+[determined] Hayır! Biz kimseyi arkada bırakmayız!
 
 [straining] Olmuyor! Tek başıma yapamıyorum!
 
@@ -88,9 +88,11 @@
 
 [tired, happy] İyiyim. Sadece bir haftalık uykum var. Mırmır gibi.
 
-[happily] Mutlu yıllar, Mırmır. İkinize de.
+[happily] Mutlu yıllar Korvan. Artık yalnız değilsin.
 
 [scared] Oradan biri bize bakıyor. Pıtır, o... benim!
+
+[cold, sinister whisper] Merhaba Pofi. Şimdi sıra sende.
 ```
 
 ## PITIR
@@ -147,11 +149,11 @@
 
 [playfully] Bak, zıplıyorum, onlar da zıplıyor. El sallıyorum, onlar da... Pofi, biri sallamadı.
 
-[whispering, scared] Şuradaki. Yanında da sen varsın. İkisi de ağlıyor.
+[whispering, scared] Şuradaki. Tek başına. Yanında sen yoksun. Ve ağlıyor.
 
-[sad] Onların gökyüzü tamamen kırılmış. Bize bir şey söylüyorlar ama ses gelmiyor.
+[sad] Gökyüzü tamamen kırılmış. Bize bir şey söylüyor ama sesi gelmiyor.
 
-[confused] Ona mı? Kime güvenelim?
+[determined] O deve güvenmeyin diyor! Taşı ondan önce bulmalıyız!
 
 [panicked] Çıkış hangisi? Hepsi aynı görünüyor!
 
@@ -191,27 +193,31 @@
 
 [shouting] Yaklaşma! Pofi'ye dokunursan karşında beni bulursun!
 
-[quietly] Bizi mi? Neden bizi?
+[quietly] Yani bir saat hiçbir şey yapmasaydık kurtulacak mıydık?
 
-[tearful] Duvardaki resim... O kedi sensin.
+[alarmed] Neden Pofi'yi?
+
+[tearful] Duvardaki resim... O dev sensin.
 
 [frightened] Pofi, ışıklar sönüyor. Duvarlar siliniyor!
 
-[desperate] Dev Mırmır, yaralanıyorsun! Bırak, kaç!
+[desperate] Korvan, her yerin çatlıyor! Bırak, kaç!
 
 [crying] Hepsi benim yüzümden. Taşı al diyen bendim.
 
-[panicked] Pofi, taş ikiye ayrıldı!
+[panicked] Pofi, kalbi ikiye ayrıldı!
 
 [determined] Tek başına değilsin ki! Tut elimi!
 
 [relieved] Pofi, ellerin söndü. İyi misin?
 
-[warmly] Dev Mırmır, bizimle kalsana. Yılbaşı pastamız var.
+[warmly] Korvan, bizimle kalsana. Yılbaşı pastamız var.
 
 [cheerful] Bu sefer gerçek yılbaşı sayacı! Hep beraber!
 
 [confused] Pofi... Gökyüzünde bir parça eksik. O parça hâlâ benim cebimde!
+
+[whispering, horrified] Ama gülümsüyor... Aynadaki Pıtır Korvan'ı değil, onu söylüyordu!
 ```
 
 ## BIDIK
@@ -294,7 +300,7 @@
 [amused] Bir dilim mi? Sana pastanın tamamı ancak yeter!
 ```
 
-## VARLIK
+## KORVAN
 ```
 [deep, slow] Pofi... Pıtır... Durun...
 
@@ -312,28 +318,32 @@
 
 [shouting] Hayır! Dokunma!
 
-[softly] Hep böyleydin Pıtır. Küçücük, ama en önde.
+[weak, in pain] Elindeki taş değil Pofi. O benim kalbim.
 
-[sad] Ben dünyanızı yıkmıyordum. Onu kapatıyordum. Sayaç, kapının kapanmasına kalan süreydi.
+[weary, deep] Adım Korvan. Kapının son muhafızıyım. Kalbimi buraya bıraktım ki kapı kapalı kalsın.
 
-[sad] Gökyüzünün arkasında başka bir evren var. Onu yutan karanlık, şimdi sizi arıyor.
+[softly] Düşen parçaları geri takıyordum. Sayaç dünyanın sonunu değil, kapının kapanışını sayıyordu.
 
-[deep, sad] Pofi'nin gücünden korkuyor. Kırılanı onaran biri varsa, karanlık hiçbir yeri yutamaz.
+[gently] Sevdiklerin tehlikedeyken kimse oturup bekleyemez. Ben de bekleyememiştim.
 
-[emotional] Orada da bir Pofi vardı. Bir de Pıtır. En iyi arkadaşlarımdı.
+[grave] Hiçlik. Benim dünyamı bir gecede sildi. Şimdi seni arıyor Pofi.
 
-[emotional] Gökyüzü kırıldığında ben uyuyordum. Uyandığımda çok geçti.
+[grave] Çünkü onaran el, isterse kırabilir de.
 
-[warmly] Öteki evrenin Mırmır'ı. O günden beri hiç uyumadım.
+[emotional] Benim dünyamda da bir Pofi vardı. Bir de Pıtır. Boynumdaki atkıyı onlar ördü.
+
+[long pause, broken voice] Pıtır'ı kurtaramadım. Pofi'yi ise... tanıyamadım.
 
 [urgent] Arkama geçin! Çok uzun tutamam!
 
-[straining] Bir kere geç kaldım. Bir daha asla.
+[straining, heroic] Bin yıl kaçtım küçüğüm. Bugün duruyorum.
 
-[urgent] Ben gökyüzünü tutarım. Sen taşı onar Pofi!
+[weak, calm] Beni bırakın. Kapıyı dışarıdan kapatırım. Siz yaşayın, yeter.
+
+[amazed, breathless] Çatlaklarım... kapanıyor. Kalbim yeniden atıyor!
 
 [softly] Kapıyı birinin beklemesi gerek. Ama pastadan bir dilim alırım.
 
-[warmly] Küçük Mırmır. Sen rahat uyu. Nöbet bende.
+[warmly] Bana ihtiyacınız olursa gökyüzüne bakın. En parlak yıldızın yanındayım.
 ```
 
