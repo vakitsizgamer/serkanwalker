@@ -40,3 +40,7 @@ A young adult Turkish man, clear and polite like a phone assistant. Calm, precis
 ```
 An elderly Turkish woman storyteller with a deep, warm, slightly raspy voice. Slow and mysterious, like telling an ancient legend by the fire. Gentle, but with something unsettling underneath. Clean studio quality.
 ```
+**7. Noel Baba** (öneri; `cirak` bölümü)
+```
+A jolly, plump grandfather character for an animated comedy film, around 70 years old. Native Turkish speaker, male. Deep, warm, round and slightly husky voice with a natural belly laugh. Playful, forgetful and mischievous, but able to sound tender and emotional. Expressive storytelling delivery, medium pace, clear Turkish pronunciation. Not a narrator, not a news voice. Perfect studio audio quality.
+```

@@ -1,0 +1,178 @@
+# 1 Bahçe: kızak düşer
++3|Gökten kızak düşer, kardan adamı uçurur, çuvaldan altın kutu yuvarlanır
+T|shocked|Pofi! Bahçemize bir kızak düştü! Hem de gökten!
+P|alarmed|Geri çekil Pıtır! Karın altında biri kıpırdıyor!
+N|groaning, cheerful|Ho ho hoo! Yumuşak iniş yaptım. Yani, neredeyse.
+T|excited, shouting|Noel Baba! Bu gerçek Noel Baba! Sakalı bile gerçek!
+N|playful|Çekme sakalımı küçüğüm, o bana lazım. Adın neydi? Pıtpıt mı?
+T|annoyed|Pıtır! Benim adım Pıtır!
+H|surprised|Yahu Noel Baba, hoş geldin de kapıdan gelseydin be!
+B|serious|Gece yarısına iki saat var ama çuvalda hâlâ hediyeler duruyor!
+N|sad|Bütün yardımcılarım nezle oldu dostum. Beş hediye kaldı. Beş kişi bu gece boşuna bekleyecek.
+P|determined|Boşuna beklemeyecekler. Biz sana yardım ederiz!
+N|delighted|Gerçekten mi? O zaman takın şapkaları! Artık hepiniz benim çırağımsınız!
+T|curious|Peki şu altın kutu ne? Üstünde beş tane mühür var.
+N|suddenly serious|Ona sakın dokunma! Tek kuralımız bu. Altın kutuya kimse dokunmayacak.
+P|suspicious|İçinde ne var ki?
+N|embarrassed|İşte orası biraz tuhaf. Onu ben de hatırlamıyorum.
+B|shocked|Yani açmayın diyorsun ama nedenini bilmiyorsun!
+T|whispering|Ben sadece bakacağım. Bakmak dokunmak sayılmaz.
+# 2 Kalkış
+H|proud|Fıstık'a boynuz taktım! Alın size mahallenin en hızlı geyiği!
+B|excited|Ben de kızağa turbo taktım. Teknik olarak hiçbir sorun çıkmaz.
+P|nervous|Bıdık, sen bunu söyleyince hep sorun çıkıyor.
+N|calm|Bu kızak sihirle uçar. Şu çanlar parladıkça gökyüzünde kalırız.
+P|worried|Peki çanlar sönerse ne olur?
+N|cheerful|Üç yüz yıldır hiç sönmediler. Haydi, sıkı tutunun!
+T|screaming with joy|Uçuyoruz! Evimiz kibrit kutusu kadar kaldı!
+P|reading|Haritaya göre ilk durak kırmızı çatılı ev. Hediye, Elif adında bir kıza gidiyor.
+# 3 Birinci hediye: baca
+N|teaching|Birinci ders, çıraklar. Baca! Karnını içeri çek, burnunu tut ve kendini bırak.
++2|Noel Baba bacaya atlar ve beline kadar sıkışır
+N|muffled, embarrassed|Şey... Bu baca geçen sene daha genişti.
+H|confident|Çekil bakalım, bu iş usta ister! Ben seni iterim!
+P|shouting|Hoppo Dayı, hayır! Oraya sen de sığmazsın!
+H|strained|Sığdım yahu! Yalnız artık çıkamıyorum. Bıyığım nerede benim?
+N|muffled|Bıyığın benim kulağımda dostum. Çok gıdıklıyor!
+P|urgent|Sessiz olun! Aşağıda ışık yandı! Elif uyanıyor!
+B|thinking fast|Biraz un, biraz da kabartma tozu. Hayır, durun! Tereyağı lazım!
+T|excited|Dino'nun elindeki kurabiye tereyağlı! Dino, bacaya bırak onu!
++2.5|Kurabiye kayar, ikisi bacadan pıt diye aşağı düşer, kurum bulutu
+N|whispering|Şşş! Hediyeyi ağacın altına koyuyorum. Çorabın içine de bir öpücük.
+P|whispering|Elif merdivende! Herkes ağaç gibi dursun!
+T|whispering|Ben ağacım. Ben sadece küçük, pembe bir ağacım.
+N|whispering, amused|Aferin Tıpır. Gördüğüm en güzel ağaç sensin.
+T|whispering, annoyed|Pıtır! Benim adım Pıtır!
+P|warm|Bakın, hediyeyi açıyor. Bir teleskop! Yıldızlara bakıyor!
+N|touched|İşte ben bu yüz için uçuyorum. Yalnız o gülüşe bak.
+# 4 Altın kutu: birinci mühür
+T|gasps|Altın kutuya bakın! Mühürlerden biri kendi kendine açıldı!
+B|amazed|Her hediyede bir mühür açılıyor. Demek beşincide kutu da açılacak!
+N|quietly, worried|Tuhaf. Çanlardan biri biraz solmuş gibi.
+P|worried|Hani hiç sönmezdi onlar? Neyse, ikinci eve gidiyoruz!
+# 5 İkinci hediye: bekçi köpek
+H|nervous|Yahu, şu tabelada dikkat köpek var yazıyor!
+N|whispering|İkinci ders. Parmak ucunda yürümek. Kar bile duymayacak sizi.
+P|whispering|Sıraya girin. Fıstık, sen önden git ve onunla arkadaş ol.
+H|holding a sneeze|Burnuma kar kaçtı yahu! Hapşıracağım! Ha... Haa...
+P|panicked whisper|Tut onu dayı! Burnunu tut!
+H|huge sneeze|Hapşuuu!
++2|Dev köpek Karabaş kulübeden çıkar, gölgesi herkesi örter
+B|terrified|Uyandı! Ağzı benim boyumda! Ben çok lezzetsizim, söyleyeyim!
+T|panicked|Fıstık ona topunu veriyor! Hayır Fıstık, kaç!
+P|surprised|Durun. Kuyruğuna bakın. Kuyruğunu sallıyor.
+N|gently|Listeye bakayım. Bu evdeki hediye çocuklara değilmiş. Adı burada yazıyor. Karabaş.
+N|laughing softly|Bu yazmış. Şurada çamurlu bir pati izi var. Dileği de bir arkadaşmış.
+H|moved|Vah yavrum benim. Herkes tabeladan korkup kaçmış, kimse gelip sevmemiş.
+P|warm|Tabelayı çevirelim. Arkasına da şöyle yazalım. Dikkat, burada çok iyi bir köpek var.
+B|relieved|İkinci mühür de açıldı! İki hediye tamam, üç hediye kaldı!
+N|worried|Evet ama bir çan daha soldu. Hem de bu sefer iyice soldu.
+# 6 Pıtır kızağı sürer
+T|begging|Noel Baba, kızağı bir kere ben sürsem? Yalnız bir kerecik?
+N|cheerful|Her çırak denemeli! Al bakalım dizginleri, Çıtır.
+T|excited|Pıtır! Ama şimdi hiç kızamam, çünkü kızak sürüyorum!
+B|nervous|Pıtır, sana bir şey soracağım. Şu kırmızı düğmeye bastın mı?
+T|innocent|Hangi kırmızı düğme? Şu az önce bastığım mı?
+B|screaming|O benim turbomdu!
++2.5|Turbo ateşlenir, kızak takla atar, ters uçar
+H|screaming|Gökyüzü aşağıda, yer yukarıda! Bu işte bir terslik var!
+P|shouting|Ters uçuyoruz! Pıtır, dizgini bırak! Yok, bırakma! Tut!
+N|laughing, shouting|Ho ho hoo! Üç yüz yıldır bunu hiç denememiştim!
+B|alarmed|Hediyeler! Çuvalın ağzı açıldı! Hepsi şehre düşüyor!
+T|horrified|Altın kutu da düştü! Ben dokunmadım, yemin ederim, dokunmadım!
+P|urgent|Mırmır da kutunun üstünde! Üstelik hâlâ uyuyor!
+# 7 Şehirde hediye avı
+P|commanding|Dinleyin! Üç kutu düştü. Mavi hediye saat kulesinde, yeşil hediye tramvayda!
+T|panicked|Altın kutu da kaydıraktan kayıyor! Mırmır kızak yaptı onu!
+N|brave|Üçüncü ders, çıraklar. Bir hediye asla sahipsiz kalmaz! Dağılın!
+B|heroic|Pervanem çalıştı! Saat kulesine ben çıkıyorum!
+P|shouting|Bıdık, dikkat! Saatin yelkovanı sana doğru geliyor!
+B|struggling|Yelkovana asıldım! Şimdi de zaman benimle birlikte dönüyor!
+P|amazed|Dino kuyruğunu uzattı! Kutu rampadan uçuyor! Noel Baba, yakala!
+N|strained, triumphant|Yakaladım! Kediyi de yakaladım. Bakın, hâlâ horluyor.
+H|proud, panting|Yeşil hediye bende! Tramvaya bilet de aldım, tam üç durak gittim!
+B|dizzy|Mavi hediye de bende. Yalnız başım hâlâ dönüyor!
+T|ashamed|Özür dilerim. Hepsi benim yüzümden oldu.
+N|warm|Ben ilk gecemde bir ineği bacaya düşürmüştüm. Usta olmak için önce dağıtmak gerekir.
+# 8 Üçüncü hediye: fırıncı
+P|reading|Mavi hediye fırıncı Nuri Usta'ya. Bu saatte hâlâ ekmek yapıyor.
+N|soft|Sabah kimse ekmeksiz kalmasın diye. Yıllardır bu şehrin en erken kalkanı o.
+N|smiling|Hediyesi bir çift yumuşacık terlik. Bütün gün ayakta duran biri başka ne ister?
+P|happy|Bakın, terlikleri giydi, dans ediyor! Üçüncü mühür de açıldı!
+T|suspicious|Kutunun içinden bir ses geldi! Sanki biri fısıldadı!
+B|leaning in, whispering|Ben de duydum. Yalnız diyor. Kutu, yalnız diyor!
+N|uneasy|Rüzgârdır o. Binin kızağa. Sırada en zor hediye var.
+# 9 Fırtına
+P|worried|Harita denizin ortasını gösteriyor. Orada sadece eski bir fener var.
+N|serious|Fenerci Yusuf Dede. Tek başına yaşar. Ona hediye götürmeden bu gece bitmez.
+H|alarmed|Yahu şu bulutlara bakın! Koca bir fırtına üstümüze geliyor!
+B|shouting over wind|Rüzgâr çok güçlü! Turbo dondu! Pervanem bile dondu!
+T|scared|Çanlar! Çanların hepsi sönüyor!
+N|shaken|Hayır, hayır. Üç yüz yıldır hiç böyle olmamıştı.
+P|urgent|Alçalıyoruz! Noel Baba, sihri geri getir!
+N|voice breaking|Getiremiyorum evladım. Nasıl geldiğini bile bilmiyorum.
+B|panicked|Fenerin ışığı da yanmıyor! Kayalıklar nerede, göremiyoruz!
+P|determined|Yeşil hediyeyi sallayın! Bakın, içi parlıyor! O bir fener lambası!
+T|realizing|Fenerin yeni ışığı! Yusuf Dede'nin hediyesi buymuş!
+P|shouting|Fıstık, yakala! Hediyeyi fenere sen götüreceksin!
++3|Fıstık atlar, dalgaların üstündeki kayalardan sekip fenere koşar, ışık yanar
++2|Kızak karın üstünde kayar ve fenerin dibinde durur
+# 10 Fenerde: altın kutu
+P|relieved|Herkes burada mı? Pıtır, Bıdık, dayı, Noel Baba, Fıstık, Dino. Mırmır nerede?
+H|amused|Çuvalda, uyuyor. Dünya yıkılsa bu kedi yastığını değiştirir.
+B|softly|Yusuf Dede pencerede el sallıyor. Dördüncü mühür de açıldı.
+N|very sad|Ama kızak uçmuyor. Çanlar karardı. Beşinci hediye yerine ulaşmayacak.
+N|quiet, tired|Yoruldum çocuklar. Her sene bütün dünyayı dolaşırım. Sabah eve dönerim, ev bomboştur.
+T|soft|Sana kimse hediye getirmiyor mu?
+N|trying to smile|Kim Noel Baba'ya hediye getirsin ki? Herkes beni hediye getiren sanır.
+T|whispering|Pofi, kuralı biliyorum. Ama kutu yine fısıldıyor. Bu sefer ağlıyor gibi.
+P|torn|Söz verdik Pıtır. Ama ya içindeki şey ona yardım ederse?
+B|tense|Saat on ikiye on dakika var. Karar verin, ama çabuk olun!
+T|brave|Kızarsan bana kız, Noel Baba. Ben bu kutuyu açıyorum!
++3|Pıtır kutuyu açar, altın ışık çıkar; içinde küçücük, sararmış bir zarf
+H|confused|Bu kadar mı? Küçücük bir kâğıt için mi beş tane mühür?
+P|surprised|Bu bir mektup. Çocuk yazısıyla yazılmış. Çok eski.
+N|trembling|Dur. Ben bu yazıyı tanıyorum. Bunu ben yazdım. Altı yaşındaydım.
+T|gently|Okuyabilir miyim?
+N|whispering|Oku küçüğüm. Ben ne dilediğimi unuttum.
+T|reading slowly, emotional|Büyüyünce herkese hediye dağıtacağım. Kimse beklemesin, kimse üzülmesin istiyorum.
+T|reading, voice shaking|Benim de tek bir dileğim var. Bir gece olsun, hediyeleri yalnız dağıtmayayım.
+P|realizing|Noel Baba, bu gece bacada yanında kim vardı?
+N|slowly|Hoppo vardı. Bıyığı da kulağımdaydı.
+B|warm|Şehirde hediyeleri kiminle topladın?
+N|voice breaking|Sizinle. Hepsini sizinle topladım.
+T|smiling|O zaman dileğin gerçek oldu! Hem de bu gece!
++3|Beşinci mühür çözülür, çanlar tek tek yanar, kar altın gibi parlar
+B|ecstatic|Çanlar! Çanlar yandı! Hem de eskisinden daha parlak!
+N|joyful, crying|Ho ho hoo! Sihir çanlarda değilmiş! Sihir yanımda oturanlardaymış!
+# 11 Beşinci hediye
+P|urgent|Beş dakika kaldı! Beşinci hediye kimin?
+N|puzzled|Üstünde adres yok. Yalnız bir resim var. Kırmızı kapılı, küçük bir ev.
+T|gasps|O bizim evimiz! Kardan adam bile duruyor! Yani, duruyordu.
+H|shouting|O zaman ne bekliyoruz yahu? Bas gaza Noel Baba!
+P|excited|Elif teleskopla bize bakıyor! Karabaş da havlıyor! Bütün şehir el sallıyor!
+N|warm, proud|Bakın çıraklar. Bu gece ilk kez aşağıdan bana değil, bize el sallıyorlar.
++2|Kızak bahçeye iner
+P|breathless|Yetiştik! Bir dakika var! Haydi, açalım!
+T|amazed|Bu bir kızak! Küçücük bir kızak! Üstünde de isimler yazıyor!
+P|reading, moved|Pofi. Bıdık. Hoppo Dayı. Fıstık, Mırmır, Dino. Çırakların kızağı yazıyor.
+T|small, sad|Benim adım yok mu? Yoksa yine Pıtpıt mı yazdın?
+N|tender|En öne bak küçüğüm. Kızağı süren kişinin yerine.
+T|whispering, deeply moved|Pıtır. Burada Pıtır yazıyor. Doğru yazmış.
+N|gentle|Adını hep biliyordum. Sen her seferinde öyle güzel kızıyordun ki, dayanamadım. Teşekkür ederim, Pıtır.
+T|crying, happy|Sarılacağım sana! Karnını içeri çekme, böyle daha güzel!
+H|excited|Saat geldi! Haydi hep birlikte sayalım!
+P|counting, excited|Üç!
+B|counting, excited|İki!
+T|counting, shouting|Bir!
+H|joyful, shouting|Mutlu yıllar yavrularım! Mutlu yıllar!
++3|Havai fişekler, herkes sarılır, Noel Baba kızağa biner
+N|calling out, joyful|Seneye çıraklarımı alırım! Şapkalarınızı kaybetmeyin! Ho ho hoo!
+T|waving, shouting|Güle güle Noel Baba! Bacalara dikkat et!
+# 12 Kapanış
+P|warm|Ne geceydi ama. Haydi içeri girelim, üşüdük.
+B|confused|Bir dakika. Noel Baba çuvalını burada unutmuş.
++1.5|Çuval kıpırdar, içinden küçük bir "Hapşu!" gelir (sesi biz yaparız)
+T|nervous whisper|Çuval hapşırdı! Mırmır, sen misin o?
+P|scared whisper|Pıtır... Mırmır benim kucağımda uyuyor.
+T|terrified whisper|O zaman çuvalın içindeki kim?
