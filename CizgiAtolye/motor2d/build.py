@@ -9,6 +9,14 @@ def R(f):
     raise FileNotFoundError(f)
 # KALICI: sahne USTA verisi yazıyorsa fizik + usta katmanı otomatik (eski projeler etkilenmez)
 if any('const USTA=' in R(f) for f in SCN):POST=[f for f in ('matter.js','usta.js') if f not in POST]+POST
+# KALICI KADRO (31 Aralık 2026, kullanıcı: "karakteri unutup siliyorsun"): Hoppo Dayı, yeni Dino, Mırmır 2 ve Fıstık 2 her YENİ projeye
+# kendiliğinden girer; b.sh içinde yazmak gerekmez. eski_projeler.txt içindekiler ilk çizildikleri hâlle kalır.
+KADRO=['hoppo.js','dino.js','kedi.js','fistik.js'];_M=os.path.dirname(os.path.abspath(__file__))
+if os.path.basename(PROJ) not in open(os.path.join(_M,'eski_projeler.txt')).read().split():
+    _ilk=[f for f in POST if f in('matter.js','usta.js')];POST=_ilk+KADRO+[f for f in POST if f not in _ilk+KADRO]
+try:  # onaylı karakter dosyası değişmiş/silinmişse her derlemede uyar
+    sys.path.insert(0,os.path.dirname(_M));import karakter_muhur;karakter_muhur.derleme_uyari(PROJ)
+except Exception as e:print('UYARI: karakter mührü okunamadı:',e,file=sys.stderr)
 DEFS='''<defs>
 <clipPath id="Pbclip"><path d="M400 200 C 540 195, 620 300, 615 430 C 610 570, 520 640, 400 640 C 270 640, 185 565, 188 430 C 190 300, 270 205, 400 200 Z"/></clipPath>
 <clipPath id="PceL"><ellipse cx="340" cy="360" rx="43" ry="55"/></clipPath>

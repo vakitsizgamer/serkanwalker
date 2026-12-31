@@ -727,7 +727,7 @@ const SHOTS=[S_(CT.a,'B PA',95,1.32,620,535,{cy:1490,push:0}),S_(CT.b,'B D',88,1
  S_(CT.p,'PA C',395,1.45,620,1080,{cy:1390,push:0,sp:t=>RZ(t)}),S_(CT.q,'',545,1,0,0,{push:0}),S_(CT.r,'PH N PA C',545,1.0,2170,170,{cy:1345,push:.012,sp:t=>PB(t)}),S_(CT.s,'PA C',395,1.5,620,1120,{cy:1318,push:.02,sp:t=>RZ(t)}),
  S_(CT.u,'PA C PH N T',480,1.0,620,1200,{cy:1392,push:0,sp:t=>DUS(t)}),S_(CT.v,'C',560,3.0,620,1130,{cy:1500,push:.04,sp:t=>RZ(t)}),S_(CT.w,'B PA T D',467,1.12,-40,880,{cy:1448,push:.03}),
  S_(CT.x,'C PH N',545,1.0,2170,170,{cy:1345,push:.02,sp:t=>PB(t)}),S_(CT.x2,'C',560,2.7,620,1120,{cy:1430,push:.05,sp:t=>RZ(t)}),S_(CT.y,'PA T',517,1.44,-40,1040,{cy:1290,push:.03}),
- S_(CT.z,'T PH N B PA C',555,.72,-40,1500,{cy:1150,push:.015}),S_(CT.A,'PH N',535,1.44,1190,1290,{cy:1500,push:.03,sp:t=>PB(t)}),S_(CT.B,'T PH N B PA C',555,.72,-40,1500,{cy:1150,push:.01}),SQ(CT.C,{v:'N C'}),S_(CT.D,'B PA',95,1.32,620,535,{cy:1490,push:0})];
+ S_(CT.z,'T PH N B PA C',555,.72,-40,1500,{cy:1150,push:.015}),S_(CT.A,'PH N',538,1.27,1190,1290,{cy:1500,push:.02,sp:t=>PB(t)}),S_(CT.B,'T PH N B PA C',555,.72,-40,1500,{cy:1150,push:.01}),SQ(CT.C,{v:'N C'}),S_(CT.D,'B PA',95,1.32,620,535,{cy:1490,push:0})];
 /* Pofi'nin düşüşü: kamera önce yerinde, sonra arkasından iner */
 const YP=t=>{const u=clamp((t-OL.P0)/(OL.P1-OL.P0));return lerp(3220,-100,u*u*.62+u*.38)};
 const DUS=t=>t<OL.P0+.12?2600:lerp(2600,-770,easeIO(clamp((t-OL.P0-.12)/.92)));

@@ -2,6 +2,13 @@
 
 Bu klasör Serkan'ın YouTube kanalı **Çizgi Atölye** (@cizgiatolyeofficial) için kodla çizilen Türkçe komedi çizgi filmlerinin motorunu, karakterlerini, projelerini ve kurallarını içerir. Her yeni videoda bu dosyadaki kurallara uy. Kullanıcıyla Türkçe konuş, kısa cevap ver, gereksiz ekran görüntüsü alma.
 
+## Kalıcı hafıza (31 Aralık 2026, kullanıcı: "karakteri unutup siliyorsun, silmemen için ne gerekiyorsa yap")
+- `HAFIZA.md`: karakterler, değişmez kurallar, biten ve bekleyen işler. Depo kökündeki `CLAUDE.md` onu her oturumda ve her özetlemede kendiliğinden yükler. Her işin sonunda güncellenir, 9.000 karakteri geçmez.
+- `karakter_muhur.py`: onaylı karakter dosyalarının, videoların ve proje kaynaklarının listesi. Oturum başında (`.claude/settings.json` kancası) ve her `build.py` derlemesinde kendiliğinden denetlenir; `geri` onaylı kopyayı geri yükler, `yenile` yalnız kullanıcı yeni hâli onaylayınca çalıştırılır.
+- `karakterler/`: resmî resimler (`kadro.jpg`, `mirmir.jpg`, `fistik.jpg`, `yan_karakterler.jpg`), onaylı kopyalar (`onayli/`), ses tarifleri (`SESLER.md`). Resmi yeniden çizmek için `python3 karakterler/kadro/ciz.py`.
+- `motor2d/build.py` Hoppo Dayı, Dino, Mırmır 2 ve Fıstık 2'yi yeni projeye kendiliğinden ekler. `motor2d/eski_projeler.txt` içindekiler çizildikleri hâlle kalır; yeni proje o listeye yazılmaz.
+- Kullanıcının yüklediği sesler (`ses/*.mp3`) depoya girer; `.gitignore` içine `ses/` yazılmaz. Oturum kapanınca bilgisayar silinir, depoda olmayan her şey kaybolur.
+
 ## Klasörler
 - `motor/` — en güncel motor (son uzun video "Oyunun İçine Düştü"). Yeni projeye başlarken bunu kopyala: `cp -r motor projeler/<yeni>`.
   - `motor/src/` karakter rig'leri ve kütüphaneler:
@@ -260,7 +267,7 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - **Büyük dünya (24 Aralık 2026, kullanıcı: "küçük olmasın", "güneş neden yuvarlak")**: `kur()` 221x226 blokluk vadi kurar (köy, nehir, göl, şelale, köprü, değirmen, tarla, orman, karlı dağlar). Güneş ve ay KÜPLERDEN yapılır, yuvarlak güneş yok. `NE`: `manzara|koy|selale|aksam|gece|moloz`. Kamera `bak()` ile konur, bloğun içine giremez (`disari`). `bosA(x,z)` kadraj önünü ağaç ve fenerden temizler. Dünya, dokular ve yaratıklar kendi çizimimiz; başka oyundan kopya yok.
 - **Boşluk kuralı (kullanıcı)**: bloğun hiçbir yüzü boş görünmez. `orgu()` altı yüzü de çizer. Her yeni dünyada `python3 bosluk.py <sahne> 0..2 3` (72 açı) çalıştır, "gerçek delik" 0 olmalı; `... 0 12 kir` testin kendisini sınar.
 - `src/yeni.js` (`demlik, bardak, kubo, gecegoz, yanki, sokucu, kilim, moloz`), `src/tasarim.js` (köy / canavar / moloz). `python3 tasarim.py koy out.jpg 1920 "px,py,pz,hx,hy,hz,fov"`. Kübo'nun ağzı iki kasanın arası (`c.ac(0..1)`), Gecegöz'ün gözleri `c.gz[i].ciz(acik)`.
-- Sesler geldi: `ses/` (9 mp3, git dışı; toplam konuşma 9:55, `ses_kontrol.py`). Kullanıcı görselleri görüp onayladı (24 Aralık 2026: "videoyu yapabilirsin başla").
+- Sesler geldi: `ses/` (9 mp3; toplam konuşma 9:55, `ses_kontrol.py`). Kullanıcı görselleri görüp onayladı (24 Aralık 2026: "videoyu yapabilirsin başla").
 - **Motor**: `src/motor.js` (`Kisim`): her bölüm bir dosya (`src/b1.js`…`b13.js`), sahne yalnız olay yazar: `yer/git/duy/bak/kol/elde/nes/ses/toz/yazi/sars`, replik zamanları `sA(n)/eA(n)`. Kamera: `kam[i]` (satır başına) + `KAM` (zamanlı), kadraj kısaltması `'PT:e=.08'` (karakterler + kenar payı) veya `[[göz,hedef,fov],[…]]`. Görüntü zamanın saf fonksiyonu, paralel çekilir.
 - **Dünyalar**: `src/dunya.js` büyük vadi (`kur`, `kaz` ile oyma), `src/mekan.js` küçük özel dünyalar (`mekan({kutu,doldur…})`: maden, Ters Orman, Cam Çöl, Uyuyan Bulutlar, 99. gece odası), `src/yapi.js` yıkılan blok yapılar, `src/esya.js` eşyalar, `b13.js` yuvarlak hatlı salon.
 - **Çekim**: `python3 render.py bak x.jpg 12.5 80` önizleme; `./sira.sh &` arkada çalışır, `echo 7 >> sira.txt` bölümü sıraya ekler (`dur` durdurur), çıktı `bol/kNN.mp4`. 1920x1080, 30 fps, yaklaşık 3,5 kare/sn.
