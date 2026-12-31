@@ -59,7 +59,7 @@ for mood,a,b,bpm,key,g in [('march',0,1.1,170,60,.32),('sneaky',1.3,3.2,120,57,.
     add(mu,cue(mood,a,b,bpm,key),a,g)
 # 1) açılış: yanlış, kapak, ŞLAP
 m.fx(yanlis(.34),0);m.fx(klik(1),.40);kapak(m,.6);m.fx(slap(1.05),1.1);m.fx(fis(.35),1.12);m.fx(cosku(.5,.16),1.16)
-m.fx(lop(.4),1.62);m.fx(bark(.12),2.75);m.fx(lop(.35),2.2)
+m.fx(lop(.4),1.62);m.fx(bark(.12),2.75);m.fx(fis(.26,.42),1.62);m.fx(pop(.3),1.94)  # Fıstık silkelenir, burnundaki jöle fırlar
 m.fx(tada(.24),3.28);m.fx(alkis(1.5,.42),3.3);m.fx(cosku(.9,.16),3.3)
 # 2) ahtapot
 m.fx(whoosh(.14,.3),5.24)
@@ -76,7 +76,7 @@ m.fx(whoosh(.14,.25),20.42)
 # 4) balina
 m.fx(fis(.22,.6),20.7);m.fx(pop(.5),20.72);m.fx(whoosh(.12,.25),21.78);m.fx(pop(.4),21.82);m.fx(pop(.4),21.9);geri(m,21.82,.52)
 m.fx(boing(.12,300,600,.3),23.36);m.fx(yanlis(.4),24.5);m.fx(ooo(.6,.16),24.9);m.fx(klik(1),25.1);kapak(m,25.26);m.fx(slap(1.0),25.74);m.fx(fis(.3),25.76)
-m.fx(sparkle(.10),26.1);m.fx(pop(.5),26.35);m.fx(lop(.45),27.4);m.fx(hik(.3),28.66);m.fx(bark(.12),28.7)
+m.fx(sparkle(.10),26.1);m.fx(pop(.5),26.35);m.fx(lop(.45),27.4);m.fx(hik(.3),28.66);m.fx(lop(.3),27.88);m.fx(bark(.12),28.7)
 # 5) yükseliş
 m.fx(gasp(.14),29.6);m.fx(klik(1),30.9);m.fx(motor(2.55,.20),30.95);m.fx(yuksel(2.2,.05),31.3);m.fx(gasp(.2),31.0);m.fx(klik(.8),33.45);m.fx(ruzgar(6.0,.10),33.5);m.fx(whoosh(.16,.35),33.55)
 # 6) bilmece

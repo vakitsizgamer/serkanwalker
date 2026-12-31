@@ -316,3 +316,11 @@ Partlı süper kahraman serisi: Part 1 "Zorgon Geldi" (`projeler/kahraman`, sahn
 - **İki ön pati kuralı**: kedi bir şeye basacak ya da uzanacaksa `p.R` (veya `p.L`) hedefe götürülür; ayrıca kol ya da pati ÇİZİLMEZ. Yatarken arka ayak gösterilmez (fazla el gibi duruyor).
 - **Uyuyan kedi hareketsiz kalmaz**: nefes, geciken baş, kulak ve kuyruk seslere tepki verir (`MSES`, `KUYV`), balon seste patlar (`BPOP`), mırıldarken pati yoğurur, sonda bir gözünü açıp kapatır. Kuyruk komşu eşyaya değmez.
 - **Kontrol**: `kedi_test.py out.jpg` (10 poz), `kyak.py out.jpg t…` (yalnız kedi, yakından), `kolc.py` (60 fps ölçüm: tek karelik sıçrama, kuyruk sınırı, düğme teması; 10 sn sürer).
+
+## Fıstık 2: gelişmiş köpek iskeleti (31 Aralık 2026, kullanıcı: "bu şekilde fıstığı da geliştir"; YENİ VİDEOLARDA BUNU KULLAN)
+- `motor2d/src/fistik.js`, `b.sh` içinde `+fistik.js` (kedi.js'den sonra, post dosyasından önce). Motorun `drawDog`'unun yerine geçer; `look`, `emo`, `mouth`, `eyes`, `act` verileri aynen çalışır. Aynı köpek: sarı tüy, turuncu sarkık kulak, tepede kıvrım, kırmızı tasma, kalp künye; artık baş gövdeden ayrı, dört pati, eklemli kulak ve kuyruk, kahverengi iris.
+- **Kendiliğinden**: soluma (ağız, dil, göğüs aynı ritimde), duyguya göre kuyruk hızı, ucu geç kalan kulak ve kuyruk, düşerken havalanan kulak (kesmedeki yer değişimi hız sayılmaz), künye sallanması, göz kırpma.
+- **Oyun**: sahne `FISTIK=function(t,p,d){…}` tanımlar: `bas {x,y,rot,yaw,pit}`, `kul [[kök,uç],[kök,uç]]` (+ yukarı), `agiz` (`w pant o hav sad sik hir yala`), `dil`, `sasi` (şaşı bakış), `sik` (> < göz), `mutlu`, `jole` (burunda jöle), `L`/`R` ön pati `[x,y,{avuc,ac,rot,on}]`, `ek` (köpekle birlikte hareket eden ek çizim). Örnek: `projeler/yarisma/src/yarisma_post.js` (silkelenme, pati vurma, düşeni izleme, burun yalama, el sallama, hav).
+- **Her sahnede ayrı bir iş**: köpek yalnız kuyruk sallayan dekor olmaz; olaya kendi tepkisi vardır ve aynı şaka iki kez yapılmaz.
+- **Kontrol**: `fistik_test.py out.jpg` (10 poz), `fyak.py out.jpg t…` (yalnız köpek, yakından), `folc.py` (60 fps sıçrama ölçümü). Yalnız bazı saniyeler değiştiyse `bash yenile.sh 1.5-5.25 24.5-25.95` o kareleri yeniden çeker.
+

@@ -37,7 +37,7 @@ async def frames(w,W):
         a,b=[int(float(x)*FPS) for x in os.environ['ARALIK'].split('-')] if os.environ.get('ARALIK') else (0,N)   # ARALIK=10-12 (sn)
         for i in range(a+w,min(b,N),W):
             f=f'{D}/fr/{i:05d}.jpg'
-            if os.path.exists(f):continue
+            if os.path.exists(f) and not os.environ.get('YENI'):continue   # YENI=1: var olan kareyi de yeniden çeker
             t=i/FPS
             if MB==1:
                 await pg.evaluate(f"render({t})");await pg.screenshot(path=f,type='jpeg',quality=92);continue

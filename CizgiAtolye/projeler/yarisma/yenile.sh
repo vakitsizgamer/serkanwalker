@@ -1,0 +1,3 @@
+# yalnız verilen saniyeleri yeniden çeker (var olan karenin üstüne yazar): bash yenile.sh 1.5-5.25 24.5-25.95 …
+cd "$(dirname "$0")"
+for a in "$@"; do for w in 0 1 2 3; do YENI=1 MB=4 ARALIK=$a python3 render.py frames $w 4 & done; wait; done

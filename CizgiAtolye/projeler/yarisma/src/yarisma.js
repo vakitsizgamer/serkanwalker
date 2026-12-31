@@ -119,7 +119,7 @@ const PLT=t=>{const son=t>=KR(CT.D)-1e-6,r=RZ(t),d=c=>c?'#8FF07A':'#FFF3B0';retu
  {id:'C',ad:'C',no:3,x:562,a:620+r,hw:94,k:0,dugme:52,pl:-38,bas:BAS(t),isik:t>43.2&&t<48.1?'#8FF07A':'#FFF3B0'},
  {id:'T',ad:'T',no:4,x:822,a:620,hw:150,k:TRP.T(t),isik:ICI(t,[17.4,20.5])?'#8FF07A':ICI(t,[24.5,26])?'#FF5A5A':'#FFF3B0'}]};
 /* düğme (basan pati Mırmır'ın kendi sağ patisi: yarisma_post.js PYOL) */
-let MIRMIR;
+let MIRMIR,FISTIK;
 const BAS=t=>t<OL.PATI?0:clamp((t-OL.PATI)/.05);
 const kon=(t,t0,n,x0,x1,a,v=700)=>{const T=t-t0;if(T<0||T>2.6)return '';let h='';for(let i=0;i<n;i++){const x=lerp(x0,x1,RND2(i+3))+40*Math.sin(T*3+i),q=a+RND2(i+50)*380-v*.55*T*(.6+.6*RND2(i+9)),r=T*320*(i%2?1:-1)+i*40;h+=`<g transform="translate(${x} ${Yw(q)}) rotate(${r}) scale(1 ${Math.cos(T*9+i)})"><rect x="-13" y="-9" width="26" height="18" rx="4" fill="${['#FFD25A','#FF6B9A','#5CC8F2','#8BE07A','#B08CFF'][i%5]}" stroke="${INK}" stroke-width="4.5"/></g>`}return h};
 /* jöledeki kişinin ve salın olduğu yere süs konmaz (yarım çilek görünmesin) */
@@ -156,7 +156,7 @@ const SCENE={
   return `<g transform="${LTf(t)}">${h}</g>`+TUTCIZ(t)},
  fx:t=>{let h='';const s=BLKT(t);
   if(t<CT.b)h+=YRS.sicrama(t,OL.B1,-75,1.05);if(ICI(t,[CT.b,2.3]))h+=YRS.sicrama(t,OL.B1+.2,-75,.7);
-  if(ICI(t,[CT.l,CT.m]))h+=YRS.sicrama(t,OL.T1,822,1.05,.4);if(ICI(t,[CT.u,CT.v]))h+=YRS.sicrama(t,OL.P1,290,1.15,.4);if(ICI(t,[CT.B,CT.C]))h+=YRS.sicrama(t,OL.H1,400,1.3,.2);
+  if(ICI(t,[CT.l,CT.m]))h+=YRS.sicrama(t,OL.T1,822,1.05,.4);if(ICI(t,[CT.u,CT.v]))h+=YRS.sicrama(t,OL.P1,290,1.15,.4);if(ICI(t,[CT.B,CT.C]))h+=YRS.sicrama(t,OL.H1,326,1.3,.2);
   /* düşüş çizgileri */
   for(const [id,a,b,w] of [['B',OL.B0,OL.B1,80],['T',OL.T0,OL.T1,100],['PA',OL.P0+.1,OL.P1,120],['PH',OL.H0,OL.H1,130]])if(ICI(t,[a+.08,b])&&cek(t).v.includes(id)){const p=track(id,t);for(let i=-1;i<2;i++)h+=`<path d="M${p.x+i*w} ${Yw(p.y+400+Math.abs(i)*-60)} V${Yw(p.y+560)}" stroke="#FFF" stroke-width="13" stroke-linecap="round" opacity=".85"/>`}
   if(ICI(t,[CT.a,1.5]))h+=yazi(t,OL.B1+.03,.34,262,330,'ŞLAP!',84,'#FFE05A',-8);
