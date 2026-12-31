@@ -27,7 +27,7 @@ async def shot(out,ts):
     G.save(out)
 async def grab(pg,t):
     import numpy as np;from PIL import Image
-    await pg.evaluate(f"render({t})");b=await pg.screenshot(type='png')
+    await pg.evaluate(f"render({t})");b=await pg.screenshot(type='jpeg',quality=97)  # png'den ~3,5 kat hızlı
     return np.asarray(Image.open(io.BytesIO(b)).convert('RGB'),dtype=np.float32)
 async def frames(w,W):
     import numpy as np;from PIL import Image,ImageFilter
