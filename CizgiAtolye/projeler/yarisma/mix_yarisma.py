@@ -83,9 +83,13 @@ m.fx(gasp(.14),29.6);m.fx(klik(1),30.9);m.fx(motor(2.55,.20),30.95);m.fx(yuksel(
 m.fx(whoosh(.12,.25),34.1);m.fx(pop(.6),34.95);m.fx(pop(.6),35.66);m.fx(mir(1.7,.62),35.6);m.fx(mir(3.0,.75),37.7);m.fx(pop(.5),37.9);geri(m,37.66,.54)
 m.fx(ding(.2),39.28);m.fx(boing(.12,320,660,.3),39.24);m.fx(sparkle(.12),39.4)
 m.fx(yanlis(.42),40.78);m.fx(ooo(.6,.16),40.95);m.fx(klik(1),41.34);kapak(m,41.52);m.fx(slide_down(.2,.92),41.56);m.fx(whoosh(.2,.8),41.6);m.fx(slap(1.35,.8),42.46);m.fx(fis(.45,.9),42.48);m.fx(bum(.35),42.46)
-m.fx(mir(.35,.5),42.92);m.fx(squeak(.05),43.06);m.fx(dit(1245,.62,.32),43.2);m.fx(klik(1),43.2)
+m.fx(mir(.3,.5),42.92);m.fx(pop(.42),43.0);m.fx(whoosh(.10,.2),43.08);m.fx(slap(.35),43.2);
+# Mırmır'ın küçük sesleri: uyku balonu (şişer, patlar), uykuda uzanan pati, pati tablada, taç
+for z,v in ((16.7,.3),(25.3,.25),(31.36,.2),(39.32,.25),(41.37,.25),(45.2,.2),(54.63,.25)):m.fx(pop(v),z)
+m.fx(whoosh(.07,.22),38.05);m.fx(adim(.35),38.95);m.fx(adim(.28),39.95);m.fx(adim(.24),40.34);m.fx(klik(.35),47.04);m.fx(ding(.10),47.04)
+m.fx(dit(1245,.62,.32),43.2);m.fx(klik(1),43.2)
 # 7) kazanan
-m.fx(gasp(.12),43.68);m.fx(tada(.34),45.26);m.fx(dogru(.24),45.3);m.fx(alkis(2.6,.45),45.35);m.fx(cosku(1.2,.18),45.35);m.fx(pof(.6),45.3);m.fx(sparkle(.2),46.84);m.fx(cin(.10),46.9);m.fx(meow(.10,.35),47.62);m.fx(mir(.6,.4),47.5)
+m.fx(gasp(.12),43.68);m.fx(tada(.34),45.26);m.fx(dogru(.24),45.3);m.fx(alkis(2.6,.45),45.35);m.fx(cosku(1.2,.18),45.35);m.fx(pof(.6),45.3);m.fx(sparkle(.2),46.84);m.fx(cin(.10),46.9);m.fx(sparkle(.12),47.42);m.fx(hik(.10),47.38);m.fx(mir(.6,.4),47.5)
 m.fx(lop(.4),48.12);m.fx(lop(.35),48.9)
 # 8) Pıtır sorar, Hoppo düşer
 m.fx(pop(.6),49.58);m.fx(sparkle(.12),49.7);m.fx(squeak(.06),51.4)

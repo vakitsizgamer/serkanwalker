@@ -28,8 +28,44 @@ const BDY=t=>tkv('B','emo',t,'neutral').v,BORT=(M,t)=>{let s=0;const b=BLKT(t);f
  h=h.replace(KASR,'');if(!(o.amp>.1)){const m={gul:null,duz:'<path d="M-20 -178 H20"',huz:'<path d="M-26 -168 Q0 -190 26 -168"',dal:'<path d="M-28 -178 q7 -9 14 0 t14 0 t14 0 t14 0"'}[ag];if(m)h=h.replace(/<path d="M-24 -184 Q0 -164 24 -184"/,m);else if(ag==='o')h=h.replace(/<path d="M-24 -184 Q0 -164 24 -184"[^>]*>/,`<ellipse cy="-176" rx="13" ry="16" fill="#8A2A3E" stroke="${INK}" stroke-width="7"/>`)}
  const j=h.indexOf('<path d="M-4 -98');h=h.slice(0,j)+kb(-58,1)+kb(58,-1)+h.slice(j);if(JOL('B',t-.05)){const i=h.lastIndexOf('</g>');h=h.slice(0,i)+YRS.jB+h.slice(i)}return h}}
 {const b1=BS;BS=(id,t,o)=>{BIDT=t;return b1(id,t,o)}}
-/* kedi: hep uyur; kazanınca taç iner */
-{const c0=CSt;CSt=function(t,o){const c=c0(t,o);c.sc*=CSC;c.pose='loaf';c.tail=0;c.crown=t>=46.84;c.crownT=46.84;c.sy=1+.022*Math.sin(t*2.4);return c}}
+/* ---- MIRMIR'IN OYUNU (iskelet: motor2d/src/kedi.js) ----
+   Hep uyur ama durmaz: nefes, uyku balonu, seslere kulak/kuyruk tepkisi, mırıldarken hamur yoğurma, düğmeye uykuda uzanıp ıskalama, sonunda basma, taç, tek gözle kurnaz bakış. */
+{const c0=CSt;CSt=function(t,o){const c=c0(t,o);c.sc*=CSC;c.pose='loaf';c.eyes='closed';c.crown=false;return c}}
+const MSES=[[5.4,1,.7],[7.0,-1,.5],[7.45,1,.6],[9.72,-1,1],[10.26,1,1],[12.02,-1,.6],[13.7,1,.6],[15.55,1,.6],[16.7,-1,1.3],[17.56,1,1],[19.3,-1,.6],[20.7,1,.6],[22.4,-1,.5],[23.44,1,1.1],[24.56,-1,1],[25.3,1,1.4],[25.76,-1,1.2],[27.9,1,.6],[29.0,-1,.8],[30.3,1,.5],[34.2,1,.8],[36.2,-1,.6],[37.2,1,.7],[38.5,-1,.6],[39.3,-1,1.2],[40.0,1,.7],[40.86,1,1],[41.36,-1,1.1],[43.24,1,1.2],[43.24,-1,1.2],[45.3,1,1],[45.9,-1,.7],[50.4,1,.6],[52.0,-1,.6],[53.7,1,1],[54.62,-1,1.3],[55.22,1,1.3],[56.0,-1,.6],[57.0,1,.9]];/* an, kulak (-1 sol, 1 sağ), güç */
+const BPOP=[16.7,25.3,31.36,39.3,41.36,43.0,45.2,54.62];/* uyku balonu patlar */
+const KUYV=[[7.4,.7],[10.26,.9],[13.2,.6],[16.72,1.2],[19.0,.6],[22.0,.6],[25.32,1.2],[28.1,.7],[30.0,.6],[34.6,.8],[36.6,.7],[38.1,.7],[39.32,1.1],[40.3,.7],[43.24,1.3],[45.4,1],[47.6,.8],[50.0,.6],[53.72,.8],[55.24,1.1],[57.0,.8]];
+const KSC=DNA.cat.base*CSC,PDR=[101,-8],PDG=[52/KSC,(30-14-3.5)/KSC-15],PDB=[52/KSC,(30-14+13-3.5)/KSC-13];/* sağ pati: tabla kenarı, düğmenin üstü, basılı */
+/* sağ patinin yolu [x,y]; av: avuç görünür, ac: parmaklar açık */
+const PYOL=t=>{const c=KR(CT.v),z=KR(CT.w);if(t>=OL.PATI)return {x:PDB[0],y:lerp(PDG[1],PDB[1],clamp((t-OL.PATI)/.05))-5*MRM.dalga(t,OL.PATI+.05,30,9),av:0,ac:0,sq:1-.2*Math.exp(-(t-OL.PATI)*7)};
+ if(t>=c-1e-6){/* basış: kalk → en tepede dur → hızla in */const u=KF([[c-.02,.52],[c+.12,1,easeOut],[OL.PATI-.1,1.03],[OL.PATI,0,v=>v*v]],t);return {x:lerp(PDG[0],128,Math.sin(Math.min(1,u)*PI/2)),y:lerp(PDG[1],-124,u),av:clamp((u-.25)*3),ac:clamp((u-.5)*2.2),sq:1}}
+ /* uykuda düğmeyi arar: iki kez uzanır, değmeden döner */
+ const a=KF([[37.85,0],[38.3,1],[38.62,1],[38.95,0],[39.5,0],[39.72,.55],[39.95,.05],[40.1,.62],[40.34,.05],[40.55,.3],[40.74,.3]],t),b=KF([[37.85,0],[38.3,0],[38.62,0],[38.95,1],[39.36,1],[39.5,.9],[41.0,.9]],t);
+ if(t>37.85&&t<41.8){const w=clamp((t-38.1)/.2)*clamp((38.75-t)/.2);return {x:lerp(lerp(PDR[0],134,a),PDG[0],b*(1-a))+7*Math.sin(t*15)*w,y:lerp(lerp(PDR[1],-96,a),-3,b*(1-a)),av:clamp((a-.3)*3),ac:.5*w*(1+Math.sin(t*15)),sq:1}}
+ return {x:PDR[0],y:PDR[1],av:0,ac:0,sq:1}};
+const TACT=46.84,GOZT=[47.34,47.92];
+MIRMIR=function(t,p){const N=MRM.nefes(t),Ng=MRM.nefes(t-.22),D=MRM.dalga,mr=ICI(t,[34.9,37.64])?clamp((t-34.9)/.4):ICI(t,[37.64,40.74])?.7:t>43.35&&t<49?.8:0,cb=KR(CT.v),kal=KF([[31.3,0],[31.5,1],[33.0,.75],[33.6,0]],t);/* kal: yükselirken basınç */
+ p.nef=N;let y=2,x=0,r=0,yw=.12,pt=.55;
+ /* baş: yavaşça düşer, irkilip kalkar */const P=6.1,u=((t+1.3)%P)/P,dus=u<.86?easeIO(u/.86):1-back(clamp((u-.86)/.09)),sus=clamp((t-37.7)/.4)*clamp((43.9-t)/.4)||0;const du=dus*(1-Math.max(sus,ICI(t,[42.9,49])?1:0));
+ y+=7*du;r+=6.5*du;pt+=.25*du;x+=3*du;y+=-2.5*(Ng-.5);r+=1.3*Math.sin(t*.9);
+ /* mırıltı titremesi */x+=.9*mr*Math.sin(t*52);
+ p.kul=[4*Ng,4*Ng];for(const [a,s,g] of MSES){const q=D(t,a,34,8.5)*24*g;p.kul[s<0?0:1]+=q;p.kul[s<0?1:0]+=q*.25;r+=D(t,a+.03,20,7)*2.6*g*s;y-=Math.abs(D(t,a,12,9))*5*g}
+ p.biy=.35*Math.sin(t*2.3)+D(t,16.7,30,5)*1.4+D(t,25.76,30,5)*1.4+kal*.5;
+ const [b,pa]=MRM.bal(t,BPOP);p.bal=b*clamp((kal-.02)*-9+1);p.pat=pa;
+ p.agiz='o';p.ag=1-N;if(mr>0){p.agiz='gul';p.bal*=ICI(t,[34.9,37.64])?1-clamp((t-34.9)/.3):0}
+ p.kas=0;/* sese kaş çatar */for(const a of [16.7,25.3,39.3,54.62])p.kas=Math.min(p.kas,-1*clamp((t-a)/.06)*clamp((a+.9-t)/.4));
+ if(p.kas<-.05&&!mr)p.agiz='w';
+ /* Pıtır bağırınca başını öbür yana çevirir */yw-=.55*KF([[16.7,0],[16.95,1],[17.48,1]],t)*(t<17.481?1:0);
+ /* pat pat hamur yoğurma (sol pati) */const yg=ICI(t,[34.9,37.64])?clamp((t-34.9)/.4):t>43.5?clamp((t-43.5)/.3)*clamp((46.7-t)/.3):0,yp=Math.max(0,Math.sin((t-34.9)*7.4));p.L=[-18-5*yg*yp,-8-17*yg*yp,{sy:1-.13*yg*Math.max(0,-Math.sin((t-34.9)*7.4)),rot:-8*yg*yp}];y+=-2*yg*yp;r-=1.6*yg*yp;
+ /* yükselirken ezilir, durunca havalanır */p.sy=1-.13*kal+.09*D(t,33.55,14,4.5);p.sx=1+.07*kal-.05*D(t,33.55,14,4.5);p.yas=.75*kal;y+=5*kal;
+ /* kuyruk */const ruz=ICI(t,[31.4,34.1])?1:0;p.kuyT=[-84,-20];/* kuyruk yalnız kendi kürsüsünün önünde sarkar */p.kuy=MRM.kuyruk(t,{b:[164,106,86,80,84,98,120],A:.36+.12*ruz,w:2.1,v:KUYV.map(e=>[e[0],e[1]*.26])}).map((a,i)=>a-i*kal*2);
+ /* sağ pati */const q=PYOL(t);p.R=[q.x,q.y,{avuc:q.av,ac:q.ac,sy:q.sq,sx:2-q.sq,rot:q.av>0?8+10*q.ac:0}];
+ const kal2=clamp(-q.y/110);if(q.av>0){r-=5*kal2;x-=5*kal2;y-=4*kal2;yw+=.45*kal2}
+ if(t>37.8&&t<41.8&&q.av>.1)p.agiz='gul';
+ /* basış */if(t>=cb-1e-6&&t<CT.w){const g=clamp((t-cb)/.1)*(t<OL.PATI?1:0);p.agiz=t<OL.PATI+.02?'o':'gul';p.ag=.9;p.kas=t<OL.PATI?1:0;p.yas=.25*g;const e=t-OL.PATI;if(e>=0){const v=easeIO(clamp((e+.017)/.067)),z=1-v;p.sy*=1-.14*v*Math.exp(-7*e)*Math.cos(22*e)+.05*z;p.sx*=1+.085*v*Math.exp(-7*e)*Math.cos(22*e);y+=17*v*Math.exp(-6.5*e)*Math.cos(19*e)-9*z;r+=7*v*Math.exp(-6*e)*Math.cos(17*e+.5);p.yas+=.38*v*Math.exp(-6*e)+.25*z}else{p.sy*=1+.05*g;y-=9*g}}
+ /* taç: düşer, kulakları ezer, yaylanır */if(t>=TACT&&t<KR(CT.z)||t>=KR(CT.z)-1e-6){const u=t-TACT,d=.2,v=u<d?-150*(1-Math.pow(u/d,2)):-9*Math.abs(Math.sin((u-d)*13))*Math.exp(-(u-d)*6);p.tac={dy:v,rot:u<d?-9:-9*Math.exp(-(u-d)*5)*Math.cos((u-d)*15)+(1-Math.exp(-(u-d)*5))*4};if(u>d){const e=u-d,v=clamp((e+.01)/.05);y+=10*v*Math.exp(-7*e)*Math.cos(20*e);p.sy*=1-.05*v*Math.exp(-7*e)*Math.cos(20*e);p.yas=.45*v*Math.exp(-5*e)}}
+ /* tek göz: "uyuyor muydu acaba?" */const go=KF([[GOZT[0],0],[GOZT[0]+.12,.62],[GOZT[1]-.1,.62],[GOZT[1],0]],t);if(go>0&&t<KR(CT.y)){p.goz=[0,go];p.kas=-1;p.agiz='yan';p.pir=Math.sin(PI*clamp((t-GOZT[0]-.06)/.34));yw+=.0;pt-=.35*clamp(go*2);p.bak=[-3,1]}
+ /* uzak planda yalnız büyük hareketler; kürsüden düşene kulak kabartır */
+ p.bas={x,y,rot:r,yaw:clamp(yw,-1,1),pit:pt,sx:1,sy:1}};
 for(const id in TL)for(const e of TL[id])if(!e.x&&!e.move)for(const q of SHOTS){const f=Math.ceil(q.t*60-1e-6)/60;if(e.t>q.t-.003&&e.t<=f+.0175){e.t=q.t-.002;break}}
 for(const id in TL)TL[id].sort((a,b)=>a.t-b.t);
 for(const id in TL)for(let i=1;i<SHOTS.length;i++){const c=SHOTS[i].t,gor=gorun(id,c-.03);if(!gorun(id,c+.03))continue;const A=TL[id].filter(e=>e.emo&&e.t<=c+.005);const e=A[A.length-1];if(e&&e.t>=c-(gor?.016:.3))for(const q of A)if(q.t>=c-(gor?.016:.3))q.ani=1}
