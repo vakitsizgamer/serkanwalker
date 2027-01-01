@@ -14,6 +14,7 @@ const KZAR=t=>KZG(t,CZR.kizakArka(t,{ates:TURA(t),buz:BUZT(t)})+(KZCUV(t)?`<g tr
 const KZON=t=>{const b=blkAt(t+1e-6),d=b.rid&&b.rid.D&&!(t>=t9&&t>YAK+.35&&t<t9k);return KZG(t,CZR.kizakOn(t,{v:CANV(t),sal:1,dugme:t>=t2&&t<t9?1:0,bas:t>=DGM&&t<t7?1:0})+(d?CZR.kosum([690,-330],[1090,-96]):''))};
 const KZRID=t=>!!blkAt(t+1e-6).rid;
 /* ---------- set kancaları ---------- */
+const SIMYER=t=>SHN(t).fix.gs===3036?'-1290 -170':'0 0';/* üst kat planında şimşek çuvalın yanındaki açık göğe düşer */
 const SIMSEK=t=>{let v=0;for(const a of [sA(94)+.9,sA(95)+2.6,sA(98)-.4,sA(100)+.5,t9k+.5])if(t>=a&&t<a+.6)v=Math.max(v,Math.exp(-(t-a)*7));return v*.8};
 const ISKY=t=>t<t3o?easeIO(RP(t,ISK,ISK+.3)):0,FNV=t=>t>=FNY?easeIO(RP(t,FNY,FNY+.3)):0,YELK=t=>YLKA(t);
 const EL7=(t,w,g=7)=>[w*128,-196-26*Q(t*g)];
@@ -102,7 +103,7 @@ const SHOTS=[];{let last=null;const X=[];L.forEach((l,j)=>{const n=j+1;X.push([n
  [DUS-.05,'W'],[DUS+2.03,{x:1200,z:1.3,gs:1768}],[wA(35,5)-.1,{x:-470,z:1.9,gs:2661}],[ELI-.1,{x:1900,z:1.0,gs:1700}],[wA(36,3)-.1,{x:760,z:.62,gs:1745}],[wA(40,1)-.1,{x:560,z:1.5,gs:2420}],[MHR[0]-.5,{x:-560,z:1.5,gs:2100}],
  [HAP+.15,{x:700,z:.66,gs:1745}],[KBU-.1,{x:1930,z:1.25,gs:1768}],[wA(54,2)-.1,{x:1560,z:1.05,gs:1790}],[wA(57,8)-.1,{x:1630,z:1.6,gs:2110}],[wA(58,4)-.1,'W'],[wA(58,7)-.1,{x:-772,z:1.38,gs:1768}],[MHR[1]-.35,{x:-560,z:1.5,gs:2100}],
  [DGM-.45,UB],[TRB-.02,'W'],[KTD-.1,'W'],[wA(77,2)-.1,{x:-440,z:.86,gs:1790}],[UCK[0]-.35,{x:1190,z:.96,gs:1755}],[NIN[0]-.1,{x:866,z:1.05,gs:1768}],[MHR[2]-.4,{x:-905,z:1.5,gs:1768}],[FSL[0]-.1,{x:-905,z:1.5,gs:1768}],
- [KRP-.1,UU],[YAK-.4,'W'],[FNY-1.05,{x:2300,z:.72,gs:1745}],[MHR[3]-.35,{x:960,z:1.5,gs:1768}],[KTA[0]-.3,{x:800,z:1.25,gs:1768}],[KGT[0]-.1,{x:800,z:1.15,gs:1768}],[YNI(0)-.15,{x:-945,z:1.0,gs:1768}],[YNS,'W'],[MHR[4]-.4,{x:960,z:1.5,gs:1768}],
+ [KRP-.1,UU],[YAK-.4,'W'],[FNY-1.05,{x:2300,z:.72,gs:1745}],[MHR[3]-.35,{x:960,z:1.5,gs:1768}],[KTA[0]-.3,{x:800,z:1.25,gs:1768}],[KGT[0]-.1,{x:800,z:1.15,gs:1716}],[YNI(0)-.15,{x:-945,z:1.0,gs:1768}],[YNS,'W'],[MHR[4]-.4,{x:960,z:1.5,gs:1768}],
  [ACL[0]-.15,{x:700,z:1.0,gs:1768}],[wA(141,8)-.1,{x:700,z:1.0,gs:1768}],[sA(144)-.1,{x:1340,z:.6,gs:1745}],[SIF-.05,{x:1340,z:.6,gs:1745}],[SIF+1.6,{x:1560,z:.74,gs:1745}],[GID-.1,'W'],
  [CHP-.75,{x:186,z:1.6,gs:1768}],[sA(152)-.12,{x:390,z:1.35,gs:1768}],[eA(154)+.15,{x:186,z:1.6,gs:1768}]);
  X.sort((a,b)=>a[0]-b[0]);X.forEach(([t0,k])=>{const t=KR(t0);if(t>=D)return;const s=mkShot(k,t);if(last&&t-last.t<.3){const B_=q=>BLK.some(b=>Math.abs(KR(b.t)-q)<1e-6);if(!B_(t))return;/* sahne değişmeden hemen önceki kısa plan atılır */if(t>last.t&&!B_(last.t)&&SHOTS.length>1){SHOTS.pop();last=SHOTS[SHOTS.length-1]}}if(last&&blkAt(t+1e-3)===blkAt(last.t+1e-3)&&(s.k===last.k||Math.abs(s.fix.x-last.fix.x)<40&&Math.abs(s.fix.z/last.fix.z-1)<.07&&Math.abs(s.fix.gs-last.fix.gs)<60&&(s.show||ALLC).join()===(last.show||ALLC).join())){last.fix.gs=Math.min(last.fix.gs,s.fix.gs);return}if(last&&t===last.t)SHOTS.pop();SHOTS.push(s);last=s});SHOTS.forEach((s,i)=>{s.shot='two';s.on=['PA'];if(i)s.tr='cut';if(s.fix&&s.fix.gs===3036&&s.show)s.show=s.show.filter(k=>k!=='PA'&&k!=='T'&&k!=='PN')/* üst kat planında alttan yarım şapka görünmesin */})}
@@ -116,6 +117,7 @@ const HDEL=t=>{const p=track('PN',t),k=easeIO(RP(t,PUT0,PUT));return [lerp(p.x+1
 const YHV=t=>{/* ışıldayan yeşil hediye: Hoppo'nun elinden Fıstık'ın ağzına */const a=ELW('PH',1,YAK),d=track('D',t),u=RP(t,YAK,YAK+.42);return [lerp(a[0],d.x+68,u),lerp(a[1]+54,d.y+92,u)+4*170*u*(1-u),u]};
 const SKL_=t=>{/* sakal çekme */const k=SAK.map(a=>IC(t,[a,a+.34])?Q((t-a)/.34*DI):0);return [838+26*Math.max(...k),196]};
 const POINTS=[
+ PTN('T',1,KGT[1]-.5,KGT[1]+.45,PK_('T',186,168),.44,.1),/* mektubu almak için el önceden uzanır */
  PTN('T',0,SAK[0]-.35,SAK[1]+.55,SKL_,.28,.25),
  PTN('T',1,DGM-.5,DGM+.45,t=>{const p=KNK_(t,690,486-10*RP(t,DGM-.08,DGM));return p},.35,.3),
  PTN('T',1,KTA[0]-.35,KTA[1]-.05,t=>{const k=easeIO(RP(t,KTA[0],KTA[1]));const q=CZR.kapakN(k,-132,1,16);return [KUTA+q[0],-q[1]]},.3,.3),
