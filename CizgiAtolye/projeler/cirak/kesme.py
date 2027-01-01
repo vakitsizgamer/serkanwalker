@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw
 from playwright.sync_api import sync_playwright
 k=int(sys.argv[1]);Q=(int(json.load(open('data.json'))['D']*60)+7)//8;W,H=480,270;B=15
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page();g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/son_saat/index.html');g.wait_for_timeout(800)
+    b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page();g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/cirak/index.html');g.wait_for_timeout(800)
     C=g.evaluate('SHOTS.map(s=>s.t)');b.close()
 F={}
 for t in C:

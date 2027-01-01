@@ -11,7 +11,7 @@ W,H=(480,270) if len(T)>12 else (640,360)
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium');pg=b.new_page(viewport={'width':1920,'height':1080});E=[]
     pg.on('pageerror',lambda e:E.append(str(e)[:300]));pg.on('console',lambda m:E.append(m.text[:200]) if m.type in('error','warning') else None)
-    pg.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/son_saat/index.html');I=[]
+    pg.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/cirak/index.html');I=[]
     T=[(n,pg.evaluate(t) if isinstance(t,str) else t) for n,t in T]
     for n,t in T:
         try:pg.evaluate(f'render({t})')

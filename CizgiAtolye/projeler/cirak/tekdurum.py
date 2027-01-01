@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 w,n=int(sys.argv[1]),int(sys.argv[2])
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page(viewport={'width':480,'height':270})
-    g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/son_saat/index.html');g.wait_for_timeout(800)
+    g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/cirak/index.html');g.wait_for_timeout(800)
     r=g.evaluate('''([w,n])=>{const N=Math.floor(D*60),a=Math.floor(N*w/n),b=Math.min(N,Math.floor(N*(w+1)/n)+3),out=[];
      const cm=t=>{const c=cam0(t);return [c.x,c.gs,c.z*400,c.i]};
      const st=t=>{const o={c:cm(t),k:{}};for(const id of ALLC){if(!vis_(id,t))continue;const q=track(id,t);let y=null;try{const c=tkc(id,t);y=c}catch(e){}o.k[id]=[q.x,q.y]}return o};

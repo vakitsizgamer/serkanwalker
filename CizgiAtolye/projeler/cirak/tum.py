@@ -7,7 +7,7 @@ T=[a+i*A for i in range(int((b-a)/A))]
 def f(w):
     from PIL import Image,ImageDraw;import io
     with sync_playwright() as p:
-        br=p.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=br.new_page(viewport={'width':1920,'height':1080},device_scale_factor=.25);g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/son_saat/index.html')
+        br=p.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=br.new_page(viewport={'width':1920,'height':1080},device_scale_factor=.25);g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/cirak/index.html')
         for s in range(w,(len(T)+39)//40,4):
             im=Image.new('RGB',(2400,2160))
             for i,t in enumerate(T[s*40:s*40+40]):

@@ -13,7 +13,7 @@ for(let t=D*w/n;t<D*(w+1)/n;t+=.25){render(t);const cb=$('cap').style.display===
 return R.map(r=>{let n=0;L.forEach((l,j)=>{if(l.s-.2<=r.a)n=j+1});return [r.a,r.k+' '+r.a.toFixed(1)+'-'+r.b.toFixed(1)+' (satır '+n+') '+r.v]})}'''
 def f(a):
     with sync_playwright() as p:
-        b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page(viewport={'width':1920,'height':1080});g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/son_saat/index.html');r=g.evaluate(JS,a);b.close();return r
+        b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium');g=b.new_page(viewport={'width':1920,'height':1080});g.goto('file:///home/user/serkanwalker/CizgiAtolye/projeler/cirak/index.html');r=g.evaluate(JS,a);b.close();return r
 if __name__=='__main__':
     with Pool(4) as p:R=sorted(sum(p.map(f,[[i,4] for i in range(4)]),[]))
     k=sys.argv[1] if len(sys.argv)>1 else ''
