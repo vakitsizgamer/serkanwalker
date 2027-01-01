@@ -10,6 +10,7 @@ Ses kaybolursa: önce aşağıdaki ad ya da tarif; olmazsa yanındaki kayıt Ins
 | Zorgon | Voice Design (tarif 2) | `zaman/ses/Z.mp3` |
 | Hırıltı Baba | önce Bill, olmazsa Voice Design (tarif 3) | `onikikat/ses/Z1.mp3` |
 | Korvan | Voice Design (tarif 4) | `son_saat/ses/K.mp3` |
+| Noel Baba | kullanıcının seçtiği ses (öneri: tarif 7) | `cirak/ses/noelbaba.mp3` |
 | Sistem | Voice Design (tarif 5) | `sifirdunya3/ornek/sistem_ornek.mp3` |
 | Anlatıcı | Voice Design (tarif 6) | `sifirdunya3/ornek/anlatici_ornek.mp3` |
 | Ayla | bilgisayarda üretilir (`yesilalarm1/ayla.py`) | `yesilalarm1/ses/ayla.mp3` |

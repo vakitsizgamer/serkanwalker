@@ -6,7 +6,7 @@ Onaylı kopyalar: karakterler/onayli/  ·  liste: karakterler/muhur.json"""
 import hashlib,json,os,shutil,subprocess,sys
 K=os.path.dirname(os.path.abspath(__file__));REPO=os.path.dirname(K);ON=os.path.join(K,'karakterler','onayli');MJ=os.path.join(K,'karakterler','muhur.json')
 DOSYA={'pofi.svg':'Pofi','pitir.svg':'Pıtır','lib3d.js':'Bıdık','hoppo.js':'Hoppo Dayı','fistik.js':'Fıstık 2','kedi.js':'Mırmır 2','dino.js':'Dino','dog.py':'eski Fıstık iskeleti','cat.svg':'eski Mırmır iskeleti',
- 'kahraman.js':'Pofengers kostümleri','zorgon.js':'Zorgon','korvan.js':'Korvan','generic.js':'çizim ve kollar','turn.js':'dönüşler','dir.js':'duygu, bakış, kadraj','usta.js':'tutuş ve oyunculuk','visemes.js':'dudaklar','motion.js':'hareket','handguard.js':'el koruması'}
+ 'kahraman.js':'Pofengers kostümleri','zorgon.js':'Zorgon','korvan.js':'Korvan','noel.js':'Noel Baba','generic.js':'çizim ve kollar','turn.js':'dönüşler','dir.js':'duygu, bakış, kadraj','usta.js':'tutuş ve oyunculuk','visemes.js':'dudaklar','motion.js':'hareket','handguard.js':'el koruması'}
 yol=lambda f:os.path.join(K,'motor2d','src',f)
 ozet=lambda p:hashlib.sha256(open(p,'rb').read()).hexdigest()
 def listele(d,ek=()):

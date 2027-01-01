@@ -21,7 +21,7 @@ Kullanıcı (31 Aralık 2026): "Belli bir zaman sonra karakteri unutup siliyorsu
 - Yedisi de HER videoda görünür ve bir işi olur; Hoppo Dayı'nın en az 2-3 repliği olur.
 - `build.py` son dört karakteri yeni projeye kendiliğinden ekler. Onaylı kopyalar `karakterler/onayli/`; bozulursa `karakter_muhur.py geri`.
 - Kıyafet değişebilir (doktor, öğretmen, sunucu); gövde, renk, göz, bıyık, kulak değişmez.
-- **Yan karakterler** (`karakterler/yan_karakterler.jpg`): Zorgon (mor dev, `zorgon.js`), Pofengers kostümleri (`kahraman.js`), Korvan (taş ve yapboz kollu koruyucu, `korvan.js`), tebeşir canavar Tebeşir (`set_okul.js`), Hırıltı Baba ve zombiler (`projeler/onikikat`), gölgesiz ikinci Pıtır (`projeler/sifirdunya3`), Kübo, Gecegöz, Demlikler (`projeler/kupistan`), Ayla (`projeler/yesilalarm1`).
+- **Yan karakterler** (`karakterler/yan_karakterler.jpg`): Zorgon (mor dev, `zorgon.js`), Pofengers kostümleri (`kahraman.js`), Korvan (taş ve yapboz kollu koruyucu, `korvan.js`), **Noel Baba** (`noel.js`; 1 Ocak 2027 kullanıcı: "Çok iyi olmuş"; kırmızı kukuleta + çan, dalgalı beyaz sakal, pala bıyık, tatlı ve unutkan), tebeşir canavar Tebeşir (`set_okul.js`), Hırıltı Baba ve zombiler (`projeler/onikikat`), gölgesiz ikinci Pıtır (`projeler/sifirdunya3`), Kübo, Gecegöz, Demlikler (`projeler/kupistan`), Ayla (`projeler/yesilalarm1`).
 - Sesler ve ElevenLabs tarifleri: `karakterler/SESLER.md`.
 
 ## 2. Kullanıcının değişmez kuralları
@@ -45,9 +45,8 @@ Kullanıcı (31 Aralık 2026): "Belli bir zaman sonra karakteri unutup siliyorsu
 Başlık (karakter adı + olay + sonuç, ≤50 karakter; Shorts'ta `#shorts`) · Açıklama ("Komik çizgi film serisi…" ile başlar, #çizgifilm #animasyon #komik önce) · Etiketler (tek satır, ≤500 karakter) · Sabit yorum · TikTok satırı. Uzun videoya 1280x720 kapak(lar); Shorts'a kapak yok. Günde en çok 1 Shorts. Kitle: "Hayır, çocuklara özel değil" (doğrudan çocuk için yapılanda "Evet").
 
 ## 5. Biten (kaynak `projeler/`, film `videolar/`)
-Çikolata Fabrikası · Pofengers 1-3 (`kahraman`, `kahraman2`, `kahraman3`) · Zorgon Zamanı Çaldı (`zaman`) · Güneş (`gunes`, `gunesici`) · Yeşil Alarm 1 · Küpistan (3B) · 12 Kat (`onikikat`) · Sıfır Dünyası 1-3 + fragmanlar · Tahtadaki Canavar (`okul`) · Dünyanın Son Saati + fragman (`son_saat`) · Bilgi Yarışması (`yarisma`, Mırmır 2 ve Fıstık 2 ile).
+Çikolata Fabrikası · Pofengers 1-3 (`kahraman`, `kahraman2`, `kahraman3`) · Zorgon Zamanı Çaldı (`zaman`) · Güneş (`gunes`, `gunesici`) · Yeşil Alarm 1 · Küpistan (3B) · 12 Kat (`onikikat`) · Sıfır Dünyası 1-3 + fragmanlar · Tahtadaki Canavar (`okul`) · Dünyanın Son Saati + fragman (`son_saat`) · Bilgi Yarışması (`yarisma`, Mırmır 2 ve Fıstık 2 ile) · Noel Baba'nın Çırakları (`cirak`, 11:53, 1 Ocak 2027; sonu açık: "Çuvalın içindeki kim?").
 
 ## 6. Bekleyen
-- **SIRADAKİ uzun video: "Noel Baba'nın Çırakları"** (`projeler/cirak`, 31 Aralık 2026, kullanıcı: "Konu güzel, metinleri at"). Metin hazır ve gönderildi (`senaryo.txt`, `bloklar.md`), 5 mp3 bekleniyor: pofi, pitir, bidik, hoppo, noelbaba. İstek: 10-12 dk, hediye dağıtımı, Noel Baba BAŞTAN SONA ekiple birlikte. Gece sahneleri ışıklı ve renkli. Karakter: Noel Baba tatlı, şakacı, unutkan, Pıtır'ın adını hep yanlış söyler. Omurga: altın kutunun beş mührü ve sönen çanlar. "Hapşu" sesini biz yaparız.
 - Seçilmeyen fikir: "Pıtır Yeni Yılı Kaçırdı!" (yıllar canlı yaratık, bebek 2027, takvimde 32 Aralık). İstenmeden başlanmaz.
-- İstenirse: Sıfır Dünyası 4 ("Hikâyeyi kim yazıyor?"), Dünyanın Son Saati 2 (mor Pofi "Şimdi sıra sende"), Yeşil Alarm 2-3, 13. Kat, Pofengers devamı, "Güneşteki İz" Shorts (`gunesyuzu/metin.md`, 4 mp3 bekliyor), "Hediye Kutusunun İçine Düştüler!".
+- İstenirse: Sıfır Dünyası 4 ("Hikâyeyi kim yazıyor?"), Dünyanın Son Saati 2 (mor Pofi "Şimdi sıra sende"), Yeşil Alarm 2-3, 13. Kat, Pofengers devamı, "Güneşteki İz" Shorts (`gunesyuzu/metin.md`, 4 mp3 bekliyor), "Hediye Kutusunun İçine Düştüler!", Noel Baba'nın Çırakları fragmanı (Shorts) ve 2. bölümü (çuvaldaki kim, "Seneye çıraklarımı alırım").
