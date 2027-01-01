@@ -8,7 +8,7 @@ const t1b=KR(eA(2)+.13),t2=aR(18,.4),t2b=kS(20),t2c=KR(eA(23)+1.05),t3=aR(26,.35
  t5=aR(46,.4),t5b=kS(48),t5c=aR(52,.62),t5d=kS(53),t5g=kS(58),t5e=aR(59,.55),t6=kS(61),t6b=kS(63),t6k=kS(72),
  t7=aR(73,.5),t7m=wA(73,5)-.1,t7y=wA(73,9)-.1,t7p=kS(74),t7n=kS(75),t7u=kS(76),t7z=kS(77),t7s=kS(78),t7t=KR(eA(78)+.08),t7d=KR(sA(79)-.16),t7e=aR(81,.45),
  t8=aR(85,.45),t8b=kS(89),t8c=kS(90),t8d=kS(91),t9=aR(92,.45),t9k=KR(eA(103)+.42),t10=aR(104,.6),t10b=kS(111),t10m=sA(120)-.45,t10n=eA(121)+.45,t9l=t9k+2.72,
- t11=aR(133,.4),t11a=wA(133,4)-.1,t11c=wA(133,7)-.1,t11u=kS(134),t11b=aR(135,.3),t11d=aR(135,.8),t11g=sA(143)-.35,t11s=kS(142),t11f=kS(143),t11h=kS(147),t12g=aR(148,.5),t12=aR(150,.35),tSON=KR(eA(154)+2.55);
+ t11=aR(133,.4),t11a=wA(133,4)-.1,t11c=wA(133,7)-.1,t11u=kS(134),t11b=aR(135,.3),t11d=aR(135,.8),t11g=KR(sA(143)-.35),t11s=kS(142),t11f=kS(143),t11h=kS(147),t12g=aR(148,.5),t12=aR(150,.35),tSON=KR(eA(154)+2.55);
 const SETT=[[-9,'bahce(0)'],[t2,'kalkis'],[t2c,'ucus(0)'],[t3,'cati'],[t3o,'oda'],[t3p,'pencere'],[t4,'ucus(0)'],[t5,'kopek'],[t5e,'ucus(0)'],
  [t7,'sehir'],[t7p,'pist'],[t7n,'sehir'],[t7s,'saat'],[t7t,'sehir'],[t7d,'pist'],[t7e,'sehir'],[t8,'firin'],[t9,'ucus(1)'],[t9k,'kayalik'],[t9l,'ada'],[t10m,'ani'],[t10n,'ada'],
  [t11,'pencere'],[t11a,'kopek'],[t11c,'sehir'],[t11u,'ucus(2)'],[t11b,'bahce(2)']];

@@ -57,9 +57,9 @@ const UZK=(t,a,b,x0,x1,y)=>{const u=RP(t,a,b),x=lerp(x0,x1,u),yy=y+40*Q(u*DI)+8*
 const HDB=1.15;
 const HD5=t=>{if(!IC(t,[t11b,t12]))return '';const k=easeIO(RP(t,ACL[0],ACL[1])),z=back(RP(t,ACL[0]+.25,ACL[1]+.15));let h='';
  if(t<t11d)return '';const sl=t<ACL[0]+.2&&t>ACL[0]-.25?1.6*Q(t*46):0;
- if(t>ACL[0]+.2)h+=`<circle cx="${HDY}" cy="${Yw(120)}" r="${330*RP(t,ACL[0]+.2,ACL[1])+14*Q(t*3)}" fill="url(#crI)" opacity="${.85-.4*RP(t,ACL[1]+1,ACL[1]+3)}"/>`;
+ if(t>ACL[0]+.2)h+=`<circle cx="${HDY}" cy="${Yw(120)}" r="${Math.max(0,330*RP(t,ACL[0]+.2,ACL[1])+14*Q(t*3))}" fill="url(#crI)" opacity="${.85-.4*RP(t,ACL[1]+1,ACL[1]+3)}"/>`;
  if(t<ACL[0]+1.5)h+=gW(HDY,0,HDB,sl,ST.evPaket(easeIO(RP(t,ACL[0]+.24,ACL[0]+.55)),Math.max(0,t-ACL[0]-.2),.5+.3*Q(t*4)));
- if(t>ACL[0]+.28)h+=gW(HDY,6,Math.max(.02,z)*1.05,0,ST.adKizak(t>=wA(140,0)-.2?1:.0));return h};
+ if(t>ACL[0]+.28)h+=gW(HDY,6+172*Math.pow(1-clamp(z),1.5),Math.max(.02,z)*1.05,0,ST.adKizak(t>=wA(140,0)-.2?1:.0));return h};
 /* ---------- 3-2-1 ---------- */
 const SAYI=t=>[[sA(144),'3','#7FD0F5'],[sA(145),'2','#FFD23F'],[sA(146),'1','#FF6F91']].map(([a,s,c],i,A)=>{const b=i<2?A[i+1][0]-.06:SIF-.03;if(t<a-.02||t>=b)return '';const k=back(RP(t,a-.02,a+.22))*(1-.96*RP(t,b-.12,b));return `<g transform="translate(900 ${Yw(1130)}) scale(${Math.max(.02,k)})" text-anchor="middle"><text y="150" font-family="LG" font-size="470" fill="${c}" stroke="#1A1440" stroke-width="72" paint-order="stroke" stroke-linejoin="round">${s}</text></g>`}).join('');
 /* ---------- bahçede kalan çuval ---------- */
@@ -233,7 +233,7 @@ const SCENE={
   return h},
  noCap:t=>t>=tSON,shakes:[[CRP,20],[CRP+.27,12],[CKT,10],[LNC+.1,8],[HAP+.1,10],[t5c+.28,14],[t5c+.95,12],[TRB,18],[UCK[1],8],[t9k+.5,8],[KYS[0]+.5,14],[KTA[1],8],[ACL[1]-.1,10],[SIF,10],[CHP,12]],qaAllow:(t,id,k)=>true};
 /* çuvalın ağzındaki gözler (son an ve kapanış kartı) */
-function SKGZ(u,ac){if(ac<=0)return '';const kp=(u>2.15&&u<2.27)||(u>3.6&&u<3.72)?.08:1;return `<g transform="translate(0 -312)"><path d="M-46 60 L${-46-44*ac} 4 H${46+44*ac} L46 60Z" fill="#96623F" ${STR(10)}/><ellipse rx="${46+46*ac}" ry="${10+50*ac}" fill="#A9714A" ${STR(10)}/><ellipse cy="2" rx="${34+42*ac}" ry="${4+42*ac}" fill="#22102A" ${STR(7)}/>${[-1,1].map(q=>`<g transform="translate(${q*27} ${6}) scale(1 ${Math.max(.05,ac*kp)})"><ellipse rx="19" ry="23" fill="#FFF3B0"/><circle cx="${Q(u*1.2)*6}" cy="3" r="10.5" fill="#1B1B1F"/><circle cx="${Q(u*1.2)*6+4}" cy="-2" r="3.4" fill="#FFF"/></g>`).join('')}</g>`}
+function SKGZ(u,ac){if(ac<=0)return '';const kp=(u>2.15&&u<2.27)||(u>3.6&&u<3.72)?.08:1,r=Math.min(1,ac/.22);return `<g transform="translate(0 -252) scale(${.9+.1*r} ${Math.max(.02,r)}) translate(0 -60)"><path d="M-46 60 L${-46-44*ac} 4 H${46+44*ac} L46 60Z" fill="#96623F" ${STR(10)}/><ellipse rx="${46+46*ac}" ry="${10+50*ac}" fill="#A9714A" ${STR(10)}/><ellipse cy="2" rx="${34+42*ac}" ry="${4+42*ac}" fill="#22102A" ${STR(7)}/>${[-1,1].map(q=>`<g transform="translate(${q*27} ${6}) scale(1 ${Math.max(.05,ac*kp)})"><ellipse rx="19" ry="23" fill="#FFF3B0"/><circle cx="${Q(u*1.2)*6}" cy="3" r="10.5" fill="#1B1B1F"/><circle cx="${Q(u*1.2)*6+4}" cy="-2" r="3.4" fill="#FFF"/></g>`).join('')}</g>`}
 
 /* ---------- küçük oyunlar: Noel Baba, Fıstık, Mırmır ---------- */
 const HOY=[[sA(3),1.5],[wA(41,8)-.1,.9],[sA(69),1.6],[wA(84,5),1],[sA(128),1.7],[wA(148,7)-.05,1.8],[eA(141)+.3,.8]];
