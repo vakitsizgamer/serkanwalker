@@ -141,7 +141,8 @@ const OBJ={get KZK(){const k=KZT(TNOW);return k?[k.x+(TNOW<t2?200:0),k.a+330]:[5
  get HRT(){return EL_('PA',150,210)},get SRL_(){return EL_('PN',60,230)},get KULK(){return EL_('PN',190,420)},get ASA(){return KNK(-200,1700)},get GKL(){return [-620,960]},get DOG_N(){return EL_('N',-120,120)},
  YER_:[420,-60],SAG:[3400,300],SOL:[-2600,300],YUKA:[540,1700],YKR:[540,2200],GKS:[2200,1500],GKR:[-1200,1500]};
 /* sahne dosyası bunları verir; burada yalnız yerleri tanımlanır */
-const ELIP=t=>{/* Elif merdivenden iner */const k=easeIO(RP(t,ELI,sA(37)-.1));return [lerp(2380,1880,k),lerp(560,160,k)+230]};
+/* Elif basamak basamak iner: 6. basamaktan 0'a, her adımda önce yana, sonra aşağı */
+const ELA=t=>clamp((t-ELI-.45)/.66,0,6),ELIP=t=>{const u=ELA(t),i=Math.min(5,Math.floor(u)),f=u>=6?1:u-i,k=easeIO(RP(f,.08,.8));return [(i?2424-96*i:2470)-(i?96:142)*k,140+74*(6-i)-74*easeIO(RP(f,.42,.9))+16*Q(Math.min(1,f/.55)*DI)+230]};
 const KRBP=t=>{/* Karabaş: kulübeden çıkar */if(t>=t5g)return [330,470];const u=easeIO(RP(t,KBU+.35,sA(52)+.25));return [lerp(1930,KBX,u),lerp(330,470,u)]};
 const ELW_=id=>{const p=track(id,TNOW);return [p.x+220,p.y+160]};
 const ZRFP=t=>{/* mektup kutudan çıkar, Pıtır'ın eline gelir */const u=easeIO(RP(t,KGT[0],KGT[0]+.7)),v=easeIO(RP(t,KGT[1]-.55,KGT[1]));const p=track('T',t);return [lerp(960,p.x+186,v),lerp(lerp(150,430,u),168,v)]};
