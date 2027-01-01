@@ -1,1 +1,1 @@
-python3 ../../motor2d/build.py . kahraman_fx.js set_sifir.js tags.js korvan.js cizim.js set_son.js son.js ortak.js son_sahne.js +hoppo.js +dino.js +son_post.js
+python3 ../../motor2d/build.py . kahraman_fx.js set_sifir.js tags.js esya.js set_noel.js set_cirak.js set_cirak2.js cirak.js ortak.js cirak_sahne.js +hoppo.js +dino.js +kedi.js +fistik.js +noel.js +cirak_post.js
