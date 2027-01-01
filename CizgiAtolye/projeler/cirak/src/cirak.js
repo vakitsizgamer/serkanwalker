@@ -51,7 +51,7 @@ const BLK=[{t:-1,pos:YR({N:700,T:1020,PA:1690,C:[330,470]}),W:{x:420,z:.56,gs:17
  {t:t9,rid:OT,W:{x:500,z:.56,gs:1700}},{t:t9k,pos:YR({D:-700}),W:{x:160,z:.9,gs:1752}},{t:t9l,rid:{PA:OT.PA,T:OT.T,PN:OT.PN,N:OT.N,PH:OT.PH,B:OT.B,C:OT.C},W:{x:-110,z:.5,gs:1745}},
  {t:t10,pos:YR(AD),W:{x:1245,z:.64,gs:1745}},{t:t10m,pos:YR(),W:{x:540,z:1,gs:1768}},{t:t10n,pos:YR(AD),W:{x:1245,z:.64,gs:1745}},{t:t11,pos:YR(),W:{x:540,z:.95,gs:1800}},{t:t11a,pos:YR(),W:{x:1330,z:.8,gs:1745}},{t:t11c,rid:OT,W:{x:560,z:.45,gs:1745}},{t:t11u,rid:OT,W:{...UW,gs:1752}},
  {t:t11b,rid:OT,W:{x:-420,z:.56,gs:1745}},{t:t11d,pos:YR(BH2),W:{x:1340,z:.6,gs:1745}},{t:t11s,pos:YR({...BH2,T:478,PN:160}),W:{x:360,z:1.4,gs:1768}},{t:t11g,pos:YR(BH2),sh:{x:1880,z:1.5,gs:1768},W:{x:1830,z:1.35,gs:1768}},{t:t12g,rid:{PN:OT.PN},pos:YR({T:1110,PA:1450,PH:1820,B:2140,N:2500,D:2690,C:[2860,0]}),W:{x:690,z:.58,gs:1745}},
- {t:t12,pos:YR({T:620,PA:960,C:[1064,58],PH:1440,B:1785,D:2000,N:2185}),W:{x:1010,z:.72,gs:1745}}];
+ {t:t12,pos:YR({T:594,PA:960,C:[1064,58],PH:1440,B:1785,D:2000,N:2185}),W:{x:1010,z:.72,gs:1745}}];
 const blkAt=t=>{let b=BLK[0];for(const q of BLK)if(t>=q.t-1e-9)b=q;return b};
 const ALLC=['PA','T','PN','PH','D','N','C','B'],ALLM=['PA','PH','T','B','PN'];
 const ZPB=(t,a,d,x0,y0,x1,y1,h)=>{const u=RP(t,a,a+d);return [lerp(x0,x1,u),lerp(y0,y1,u)+4*h*u*(1-u)]};
