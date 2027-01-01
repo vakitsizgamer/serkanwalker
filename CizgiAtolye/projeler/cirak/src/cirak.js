@@ -46,7 +46,7 @@ const BLK=[{t:-1,pos:YR({N:700,T:1020,PA:1690,C:[330,470]}),W:{x:420,z:.56,gs:17
  {t:t5e,rid:OT,W:UW},{t:t6b,rid:OTS,W:UW},{t:t6k,pos:YR({C:[540,700]}),W:{x:540,z:1.1,gs:2230}},
  {t:t7,pos:YR(SH),W:{x:880,z:.72,gs:1745}},{t:t7m,pos:YR(),W:{x:-740,z:1.05,gs:2130}},{t:t7y,pos:YR(),W:{x:500,z:.84,gs:1720}},{t:t7p,pos:YR({C:[-900,KT0]}),W:{x:-420,z:.66,gs:1745}},{t:t7n,pos:YR(SH),W:{x:880,z:.72,gs:1745}},
  {t:t7u,pos:YR({B:-250}),W:{x:-440,z:.86,gs:1790}},{t:t7z,pos:YR({T:120,PA:452,PN:866,N:-130,B:-560}),W:{x:60,z:.8,gs:1755}},{t:t7s,pos:YR({B:540}),W:{x:540,z:.94,gs:1815}},{t:t7t,pos:YR({PH:560}),W:{x:500,z:1.1,gs:1768}},
- {t:t7d,pos:YR({N:640,PN:1480,PA:1910,C:[-1300,1180+KT0]}),W:{x:960,z:.79,gs:1745}},{t:t7e,pos:YR({...SH,C:[2230,KT0]}),W:{x:1000,z:.68,gs:1745}},
+ {t:t7d,pos:YR({N:640,PN:1480,PA:1910,C:[-1300,1180+KT0]}),W:{x:960,z:.79,gs:1745}},{t:t7e,pos:YR({...SH,C:[2230,KT0]}),W:{x:1050,z:.66,gs:1745}},
  {t:t8,pos:YR({...FR,C:[KUTF,KT0]}),W:{x:632,z:.7,gs:1745}},{t:t8c,pos:YR({T:-560,C:[KUTF,KT0],B:-1228}),W:{x:-890,z:1.15,gs:1768}},{t:t8d,pos:YR({...FR,C:[KUTF,KT0]}),W:{x:632,z:.7,gs:1745}},
  {t:t9,rid:OT,W:{x:500,z:.56,gs:1700}},{t:t9k,pos:YR({D:-700}),W:{x:160,z:.9,gs:1752}},{t:t9l,rid:{PA:OT.PA,T:OT.T,PN:OT.PN,N:OT.N,PH:OT.PH,B:OT.B,C:OT.C},W:{x:-110,z:.5,gs:1745}},
  {t:t10,pos:YR(AD),W:{x:1245,z:.64,gs:1745}},{t:t10m,pos:YR(),W:{x:540,z:1,gs:1768}},{t:t10n,pos:YR(AD),W:{x:1245,z:.64,gs:1745}},{t:t11,pos:YR(),W:{x:540,z:.95,gs:1800}},{t:t11a,pos:YR(),W:{x:1330,z:.8,gs:1745}},{t:t11c,rid:OT,W:{x:560,z:.45,gs:1745}},{t:t11u,rid:OT,W:{...UW,gs:1752}},
@@ -58,7 +58,7 @@ const ZPB=(t,a,d,x0,y0,x1,y1,h)=>{const u=RP(t,a,a+d);return [lerp(x0,x1,u),lerp
 /* ---------- KIZAK: konum, eğim, çanlar ---------- */
 const KPV=330/* dönme merkezi yüksekliği */,UCX=440,UCA=330;
 const SLN=(t,k=1)=>Q(t*1.7)*13*k+Q(t*2.9+1)*6*k;
-const KZT=t=>{const ad=setAt(t)[1];if(IC(t,[t6k,t7],[t10m,t10n]))return null;
+const KZT=t=>{t+=2e-6;/* kesme karesi yuvarlama payı */const ad=setAt(t)[1];if(IC(t,[t6k,t7],[t10m,t10n]))return null;
  if(t<t2){const u=t/CRP;if(t<CRP)return {x:lerp(-3000,-1230,u),a:lerp(1500,20,Math.pow(Math.max(0,u),1.25)),r:lerp(26,13,u)};const v=1-Math.pow(1-RP(t,CRP,KYM),2.4);return {x:lerp(-1230,-600,v),a:lerp(20,-46,RP(t,CRP,CRP+.3)),r:lerp(13,2.2,easeIO(RP(t,CRP,CRP+.5)))+Q((t-CRP)*26)*3*Math.exp(-(t-CRP)*3)}}
  if(t<t2c){const u=Math.max(0,t-LNC);return {x:UCX+1500*Math.pow(u,2.1),a:u<.38?0:780*Math.pow(u-.38,1.8),r:-15*easeIO(RP(u,.3,.85))}}
  if(t<t3){const k=1-Math.pow(1-RP(t,t2c,t2c+1.9),2.2),q=0;return {x:lerp(-1900,UCX,k),a:lerp(-120,UCA,k)+SLN(t),r:lerp(-9,0,k)+1.6*Q(t*1.3)}}
