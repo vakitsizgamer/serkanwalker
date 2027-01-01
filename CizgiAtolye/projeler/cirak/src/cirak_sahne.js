@@ -10,7 +10,7 @@ const KZKUT=t=>t<CRP+.1||KUTK(t)||IC(t,[t11c,t12]);
 const KZCUV=t=>t<CRP+.2||IC(t,[t2,t3],[t4,t5],[t5e,t6k],[t9,t10],[t11c,SCD]);
 const TURA=t=>IC(t,[LNC-.1,t2c+1.2])?.8*Q(RP(t,LNC-.1,t2c+1.2)*DI):IC(t,[TRB,DUZ1])?1-.3*RP(t,DUZ,DUZ1):IC(t,[aR(132,.9),t11u])?.9:0;
 const BUZT=t=>IC(t,[t9,t10])?RP(t,wA(95,2),wA(95,2)+.6):0;
-const KZAR=t=>KZG(t,CZR.kizakArka(t,{ates:TURA(t),buz:BUZT(t)})+(KZCUV(t)?`<g transform="translate(-712 -686)">${CZR.cuval({})}</g>`:'')+(KZKUT(t)?`<g transform="translate(-622 -92)">${KUTC(t)}</g>`:''));
+const KZAR=t=>KZG(t,CZR.kizakArka(t,{ates:TURA(t),buz:BUZT(t)})+(KZCUV(t)?`<g transform="translate(-712 -686)">${CZR.cuval({ac:IC(t,[DKL-.3,t6k])?2*easeIO(RP(t,DKL-.3,DKL)):0/* "çuvalın ağzı açıldı" */})}</g>`:'')+(KZKUT(t)?`<g transform="translate(-622 -92)">${KUTC(t)}</g>`:''));
 const KZON=t=>{const b=blkAt(t+1e-6),d=b.rid&&b.rid.D&&!(t>=t9&&t>YAK+.35&&t<t9k);return KZG(t,CZR.kizakOn(t,{v:CANV(t),sal:1,dugme:t>=t2&&t<t9?1:0,bas:t>=DGM&&t<t7?1:0})+(d?CZR.kosum([690,-330],[1090,-96]):''))};
 const KZRID=t=>!!blkAt(t+1e-6).rid;
 /* ---------- set kancaları ---------- */
@@ -39,7 +39,7 @@ const KBBP=(t)=>{const d=(a,b)=>easeIO(RP(t,a,b));if(t<KBU){const n=Q(t*2.2);ret
 const KBCZ=t=>{const p=KBBP(t),h=CZR.karabas({...p,kid:'a'});if(t<t5c){return `<clipPath id="klbK"><path d="M${1930-226} ${Yw(70-14)} V${Yw(70+250)} A226 196 0 0 1 ${1930+226} ${Yw(70+250)} V${Yw(70-14)}Z"/></clipPath><g clip-path="url(#klbK)">${gW(1930,-330,.86,0,h)}</g>`}
  return gW(t<t5g?KBX:330,0,1,0,h)};
 /* ---------- çuvaldan dökülen hediyeler ---------- */
-const DKLM=t=>{if(!IC(t,[t5e,t6k])||t<DKL)return '';const b=KNOK(DKL,-712,710);return [['nu',0,-160],['yu',.34,90]].map(([c,g,dx])=>{const u=t-DKL-g;if(u<0||u>2.4)return '';return gW(b[0]+dx*u,b[1]-60-90*u-760*u*u,1,200*u+180,`<g transform="translate(0 60)">${CZR.hd(c)}</g>`)}).join('')};
+const DKLM=t=>{if(!IC(t,[t5e,t6k])||t<DKL)return '';return [['nu',0,-160],['yu',.34,90]].map(([c,g,dx])=>{const u=t-DKL-g,b=KNOK(DKL+g,-712,968);if(u<0||u>2.4)return '';return gW(b[0]+dx*u,b[1]-20-90*u-760*u*u,.2+.8*easeIO(RP(u,0,.2)),200*u+180,`<g transform="translate(0 60)">${CZR.hd(c)}</g>`)}).join('')};
 const KTDU=t=>{if(!IC(t,[KTD,t6k]))return '';const b=KNOK(KTD,-622,92),u=t-KTD;const k=KTDP(t);return gW(k[0],k[1],1,k[2],KUTC(t))};
 /* ---------- kaydıraktaki kutu, tutulan kutu ---------- */
 const KUTZ=t=>{if(t>=t2&&KUTK(t))return '';const k=KUTP(t);return k?gW(k[0],k[1],k[3],k[2],KUTC(t)):''};
@@ -84,17 +84,17 @@ const mkShot=(k,t)=>{const b=blkAt(t+1e-3),tq=t+.4;if(k==='W'||k.W){const bw=k.W
  z=cz();{const m=(l+r)/2,q=solo?160:210;x=clamp(x,m-q,m+q)}const hf=960/z,show=pos.filter(i=>{const e=ext(i);return e[0]+12>=x-hf&&e[1]-12<=x+hf});
  const iki=L.some(l=>l.s<t+1.2&&l.e>t+.05&&l.caps.some(c=>c[2].includes('|')));return {t,fix:{x,z,gs:(wn.length?GSC:GSC+y*z)-(iki?48:0),push:.025},show,k:k+Math.round(x)}};
 /* kızak planları: iki kat arası 450; ya hepsi (UW) ya yalnız üst kat ya da alt kat + üst kat birlikte */
-const UB={x:520,z:.75,gs:1978},UA={x:-60,z:.78,gs:1950},UU={x:137,z:1.3,gs:3036}/* üst kat */,UBU={x:470,z:.66,gs:1840};
+const UB={x:520,z:.75,gs:1978},UA={x:-60,z:.78,gs:1950},UU={x:137,z:1.3,gs:3036}/* üst kat */,UBU={x:470,z:.66,gs:1840},UGN={x:500,z:.4,gs:1690}/* takla: bütün tur kadrajda */,UTU={x:620,z:1.3,gs:1840}/* baş aşağı üst kat */,UTA={x:262,z:1.42,gs:2590,show:['PA','PN','T','B','PH']}/* baş aşağı alt kat */;
 const SHX={1:{x:1355,z:1.28,gs:1768},2:{x:1690,z:1.45,gs:1768},3:{x:838,z:1.3,gs:1768},4:{x:838,z:1.3,gs:1768},5:{x:838,z:1.3,gs:1720},6:{x:1020,z:1.5,gs:1768},7:{x:2510,z:1.25,gs:1768},8:{x:2330,z:1.5,gs:1768},9:{x:838,z:1.15,gs:1768},10:{x:1690,z:1.3,gs:1768},11:'W',12:{x:1180,z:1.2,gs:1768},13:{x:838,z:1.3,gs:1768},14:{x:1516,z:1.3,gs:1768},15:{x:655,z:1.5,gs:1768},16:{x:2510,z:1.25,gs:1768},17:{x:1177,z:1.41,gs:1768},
  18:{x:1790,z:1.35,gs:1768},19:{x:-1040,z:.92,gs:1790},20:'W',21:'W',22:{x:360,z:.84,gs:1790},23:'W',24:'W',25:UB,
  26:'W',27:{x:170,z:1.1,gs:1768},28:'W',29:{x:1400,z:1.2,gs:1768},30:{x:540,z:1.18,gs:1790},31:{x:540,z:1.18,gs:1790},32:{x:1725,z:1.34,gs:1768},33:{x:-905,z:1.35,gs:1768},34:{x:960,z:1.1,gs:1768},
- 35:'W',36:{x:1900,z:1.0,gs:1700},37:{x:501,z:1.35,gs:1768},38:{x:870,z:1.2,gs:1768},39:{x:672,z:1.6,gs:1768},40:'W',41:{x:-440,z:1.35,gs:1768},42:'W',43:UU,44:UB,45:'W',
+ 35:'W',36:{x:1900,z:1.0,gs:1700},37:{x:478,z:1.35,gs:1768},38:{x:870,z:1.2,gs:1768},39:{x:672,z:1.6,gs:1768},40:'W',41:{x:-440,z:1.35,gs:1768},42:'W',43:UU,44:UB,45:'W',
  46:'W',47:{x:-1590,z:1.3,gs:1768},48:{x:-2230,z:1.04,gs:1768},49:{x:855,z:1.5,gs:1768},50:{x:530,z:1.0,gs:1768},51:{x:855,z:1.47,gs:1768},52:'W',53:'W',54:'W',55:{x:344,z:1.45,gs:1768},56:{x:344,z:1.45,gs:1768},57:{x:1455,z:1.04,gs:1764},58:'W',59:UU,60:UB,
- 61:UBU,62:UB,63:'W',64:UU,65:UB,66:'W',67:'W',68:'W',69:'W',70:'W',71:'W',72:{x:540,z:1.4,gs:2440},73:'W',74:'W',75:{x:866,z:1.3,gs:1768},76:'W',77:'W',78:'W',79:'W',80:{x:1480,z:1.15,gs:1790},81:{x:1316,z:1.4,gs:1768},82:{x:1725,z:1.33,gs:1768},83:{x:120,z:1.4,gs:1768},84:'W',
- 85:'W',86:{x:1374,z:1.35,gs:1768},87:'W',88:'W',89:'W',90:'W',91:{x:1400,z:1.25,gs:1768},92:'W',93:UB,94:UU,95:UU,96:UB,97:'W',98:{x:520,z:.75,gs:1925},99:{x:520,z:.75,gs:1925},100:UU,101:'W',102:UB,103:'W',
+ 61:UBU,62:UB,63:'W',64:UU,65:UB,66:UGN,67:UTU,68:UTA,69:UTA,70:'W',71:UGN,72:{x:540,z:1.4,gs:2440},73:'W',74:'W',75:{x:866,z:1.3,gs:1768},76:'W',77:'W',78:'W',79:'W',80:{x:1480,z:1.15,gs:1790},81:{x:1316,z:1.4,gs:1768},82:{x:1725,z:1.33,gs:1768},83:{x:120,z:1.4,gs:1768},84:'W',
+ 85:'W',86:{x:1374,z:1.35,gs:1768},87:'W',88:'W',89:'W',90:'W',91:{x:1400,z:1.25,gs:1768},92:'W',93:UB,94:UU,95:UU,96:UB,97:'W',98:{x:520,z:.715,gs:1917},99:{x:520,z:.715,gs:1917},100:UU,101:'W',102:UB,103:'W',
  104:'W',105:{x:1848,z:1.35,gs:1768},106:{x:1560,z:1.7,gs:2735},107:{x:-198,z:.95,gs:1768},108:{x:485,z:1.3,gs:1768},109:{x:485,z:1.3,gs:1768},110:{x:190,z:1.55,gs:1768},111:{x:800,z:1.25,gs:1768},112:{x:1310,z:1.5,gs:1768},113:{x:2365,z:1.35,gs:1768},114:{x:800,z:1.25,gs:1768},115:{x:2010,z:1.35,gs:1768},116:{x:1310,z:1.4,gs:1768},117:{x:485,z:1.3,gs:1768},118:{x:620,z:1.55,gs:1768},119:{x:485,z:1.3,gs:1768},
  120:'W',121:'W',122:{x:1310,z:1.45,gs:1768},123:{x:470,z:1.27,gs:1768},124:{x:2365,z:1.4,gs:1768},125:{x:470,z:1.27,gs:1768},126:{x:620,z:1.5,gs:1768},127:'W',128:{x:510,z:1.25,gs:1768},129:{x:1480,z:1.25,gs:1768},130:{x:20,z:1.7,gs:1768},131:{x:485,z:1.3,gs:1768},132:{x:2010,z:1.35,gs:1768},133:'W',134:'W',
- 135:'W',136:{x:820,z:1.5,gs:1768},137:{x:960,z:1.1,gs:1768},138:{x:1130,z:1.6,gs:1768},139:{x:700,z:1.0,gs:1768},140:{x:848,z:1.7,gs:1768},141:{x:352,z:1.45,gs:1756},142:'W',143:{x:1880,z:1.5,gs:1768},144:{x:1340,z:.6,gs:1745},145:{x:1340,z:.6,gs:1745},146:{x:1340,z:.6,gs:1745},147:{x:1340,z:.6,gs:1745},148:{x:-230,z:.95,gs:1768},149:'W',
+ 135:'W',136:{x:820,z:1.5,gs:1768},137:{x:960,z:1.1,gs:1768},138:{x:1130,z:1.6,gs:1768},139:{x:700,z:1.0,gs:1768},140:{x:848,z:1.7,gs:1768},141:{x:352,z:1.45,gs:1756},142:'W',143:{x:1880,z:1.5,gs:1768},144:{x:1340,z:.6,gs:1745},145:{x:1340,z:.6,gs:1745},146:{x:1340,z:.6,gs:1745},147:{x:1340,z:.6,gs:1745},148:{x:-556,z:1.12,gs:1768},149:'W',
  150:{x:960,z:1.35,gs:1768},151:{x:1800,z:1.25,gs:1768},152:{x:390,z:1.35,gs:1768},153:{x:986,z:1.5,gs:1768},154:{x:390,z:1.35,gs:1768}};
 const SHOTS=[];{let last=null;const X=[];L.forEach((l,j)=>{const n=j+1;X.push([n===1?wA(1,2)-.12:kS(n),SHX[n]||'W'])});X.push([0,'W']);
  for(const b of BLK)if(b.t>0)X.push([b.t,b.sh||'W']);
@@ -102,7 +102,7 @@ const SHOTS=[];{let last=null;const X=[];L.forEach((l,j)=>{const n=j+1;X.push([n
  [LNC-.25,'W'],[BAC-.5,'W'],[sA(28)-.2,'W'],[BAC2-.3,{x:400,z:1.1,gs:1768}],[ISK-.15,{x:1835,z:1.16,gs:1768}],[sA(34)-.15,{x:960,z:1.1,gs:1768}],[KRB-.1,'W'],
  [DUS-.05,'W'],[DUS+2.03,{x:1200,z:1.3,gs:1768}],[wA(35,5)-.1,{x:-470,z:1.9,gs:2661}],[ELI-.1,{x:1900,z:.95,gs:1715}],[wA(36,3)-.1,{x:760,z:.62,gs:1745}],[wA(40,1)-.1,{x:560,z:1.5,gs:2420}],[MHR[0]-.5,{x:-560,z:1.5,gs:2100}],
  [HAP+.15,{x:700,z:.66,gs:1745}],[KBU-.1,{x:1930,z:1.25,gs:1768}],[wA(54,2)-.1,{x:1560,z:1.05,gs:1790}],[wA(57,8)-.1,{x:1630,z:1.6,gs:2110}],[wA(58,4)-.1,'W'],[wA(58,7)-.1,{x:-772,z:1.38,gs:1768}],[MHR[1]-.35,{x:-560,z:1.5,gs:2100}],
- [DGM-.45,UB],[TRB-.02,'W'],[KTD-.1,'W'],[wA(77,2)-.1,{x:-440,z:.86,gs:1790}],[UCK[0]-.35,{x:1190,z:.96,gs:1755}],[NIN[0]-.1,{x:866,z:1.05,gs:1768}],[MHR[2]-.4,{x:-905,z:1.5,gs:1768}],[FSL[0]-.1,{x:-905,z:1.5,gs:1768}],
+ [DGM-.45,UB],[TRB-.02,UGN],[wA(71,7)-.12,{x:640,z:1.25,gs:2215,show:['PA','T','PN','PH','B']}],[wA(77,2)-.1,{x:-440,z:.86,gs:1790}],[UCK[0]-.35,{x:1190,z:.96,gs:1755}],[NIN[0]-.1,{x:866,z:1.05,gs:1768}],[MHR[2]-.4,{x:-905,z:1.5,gs:1768}],[FSL[0]-.1,{x:-905,z:1.5,gs:1768}],
  [KRP-.1,UU],[YAK-.4,'W'],[FNY-1.05,{x:2300,z:.72,gs:1745}],[MHR[3]-.35,{x:960,z:1.5,gs:1768}],[KTA[0]-.3,{x:800,z:1.25,gs:1768}],[KGT[0]-.1,{x:800,z:1.15,gs:1716}],[YNI(0)-.15,{x:-945,z:1.0,gs:1768}],[YNS,'W'],[MHR[4]-.4,{x:960,z:1.5,gs:1768}],
  [ACL[0]-.15,{x:700,z:1.0,gs:1768}],[wA(141,8)-.1,{x:700,z:1.0,gs:1768}],[sA(144)-.1,{x:1340,z:.6,gs:1745}],[SIF-.05,{x:1340,z:.6,gs:1745}],[SIF+1.6,{x:1560,z:.74,gs:1745}],[GID-.1,'W'],
  [CHP-.75,{x:186,z:1.6,gs:1768}],[sA(152)-.12,{x:390,z:1.35,gs:1768}],[eA(154)+.15,{x:186,z:1.6,gs:1768}]);
@@ -125,7 +125,7 @@ const POINTS=[
  ...[0,1].map(h=>PTN('PN',h,UCK[1]-.35,t7e-.0005,t=>{const k=KUTP(Math.max(t,UCK[1]+.001));return [k[0]+(h?74:-74),k[1]+14]},.3,.01)),
  PTN('D',1,0,0,()=>[0,0])].filter(p=>p.who!=='D');
 function KNK_(t,dx,dy){return KNOK(t,dx,dy)}
-const USTA={size:30,obj:()=>[0,0,0],holds:[],points:POINTS,noBlink:[[KTA[0]-.3,KTA[1]+1],[CHP-.1,CHP+1.2]],tut:[
+const USTA={size:30,obj:()=>[0,0,0],holds:[],points:POINTS,noBlink:[[KTA[0]-.3,KTA[1]+1],[CHP-.1,CHP+1.2],[UCK[1]-.45,UCK[1]+.6],[ACL[0]-.1,ACL[1]+.8],[SIF-.3,SIF+1]],tut:[
  {id:'PA',h:1,a:sA(25)-.45,b:eA(25)+.35,w:PK_('PA',164,196),g:t=>BUY(sA(25)-.45,eA(25)+.35)(t,CZR.harita()),s:.56,gx:-30,gy:86},
  {id:'PA',h:1,a:sA(92)-.45,b:eA(92)+.35,w:PK_('PA',164,196),g:t=>BUY(sA(92)-.45,eA(92)+.35)(t,CZR.harita()),s:.56,gx:-30,gy:86},
  {id:'PN',h:1,a:DUS+.02,b:PUT,w:HDEL,g:()=>CZR.hd('el'),s:1,gx:0,gy:0},
@@ -237,7 +237,7 @@ function SKGZ(u,ac){if(ac<=0)return '';const kp=(u>2.15&&u<2.27)||(u>3.6&&u<3.72
 
 /* ---------- küçük oyunlar: Noel Baba, Fıstık, Mırmır ---------- */
 const HOY=[[sA(3),1.5],[wA(41,8)-.1,.9],[sA(69),1.6],[wA(84,5),1],[sA(128),1.7],[wA(148,7)-.05,1.8],[eA(141)+.3,.8]];
-const NOELX=(t,q)=>{q.gul=Math.max(0,...HOY.map(([a,d])=>IC(t,[a-.1,a+d+.3])?Math.min(RP(t,a-.1,a+.1),1-RP(t,a+d,a+d+.3)):0));
+const NOELX=(t,q)=>{const sk=SRKT(t);if(t>TRS&&t<t6k){const n0=easeIO(RP(t,TRS,TRS+.3));/* 360° dönüşten sonra da külah düz durur *//* baş aşağı: külah ve çanı yüze değil, başının ötesine sarkar */const ayar=(ad,f)=>{let v_;Object.defineProperty(q,ad,{configurable:true,enumerable:true,get:()=>v_,set:v=>{v_=f(v)}})};/* noel.js bu iki değeri sonra yazar */ayar('kulah',v=>[lerp(lerp(v[0],3*Q(t*1.9),n0),-80+5*Q(t*2.3),sk),lerp(lerp(v[1],2*Q(t*1.9+.8),n0),-30+3*Q(t*1.9+.6),sk)]);ayar('cana',v=>lerp(lerp(v,6*Q(t*2.7),n0),180+9*Q(t*2.7),sk))}q.gul=Math.max(0,...HOY.map(([a,d])=>IC(t,[a-.1,a+d+.3])?Math.min(RP(t,a-.1,a+.1),1-RP(t,a+d,a+d+.3)):0));
  const c=CANV(t);q.can=c.length?c.reduce((a,b)=>a+b,0)/c.length:1;
  q.kar=t<t2?1-.55*RP(t,t1b,t1b+4)-.45*RP(t,sA(13),sA(15)):0;q.is=t>=KAY+.3&&t<t5?1-.6*RP(t,t3p,t4):0;q.bur=Math.max(t<t2?.7-.5*RP(t,t1b,t2):0,t>=t10&&t<t10n+20?.45:0);
  q.yas=t>=sA(119)&&t<t10m?RP(t,sA(119)+.6,sA(119)+1.4):t>=sA(141)&&t<t11g?RP(t,wA(141,8),wA(141,8)+.9)*(1-RP(t,t11s+.5,t11s+1.4)):0};

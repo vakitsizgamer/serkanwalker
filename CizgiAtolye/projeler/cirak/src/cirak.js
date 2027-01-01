@@ -63,7 +63,7 @@ const KZT=t=>{t+=2e-6;/* kesme karesi yuvarlama payı */const ad=setAt(t)[1];if(
  if(t<t2c){const u=Math.max(0,t-LNC);return {x:UCX+1500*Math.pow(u,2.1),a:u<.38?0:780*Math.pow(u-.38,1.8),r:-15*easeIO(RP(u,.3,.85))}}
  if(t<t3){const k=1-Math.pow(1-RP(t,t2c,t2c+1.9),2.2),q=0;return {x:lerp(-1900,UCX,k),a:lerp(-120,UCA,k)+SLN(t),r:lerp(-9,0,k)+1.6*Q(t*1.3)}}
  if(ad==='ucus(0)'){let r=1.6*Q(t*1.3),a=UCA+SLN(t),x=UCX;if(t>TRB){const k=Math.exp(-(t-TRB)*.9);r+=-9*easeIO(RP(t,TRB,TRB+.4))*(1-RP(t,TRS,TRS+.3));x+=Q(t*31)*7*k+lerp(0,160,easeIO(RP(t,TRB,TRB+.5)))*(1-RP(t,TRS,TRS1))}
-  if(t>TRS&&t<t6k){r=lerp(r,-180,easeIO(RP(t,TRS,TRS1)));a+=260*easeIO(RP(t,TRS,TRS1));if(t>=TRS1)r=-180+3.2*Q(t*1.9)*easeIO(RP(t,TRS1,TRS1+.6));if(t>DUZ){const k=easeIO(RP(t,DUZ,DUZ1));r=lerp(-180+3.2*Q(t*1.9),-360+1.6*Q(t*1.3),k);a-=260*k}}return {x,a,r}}
+  if(t>TRS&&t<t6k){r=lerp(r,-180,easeIO(RP(t,TRS,TRS1)));a+=260*easeIO(RP(t,TRS,TRS1))-38*Q(RP(t,TRS,TRS1)*DI);if(t>=TRS1)r=-180+3.2*Q(t*1.9)*easeIO(RP(t,TRS1,TRS1+.6));if(t>DUZ){const k=easeIO(RP(t,DUZ,DUZ1));r=lerp(-180+3.2*Q(t*1.9),-360+1.6*Q(t*1.3),k);a-=260*k}}return {x,a,r}}
  if(ad==='ucus(1)'){const k=RP(t,SON0,sA(98)),d=easeIO(RP(t,sA(98)-.3,sA(101)))*-70;return {x:UCX,a:UCA+d+SLN(t,1.7+1.4*k),r:3.4*Q(t*1.6)+2.2*Q(t*2.7)+4.5*easeIO(RP(t,sA(98)-.3,sA(98)+.6))*(1-.5*RP(t,sA(101),sA(102)))}}
  if(ad==='ucus(2)')return {x:UCX,a:UCA+SLN(t),r:1.6*Q(t*1.3)};
  if(t>=t11c&&t<t11u){const u=RP(t,t11c,t11u);return {x:lerp(-700,1500,u),a:745+40*Q(u*3),r:-3}}
@@ -72,6 +72,7 @@ const KZT=t=>{t+=2e-6;/* kesme karesi yuvarlama payı */const ad=setAt(t)[1];if(
  if(t>=t11b&&t<t11d){const u=RP(t,t11b,t11b+1.15),v=1-Math.pow(1-u,2);return {x:lerp(-2500,KZB,v),a:lerp(560,0,1-Math.pow(1-u,1.7)),r:lerp(9,0,easeIO(RP(u,.4,1)))}}
  if(t>=t11d&&t<t12){const u=Math.max(0,t-GID);return {x:KZB+1180*Math.pow(u,1.9),a:u<.3?0:420*Math.pow(u-.3,1.75),r:-13*easeIO(RP(u,.25,.9))}}
  return null};
+const SRK={PH:74,B:52,PA:72,T:58,PN:14},SRKT=t=>t>TRS&&t<DUZ1+.3?easeIO(RP(t,TRS+.3,TRS1+.2))*(1-easeIO(RP(t,DUZ+.1,DUZ1+.2))):0;/* baş aşağı uçarken yolcular başlarına doğru sarkar: ağızlar korkuluğun arkasında kalmaz */
 const KNOK=(t,dx,dy)=>{const k=KZT(t);if(!k)return [YOKK,0];const r=k.r*DI/180,y=dy-KPV;return [k.x+dx*CS(r)+y*Q(r),k.a+KPV+y*CS(r)-dx*Q(r)]};
 for(const b of BLK)if(b.rid){b.pos=b.pos||YR();for(const id in b.rid)b.pos[id]=KNOK(b.t+1e-4,...b.rid[id])}
 const BGC=[1,1,1,1,1,1],CNL=[[sA(44)-.2,4,.5],[sA(60)-.2,1,.35],[sA(60)+2.2,1,.12],[sA(60)+2.2,4,.35],[sA(91)+1.2,5,.45],...[1,4,5,2,0,3].map((i,k)=>[SONI(k),i,0]),...[0,1,2,3,4,5].map(i=>[YNI(i),i,1.2])];
@@ -90,7 +91,7 @@ const KUTK=t=>/* kızakta mı */IC(t,[t2,t3],[t4,t5],[t5e,t6k],[t9,t9k+9])&&t<t1
 const KTDP=t=>{/* ters kızaktan düşen kutu: taban x, yükseklik, açı */const b=KNOK(KTD,-622,92),u=t-KTD;return [b[0]-40*u,b[1]-60*u-620*u*u,KZT(KTD).r+360-120*u]};
 const KDUS=t=>/* baca: [PN,PH] */0;
 function OVR(id,t,w,P_){const b=blkAt(t+1e-6);if(id==='C'&&IC(t,[KTD,t6k])){const k=KTDP(t),r=k[2]*DI/180,h=KT0+50;return {...w,x:k[0]+h*Q(r),y:k[1]+h*CS(r)-50}}
- if(b.rid&&b.rid[id]){const s=b.rid[id],h=(BYH[id]||120);if(id==='D'&&t>=t9&&t<t9k&&t>YAK+.35){/* koşumdan çıkıp ileri atılır */const k=KNOK(t,s[0],s[1]),u=t-YAK-.35;return {...w,x:k[0]+1500*u*u,y:k[1]-160*u+ -120*u*u}}
+ if(b.rid&&b.rid[id]){const s0=b.rid[id],s=[s0[0]+(id==='T'?34*SRKT(t):0),s0[1]+(SRK[id]||0)*SRKT(t)],h=(BYH[id]||120);if(id==='D'&&t>=t9&&t<t9k&&t>YAK+.35){/* koşumdan çıkıp ileri atılır */const k=KNOK(t,s[0],s[1]),u=t-YAK-.35;return {...w,x:k[0]+1500*u*u,y:k[1]-160*u+ -120*u*u}}
   const m=KNOK(t,s[0],s[1]+h);let y=m[1]-h;if(id==='D'&&KZT(t).a>60)y+=Math.abs(Q(t*9))*16;return {...w,x:m[0],y}}
  if(id==='C'){if(t<t1b){/* kardan adamın başında uyurken uçar, kutunun üstüne iner */if(t<CRP+.27)return {...w,x:330,y:470};const a=CRP+.27,p=ZPB(t,a,1.25,330,470,KUT1,KT0,560);return {...w,x:p[0],y:p[1]-(t>a+1.25?10*Q((t-a-1.25)*11)*Math.exp(-(t-a-1.25)*5):0)}}
   const k=IC(t,[t6k,t7],[t7p,t7n],[t7d,t7e])?KUTP(t):null;if(k){const r=k[2]*DI/180,h=KT0*k[3];return {...w,x:k[0]+h*Q(r),y:k[1]+h*CS(r)}}return w}
