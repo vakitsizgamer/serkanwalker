@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 JS='''([w,n])=>{const R=[];const kay=(t,k,v)=>{const q=R.find(r=>r.k===k&&t-r.b<.6);if(q){q.b=t;q.v=Math.max(q.v,v)}else R.push({k,a:t,b:t,v})};
 const BD={P:[401,420,214,220],T:[400,445,212,195]};
 for(let t=D*w/n;t<D*(w+1)/n;t+=.25){render(t);const cb=$('cap').style.display==='none'?null:$('capBox').getBoundingClientRect();const c=cam(t),pr=(x,y)=>[(x+420),(y-840)];
- for(const id of ['PA','PH','T','O','D','N','B']){if(!vis_(id,t))continue;const w0=track(id,t);const H={PA:345,PH:372,T:330,O:300,D:165,N:185,B:330}[id],hw={PA:165,PH:195,T:155,O:160,D:75,N:80,B:135}[id];
+ for(const id of ['PA','PN','PH','T','D','N','B']){if(!vis_(id,t))continue;const w0=track(id,t);const H={PA:345,PH:372,PN:470,T:330,D:165,N:185,B:330}[id],hw={PA:165,PH:195,PN:225,T:155,D:75,N:80,B:135}[id];
   const p=scr(w0.x,w0.y,t),q=pr(p[0],p[1]);const x0=q[0]-hw*c.z,x1=q[0]+hw*c.z,y1=q[1],y0=q[1]-H*c.z;if(x1<0||x0>1920)continue;
   if(cb){const ox=Math.min(x1,cb.right)-Math.max(x0,cb.left),oy=Math.min(y1,cb.bottom)-Math.max(y0,cb.top);if(ox>30&&oy>12)kay(t,id+' ALTYAZI',Math.round(100*oy/(y1-y0)))}
 }

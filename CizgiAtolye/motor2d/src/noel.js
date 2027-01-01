@@ -100,7 +100,7 @@ const NOEL=(()=>{
  return {ciz,kollar,DEF,gec,bulut,serit,egri,kurk,can}})();
 /* el koruması ve duruş pozları: göbek Pofi'ninkinden geniş */
 {const g0=HG.pushOut;HG.pushOut=(kind,l)=>{if(kind!=='P'||!NOE(CUR))return g0(kind,l);let p=l;for(const [cx,cy,rx,ry] of [[400,345,232,222],[400,545,272,150]]){const dx=(p[0]-cx)/rx,dy=(p[1]-cy)/ry,d=Math.hypot(dx,dy);if(d<1&&d>0)p=[cx+dx/d*rx,cy+dy/d*ry]}return p};
- {const g1=HG.guard;HG.guard=(c,kind,hands,obs)=>kind==='P'&&NOE(CUR)&&c.H&&c.H.m==='hips'?hands:g1(c,kind,hands,obs)}/* eller belde: gövdeye değer */
+ {const g1=HG.guard;HG.guard=(c,kind,hands,obs)=>{const g=g1(c,kind,hands,obs);if(kind!=='P'||!NOE(CUR))return g;let d=0;for(let k=0;k<12;k++)if(handOf(CUR,TNOW-k/60).m==='hips')d+=1/12;return d<=0?g:hands.map((h,i)=>[lerp(g[i][0],h[0],d),lerp(g[i][1],h[1],d)])}}/* eller belde: gövdeye değer */
  const DUR={rest:[[126,574],[674,574]],hips:[[158,546],[642,546]],grip:[[136,640],[664,640]],hide:[[200,622],[600,622]]};
  const l0=handsLocal;handsLocal=(c,kind,t,o)=>{const r=l0(c,kind,t,o);if(kind!=='P'||!NOE(CUR))return r;const m=c.H&&c.H.m;if(DUR[m])return DUR[m].map(q=>q.slice());if(m==='tut')return r;const d=DUR.rest;return r.map((q,i)=>Math.abs(q[0]-(i?620:180))<.01&&Math.abs(q[1]-545)<.01?d[i].slice():[400+(q[0]-400)*(q[1]<400?1.24:1.1),q[1]])}}
 let NOELC={};
