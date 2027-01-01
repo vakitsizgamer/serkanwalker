@@ -210,7 +210,7 @@ const SCENE={
   if(IC(t,[LNC,t2c]))w+=KARB(t,LNC-.02,KNOK(LNC,-700,0)[0],20,14,150,1.1);
   if(IC(t,[t3,t3o]))w+=kiv(t,BAC+.58,540,318,26,['#FFFFFF','#E4EEFF','#FFFFFF'],520,.7)+kiv(t,BAC2+.56,404,318,22,['#FFFFFF','#E4EEFF','#FFFFFF'],480,.7)+kiv(t,KRB+.6,540,330,14,['#FFE46B','#E8B06A','#FFFFFF'],420,.7)+duman(t,KAY+.45,540,330,16,190,'#5A5068',1.1,220);
   if(IC(t,[t3o,t3p]))w+=[[0,1],[.42,.8],[.82,.8],[1.3,1]].map(([g,k])=>duman(t,DUS+g-.02,-470,90,12,170*k,'#6A6078',.9,60)).join('')+(t>PUT?PARL(t,1330,90,7,110):'')+kiv(t,PUT,1330,70,12,['#FFE27A','#FFFFFF'],300,.6);
-  if(IC(t,[t5b,t5c])){w+=puf(t,HAP+.12,960+230,210,110,'#FFFFFF','#CFE0FF')+SESD(t,HAP+.1,HAP+.75,1180,200,1)+YAZ('HAPŞUUU!',Yw(455),120,'#FFE05A',t>=HAP+.05?back(RP(t,HAP+.05,HAP+.3))*(t<KBU-.12?1:0):0,1005,30)}
+  if(IC(t,[t5b,t5c])){w+=puf(t,HAP+.12,960+230,210,110,'#FFFFFF','#CFE0FF')+SESD(t,HAP+.1,HAP+.75,1180,200,1)+YAZ('HAPŞUUU!',Yw(455),120,'#FFE05A',t>=HAP+.05?back(RP(t,HAP+.05,HAP+.3))*(t<KBU-.102?1:0):0,1005,30)}
   if(IC(t,[t5c,t5g])){for(const a of [t5c+.28,t5c+.95,sA(52)+1.5,sA(52)+2.6])if(t<t5d)w+=SESD(t,a,a+.42,1390,470,-1)}
   if(IC(t,[t5g,t5e]))w+=kiv(t,TBL[1]-.05,-620,360,18,['#FFE27A','#FFFFFF','#FF9EC4'],460,.8)+(t>TBL[1]?N_(4,k=>{const u=(t*.45+k/4)%1;return `<path transform="translate(${330+60*Q(k*2+t)} ${Yw(760+u*170)}) scale(${.8*Q(u*DI)})" d="M0 12 C-34 -18 -20 -44 0 -22 C20 -44 34 -18 0 12Z" fill="#FF6F91" ${STR(7)}/>`}):'');
   for(let i=0;i<5;i++)w+=MUHF(t,i);
