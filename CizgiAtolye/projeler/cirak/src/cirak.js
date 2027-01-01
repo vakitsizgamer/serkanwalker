@@ -63,7 +63,7 @@ const KZT=t=>{t+=2e-6;/* kesme karesi yuvarlama payı */const ad=setAt(t)[1];if(
  if(t<t2c){const u=Math.max(0,t-LNC);return {x:UCX+1500*Math.pow(u,2.1),a:u<.38?0:780*Math.pow(u-.38,1.8),r:-15*easeIO(RP(u,.3,.85))}}
  if(t<t3){const k=1-Math.pow(1-RP(t,t2c,t2c+1.9),2.2),q=0;return {x:lerp(-1900,UCX,k),a:lerp(-120,UCA,k)+SLN(t),r:lerp(-9,0,k)+1.6*Q(t*1.3)}}
  if(ad==='ucus(0)'){let r=1.6*Q(t*1.3),a=UCA+SLN(t),x=UCX;if(t>TRB){const k=Math.exp(-(t-TRB)*.9);r+=-9*easeIO(RP(t,TRB,TRB+.4))*(1-RP(t,TRS,TRS+.3));x+=Q(t*31)*7*k+lerp(0,160,easeIO(RP(t,TRB,TRB+.5)))*(1-RP(t,TRS,TRS1))}
-  if(t>TRS&&t<t6k){r=lerp(r,-180,easeIO(RP(t,TRS,TRS1)));a+=260*easeIO(RP(t,TRS,TRS1));if(t>=TRS1)r=-180+3.2*Q(t*1.9);if(t>DUZ){const k=easeIO(RP(t,DUZ,DUZ1));r=lerp(-180+3.2*Q(t*1.9),-360+1.6*Q(t*1.3),k);a-=260*k}}return {x,a,r}}
+  if(t>TRS&&t<t6k){r=lerp(r,-180,easeIO(RP(t,TRS,TRS1)));a+=260*easeIO(RP(t,TRS,TRS1));if(t>=TRS1)r=-180+3.2*Q(t*1.9)*easeIO(RP(t,TRS1,TRS1+.6));if(t>DUZ){const k=easeIO(RP(t,DUZ,DUZ1));r=lerp(-180+3.2*Q(t*1.9),-360+1.6*Q(t*1.3),k);a-=260*k}}return {x,a,r}}
  if(ad==='ucus(1)'){const k=RP(t,SON0,sA(98)),d=easeIO(RP(t,sA(98)-.3,sA(101)))*-70;return {x:UCX,a:UCA+d+SLN(t,1.7+1.4*k),r:3.4*Q(t*1.6)+2.2*Q(t*2.7)+4.5*easeIO(RP(t,sA(98)-.3,sA(98)+.6))*(1-.5*RP(t,sA(101),sA(102)))}}
  if(ad==='ucus(2)')return {x:UCX,a:UCA+SLN(t),r:1.6*Q(t*1.3)};
  if(t>=t11c&&t<t11u){const u=RP(t,t11c,t11u);return {x:lerp(-700,1500,u),a:745+40*Q(u*3),r:-3}}

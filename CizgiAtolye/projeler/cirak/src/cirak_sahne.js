@@ -168,7 +168,7 @@ const SCENE={
   if(IC(t,[t11a,t11c])){const hv=Math.max(0,...[.12,.5,.95,1.35].map(a=>{const q=t-t11a-a;return q>=0&&q<.3?Q(q/.3*DI):0}));h+=UZK(t,t11a-.3,t11c+.3,420,2100,870)+gW(480,-16,1,0,ST.tabela(1))+gW(1130,0,1,0,CZR.karabas({goz:1,ac:Math.max(.25,hv*.95),kas:-.4,kuy:26*Q(t*11),bas:[0,-14*hv+4*Q(t*3),-4+3*Q(t*2.1),1],kul:.15+.25*Math.abs(Q(t*3.1)),dil:hv<.3?1:0,bak:[lerp(-9,11,RP(t,t11a,t11c)),-12],kid:'z'}))+gW(1560,24,1,t*40,CZR.top())}
   if(IC(t,[t9k,t9l]))h+=gW(FNR_X,120,1,0,ST.fener()+ST.fenerUst(FNV(t)));
   if(t<t1b||t<t2)h+=KAR1(t);
-  if(IC(t,[t6k,t7]))h+=N_(6,i=>{const u=((t*(.55+.12*(i%3))+i*.37)%1+1)%1;return ST.bulut([-60,1150,130,960,-180,1290][i],lerp(2500,300,u),[1.1,1.25,.8,.9,1.35,1][i])})+N_(8,i=>{const u=((t*1.7+i*.29)%1+1)%1,x=-20+i*158;return Math.abs(x-540)<190?'':`<path d="M${x} ${lerp(2400,500,u)} v150" ${STR(7,'#E6DCFF')} opacity=".55"/>`});
+  if(IC(t,[t6k,t7]))h+=N_(6,i=>{const u=((t*(.55+.12*(i%3))+i*.37)%1+1)%1;return ST.bulut([-60,1150,130,960,-180,1290][i],lerp(2250,50,u),[1.1,1.25,.8,.9,1.35,1][i])})+N_(8,i=>{const u=((t*1.7+i*.29)%1+1)%1,x=-20+i*158;return Math.abs(x-540)<190?'':`<path d="M${x} ${lerp(1950,50,u)} v150" ${STR(7,'#E6DCFF')} opacity=".55"/>`});
   if(IC(t,[UCK[1],UCK[1]+.5]))h+=halka(t,UCK[1],1480,620,'#FFF3B0',330,.45);
   if(kz)h+=SIHIR(t)+KZAR(t)+(rid?'':KZON(t));
   h+=CUVY(t)+CUV2(t);
