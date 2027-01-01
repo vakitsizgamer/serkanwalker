@@ -19,7 +19,7 @@ const BY_={PA:170,PH:175,PN:230,T:150,D:95,N:90,C:60,B:230};
  if(ro){/* gövdenin ortasından dön (ayaktan değil) */const h=(BY_[id]||120)*z*(b.sy||1)*SCL(id,t),a0=b.rot*PI/180,a1=(b.rot+ro)*PI/180;b.px+=h*(Math.sin(a0)-Math.sin(a1));b.py+=-h*(Math.cos(a0)-Math.cos(a1));b.rot+=ro}
  b.py-=KSYK(id,t)*z;return b}}
 {const tr0=track,P_=(id,t)=>track(id,t);track=(id,t)=>OVR(id,t,tr0(id,t),P_)}
-{const d0=drawPofi;drawPofi=function(t,p,o){if(p.lid>.88&&p.eyes==='open')p={...p,eyes:'closed'};d0(t,p,o);const tp=TERP[CUR];$('Psweat').setAttribute('transform',tp?`translate(${tp[0]-606} ${tp[1]-268}) rotate(${tp[2]} 606 268)`:'');KST.el[CUR]=['PhandL','PhandR'].map(i=>[+$(i).getAttribute('cx'),+$(i).getAttribute('cy')])}}
+{const d0=drawPofi;drawPofi=function(t,p,o){if(p.lid>.88&&p.eyes==='open')p={...p,eyes:'closed'};d0(t,p,o);const tp=CUR!=='PN'&&SPV(CUR,t)?(CUR==='PH'?[612,232,26]:[592,226,26]):TERP[CUR];$('Psweat').setAttribute('transform',tp?`translate(${tp[0]-606} ${tp[1]-268}) rotate(${tp[2]} 606 268)`:'');KST.el[CUR]=['PhandL','PhandR'].map(i=>[+$(i).getAttribute('cx'),+$(i).getAttribute('cy')])}}
 {const d1=drawPitir;drawPitir=function(t,q,o){if(q.lid>.88&&q.eyes==='open')q={...q,eyes:'closed'};d1(t,q,o)}}
 /* yeni şirin Dino: yüz yönü bakıştan (yumuşak), kollar H'den, kaş/ağız duygudan */
 const YWN=[];const DYAW=t=>{let s=0;for(let k=0;k<10;k++){const u=t-k*.03,o=u<0?0:lkx(u);s+=o}return s/10},lkx=t=>{const k=tkv('N','look',t,'SPK');let g=k.v,x=null;const o=POSC;if(Array.isArray(g))x=g[0];else if(g==='CAM')return 0;else if(g==='SPK'){const s=speakerAt(t);const id=s&&(SPK[s]||s);x=id==null?null:CAST[id]?track(id,t).x:OBJ[id]?OBJ[id][0]:null}else x=CAST[g]?track(g,t).x:OBJ[g]?(Array.isArray(OBJ[g])?OBJ[g][0]:null):null;if(x===null)return 0;const f=tkv('N','face',t,null).v;if(f==='L')return -.85;if(f==='R')return .85;return clamp((x-track('N',t).x)/420,-1,1)*.8};
@@ -71,12 +71,14 @@ for(const w of WIN){const c=SHOTS.find(q=>q.t>=w.b-.002&&q.t<w.b+.19);if(c)w.b=c
 /* yeni planda ilk karesi havada başlayan zıplama kesmeden sonraya alınır (kişi önceki planda görünmüyorsa) */
 for(const id of Object.keys(TL)){let d=0;for(const e of TL[id])if(e.act==='jump'||e.act==='hop'){const c=SHOTS.find(q=>q.t>e.t+.06&&q.t<e.t+.45);if(c&&!vis_(id,c.t-.03)){e.t=c.t+.05;d=1}}if(d)TL[id].sort((a,b)=>a.t-b.t)}
 /* ---------- ÇIRAK ŞAPKALARI ---------- */
+/* kaş şapka şeridinin altına girip kırpılmaz */const KASI=(id,en)=>{const e=$(id),h=e.getAttribute('transform')||'';e.setAttribute('transform',h.replace(/translate\(0 ([-\d.e]+)\)/,(m,y)=>`translate(0 ${Math.max(+y,en)})`))};
 const SPV=(id,t)=>SAPT[id]>t?0:1;const SPD=(id,t)=>{const u=t-SAPT[id];if(u>=.8)return [0,1];const k=clamp(u/.22);return [-(1-k*k)*340,u<.22?1:1-.16*Math.exp(-(u-.22)*9)*Math.cos((u-.22)*26)]};
-{const s0=setupPofiTurn;setupPofiTurn=function(){s0();const a=el('g',{id:'CskP'},$('Ppofi'));a.style.display='none';const b=el('g',{id:'CskT'});b.style.display='none';$('Tfront').insertBefore(b,$('TeyeO'))}}
+{const s0=setupPofiTurn;setupPofiTurn=function(){s0();const a=el('g',{id:'CskP'},$('Ppofi'));a.style.display='none';const b=el('g',{id:'CskT'});b.style.display='none';$('Tfront').appendChild(b)}}
 {const koy=(id,who,t,x,y,s,yaw,rot=0)=>{const g=$(id),v=SPV(who,t);g.style.display=v?'':'none';if(!v)return;const [dy,sq]=SPD(who,t);g.setAttribute('transform',`translate(${x+Math.sin(yaw)*26} ${y+dy}) rotate(${rot}) scale(${s} ${s*sq})`);g.innerHTML=CZR.sapka(6*Math.sin(t*2.1+x+y)+Math.sin(yaw)*10,undefined,undefined,.5)};
- const d0=drawPofi;drawPofi=function(t,p,o){d0(t,p,o);const c=CUR;if(c==='PN'){$('CskP').style.display='none';return}const v=SPV(c,t);koy('CskP',c,t,400,c==='PH'?214:224,c==='PH'?.8:.78,p.yaw||0);if(c==='PH'&&v)$('Hcap').style.display='none';if(c==='PA')$('Phair').style.display=v?'none':''};
- const t0=drawPitir;drawPitir=function(t,q,o){t0(t,q,o);koy('CskT','T',t,400,266,.66,(q&&q.yaw)||0)};
- const b0=bidikSVG;bidikSVG=function(o){let h=b0(o);const t=TNOW_C;if(!SPV('B',t))return h;const [dy,sq]=SPD('B',t),i=h.indexOf('<line x1="0" y1="-510"');if(i<0)return h;return h.slice(0,i)+`<g transform="translate(0 ${-408+dy}) scale(.86 ${.6*sq})">${CZR.sapka(5*Math.sin(t*2))}</g>`+h.slice(i)};
+ const d0=drawPofi;drawPofi=function(t,p,o){d0(t,p,o);const c=CUR;if(c==='PN'){$('CskP').style.display='none';return}const v=SPV(c,t);koy('CskP',c,t,400,c==='PH'?214:224,c==='PH'?.8:.78,p.yaw||0);if(c==='PH'&&v)$('Hcap').style.display='none';if(c==='PA'){$('Phair').style.display=v?'none':'';if(v){KASI('PbrowL',-4);KASI('PbrowR',17)}}};
+ const t0=drawPitir;drawPitir=function(t,q,o){t0(t,q,o);koy('CskT','T',t,400,250,.68,(q&&q.yaw)||0);if(SPV('T',t)){KASI('TbrowL',5);KASI('TbrowR',5)}};
+ const b0=bidikSVG;bidikSVG=function(o){let h=b0(o);const t=TNOW_C;if(!SPV('B',t))return h;const [dy,sq]=SPD('B',t),i=h.indexOf('<line x1="0" y1="-510"'),j=h.indexOf('<path d="M-128 -400');if(i<0||j<0)return h;/* çırak şapkası takılıyken mavi kep altından görünmez, pervane kalır */return h.slice(0,u_(t)?j:i)+`<g transform="translate(0 ${-408+dy}) scale(.86 ${.6*sq})">${CZR.sapka(5*Math.sin(t*2))}</g>`+h.slice(i)};
 }
+const u_=t=>t-SAPT.B>=.2;
 function DNSP(h,o){const t=TNOW_C;if(!SPV('N',t))return h;const [dy,sq]=SPD('N',t),i=h.lastIndexOf('</g>');return h.slice(0,i)+`<g transform="translate(${((o&&o.yaw)||0)*6.6} ${-262+dy*.6}) scale(.52 ${.52*sq})">${CZR.sapka(6*Math.sin(t*2.4))}</g>`+h.slice(i)}
 RENK.PN=[['#3EC7B6','#FFD3B1'],['#2DA594','#F0A583']];

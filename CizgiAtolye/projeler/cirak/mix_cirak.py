@@ -93,7 +93,7 @@ fx(tin(880,.45,1.8),ISK);fx(tik(.6,1.4),ISK);yank(ISK+.05,.35,82);fx(gasp(.25),I
 fx(tik(1.4,1),KRB);fx(kirik(.5),KRB);fx(tik(1,1.3),KRB+.3);fx(gicir(.8,.9),KRB+.1);fx(roket(1.5,.35),KAY-.2);fx(slide_down(.45,DUS-KAY+.35),KAY);fx(gasp(.3),KAY)
 for i,q in enumerate((.45,.88,1.28,1.8)):fx(boom((1.3,.7,.9,1.1)[i]),DUS+q);fx(pof(.9),DUS+q);fx((boing(.35),squeak(.4),boing(.3),squeak(.35))[i],DUS+q+.05)
 # ---------- 4 EV ----------
-saatler(s(35)-.2,ELI,.045);kagit(162.5,.3,.3);fx(pop(.3),162.81);[fx(gicir(.35,.3),ELI+i*.42) for i in range(3)];fx(gasp(.3),ELI+.5);yank(ELI+.1,.35,82);fx(tik(.5,.8),s(37)-.15);fx(tin(1568,.15,.8),s(37)+1);fx(esne(.8,.12),s(37)-.6);[fx(tin(1760+220*i,.14,.5),s(38)+1.5+i*.12) for i in range(3)];fx(squeak(.3),s(39)+.05);fx(whoosh(.3,.4),t3p-.35)
+saatler(s(35)-.2,ELI,.045);kagit(161.95,.3,.3);fx(pop(.3),162.19);[fx(tin(1319*2**(k/12),.14,.8),wd(35,5)+.15+i*.16) for i,k in enumerate((0,2,4,7,9))];fx(pop(.3),163.98);fx(sparkle(.3),164);[fx(gicir(.35,.3),ELI+i*.42) for i in range(3)];fx(gasp(.3),ELI+.5);yank(ELI+.1,.35,82);fx(tik(.5,.8),s(37)-.15);fx(tin(1568,.15,.8),s(37)+1);fx(esne(.8,.12),s(37)-.6);[fx(tin(1760+220*i,.14,.5),s(38)+1.5+i*.12) for i in range(3)];fx(squeak(.3),s(39)+.05);fx(whoosh(.3,.4),t3p-.35)
 kagit(t3p+.3,.45,.6);kagit(t3p+.8,.35);fx(pop(.5),wd(40,1)-.05);fx(sparkle(.45),wd(40,1));fx(tada(.22),wd(40,1)+.2);fx(tin(1047,.25,2),s(41)+1);fx(tin(1319,.2,2),s(41)+1.4)
 muhur(MHR[0]);cansus(s(44)-.1,659,.3);fx(tin(98,.35,2.2),e(44)-.3);fx(bark(.22),e(45)-.2)
 # ---------- 5 KARABAŞ ----------
@@ -105,7 +105,7 @@ fx(pop(.5),TPV);fx(squeak(.5),TPV+.1);fx(boing(.35),TPV+.15);[fx(squeak(.18),TPV
 muhur(MHR[1]);yank(s(60)-.1,.3,82);cansus(s(60)-.1,523,.3);cansus(s(60)+2.3,880,.2)
 # ---------- 6 TURBO ----------
 fx(pop(.3),s(61)+.3);fx(squeak(.25),s(61)+.2);fx(tik(.6,1),s(62)+1);zilk(s(62)+1.1,.25);fx(tada(.18),s(63)-.1);fx(tik(1.3,1.2),DGM);fx(bip(880,.35,.14),DGM+.02);fx(bip(660,.3,.2),DGM+.2);[fx(bip(740,.13,.09),s(64)+.3+i*.55) for i in range(5)];fx(squeak(.3),s(65)+.1);fx(tin(98,.4,2),e(65)-.3)
-fx(boom(1.9),TRB);fx(roket(1.6,.7),TRB);turbo(TRB,DUZ1,.22);fx(slide_up(.4,.8),TRB);fx(gasp(.3),TRB+.1);fx(slide_up(.3,1.3),TRS);fx(gicir(1.1,.5),TRS);fx(boing(.3),TRS1);zilk(TRS1,.4,5);fx(clank(.5),s(67)+.2);[fx(clank(.2),s(68)+.5+i*.9) for i in range(3)]
+fx(boom(1.5),TRB);fx(roket(1.6,.38),TRB);turbo(TRB,DUZ1,.15);fx(slide_up(.25,.8),TRB);fx(gasp(.3),TRB+.1);fx(slide_up(.3,1.3),TRS);fx(gicir(1.1,.5),TRS);fx(boing(.3),TRS1);zilk(TRS1,.4,5);fx(clank(.5),s(67)+.2);[fx(clank(.2),s(68)+.5+i*.9) for i in range(3)]
 fx(gicir(.5,.5),DKL-.4);fx(pop(.9),DKL);fx(slide_down(.35,1.4),DKL+.1);[fx(pop(.35),DKL+.12+i*.16) for i in range(7)];[fx(whoosh(.2,.35),DKL+.3+i*.3) for i in range(5)];fx(gicir(.4,.5),KTD-.1);fx(slide_down(.4,1.5),KTD);fx(tin(196,.4,1.8),KTD);fx(whoosh(.7,.9),DUZ);fx(slide_down(.3,.8),DUZ);zilk(DUZ1,.4,5);fx(thud(.6),DUZ1);fx(sonme(.5),DUZ1)
 [fx(purr(.25,1.3),t6k+.2+i*1.5) for i in range(2)];horla(t6k+1.3,.07);fx(tin(1175,.15,1),t6k+1.1)
 # ---------- 7 ŞEHİR KOVALAMACASI ----------
@@ -119,10 +119,10 @@ ates(t8,t9,.05);zilk(t8+.1,.14,2);fx(tin(784,.25,2),t8+.2);fx(roket(.5,.1),t8);k
 muhur(MHR[2]);fx(tin(98,.3,2.6),MHR[2]+1);fisilti(FSL[0],.55);fx(gasp(.25),e(89)+.02);fisilti(FSL[1],.5);yank(s(91)-.1,.35,73);fx(gicir(.4,.25),s(91)+1.6)
 # ---------- 9 FIRTINA ----------
 fx(ruzgar(s(94)-t9,.18),t9);cinla(t9+.2,s(94)-.4,.04);dalga(t9,s(94),.1);kagit(s(92)+.1,.35);fx(tin(392,.3,2.4),s(93)+1.5)
-fx(ruzgar(t9k-s(94)+.3,.42),s(94)-.1);dalga(s(94),t9k,.16);simsek(s(94)+1.1,.5);simsek(s(98)-.4,.55);simsek(s(100)+1.9,.4);simsek(s(102)-.15,.45);[fx(gicir(.7,.35),q) for q in (s(94)+2.4,s(97)+.6,s(99)+1,s(101)+2.9)]
-buz(wd(95,2),.8);fx(sonme(.9),wd(95,2)+.1);fx(slide_down(.25,1),wd(95,2)+.5)
+fx(ruzgar(t9k-s(94)+.3,.28),s(94)-.1);dalga(s(94),t9k,.16);simsek(s(94)+1.1,.5);simsek(s(98)-.4,.55);simsek(s(100)+1.9,.4);simsek(s(102)-.15,.45);[fx(gicir(.7,.22),q) for q in (s(94)+2.4,s(97)+2.9,s(99)+1,s(101)+2.9)]
+buz(wd(95,2),.55);fx(sonme(.9),wd(95,2)+.1);fx(slide_down(.25,1),wd(95,2)+.5)
 for i,q in enumerate(SONI_):cansus(q,(1319,1047,880,784,659,523)[i],.55)
-fx(tin(73,.5,3),SONI_[5]+.3);fx(boom(.9),SONI_[5]+.25);fx(tin(262,.35,2.6),s(97)-.1);fx(slide_down(.35,2.2),s(98)+.1);[kalp(q,.45) for q in np.arange(s(99)+.1,s(100)-.2,1)];fx(tin(98,.4,2.4),s(100)+.4)
+fx(tin(73,.35,3),SONI_[5]+.3);fx(boom(.55),SONI_[5]+.25);fx(tin(262,.35,2.6),s(97)-.1);fx(slide_down(.35,2.2),s(98)+.1);[kalp(q,.45) for q in np.arange(s(99)+.1,s(100)-.2,1)];fx(tin(98,.4,2.4),s(100)+.4)
 fx(sparkle(.5),KRP);fx(tin(784,.45,2),KRP);[fx(tin(1047*2**(k/12),.22,.5),KRP+.9+i*.35) for i,k in enumerate((0,4,7,12,7,4,0))];kagit(KRP-.2,.3);fx(tin(1175,.3,1.4),s(102)+.3);fx(whoosh(.6,.6),YAK-.6);fx(slide_up(.3,.6),YAK-.6);fx(pop(.7),YAK);fx(bark(.55),YAK+.15);fx(bark(.45,900),YAK+.45);kos(YAK+.6,t9k,.35)
 # ---------- 10 ADA ----------
 fx(ruzgar(FNY-t9k,.4),t9k);dalga(t9k,t10+1,.25);fx(boom(1),t9k+.5);fx(splash(.7),t9k+.5);kos(t9k+.5,t9k+2,.4);fx(bark(.4),t9k+1.3);fx(tik(1.6,.7),FNY);fx(roket(.7,.3),FNY);st('fanfare',FNY+.02,.42);fx(tin(523,.6,3),FNY);fx(tin(784,.45,3),FNY+.06);fx(sparkle(.6),FNY+.15)
@@ -152,6 +152,12 @@ from scipy.signal import butter,sosfilt,fftconvolve,sosfiltfilt
 from scipy.ndimage import maximum_filter1d,minimum_filter1d,gaussian_filter1d
 _t0='\n'.join(_S);exec(_t0[_t0.index('def bnd('):_t0.index('def perde(')]);exec(_t0[_t0.index('def maske('):_t0.index('# KORVAN')])
 vS=sum(kat_(k) for k in 'PTHBN')
+_vb=sosfilt(butter(4,[300,4000],'band',fs=SR,output='sos'),vS);_lv={};_g=np.ones(len(vS))# fısıltıyla okunan replikleri aynı kişinin ortancasına yaklaştır (en çok +4 dB)
+for l in L:_x=_vb[int(l['s']*SR):int(l['e']*SR)];_q=np.abs(_x)>.006;l['lv']=20*np.log10(np.sqrt((_x[_q]**2).mean())+1e-9) if _q.sum()>500 else -99;_lv.setdefault(l['who'],[]).append(l['lv'])
+for n,l in enumerate(L):
+    k=min(4,np.median(_lv[l['who']])-.8-l['lv'])
+    if 0<k and l['lv']>-90:_g[int((l['s']-.03)*SR):int((l['e']+.06)*SR)]=10**(k/20);print('replik',n+1,'+%.1f dB'%k)
+vS=vS*gaussian_filter1d(_g,.012*SR)
 mO=maske([(t3o,t3p),(t8,t9)],.1);y=esit(oda(vS,.5,.10,300,5000),vS);v=vS*(1-mO)+y*mO            # ev ve fırın: hafif oda
 mA=maske([(t10m,t10n)],.15);y=esit(oda(vS,1.5,.22,300,5000),vS);v=v*(1-mA)+y*mA                 # eski anı: uzak yankı
 mF=maske([(BAC2+.5,KAY)],.05);y=esit(oda(vS,.35,.14,250,3800),vS);v=v*(1-mF)+y*mF               # baca içi

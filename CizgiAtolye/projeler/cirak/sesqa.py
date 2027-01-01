@@ -4,7 +4,7 @@ def ld(f):
     w=wave.open(f);return np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768
 def env(x,h=441):n=len(x)//h;return np.sqrt((x[:n*h].reshape(n,h)**2).mean(1))
 _a=[l.strip() for l in open('senaryo.txt') if '|' in l and l[0]!='#'];_s=json.load(open('seg.json'));_n=[i for i,l in enumerate(_a) if l[0]!='+'];T=[_a[i].split('|') for i in _n];S={str(j):_s[str(i)] for j,i in enumerate(_n)}
-L=json.load(open('data.json'))['L'];A={p:ld(p+'.wav') for p in sorted({v[0] for v in S.values()})};V={k:ld(f'voice_{k}.wav') for k in 'PTHBKE'}
+L=json.load(open('data.json'))['L'];A={p:ld(p+'.wav') for p in sorted({v[0] for v in S.values()})};V={k:ld(f'voice_{k}.wav') for k in 'PTHBN'}
 E={p:env(A[p]) for p in A};tot={}
 for i,(w,e,t) in enumerate(T):
     p,a,b=S[str(i)];l=L[i];sp=np.percentile(E[p],85)

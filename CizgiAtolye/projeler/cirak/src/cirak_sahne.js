@@ -111,7 +111,7 @@ function SHN(t){let s=SHOTS[0];for(const q of SHOTS)if(t>=q.t-1e-6)s=q;else brea
 const PTN=(who,hand,t0,t1,p,i=.22,o=.25)=>({who,hand,t0,t1,p:typeof p==='function'?p:()=>p,in:i,out:o});
 const PK_=(id,dx,dy)=>t=>{const p=track(id,t);return [p.x+dx,p.y+dy]};
 const BUY=(a,b,s=1)=>(t,h)=>`<g transform="scale(${s*Math.max(.02,Math.min(back(RP(t,a,a+.3)),b?1-easeIO(RP(t,b-.25,b)):1))})">${h}</g>`;
-const PUT=wA(35,5)+.1,PUT0=wA(35,1)-.1;/* kırmızı hediye ağacın altına */
+const PUT=wA(35,4)+.18,PUT0=wA(35,1)-.1;/* kırmızı hediye ağacın altına */
 const HDEL=t=>{const p=track('PN',t),k=easeIO(RP(t,PUT0,PUT));return [lerp(p.x+176,1330,k),lerp(126,0,k)+60*4*k*(1-k)*.5]};
 const YHV=t=>{/* ışıldayan yeşil hediye: Hoppo'nun elinden Fıstık'ın ağzına */const a=ELW('PH',1,YAK),d=track('D',t),u=RP(t,YAK,YAK+.42);return [lerp(a[0],d.x+68,u),lerp(a[1]+54,d.y+92,u)+4*170*u*(1-u),u]};
 const SKL_=t=>{/* sakal çekme */const k=SAK.map(a=>IC(t,[a,a+.34])?Q((t-a)/.34*DI):0);return [838+26*Math.max(...k),196]};
